@@ -47,3 +47,18 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
+
+## Fitil (`fitil/`)
+
+Kurallar ve denge tablosu `fitil/README.md` içindedir. `index.html` doğrudan düzenlenir, ayarlar `CONFIG` bloğundadır; kural ya da ayar değişince `node fitil/araclar/bot.js 100` çalıştırılır.
+
+### Kullanıcının istekleri
+- Dikey ekran, tek parmak, tek mekanik, sonsuz. Blok, ızgara ve Tetris mantığı yasak.
+- Menüsüz açılır, tek dokunuşla yeni el başlar. Dark pattern yasak.
+- İlk 30 saniyede büyük patlama olmalı, iyi bot rastgele botu açık farkla geçmeli.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/P1ENyA7JaBhdtqLb9Hw7Kr
+
+### Durum
+- İlk sürüm. Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
