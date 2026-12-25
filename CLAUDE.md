@@ -47,3 +47,18 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
+
+## Halay (`halay/`)
+
+Kurallar ve ölçümler `halay/README.md` içindedir. `index.html` doğrudan düzenlenir; tüm ayarlar baştaki `CONFIG` bloğundadır.
+
+### Kullanıcının istekleri
+- Dikey ekran, tek parmak, sonsuz, tek mekanik. Blok, ızgara ve Tetris mantığı yasak.
+- Menüsüz açılır, tek dokunuşla yeni el başlar. Dark pattern yok.
+- Ayar değişince `node halay/araclar/test.js` çalıştırılır: ilk 30 saniyede büyük zincir olmalı, iyi bot rastgeleyi açık farkla geçmeli.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/3VD7d63osxmdi3VWcgsxou
+
+### Durum
+- İlk sürüm. Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
