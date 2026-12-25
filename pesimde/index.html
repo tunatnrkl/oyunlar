@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Peşimde</title>
+<meta name="claude:search" content="Peşimde, dikey ekranda tek parmakla oynanan sonsuz bir refleks oyunu. Kaydırıp bırakınca mürekkep damlası atılır, peşindeki boya damlalarını yarar ve zincirleme patlatır. Beyaz kağıt üstünde renkli boya lekeleri bırakır. Hyper-casual, dash, chain reaction, arcade game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff">
+<style>
+@font-face{font-family:DynaPuff;src:url(data:font/woff2;base64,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) format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:#17141f;overflow:hidden;overscroll-behavior:none;color-scheme:light}
+body{font-family:DynaPuff,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#sahne{position:fixed;inset:0;margin:auto;overflow:hidden;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ses{position:absolute;right:calc(4px + env(safe-area-inset-right));top:calc(4px + env(safe-area-inset-top));width:48px;height:48px;border:0;background:none;padding:12px;color:#17141f;cursor:pointer}
+#ses svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ses[aria-pressed=false] .dalga{display:none}
+#ses[aria-pressed=true] .carpi{display:none}
+#ses:focus-visible{outline:3px solid #2b4bff;border-radius:12px}
+</style>
+</head>
+<body>
+<div id="sahne">
+  <canvas id="c" role="img" aria-label="Peşimde oyun alanı. Kaydır ve bırak."></canvas>
+  <button id="ses" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="dalga" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="carpi" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+</div>
+
+<script id="ayar">
+/* ==================== TÜM AYARLAR BURADA ==================== */
+const CONFIG = {
+  alan:   { en: 360, boyMin: 540, boyMax: 800, ust: 74 },          // dünya birimi; ust = puan şeridi
+  kahraman: { r: 12, atilHiz: 1500, atilMin: 70, atilMax: 235,     // atılma hızı ve mesafesi
+              surukle: 1.9,                                        // parmak yolu x bu = atılma yolu
+              yarmaPay: 5, bekleme: 0.16, dokunulmaz: 0.10, dokunulmazVurus: 0.34 },
+  nisan:  { yavas: 0.25, sure: 1.3 },                              // basılı tutunca zaman yavaşlar, sure içinde normale döner
+  damla:  { r: 10.5, hiz: 46, hizArtis: 0.60, hizMax: 260, donus: 2.6, aralik: 23, itme: 260, fark: 0.16 },
+  kova:   { r: 16, oran: 0.055, ilk: 12, patlama: 62, hizKat: 0.8 }, // zinciri büyüten boya kovası
+  kabuk:  { ilk: 35, artis: 0.006, enCok: 1 },                 // kabuklu damla: ilk vuruş çatlatır, ikincisi patlatır
+  zincir: { yaricap: 13, buyume: 0.6, yaricapMax: 38,              // her patlama bir sonrakini genişletir
+            gecikme: 0.06, gecikmeMin: 0.018, buyuk: 12 },         // buyuk = "büyük patlama" sayılan boy
+  puan:   { taban: 10 },                                           // zincirin i. damlası: taban x i x çarpan
+  seri:   { esik: 5, sure: 4.5, max: 9 },                          // esik ve üstü zincir çarpanı artırır
+  kurtulus: { sure: 1.1, yavas: 0.04, kazan: 12, itme: 95 },      // atkı: yakalanınca son hamle hakkı; kazan boyunda zincir geri verir
+  dalga:  { sure: 20, nefes: 0.28, nefesKat: 0.25,                 // dalganın son %28'i nefes
+            uretim: 2.3, artis: 0.042, tirmanis: 0.5, enCok: 120 },
+  kume:   { min: 4, max: 8, artis: 0.045, ustSinir: 18, uzak: 150 },
+  acilis: { adet: 7, ikinci: 16, ikinciAn: 2.2 },
+  gosteri: { sarsinti: 1, durus: 0.09, renkler: ['#2b4bff', '#ff4b2e', '#ffbe0a', '#00a676', '#ff3d9a', '#12b5d6'],
+             murekkep: '#17141f', atki: '#ff2d3f', soluk: 0.045 }
+};
+</script>
+
+<script id="cekirdek">
+/* Oyun kuralları. Çizim ve sesten bağımsız; araclar/bot.js aynı kodu çalıştırır. */
+function zar(t) { return () => { t = t + 0x6D2B79F5 | 0; let x = Math.imul(t ^ t >>> 15, 1 | t); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+
+class Oyun {
+  constructor(C, boy, tohum) {
+    this.C = C; this.W = C.alan.en; this.H = boy; this.rnd = zar(tohum);
+    this.t = 0; this.puan = 0; this.seri = 1; this.seriT = 0; this.bitti = false;
+    this.k = { x: this.W / 2, y: this.H * 0.62, r: C.kahraman.r, yon: -Math.PI / 2 };
+    this.atki = true; this.kurtul = 0; this.dokunulmaz = 0; this.bekle = 0; this.sira = null;
+    this.atil = null; this.zincir = null; this.d = []; this.olay = []; this.borc = 0;
+    this.nisanT = -1; this.enZincir = 0; this.ilkBuyuk = null; this.ikinci = false; this.no = 0;
+    this.kume(C.acilis.adet, this.W / 2, this.H * 0.41);
+  }
+  sinir() { const r = this.k.r + 3; return { x0: r, x1: this.W - r, y0: this.C.alan.ust + r, y1: this.H - r }; }
+  ekle(x, y, kova) {
+    const C = this.C, f = 1 + (this.rnd() - 0.5) * 2 * C.damla.fark;
+    this.d.push({ no: this.no++, x, y, vx: 0, vy: 0, f: kova ? C.kova.hizKat : f, r: kova ? C.kova.r : C.damla.r, kova, kabuk: !kova && this.rnd() < Math.min(C.kabuk.enCok, (this.t - C.kabuk.ilk) * C.kabuk.artis), fitil: -1, olu: false });
+  }
+  kume(n, x, y) {
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.4, u = 13 * Math.sqrt(i);
+      const kova = this.t > this.C.kova.ilk && this.rnd() < this.C.kova.oran;
+      this.ekle(x + Math.cos(a) * u, y + Math.sin(a) * u, kova);
+    }
+  }
+  kenarKume(n) {
+    // kahramana uzak bir kenardan girer; dipten giriş daha seyrek
+    let x, y;
+    for (let i = 0; i < 12; i++) {
+      const p = this.rnd(), pay = 13 * Math.sqrt(n) + 14;
+      if (p < 0.38) { x = this.rnd() * this.W; y = this.C.alan.ust - 74 - pay; }
+      else if (p < 0.62) { x = this.rnd() * this.W; y = this.H + pay; }
+      else { x = p < 0.81 ? -pay : this.W + pay; y = this.C.alan.ust + this.rnd() * (this.H - this.C.alan.ust); }
+      if (Math.hypot(x - this.k.x, y - this.k.y) > this.C.kume.uzak + pay) break;
+    }
+    this.kume(n, x, y);
+  }
+  // Atılmanın yolu: duvardan seker. Önizleme ve botlar da bunu kullanır.
+  yol(aci, boy) {
+    const s = this.sinir(), n = [[this.k.x, this.k.y]];
+    let x = this.k.x, y = this.k.y, dx = Math.cos(aci), dy = Math.sin(aci), kalan = boy;
+    for (let i = 0; i < 6 && kalan > 0.5; i++) {
+      const tx = dx > 1e-6 ? (s.x1 - x) / dx : dx < -1e-6 ? (s.x0 - x) / dx : 1e9;
+      const ty = dy > 1e-6 ? (s.y1 - y) / dy : dy < -1e-6 ? (s.y0 - y) / dy : 1e9;
+      const u = Math.max(0, Math.min(kalan, tx, ty));
+      x += dx * u; y += dy * u; kalan -= u;
+      if (u > 0.01) n.push([x, y]);
+      if (kalan > 0.5) { if (tx <= ty) dx = -dx; else dy = -dy; }
+    }
+    if (n.length < 2) n.push([x, y]);
+    return n;
+  }
+  yolda(n, e) {
+    const m = this.k.r + e.r + this.C.kahraman.yarmaPay;
+    for (let i = 1; i < n.length; i++) if (parcaUzak(n[i - 1], n[i], e.x, e.y) < m) return true;
+    return false;
+  }
+  atilBoy(oran) { const a = this.C.kahraman; return a.atilMin + (a.atilMax - a.atilMin) * Math.max(0, Math.min(1, oran)); }
+  nisan(acik) { this.nisanT = acik ? 0 : -1; }
+  at(aci, boy) {
+    if (this.bitti) return;
+    if (this.atil || this.bekle > 0) { this.sira = [aci, boy]; return; }
+    const C = this.C;
+    if (this.kurtul > 0) {
+      this.kurtul = 0; this.atki = false; this.olay.push({ ad: 'kurtuldu', x: this.k.x, y: this.k.y });
+      for (const e of this.d) { // yakalayanları hafifçe savur
+        const dx = e.x - this.k.x, dy = e.y - this.k.y, u = Math.hypot(dx, dy) || 1;
+        if (u < C.kurtulus.itme) { e.vx += dx / u * 160; e.vy += dy / u * 160; }
+      }
+    }
+    const n = this.yol(aci, boy);
+    this.k.yon = aci; this.atil = { n, i: 1, vurus: 0 };
+    this.zincir = { i: 0, bekleyen: 0, x: this.k.x, y: this.k.y, canli: true };
+    this.olay.push({ ad: 'atil', n });
+  }
+  fitille(e, gecikme, z) {
+    if (e.fitil >= 0 || e.olu) return;
+    if (e.kabuk) { e.kabuk = false; e.yarik = this.atil; this.olay.push({ ad: 'catla', x: e.x, y: e.y }); return; }
+    e.fitil = gecikme; e.z = z; z.bekleyen++; }
+  patlat(e) {
+    const Z = this.C.zincir, z = e.z; e.olu = true; z.bekleyen--; z.i++; z.x = e.x; z.y = e.y;
+    const p = this.C.puan.taban * z.i * this.seri; this.puan += p; z.puan = (z.puan || 0) + p;
+    const R = e.kova ? this.C.kova.patlama : Math.min(Z.yaricapMax, Z.yaricap + Z.buyume * z.i);
+    const g = Math.max(Z.gecikmeMin, Z.gecikme - z.i * 0.0018);
+    for (const o of this.d) if (!o.olu && o.fitil < 0 && Math.hypot(o.x - e.x, o.y - e.y) < R + o.r) this.fitille(o, g * (0.7 + this.rnd() * 0.6), z);
+    this.olay.push({ ad: 'pat', x: e.x, y: e.y, i: z.i, r: R, kova: e.kova, no: e.no });
+    if (z.i === Z.buyuk) { if (this.ilkBuyuk === null) this.ilkBuyuk = this.t; this.olay.push({ ad: 'buyuk', x: e.x, y: e.y }); }
+    if (z.i === this.C.kurtulus.kazan && !this.atki) { this.atki = true; this.olay.push({ ad: 'atki' }); }
+    if (z.i === this.C.seri.esik) {
+      if (this.seri < this.C.seri.max) this.seri++;
+      this.olay.push({ ad: 'seri', n: this.seri });
+    }
+    if (z.i >= this.C.seri.esik) this.seriT = this.C.seri.sure;
+    if (z.i > this.enZincir) this.enZincir = z.i;
+  }
+  yogunluk() { // zorluk dalgası: sıkıştır, nefes aldır, daha çok sıkıştır
+    const D = this.C.dalga, f = (this.t % D.sure) / D.sure, taban = D.uretim + D.artis * this.t;
+    return f > 1 - D.nefes ? taban * D.nefesKat : taban * (1 + D.tirmanis * f / (1 - D.nefes));
+  }
+  get dalgaNo() { return Math.floor(this.t / this.C.dalga.sure); }
+  olcek() {
+    if (this.kurtul > 0) return this.C.kurtulus.yavas;
+    if (this.nisanT < 0 || this.atil) return 1;
+    const N = this.C.nisan, f = Math.min(1, this.nisanT / N.sure);
+    return N.yavas + (1 - N.yavas) * f * f;
+  }
+  adim(gercek) {
+    if (this.bitti) return;
+    const o = this.olcek();
+    if (this.nisanT >= 0) this.nisanT += gercek;
+    if (this.kurtul > 0) {
+      this.kurtul -= gercek;
+      if (this.kurtul <= 0) return this.bitir();
+    }
+    this.ilerle(gercek * o);
+  }
+  bitir() { this.bitti = true; this.olay.push({ ad: 'bitti', x: this.k.x, y: this.k.y }); }
+  ilerle(dt) {
+    const C = this.C, k = this.k, eski = this.dalgaNo; this.t += dt;
+    if (this.dalgaNo !== eski) this.olay.push({ ad: 'dalga', n: this.dalgaNo });
+    // üretim
+    if (!this.ikinci && this.t > C.acilis.ikinciAn) { this.ikinci = true; this.kenarKume(C.acilis.ikinci); }
+    this.borc += this.yogunluk() * dt;
+    if (this.sonraki === undefined) this.sonraki = 6;
+    if (this.borc >= this.sonraki && this.d.length < C.dalga.enCok) {
+      this.kenarKume(this.sonraki); this.borc -= this.sonraki;
+      const ek = this.t * C.kume.artis;
+      this.sonraki = Math.min(C.kume.ustSinir, Math.round(C.kume.min + ek * 0.6 + this.rnd() * (C.kume.max - C.kume.min + ek * 0.6)));
+    }
+    // atılma
+    this.dokunulmaz -= dt; this.bekle -= dt;
+    if (this.atil) {
+      let kalan = C.kahraman.atilHiz * dt; const a = this.atil;
+      while (kalan > 0 && a.i < a.n.length) {
+        const h = a.n[a.i], dx = h[0] - k.x, dy = h[1] - k.y, u = Math.hypot(dx, dy), g = Math.min(u, kalan);
+        const once = [k.x, k.y];
+        if (u > 0.01) { k.x += dx / u * g; k.y += dy / u * g; k.yon = Math.atan2(dy, dx); }
+        for (const e of this.d) if (e.fitil < 0 && !e.olu && !(e.yarik && e.yarik === a) && parcaUzak(once, [k.x, k.y], e.x, e.y) < k.r + e.r + C.kahraman.yarmaPay) { this.fitille(e, 0, this.zincir); a.vurus++; }
+        kalan -= g;
+        if (g >= u - 0.01) { k.x = h[0]; k.y = h[1]; a.i++; if (a.i < a.n.length) this.olay.push({ ad: 'sek', x: k.x, y: k.y }); }
+      }
+      if (a.i >= a.n.length) {
+        this.dokunulmaz = a.vurus ? C.kahraman.dokunulmazVurus : C.kahraman.dokunulmaz;
+        this.bekle = C.kahraman.bekleme; this.atil = null;
+      }
+    } else if (this.sira && this.bekle <= 0) { const s = this.sira; this.sira = null; this.at(s[0], s[1]); }
+    // damlalar: peşinden gelir, birbirini iter
+    const M = C.damla, hiz = Math.min(M.hizMax, M.hiz + M.hizArtis * this.t), D = this.d;
+    for (let i = 0; i < D.length; i++) {
+      const e = D[i]; if (e.fitil >= 0) continue;
+      const dx = k.x - e.x, dy = k.y - e.y, u = Math.hypot(dx, dy) || 1, v = hiz * e.f, m = Math.min(1, M.donus * dt);
+      e.vx += (dx / u * v - e.vx) * m; e.vy += (dy / u * v - e.vy) * m;
+      for (let j = i + 1; j < D.length; j++) {
+        const o = D[j], ax = e.x - o.x; if (ax > 34 || ax < -34) continue;
+        const ay = e.y - o.y, s = M.aralik + (e.kova ? 6 : 0) + (o.kova ? 6 : 0), q = ax * ax + ay * ay;
+        if (q < s * s && q > 0.001) { const w = Math.sqrt(q), f = M.itme * (1 - w / s) * dt / w; e.vx += ax * f; e.vy += ay * f; o.vx -= ax * f; o.vy -= ay * f; }
+      }
+    }
+    for (const e of D) if (e.fitil < 0) { e.x += e.vx * dt; e.y += e.vy * dt; }
+    // patlamalar
+    for (let i = 0; i < D.length; i++) { const e = D[i]; if (e.fitil >= 0 && !e.olu) { e.fitil -= dt; if (e.fitil <= 0) this.patlat(e); } }
+    const z = this.zincir;
+    if (z && z.canli && !this.atil && z.bekleyen === 0) { z.canli = false; if (z.i) this.olay.push({ ad: 'zincirBitti', i: z.i, puan: z.puan, x: z.x, y: z.y }); }
+    this.d = D.filter(e => !e.olu);
+    if (this.seri > 1) { this.seriT -= dt; if (this.seriT <= 0) { this.seri = 1; this.olay.push({ ad: 'seriBitti' }); } }
+    // yakalanma
+    if (!this.atil && this.dokunulmaz <= 0 && this.kurtul <= 0)
+      for (const e of this.d) if (e.fitil < 0 && Math.hypot(e.x - k.x, e.y - k.y) < k.r + e.r - 3) {
+        if (this.atki) { this.kurtul = C.kurtulus.sure; this.olay.push({ ad: 'yakalandi', x: k.x, y: k.y }); } else this.bitir();
+        break;
+      }
+  }
+}
+function parcaUzak(a, b, x, y) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], q = dx * dx + dy * dy;
+  const t = q ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / q)) : 0;
+  return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y);
+}
+</script>
+
+<script>
+{
+const G = CONFIG.gosteri, INK = G.murekkep, PI2 = Math.PI * 2;
+const sahne = document.getElementById('sahne'), cv = document.getElementById('c'), g = cv.getContext('2d');
+const boya = document.createElement('canvas'), bg = boya.getContext('2d');
+const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R = Math.random;
+
+/* ---------- kayıt ---------- */
+const AD = 'pesimde:v1';
+let kayit = { rekor: 0, ses: true };
+try { kayit = Object.assign(kayit, JSON.parse(localStorage.getItem(AD) || '{}')); } catch (e) {}
+const yaz = () => { try { localStorage.setItem(AD, JSON.stringify(kayit)); } catch (e) {} };
+
+/* ---------- ses: hepsi çalışırken üretilir ---------- */
+let ac = null, ana = null, gur = null;
+const GAM = [0, 2, 4, 7, 9];
+function sesAc() {
+  if (!kayit.ses) return;
+  if (!ac) {
+    const A = self.AudioContext || self.webkitAudioContext; if (!A) return;
+    ac = new A(); ana = ac.createGain(); ana.gain.value = 0.5;
+    const s = ac.createDynamicsCompressor(); ana.connect(s); s.connect(ac.destination);
+    gur = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const v = gur.getChannelData(0);
+    for (let i = 0; i < v.length; i++) v[i] = R() * 2 - 1;
+  }
+  if (ac.state !== 'running') ac.resume().catch(() => {});
+}
+function ton(f0, f1, sure, guc, tip = 'sine', gec = 0) {
+  if (!ac || !kayit.ses) return; const t = ac.currentTime + gec, o = ac.createOscillator(), k = ac.createGain();
+  o.type = tip; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + sure);
+  k.gain.setValueAtTime(0.0001, t); k.gain.exponentialRampToValueAtTime(guc, t + 0.006); k.gain.exponentialRampToValueAtTime(0.0001, t + sure);
+  o.connect(k); k.connect(ana); o.start(t); o.stop(t + sure + 0.02);
+}
+function hava(f0, f1, sure, guc) {
+  if (!ac || !kayit.ses) return; const t = ac.currentTime, b = ac.createBufferSource(), f = ac.createBiquadFilter(), k = ac.createGain();
+  b.buffer = gur; f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + sure);
+  k.gain.setValueAtTime(guc, t); k.gain.exponentialRampToValueAtTime(0.0001, t + sure);
+  b.connect(f); f.connect(k); k.connect(ana); b.start(t, R() * 0.5); b.stop(t + sure + 0.02);
+}
+const nota = i => 262 * Math.pow(2, (GAM[i % 5] + 12 * Math.min(3, Math.floor(i / 5))) / 12);
+const titret = x => { if (kayit.ses && navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(x); };
+const sesDug = document.getElementById('ses');
+const sesYaz = () => sesDug.setAttribute('aria-pressed', kayit.ses);
+sesYaz();
+sesDug.addEventListener('pointerdown', e => e.stopPropagation());
+sesDug.addEventListener('click', () => { kayit.ses = !kayit.ses; sesYaz(); yaz(); if (kayit.ses) { sesAc(); ton(520, 780, 0.12, 0.3); } });
+
+/* ---------- ekran ---------- */
+let S = 1, W = 360, H = 640, dpr = 1, ustPay = 0;
+function boyutla() {
+  const w = innerWidth, h = innerHeight, A = CONFIG.alan;
+  const cap = getComputedStyle(sesDug); ustPay = Math.max(0, parseFloat(cap.top) - 4 || 0);
+  let en = w; H = A.en * h / w;
+  if (H < A.boyMin) { H = A.boyMin; en = h * A.en / H; }
+  let boy = h; if (H > A.boyMax) { H = A.boyMax; boy = w * H / A.en; }
+  S = en / A.en; dpr = Math.min(2.5, devicePixelRatio || 1);
+  sahne.style.width = en + 'px'; sahne.style.height = boy + 'px';
+  cv.width = Math.round(en * dpr); cv.height = Math.round(boy * dpr);
+  const eski = boya.width ? Object.assign(document.createElement('canvas'), { width: boya.width, height: boya.height }) : null;
+  if (eski) eski.getContext('2d').drawImage(boya, 0, 0);
+  boya.width = Math.round(W * 2); boya.height = Math.round(H * 2);
+  bg.fillStyle = '#fff'; bg.fillRect(0, 0, boya.width, boya.height);
+  if (eski) bg.drawImage(eski, 0, 0);
+  if (oyun) { oyun.H = H; const s = oyun.sinir(); oyun.k.y = Math.min(oyun.k.y, s.y1); }
+}
+
+/* ---------- boya ---------- */
+const acik = (h, a) => { const n = parseInt(h.slice(1), 16), f = c => Math.round(c + (255 - c) * a); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; };
+function leke(x, y, r, renk, guc) {
+  bg.save(); bg.scale(2, 2); bg.translate(x, y); bg.fillStyle = renk;
+  const n = 9, u = []; for (let i = 0; i < n; i++) u.push(r * (0.72 + R() * 0.5));
+  bg.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * PI2, b = (i - 0.5) / n * PI2, q = u[i % n], w = (u[i % n] + u[(i + n - 1) % n]) / 2.1;
+    if (!i) bg.moveTo(Math.cos(a) * q, Math.sin(a) * q); else bg.quadraticCurveTo(Math.cos(b) * w * 1.15, Math.sin(b) * w * 1.15, Math.cos(a) * q, Math.sin(a) * q);
+  }
+  bg.fill();
+  for (let i = 0; i < 3 + guc; i++) {
+    const a = R() * PI2, m = r * (1.15 + R() * (0.7 + guc * 0.14)), s = r * (0.07 + R() * 0.17);
+    bg.beginPath(); bg.arc(Math.cos(a) * m, Math.sin(a) * m, s, 0, PI2); bg.fill();
+  }
+  bg.restore();
+}
+
+/* ---------- durum ---------- */
+let oyun = null, durum = 'bekle', saat = 0, bitisAn = 0, gorPuan = 0, rekorKirdi = false, eskiRekor = 0;
+let zerre = [], yazi = [], halka = [], iz = [], sarsma = 0, durus = 0, flas = 0, flasRenk = '#fff', atkiUc = [], silme = 0, sonZ = 0;
+const renk = () => G.renkler[(oyun.dalgaNo) % G.renkler.length];
+const damlaRenk = new Map();
+
+function yeni() {
+  oyun = new Oyun(CONFIG, H, (R() * 2 ** 31) | 0);
+  durum = 'bekle'; gorPuan = 0; rekorKirdi = false; eskiRekor = kayit.rekor; sonZ = 0;
+  zerre = []; yazi = []; halka = []; iz = []; sarsma = durus = flas = 0; damlaRenk.clear();
+  atkiUc = Array.from({ length: 7 }, () => ({ x: oyun.k.x, y: oyun.k.y })); silme = 1;
+}
+
+/* ---------- girdi: kaydır, bırak ---------- */
+let bas = null;
+const yer = e => { const r = sahne.getBoundingClientRect(); return [(e.clientX - r.left) / S, (e.clientY - r.top) / S]; };
+sahne.addEventListener('pointerdown', e => {
+  if (bas) return; e.preventDefault(); sesAc();
+  if (durum === 'bitti') { if (saat - bitisAn < 0.7) return; yeni(); return; }
+  const p = yer(e); bas = { id: e.pointerId, x: p[0], y: p[1], dx: 0, dy: 0 };
+  try { sahne.setPointerCapture(e.pointerId); } catch (x) {}
+  if (durum === 'oyna') oyun.nisan(true);
+});
+sahne.addEventListener('pointermove', e => { if (bas && e.pointerId === bas.id) { const p = yer(e); bas.dx = p[0] - bas.x; bas.dy = p[1] - bas.y; } });
+function hedef() {
+  if (!bas) return null; const u = Math.hypot(bas.dx, bas.dy); if (u < 12) return null;
+  const A = CONFIG.kahraman; return [Math.atan2(bas.dy, bas.dx), oyun.atilBoy((u * A.surukle - A.atilMin) / (A.atilMax - A.atilMin))];
+}
+function birak(e) {
+  if (!bas || e.pointerId !== bas.id) return;
+  const h = e.type === 'pointerup' ? hedef() : null; bas = null; oyun.nisan(false);
+  if (!h || durum === 'bitti') return;
+  durum = 'oyna'; oyun.at(h[0], h[1]);
+}
+sahne.addEventListener('pointerup', birak); sahne.addEventListener('pointercancel', birak);
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { bas = null; oyun.nisan(false); if (durum === 'oyna') durum = 'dur'; ac?.suspend(); } });
+
+/* ---------- olaylar -> gösteri ---------- */
+const OVGU = [[40, 'EFSANE'], [28, 'ŞAHESER'], [20, 'MUHTEŞEM'], [12, 'HARİKA']];
+function isle(o) {
+  switch (o.ad) {
+    case 'atil': hava(500, 2400, 0.16, 0.35); iz.push({ n: o.n, t: 0 }); break;
+    case 'sek': ton(300, 520, 0.07, 0.2, 'triangle'); halka.push({ x: o.x, y: o.y, r: 22, t: 0, s: 0.25, c: INK }); break;
+    case 'pat': {
+      const c = damlaRenk.get(o.no) || renk(), b = Math.min(1, o.i / 24); damlaRenk.delete(o.no); sonZ = saat;
+      leke(o.x, o.y, (o.kova ? 40 : 14) + b * 14, acik(c, 0.34), Math.round(b * 7) + (o.kova ? 8 : 0));
+      const n = azHareket ? 3 : 5 + Math.round(b * 6) + (o.kova ? 14 : 0);
+      for (let i = 0; i < n && zerre.length < 420; i++) { const a = R() * PI2, v = (60 + R() * 190) * (1 + b); zerre.push({ x: o.x, y: o.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1.6 + R() * 4, t: 0, s: 0.3 + R() * 0.35, c }); }
+      halka.push({ x: o.x, y: o.y, r: o.r + 8, t: 0, s: 0.28, c });
+      const f = nota(o.i - 1); ton(f * 1.5, f, 0.11, 0.2 + b * 0.12, 'triangle'); hava(900 + o.i * 60, 300, 0.06, 0.18);
+      if (o.i % 6 === 0) ton(110, 42, 0.25, 0.3 + b * 0.35);
+      if (o.kova) { ton(150, 36, 0.4, 0.7); hava(700, 120, 0.3, 0.5); sarsma = Math.max(sarsma, 7); }
+      sarsma = Math.min(15, Math.max(sarsma, 1.5 + b * 11));
+      if (o.i % 4 === 0) titret(8);
+      break;
+    }
+    case 'catla': ton(900, 500, 0.05, 0.16, 'square'); for (let i = 0; i < 5; i++) { const a = R() * PI2, v = 90 + R() * 120; zerre.push({ x: o.x, y: o.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 2 + R() * 2, t: 0, s: 0.35, c: INK }); } break;
+    case 'buyuk': durus = G.durus; flas = 1; flasRenk = renk(); ton(90, 30, 0.6, 0.9); hava(1600, 90, 0.5, 0.55); titret([20, 20, 40]);
+      halka.push({ x: o.x, y: o.y, r: 240, t: 0, s: 0.55, c: renk() }); break;
+    case 'zincirBitti': {
+      if (o.i < 2) break; const ov = OVGU.find(q => o.i >= q[0]), b = Math.min(1, o.i / 40);
+      yazi.push({ m: '+' + o.puan.toLocaleString('tr'), x: o.x, y: o.y - 62, p: 17 + b * 24, t: 0, s: 0.9 + b * 0.5, c: INK });
+      if (ov) { yazi.push({ m: ov[1], alt: o.i + "'li zincir", x: W / 2, y: H * 0.3, p: 34 + b * 12, t: 0, s: 1.25, c: renk(), orta: 1 });
+        [0, 2, 4, 7].forEach((q, i) => ton(nota(5 + q), nota(5 + q), 0.4, 0.17, 'triangle', i * 0.055)); }
+      break;
+    }
+    case 'seri': [0, 2, 4].forEach((q, i) => ton(nota(o.n + q), nota(o.n + q), 0.14, 0.12, 'square', i * 0.045)); break;
+    case 'seriBitti': ton(330, 200, 0.2, 0.1, 'triangle'); break;
+    case 'atki': yazi.push({ m: 'Atkı geri geldi', x: oyun.k.x, y: oyun.k.y - 34, p: 15, t: 0, s: 1.1, c: G.atki }); ton(520, 1040, 0.25, 0.2, 'triangle'); atkiUc.forEach(p => { p.x = oyun.k.x; p.y = oyun.k.y; }); break;
+    case 'yakalandi': ton(700, 120, 0.5, 0.4, 'sawtooth'); titret(60); sarsma = 6; break;
+    case 'kurtuldu': yazi.push({ m: 'KIL PAYI!', x: W / 2, y: H * 0.38, p: 36, t: 0, s: 1, c: G.atki, orta: 1 }); ton(300, 1200, 0.3, 0.35, 'triangle'); break;
+    case 'dalga': break; // yeni gelen damlalar yeni renkte olur
+    case 'bitti': {
+      durum = 'bitti'; bitisAn = saat; bas = null; ton(240, 45, 0.8, 0.6, 'triangle'); hava(900, 80, 0.6, 0.5); titret(120); sarsma = 12;
+      leke(o.x, o.y, 44, INK, 14);
+      for (let i = 0; i < 40; i++) { const a = R() * PI2, v = 60 + R() * 320; zerre.push({ x: o.x, y: o.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 2 + R() * 6, t: 0, s: 0.4 + R() * 0.5, c: INK }); }
+    }
+  }
+}
+function rekorBak() {
+  if (oyun.puan > kayit.rekor) {
+    if (!rekorKirdi && eskiRekor > 0) { rekorKirdi = true; yazi.push({ m: 'YENİ REKOR', x: W / 2, y: H * 0.22, p: 34, t: 0, s: 1.6, c: G.atki, orta: 1 }); [0, 2, 4, 5, 7, 9].forEach((q, i) => ton(nota(5 + q), nota(5 + q), 0.3, 0.2, 'triangle', i * 0.08)); }
+    kayit.rekor = oyun.puan; kirli = true;
+  }
+  if (kirli && saat - sonYaz > 0.5) { sonYaz = saat; kirli = false; yaz(); }
+}
+let kirli = false, sonYaz = 0;
+
+/* ---------- çizim ---------- */
+const sprite = new Map();
+function damlaResmi(c, kova, kabuk) {
+  const ad = c + kova + kabuk; if (sprite.has(ad)) return sprite.get(ad);
+  const s = document.createElement('canvas'), q = 4, b = 56; s.width = s.height = b * q; const p = s.getContext('2d'); p.scale(q, q); p.translate(b / 2, b / 2);
+  p.lineJoin = 'round'; p.strokeStyle = INK; p.lineWidth = 2.4; p.fillStyle = c;
+  if (kova) { // boya kovası, dik durur
+    p.beginPath(); p.arc(0, -9, 13, Math.PI, 0); p.stroke();
+    p.fillStyle = '#fff'; p.beginPath(); p.moveTo(-15, -9); p.lineTo(-11.5, 14); p.quadraticCurveTo(0, 18, 11.5, 14); p.lineTo(15, -9); p.closePath(); p.fill(); p.stroke();
+    p.fillStyle = c; p.beginPath(); p.moveTo(-15, -9); p.quadraticCurveTo(0, -15, 15, -9); p.lineTo(14.2, -3); p.quadraticCurveTo(11, 1, 8, -2); p.lineTo(7.5, 8); p.quadraticCurveTo(5, 11, 3, 8); p.lineTo(2.5, -1); p.quadraticCurveTo(-3, 3, -6, -1); p.quadraticCurveTo(-11, 2, -14.2, -3); p.closePath(); p.fill(); p.stroke();
+  } else { // damla, sivri ucu arkada
+    p.beginPath(); p.arc(0, 0, 10.5, -2.35, 2.35); p.quadraticCurveTo(-12, 3, -18, 0); p.quadraticCurveTo(-12, -3, -7.4, -7.4); p.closePath(); p.fill(); p.stroke();
+    if (kabuk) { p.lineWidth = 5.5; p.beginPath(); p.arc(0, 0, 12, -2.2, 2.2); p.stroke(); p.strokeStyle = '#fff'; p.lineWidth = 1.6; p.setLineDash([4, 3.5]); p.beginPath(); p.arc(0, 0, 12, -2, 2); p.stroke(); p.setLineDash([]); p.lineWidth = 2.4; }
+    p.strokeStyle = 'rgba(255,255,255,.75)'; p.lineCap = 'round'; p.beginPath(); p.arc(0, 0, 7, -1.9, -1.1); p.stroke();
+  }
+  sprite.set(ad, s); return s;
+}
+function goz(x, y, ax, ay, r) {
+  for (const s of [-1, 1]) {
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(x + s * r * 1.05, y, r, 0, PI2); g.fill();
+    g.fillStyle = INK; g.beginPath(); g.arc(x + s * r * 1.05 + ax * r * 0.45, y + ay * r * 0.45, r * 0.52, 0, PI2); g.fill();
+  }
+}
+function metin(m, x, y, p, c, hiza = 'center', kenar = 0) {
+  g.font = `${p}px DynaPuff,system-ui,sans-serif`; g.textAlign = hiza; g.textBaseline = 'middle';
+  if (kenar) { g.lineJoin = 'round'; g.strokeStyle = '#fff'; g.lineWidth = kenar; g.strokeText(m, x, y); }
+  g.fillStyle = c; g.fillText(m, x, y);
+}
+function sigdir(m, p, en) { g.font = `${p}px DynaPuff,system-ui,sans-serif`; const w = g.measureText(m).width; return w > en ? p * en / w : p; }
+
+function kahramanCiz(dt) {
+  const k = oyun.k;
+  if (oyun.atki) { // kırmızı atkı = kurtuluş hakkı
+    let o = { x: k.x - Math.cos(k.yon) * 5, y: k.y + 3 - Math.sin(k.yon) * 5 };
+    atkiUc.forEach((p, i) => {
+      p.x += Math.sin(saat * 7 - i * 0.9) * 5 * dt * i; p.y += 26 * dt;
+      const dx = p.x - o.x, dy = p.y - o.y, u = Math.hypot(dx, dy) || 1, m = 5.5; if (u > m) { p.x = o.x + dx / u * m; p.y = o.y + dy / u * m; } o = p;
+    });
+    g.strokeStyle = G.atki; g.lineCap = g.lineJoin = 'round'; g.lineWidth = 6.5;
+    g.beginPath(); g.moveTo(k.x, k.y + 3); atkiUc.forEach(p => g.lineTo(p.x, p.y)); g.stroke();
+  }
+  const uz = oyun.atil ? 1.5 : bas && hedef() ? 0.88 : 1 + Math.sin(saat * 5) * 0.03;
+  g.save(); g.translate(k.x, k.y); g.rotate(k.yon); g.scale(uz, 1 / uz); g.rotate(-k.yon);
+  g.fillStyle = INK; g.beginPath(); g.arc(0, 0, k.r + 1, 0, PI2); g.fill();
+  if (oyun.atki) { g.strokeStyle = G.atki; g.lineWidth = 4.5; g.beginPath(); g.arc(0, -2, k.r - 1, 0.35, Math.PI - 0.35); g.stroke(); }
+  g.restore();
+  const h = hedef(), a = h ? h[0] : k.yon; goz(k.x + Math.cos(a) * 3, k.y - 2 + Math.sin(a) * 3, Math.cos(a), Math.sin(a), 3.6);
+  if (oyun.seri > 1) { // seri süresi, gözün zaten baktığı yerde
+    const f = Math.max(0, oyun.seriT / CONFIG.seri.sure); g.strokeStyle = INK; g.lineWidth = 3.5; g.lineCap = 'round';
+    g.beginPath(); g.arc(k.x, k.y, 23, -Math.PI / 2, -Math.PI / 2 + PI2 * f); g.stroke();
+    metin('×' + oyun.seri, k.x, k.y - 36, 15 + oyun.seri * 1.3, INK, 'center', 5);
+  }
+}
+
+function ciz(dt) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+  g.setTransform(S * dpr, 0, 0, S * dpr, 0, 0);
+  const q = azHareket ? 0 : sarsma * G.sarsinti; g.save(); g.translate((R() - 0.5) * q, (R() - 0.5) * q);
+  g.drawImage(boya, 0, 0, W, H);
+  if (flas > 0) { g.globalAlpha = flas * (azHareket ? 0.1 : 0.32); g.fillStyle = flasRenk; g.fillRect(-20, -20, W + 40, H + 40); g.globalAlpha = 1; }
+  for (const i of iz) { const f = i.t / 0.35; g.globalAlpha = (1 - f) * 0.85; g.strokeStyle = INK; g.lineWidth = 22 * (1 - f); g.lineCap = g.lineJoin = 'round'; g.beginPath(); i.n.forEach((p, j) => j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }
+  g.globalAlpha = 1;
+  const h = durum !== 'bitti' && hedef(), yol = h && oyun.yol(h[0], h[1]);
+  if (yol) {
+    g.strokeStyle = 'rgba(23,20,31,.13)'; g.lineWidth = 30; g.lineCap = g.lineJoin = 'round'; g.beginPath(); yol.forEach((p, j) => j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+    const s = yol[yol.length - 1]; g.strokeStyle = INK; g.lineWidth = 3; g.setLineDash([1, 8]); g.beginPath(); yol.forEach((p, j) => j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.arc(s[0], s[1], 12, 0, PI2); g.stroke();
+  }
+  for (const e of oyun.d) {
+    if (!damlaRenk.has(e.no)) damlaRenk.set(e.no, renk());
+    const c = damlaRenk.get(e.no), im = damlaResmi(c, e.kova, e.kabuk), a = Math.atan2(oyun.k.y - e.y, oyun.k.x - e.x), yan = e.fitil >= 0, b = 56 * (yan ? 1.25 : 1);
+    if (yol && oyun.yolda(yol, e)) { g.fillStyle = INK; g.beginPath(); g.arc(e.x, e.y, e.r + 5.5, 0, PI2); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(e.x, e.y, e.r + 3.2, 0, PI2); g.fill(); }
+    g.save(); g.translate(e.x, e.y); g.rotate(e.kova ? Math.sin(saat * 9 + e.no) * 0.1 : Math.hypot(e.vx, e.vy) > 1 ? Math.atan2(e.vy, e.vx) : a); g.drawImage(im, -b / 2, -b / 2, b, b); g.restore();
+    goz(e.x + Math.cos(a) * 3, e.y + Math.sin(a) * 3 + (e.kova ? 7 : 0), Math.cos(a), Math.sin(a), 3);
+  }
+  for (const p of halka) { const f = p.t / p.s; g.globalAlpha = 1 - f; g.strokeStyle = p.c; g.lineWidth = 5 * (1 - f) + 0.5; g.beginPath(); g.arc(p.x, p.y, p.r * (1 - (1 - f) ** 3), 0, PI2); g.stroke(); }
+  g.globalAlpha = 1;
+  for (const p of zerre) { g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.r * (1 - p.t / p.s), 0, PI2); g.fill(); }
+  if (durum !== 'bitti') kahramanCiz(dt);
+  if (oyun.kurtul > 0) { // son hamle: halka kapanmadan atıl
+    const f = oyun.kurtul / CONFIG.kurtulus.sure; g.fillStyle = 'rgba(255,45,63,.16)'; g.fillRect(-20, -20, W + 40, H + 40);
+    g.strokeStyle = G.atki; g.lineWidth = 7; g.beginPath(); g.arc(oyun.k.x, oyun.k.y, 24 + f * 90, 0, PI2); g.stroke();
+    metin('ATIL!', oyun.k.x < 70 ? 70 : oyun.k.x > W - 70 ? W - 70 : oyun.k.x, oyun.k.y > 220 ? oyun.k.y - 64 : oyun.k.y + 64, 34, G.atki, 'center', 8);
+  }
+  for (const y of yazi) {
+    const f = y.t / y.s, b = f < 0.12 ? 0.6 + f / 0.12 * 0.5 : Math.max(1, 1.1 - (f - 0.12)); g.globalAlpha = f > 0.7 ? (1 - f) / 0.3 : 1;
+    const p = sigdir(y.m, y.p, W - 40), w = g.measureText(y.m).width / 2 * Math.min(1, p / y.p) + 10; const x = Math.max(w, Math.min(W - w, y.x));
+    g.save(); g.translate(x, Math.max(96, y.y - f * 30)); g.scale(b, b); metin(y.m, 0, 0, p, y.c, 'center', 8); if (y.alt) metin(y.alt, 0, p * 0.5 + 16, 17, INK, 'center', 6); g.restore();
+  }
+  g.globalAlpha = 1; g.restore();
+  hud();
+  if (durum === 'bekle') baslangic(); else if (durum === 'bitti') son(); else if (durum === 'dur') { g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(0, 0, W, H); metin('Kaydır, devam et', W / 2, H * 0.42, 26, INK, 'center', 8); }
+}
+function hud() {
+  if (durum === 'bitti') return;
+  const y = 30 + ustPay / S, bolum = kayit.rekor > 0 && eskiRekor > 0 ? Math.min(1, oyun.puan / eskiRekor) : 0;
+  metin(Math.round(gorPuan).toLocaleString('tr'), 16, y, 30, INK, 'left', 7);
+  if (eskiRekor > 0) { // rekor hep görünür, çubuk dolar
+    const x = 16, w = W - 32, by = y + 26; g.lineCap = 'round'; g.lineWidth = 7; g.strokeStyle = '#e4e3ea'; g.beginPath(); g.moveTo(x + 3, by); g.lineTo(x + w - 3, by); g.stroke();
+    g.strokeStyle = rekorKirdi ? G.atki : INK; if (bolum > 0.005) { g.beginPath(); g.moveTo(x + 3, by); g.lineTo(x + 3 + (w - 6) * bolum, by); g.stroke(); }
+    metin('Rekor ' + kayit.rekor.toLocaleString('tr'), W - 58, y + 1, 14, INK, 'right', 5);
+  }
+}
+function baslangic() {
+  metin('PEŞİMDE', W / 2, H * 0.155 + 14, sigdir('PEŞİMDE', 60, W - 48), INK);
+  if (!bas) { // hayalet parmak: kaydır, bırak
+    const f = saat % 1.7 / 1.7, u = Math.min(1, Math.max(0, (f - 0.15) / 0.45)), e = 1 - (1 - u) ** 3, x = W / 2 + 62, y0 = H * 0.8, y = y0 - 92 * e;
+    g.globalAlpha = f < 0.1 ? f * 10 : f > 0.75 ? Math.max(0, (0.9 - f) / 0.15) : 1;
+    g.strokeStyle = G.atki; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y); g.stroke();
+    g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 15, 0, PI2); g.fill(); g.stroke(); g.globalAlpha = 1;
+  }
+  metin('Kaydır, bırak, yar', W / 2, H * 0.89, 20, INK, 'center', 6);
+}
+function son() {
+  const f = Math.min(1, (saat - bitisAn - 0.35) / 0.25); if (f <= 0) return;
+  const y = H * 0.36, yeniR = oyun.puan > eskiRekor; g.globalAlpha = f;
+  g.fillStyle = INK; g.beginPath(); g.roundRect(20, y - 74, W - 40, 236, 26); g.fill();
+  const p = oyun.puan.toLocaleString('tr');
+  metin(yeniR ? 'Yeni rekor' : 'Puan', W / 2, y - 42, 18, yeniR ? '#ffbe0a' : '#fff');
+  metin(p, W / 2, y + 8, sigdir(p, 56, W - 90), '#fff');
+  metin(yeniR ? (eskiRekor ? 'Eski rekor ' + eskiRekor.toLocaleString('tr') : 'İlk rekorun') : 'Rekora ' + (eskiRekor - oyun.puan).toLocaleString('tr') + ' kaldı', W / 2, y + 56, 16, '#fff');
+  metin('En uzun zincir ' + oyun.enZincir, W / 2, y + 84, 16, '#fff');
+  metin('Dokun, yeniden', W / 2, y + 128, 22, '#ffbe0a'); g.globalAlpha = 1;
+}
+
+/* ---------- döngü ---------- */
+let once = 0, borc = 0;
+function kare(z) {
+  requestAnimationFrame(kare);
+  const dt = Math.min(0.05, (z - once) / 1000 || 0); once = z; saat += dt;
+  if (durum === 'oyna') {
+    if (durus > 0) durus -= dt; else { borc += dt; while (borc >= 1 / 120) { borc -= 1 / 120; oyun.adim(1 / 120); } }
+    if (oyun.olay.length) { const l = oyun.olay; oyun.olay = []; l.forEach(isle); }
+    rekorBak();
+  }
+  if (durum === 'bitti' && kirli) { kirli = false; yaz(); }
+  gorPuan += (oyun.puan - gorPuan) * Math.min(1, dt * 12);
+  sarsma *= Math.exp(-dt * 9); flas = Math.max(0, flas - dt * 3.2);
+  for (const p of zerre) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - 3.5 * dt; p.vy *= 1 - 3.5 * dt; }
+  for (const l of [halka, yazi]) for (const p of l) p.t += dt;
+  for (const p of iz) p.t += dt;
+  zerre = zerre.filter(p => p.t < p.s); halka = halka.filter(p => p.t < p.s); yazi = yazi.filter(p => p.t < p.s); iz = iz.filter(p => p.t < 0.35);
+  // eski boya yavaşça solar, sahne okunur kalır
+  if (durum !== 'bitti' && (silme += dt) > 0.6) { silme = 0; bg.fillStyle = `rgba(255,255,255,${durum === 'bekle' ? 0.35 : G.soluk})`; bg.fillRect(0, 0, boya.width, boya.height); }
+  ciz(dt);
+}
+boyutla(); yeni(); addEventListener('resize', boyutla);
+document.fonts?.load('20px DynaPuff').catch(() => {});
+requestAnimationFrame(kare);
+}
+</script>
+</body>
+</html>

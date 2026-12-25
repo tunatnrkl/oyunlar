@@ -44,6 +44,14 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 - Sonraya bırakılan fikir: günün tavası.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 
+## Peşimde (`pesimde/`)
+
+Kurallar `pesimde/README.md` içindedir. Bütün ayarlar `index.html` başındaki tek `CONFIG` bloğundadır; değişince `node pesimde/araclar/bot.js 100` geçmelidir.
+
+- İstek: tek mekanik, derin ustalık; blok, ızgara, Tetris ve dark pattern yok; menüsüz açılır.
+- Oyun (yalnızca sahibi görür): https://claude.ai/artifact/4bY55GWKeTN7d6GGVGui6D
+- Durum: ilk sürüm. Denge botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
