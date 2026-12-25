@@ -20,6 +20,6 @@ Hepsi `index.html` içindeki tek `CONFIG` bloğundadır.
 
 ## Denge
 
-`node araclar/denge.js <rastgele|duz|dusunen|usta> <el sayısı>` aynı kurallarla botlara oynatır. Son ölçümde orta değer: rastgele basan 11 atış, en olgun nara nişan alan basit bot 30 atış; 30 saniye içindeki en uzun zincir 9-10.
+`node araclar/denge.js <rastgele|duz|dusunen|usta> <el sayısı>` aynı kurallarla botlara oynatır. Son ölçümde orta değer: rastgele basan 11 atış, en olgun nara nişan alan basit bot 17-30 atış (örnekten örneğe oynuyor); 30 saniye içindeki en uzun zincir 9-10.
 
 Yazı tipi: Coiny, SIL Open Font License 1.1, dosyaya gömülüdür.
