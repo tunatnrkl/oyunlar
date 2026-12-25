@@ -35,12 +35,10 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 
 ### Sayfalar (yalnızca sahibi görür)
 - Oyun: https://claude.ai/artifact/YCZiXZ2LK4SpRaAcmLcyS2
-- Son notlar: https://claude.ai/artifact/TpTpGZjeNAhfuT56VzNJLT
+- Son notlar: https://claude.ai/artifact/Ej4bE3B2ewouA6xk8Wrz71
 
 ### Durum
-- Son güncelleme: kısa menzil, 10 patlama ceza sınırı, yolu gösteren ipucu.
-- Bilinen kusur: 8. müşteriden sonra oyun kolaylaşıyor, 3 yıldız sıradanlaşıyor.
-- Önerilen, henüz onaylanmamış paket: 8. müşteriden sonra dikleşen hedefler; ileride zayıf zincir 3 mısır yaksın; tek kıvılcımla iki kat ödüllü riskli sipariş; 3 yıldız eşiği 4 kat; büyük zincirde daha az yazı.
+- Son güncelleme: 8. müşteriden sonra dikleşen hedefler, ileride 3 mısırlık ceza, sipariş seçimi (rahat, cesur, riskli), 3 yıldız eşiği 4 kat, büyük zincirde daha az yazı.
 - Sonraya bırakılan fikir: günün tavası.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 

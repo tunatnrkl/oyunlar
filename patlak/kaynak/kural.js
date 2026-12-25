@@ -54,13 +54,16 @@ const MUS=[
  {ad:'Acelesi Olan Bey',s:'Film başladı bile!',z:'acele',q:'Bir kıvılcım eksik.'},
  {ad:'Opera Sanatçısı',s:'Kreşendo duymak isterim!'},{ad:'Profesör Vural',s:'Harika bir zincir tepkimesi.'},
  {ad:'Film Yıldızı',s:'Beni şaşırt.',z:'yildiz',q:'Zincirin ilk 6 patlaması puansız.'}];
-const HEDEF=[70,260,480,850,1300,2000,3000,4500,6500,9500,14000,20000];
-const hedef=n=>n<=12?HEDEF[n-1]:Math.round(20000*Math.pow(1.6,n-12)/50)*50;
+const HEDEF=[70,260,480,850,1300,2000,3000,4500,8000,15000,25000,42000];
+const hedef=n=>n<=12?HEDEF[n-1]:Math.round(42000*Math.pow(1.6,n-12)/50)*50;
 const musteri=n=>MUS[(n-1)%12];
 
 function yeniKosu(tava='bakir',rng=Math.random){return{tava,rng,n:0,cuval:Array.from({length:26},()=>({t:'sari',e:0})).concat([{t:'cin',e:0},{t:'cin',e:0},{t:'aci',e:0},{t:'aci',e:0}]),sos:[],puan:0,enZ:0,enP:0,pat:0,ces:{}}}
 const var_=(K,s)=>K.sos.includes(s);
-function musteriBasla(K){K.n++;const m=musteri(K.n);K.z=m.z;K.hedef=hedef(K.n);K.mp=0;K.kiv=3+(var_(K,'kibrit')?1:0)+(0)-(K.z==='acele'?1:0);
+// sipariş: bazı müşterilerden önce oyuncu riski kendi seçer. kiv: eksilen kıvılcım, kat: kova puanı çarpanı
+const SIP={rahat:{ad:'Rahat sipariş',a:'Her zamanki gibi.',kiv:0,kat:1},cesur:{ad:'Cesur sipariş',a:'Bir kıvılcım eksik, puan 1,5 kat.',kiv:1,kat:1.5},risk:{ad:'Riskli sipariş',a:'Tek kıvılcım: 2 kat puan, bedava sos.',kiv:99,kat:2,sos:1}};
+const sipVar=n=>n%4===3;
+function musteriBasla(K){K.n++;const m=musteri(K.n);K.z=m.z;K.hedef=hedef(K.n);K.mp=0;K.kiv=3+(var_(K,'kibrit')?1:0)+(0)-(K.z==='acele'?1:0);if(K.sip)K.kiv=Math.max(1,K.kiv-SIP[K.sip].kiv);
  K.sal=K.z==='salla'?0:3+(var_(K,'bilek')?3:0)-(K.tava==='vok'?1:0);K.kap=20+(var_(K,'kepce')?6:0);K.geri=0;K.t=0;
  K.des=[...K.cuval];for(let i=K.des.length-1;i>0;i--){const j=Math.floor(K.rng()*(i+1));[K.des[i],K.des[j]]=[K.des[j],K.des[i]]}
  K.k=[];K.s=[];K.ol=[];K.zin=0;K.canli=false;K.sonuk=0;doldur(K)}
@@ -84,9 +87,10 @@ function vur(K,k,yon,guc){if(k.st)return;k.hp--;if(yon!==undefined)k.yon=yon;if(
 function kivilcim(K,k){if(K.kiv<=0||k.st||k.t==='yanik'||k.y0>0)return false;K.kiv--;if(!K.canli){K.zin=var_(K,'surup')?3:0;K.zp=0;K.zn=0;K.zc={};K.kor=false;K.ates=false;K.yagN=12;K.yagA=16;K.canli=true}K.sonuk=0;k.hp=1;vur(K,k,undefined,1);K.ol.push({e:'kiv',k});return true}
 function salla(K,dx,dy){if(K.sal<=0)return false;K.sal--;const u=Math.hypot(dx,dy)||1;for(const k of K.k)if(!k.st){const g=520*(.75+.5*K.rng());k.vx+=dx/u*g+(K.rng()-.5)*160;k.vy+=dy/u*g+(K.rng()-.5)*160}if(K.canli){K.sonuk=0;if(var_(K,'kulp'))K.zin+=5}K.ol.push({e:'salla'});return true}
 function yakin(K,k,r){for(const q of K.k)if(q!==k&&!q.st&&uz(q.x,q.y,k.x,k.y)<r+q.r)vur(K,q,Math.atan2(q.y-k.y,q.x-k.x))}
-// ceza: zayıf biten zincir, tavada kalan iki mısırı kömüre çevirir. ödül: ateş modu kömürleri temizler
-const ESIK=10;
-function yak(K){const A=K.k.filter(k=>!k.st&&k.y0<=0&&k.t!=='yanik');let n=0;while(n<2&&A.length>3){const k=A.splice(Math.floor(K.rng()*A.length),1)[0];k.t='yanik';k.o={t:'yanik',e:0};k.hp=2;k.r=KR;n++;K.ol.push({e:'yandi',k})}return n}
+// ceza: zayıf biten zincir, tavada kalan 2 mısırı (ileride 3) kömüre çevirir. ödül: ateş modu kömürleri temizler
+const ESIK=10,yakSay=K=>K.n>=7?3:2;
+const YIL3=4; // üçüncü yıldız için kova kaç kat dolmalı
+function yak(K){const A=K.k.filter(k=>!k.st&&k.y0<=0&&k.t!=='yanik');let n=0;while(n<yakSay(K)&&A.length>3){const k=A.splice(Math.floor(K.rng()*A.length),1)[0];k.t='yanik';k.o={t:'yanik',e:0};k.hp=2;k.r=KR;n++;K.ol.push({e:'yandi',k})}return n}
 const canliMi=K=>K.k.some(k=>k.t!=='yanik');
 function patla(K,k){k.st=2;if(k.t==='yanik'){K.ol.push({e:'kul',x:k.x,y:k.y});return}K.zn++;K.zin++;const T=TUR[k.t];if(k.t==='seker')K.zin+=2;if(!K.zc[k.t]){K.zc[k.t]=1;if(var_(K,'karisik'))K.zin+=2}
  let p=deger(K,k)*K.zin;if(k.t==='altin')p*=K.zin;if(var_(K,'tuz')&&K.zn%10===0)p*=5;if(K.z==='sari'&&k.t==='sari')p=Math.ceil(p/2);if(K.zn>=ATES&&!K.ates){K.ates=true;K.atesS=(K.atesS||0)+1;const y=K.k.filter(q=>q.t==='yanik'&&!q.st);y.forEach(q=>{q.st=2;K.ol.push({e:'kul',x:q.x,y:q.y})});K.ol.push({e:'ates',n:y.length})}if(K.ates)p*=2;
@@ -125,7 +129,7 @@ function adimla(K){const dt=ADIM;K.t+=dt;
  K.s=K.s.filter(s=>{if(!tasi(K,s,dt))return false;if(s.cin){s.cin=0;K.ol.push({e:'cin',x:s.x,y:s.y});if(var_(K,'kenar'))K.zin++}
   for(const k of C)if(!k.st&&k.y0<=0&&k!==s.src&&!s.g.includes(k)&&uz(s.x,s.y,k.x,k.y)<k.r+5){vur(K,k,Math.atan2(s.vy,s.vx));s.g.push(k);if(s.del--<=0)return false}return true});
  K.k=K.k.filter(k=>k.st<2||(k.don!==undefined&&k.don<8));
- if(K.canli){const mesgul=K.s.length||K.k.some(k=>k.st||k.y0>0);if(mesgul)K.sonuk=0;else{K.sonuk+=dt;if(K.sonuk>=(var_(K,'sabir')?2.6:1.3)){K.canli=false;K.ol.push({e:'sondu',z:K.zin,p:K.zp});if(K.mp>=K.hedef){const e=K.seri||0;K.seri=K.mp>=K.hedef*2?e+1:0;const b=K.kiv*Math.round(K.hedef*.15);K.puan+=b;K.ol.push({e:'doydu',b,eski:e})}else if(K.kiv<=0){if(!K.sans&&K.mp>=K.hedef*.65){K.sans=1;K.kiv=1;if(!K.des.length)K.des=[...K.cuval].slice(0,14);doldur(K);K.ol.push({e:'sans'})}else K.ol.push({e:'gitti'})}else{if(K.zn<ESIK&&K.n>1)yak(K);doldur(K);if(!canliMi(K))K.ol.push({e:'gitti'})}}}}}
+ if(K.canli){const mesgul=K.s.length||K.k.some(k=>k.st||k.y0>0);if(mesgul)K.sonuk=0;else{K.sonuk+=dt;if(K.sonuk>=(var_(K,'sabir')?2.6:1.3)){K.canli=false;K.ol.push({e:'sondu',z:K.zin,p:K.zp});if(K.mp>=K.hedef){const e=K.seri||0;K.seri=K.mp>=K.hedef*2?e+1:0;const b=K.kiv*Math.round(K.hedef*.15);const sb=K.sip?Math.round(K.mp*(SIP[K.sip].kat-1)):0;K.puan+=b+sb;K.ol.push({e:'doydu',b,sb,eski:e})}else if(K.kiv<=0){if(!K.sans&&K.mp>=K.hedef*.65){K.sans=1;K.kiv=1;if(!K.des.length)K.des=[...K.cuval].slice(0,14);doldur(K);K.ol.push({e:'sans'})}else K.ol.push({e:'gitti'})}else{if(K.zn<ESIK&&K.n>1)yak(K);doldur(K);if(!canliMi(K))K.ol.push({e:'gitti'})}}}}}
 // kıvılcım önizlemesi: tanelerin yolları ve ilk vuracakları
 // iki kuşak: y/h kıvılcımın kendisi, y2/h2 onun patlatacaklarının etkisi
 function onizle(K,k){const A=izle(K,k,true),y2=[],h2=[];for(const q of new Set(A.h)){if(q.hp>1||q.t==='yanik')continue;const B=izle(K,q,false);y2.push(...B.y);for(const z of B.h)if(z!==k&&!A.h.includes(z)&&!h2.includes(z))h2.push(z)}const f=z=>z.t!=='yanik';return{y:A.y,h:A.h.filter(f),y2,h2:h2.filter(f)}}
