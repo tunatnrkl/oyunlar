@@ -258,6 +258,8 @@ button:focus-visible,input:focus-visible+i{outline:4px solid var(--beyaz);outlin
    2026-12-25 delinme kilidi (delin) .4 sn → .1 sn, basış 100 ms içinde karşılık alsın
    2026-12-25 tek atış aşama kilidi (asamaKur) .55 sn → .1 sn, toplar hazır gelir: yeni aşamada ve yeniden başlarken basış bekletilmesin
    2026-12-25 kilit sırasında basış yutuluyordu → bekletilir, kilit bitince parmak hâlâ basılıysa balon şişer
+   2026-12-25 Stabilite, setTimeout → oyun saati: tek atışta son can gidince duraklatılırsa oyun 0 canla sürüyordu
+   2026-12-25 Stabilite, biten görev hemen yazılır → ödülüyle birlikte oyun sonunda yazılır: yarıda kapanınca ödül kayboluyordu
 */
 {
 /* ───────── Küçük yardımcılar ───────── */
@@ -274,7 +276,8 @@ try{const k=JSON.parse(localStorage.getItem(ANAHTAR)||localStorage.getItem(ESKI)
   for(const a of ['rekor','rekorE','enTur','eleme','rekor60','rekorTek','zincir','top','oyun','takim','ders'])if(Number.isFinite(k[a])&&k[a]>=0)kayit[a]=k[a];
   for(const a of ['biten','birlesim'])if(Array.isArray(k[a]))kayit[a]=k[a].filter(x=>typeof x==='string');if(['sonsuz','gunluk','altmis','tek'].includes(k.tur))kayit.tur=k.tur;if(Number.isFinite(k.gun?.no)&&Number.isFinite(k.gun?.puan))kayit.gun={no:k.gun.no,puan:max(0,k.gun.puan)};
   for(const a in kayit.ayar)if(typeof k.ayar?.[a]==='boolean')kayit.ayar[a]=k.ayar[a]}}catch{}
-const kaydet=()=>{try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit))}catch{}};
+// oyun sürerken biten görev, ödülü yazılmadan "bitti" diye saklanmaz
+const kaydet=()=>{try{const yarim=o&&!o.odulYazildi?o.biten.map(g=>g.id):[];localStorage.setItem(ANAHTAR,JSON.stringify({...kayit,biten:kayit.biten.filter(id=>!yarim.includes(id))}))}catch{}};
 const ayar=kayit.ayar;
 
 /* ───────── Takımlar: havuz zemini + top deseni ───────── */
@@ -668,8 +671,9 @@ function asamaKur(){
 function tekAdim(dt,suren){
   if(o.durum==='patliyor'&&!suren&&!kacak&&!pmp.ac){o.durumSure+=dt;if(o.durumSure<.4)return;o.durumSure=0;o.durum='ara';if(o.zincir)zincirBitir();
     if(o.asamaTop>=o.hedef){const hepsi=!toplar.length;o.asama++;const p=100*o.asama+(o.asamaTop-o.hedef)*20+(hepsi?500:0);o.puan+=p;if(hepsi)o.can=min(3,o.can+1);afis={m:hepsi?'Tertemiz!':sec(['Geçtin!','Tam isabet!','Oldu bu iş!']),t:0,ren:'#ffcf1f'};ses.seviye();yenilik('asama');if(o.asama%5===0)suDegis(++o.suNo);gorevBak()}
-    else{o.can--;afis={m:o.hedef-o.asamaTop<=2?'Kıl payı!':'Olmadı!',t:0,ren:'#ff9ac2'};ses.kotu();if(o.can<=0){o.durumSure=-9;setTimeout(()=>{if(o&&mod==='oyun')bitir()},900)}}}
+    else{o.can--;afis={m:o.hedef-o.asamaTop<=2?'Kıl payı!':'Olmadı!',t:0,ren:'#ff9ac2'};ses.kotu();if(o.can<=0){o.durum='son';o.durumSure=0}}}
   else if(o.durum==='ara'){o.durumSure+=dt;if(o.durumSure>1.15)asamaKur()}
+  else if(o.durum==='son'){o.durumSure+=dt;if(o.durumSure>.9)bitir()}
 }
 const ARTIS_A=4500,ARTIS_B=1.66,SIZ_A=4.6,SIZ_B=.4,SIZ_C=12;
 // hava kaçağı: tur uzadıkça hızlanır; ilk iki oyun daha yumuşaktır
@@ -793,7 +797,7 @@ function oyunBasla(){
 function bitir(){
   if(mod!=='oyun'&&mod!=='ara')return;if(o.zincir)zincirBitir();mod='bitis';bitisSure=0;pmp.ac=false;ses.sus();ses.elendi();titret([120,60,200]);olayBitir();o.sonOran=o.tur==='sonsuz'?oran():0;paneller();kayit.oyun++;gorevBak();
   const g0=o.gun&&gunPuan(o.gun.no);if(o.gun)kayit.gun={no:o.gun.no,puan:max(g0,o.puan)};const [ra,rd]=o.tur==='tek'?['rekorTek',o.asama]:[o.tur==='altmis'?'rekor60':'rekorE',o.puan];if(o.tur==='sonsuz'){o.eskiRutbe=rutbe(kayit.enTur);kayit.enTur=max(kayit.enTur,o.seviye)}if(o.gun)o.yeniRekor=o.puan>g0;else{o.yeniRekor=rd>kayit[ra];kayit[ra]=max(kayit[ra],rd)}kayit.zincir=max(kayit.zincir,o.enZincir);
-  o.onceTop=kayit.top;kayit.top+=o.top+o.odul;kaydet();
+  o.onceTop=kayit.top;kayit.top+=o.top+o.odul;o.odulYazildi=true;kaydet();
 }
 const eksikMetin=()=>o.patronTuru?(o.seviye%(PATRON_ARA*2)===0?'Köpek balığının':'Ahtapotun')+' %'+max(1,round((1-o.sonOran)*100))+'’lik canı kalmıştı':yaz(o.baraj-o.puan)+' puan kala';
 function sonucGoster(){
