@@ -3,6 +3,7 @@
 | Oyun | Ne | Klasör |
 |---|---|---|
 | Şişir Patlat | Basılı tut, balonu şişir, bırak, zincirleme patlat. İnternetsiz çalışır | [`sisir-patlat/`](sisir-patlat/) |
+| Kızgın Köstebek | Yeraltına kaz, ambarını ısıyla kaynat, patlamadan yukarı çık | [`kizgin-kostebek/`](kizgin-kostebek/) |
 | Patlak | Bir mısıra kıvılcım çak, zincirleme patlat, kovayı doldur | [`patlak/`](patlak/) |
 | İlmek | Böcekleri ipe diz, kilim deseni kur, ipi çek | [`ilmek/`](ilmek/) |
 

@@ -47,3 +47,18 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
+
+## Kızgın Köstebek (`kizgin-kostebek/`)
+
+Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` elle düzenlenmez, `kaynak/` değiştirilip `yap.py` çalıştırılır.
+
+### Kullanıcının istekleri
+- Kazı makinesiyle maden çıkarılsın, satılsın, makine güçlensin.
+- Derine indikçe daha sıcak olsun. Yeraltı keşfedilsin, keşfedilmeyen yer görünmesin.
+- "Bir el daha" dedirtsin; hile, baskı ya da para tuzağı olmasın.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/H48Sv9UdkMqea4BBHqbZrr
+
+### Durum
+- İlk sürüm hazır. Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
