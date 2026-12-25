@@ -75,7 +75,7 @@ const yagSay=K=>7+(var_(K,'bulut')?4:0);
 const ATES=20; // bu kadar patlamada ateş modu: puanlar iki kat
 const seriKat=K=>1+.1*Math.min(5,K.seri||0);
 const deger=(K,k)=>TUR[k.t].p+k.o.e+(k.t==='sari'&&var_(K,'sade')?2:0);
-const menzil=(K,k)=>225*(TUR[k.t].men||1)*(var_(K,'tereyag')?1.3:1);
+const menzil=(K,k)=>165*(TUR[k.t].men||1)*(var_(K,'tereyag')?1.3:1);
 const sekme=K=>1+(var_(K,'lastik')?1:0)+(K.tava==='kare'?1:0);
 function atis(K,k){const v=TUR[k.t].at.map(u=>k.a+u*TAU);if(k.t==='ayna'){const y=k.yon===undefined?k.a:k.yon;return[-.12,-.04,.04,.12].map(d=>y+d)}if(k.t==='topac')return[0,1,2,3,4,5,6,7].map(i=>k.a+i*TAU/8);if(K.kor)v.push(k.a+.41*TAU);return v}
 function firlat(K,k,a,del){K.s.push({x:k.x,y:k.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,m:menzil(K,k),sek:sekme(K),del,src:k,c:TUR[k.t].c,g:[]})}
@@ -85,7 +85,7 @@ function kivilcim(K,k){if(K.kiv<=0||k.st||k.t==='yanik'||k.y0>0)return false;K.k
 function salla(K,dx,dy){if(K.sal<=0)return false;K.sal--;const u=Math.hypot(dx,dy)||1;for(const k of K.k)if(!k.st){const g=520*(.75+.5*K.rng());k.vx+=dx/u*g+(K.rng()-.5)*160;k.vy+=dy/u*g+(K.rng()-.5)*160}if(K.canli){K.sonuk=0;if(var_(K,'kulp'))K.zin+=5}K.ol.push({e:'salla'});return true}
 function yakin(K,k,r){for(const q of K.k)if(q!==k&&!q.st&&uz(q.x,q.y,k.x,k.y)<r+q.r)vur(K,q,Math.atan2(q.y-k.y,q.x-k.x))}
 // ceza: zayıf biten zincir, tavada kalan iki mısırı kömüre çevirir. ödül: ateş modu kömürleri temizler
-const ESIK=6;
+const ESIK=10;
 function yak(K){const A=K.k.filter(k=>!k.st&&k.y0<=0&&k.t!=='yanik');let n=0;while(n<2&&A.length>3){const k=A.splice(Math.floor(K.rng()*A.length),1)[0];k.t='yanik';k.o={t:'yanik',e:0};k.hp=2;k.r=KR;n++;K.ol.push({e:'yandi',k})}return n}
 const canliMi=K=>K.k.some(k=>k.t!=='yanik');
 function patla(K,k){k.st=2;if(k.t==='yanik'){K.ol.push({e:'kul',x:k.x,y:k.y});return}K.zn++;K.zin++;const T=TUR[k.t];if(k.t==='seker')K.zin+=2;if(!K.zc[k.t]){K.zc[k.t]=1;if(var_(K,'karisik'))K.zin+=2}

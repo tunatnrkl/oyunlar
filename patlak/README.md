@@ -1,0 +1,30 @@
+# Patlak
+
+Tek dosyalık, internetsiz bir mısır patlatma oyunu. Bir mısıra kıvılcım çakarsın, mısırlar birbirini patlatır, müşterinin kovası dolar.
+
+**Açmak için:** `index.html` dosyasını tarayıcıda aç. Mısıra basılı tutmak (farede üstüne gelmek) patlama yolunu gösterir, bırakınca patlar. Boş yerden kaydırmak tavayı sallar.
+
+**Ödül ve ceza**
+
+| Durum | Sonuç | Sabit (`kaynak/kural.js`) |
+|---|---|---|
+| Zincir 10'dan kısa (ilk müşteri hariç) | 2 mısır kömür olur, yolu tıkar | `ESIK`, `yak` |
+| Zincir 20'ye ulaşır | Ateş modu: puan 2 kat, kömürler temizlenir | `ATES` |
+| Kova 1 / 2 / 3 kat dolar | 1 / 2 / 3 yıldız; 3 yıldız bedava sos | |
+| Üst üste 2+ yıldız | Seri: adım başına +%10 puan, en çok +%50. Tek yıldız sıfırlar | `seriKat` |
+| Kovanın %65'i dolmuşken kıvılcım biter | Gecede bir kez son kıvılcım | `sans` |
+| Kıvılcım artar | Puana dönüşür | |
+
+Müşteri hedefleri `HEDEF`, tanelerin gittiği yol `menzil` içindedir.
+
+| Dosya | İçerik |
+|---|---|
+| `index.html` | Oyunun birleşmiş hali. Elle düzenlenmez |
+| `kaynak/` | Parçalar: kurallar, ses, çizim, arayüz, yazı tipleri. `python3 kaynak/yap.py` ile `index.html` üretilir |
+| `ingilizce.html` | İngilizce sürüm (Kerpop); ödül ve ceza sistemi öncesinden kalma |
+| `yenilikler/` | Her güncelleme için ayrı not sayfası. JSON yazılır, `python3 yenilikler/yap.py` sayfayı üretir ve kuralları denetler |
+| `araclar/denge.js` | Botla denge ölçümü: `node araclar/denge.js dusunen 30` |
+
+İlerleme yalnızca cihazda (`localStorage`, `patlak-1`) durur. Dış istek, reklam ve satın alma yoktur (not sayfaları yazı tipini internetten alır, internetsiz de açılır).
+
+Yazı tipleri: Titan One ve Baloo 2, SIL Open Font License 1.1, dosyaya gömülüdür.

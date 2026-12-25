@@ -46,7 +46,7 @@ function olaylar(){for(const o of K.ol){
   else if(o.e==='yag'){if(!demoMu){Ses.yag();duyur('Mısır yağmuru!','#7fd8ff',42);sar=14}}
   else if(o.e==='ates'){if(!demoMu){Ses.ates();hiz=.45;duyur(o.n?'Ateş modu! Kömürler temiz':'Ateş modu! Puanlar 2 kat','#fff27a',48);sar=18;titre([30,30,60])}}
   else if(o.e==='giz'){if(!demoMu){Ses.yildiz(1);yaz(ex(o.x),ey(o.y)-44,{yag:'Sürpriz: yağmur!',zin:'Sürpriz: zincir +8!',cak:'Sürpriz: şimşek!',kiv:'Sürpriz: +1 kıvılcım!',para:'Sürpriz: hazine!'}[o.g],'#f3b5ff',30,1.5)}}
-  else if(o.e==='yandi'){tn(o.k.x,o.k.y,'#6b5f63',9,110);if(!demoMu){if(!(yanT>T)){yanT=T+1;Ses.yandi();duyur('Zayıf zincir! 2 mısır yandı','#ff9a80',38);titre(80)}ipucu('yanik','Kömürler yolu tıkar. 20 patlama yap, hepsi temizlensin.',7)}}
+  else if(o.e==='yandi'){tn(o.k.x,o.k.y,'#6b5f63',9,110);if(!demoMu){if(!(yanT>T)){yanT=T+1;Ses.yandi();duyur('Zayıf zincir! 2 mısır yandı','#ff9a80',38);titre(80)}ipucu('yanik','Kısa zincir mısır yakar. Ateş modu kömürleri temizler.',7)}}
   else if(o.e==='kul'){tn(o.x,o.y,'#8a7d82',12,190);Ses.catla()}
   else if(o.e==='sans'){ruh=.3;Ses.yildiz(1);yaz(TX,TY+60,'Az kaldı! Son bir kıvılcım',SAR,Math.min(34,W/13),2.2)}
   else if(o.e==='gitti'&&!demoMu){ruh=-1;Ses.gitti();sonra(1.6,()=>bitti(false))}}
@@ -111,7 +111,7 @@ function kare(dt){T+=dt;if(ekr!==null&&ekr!=='menu')return;gerilim(dt);
  birik+=dt*hiz*.92;let n=0;while(birik>ADIM&&n++<12){birik-=ADIM;adimla(K)}if(n>=12)birik=0;olaylar();
  if(demoMu){demoT-=dt;if(demoT<0&&!K.canli){demoT=2.6;K.kiv=9;K.hedef=1e9;K.des=[...K.cuval,...K.cuval];doldur(K);const k=K.k[Math.floor(Math.random()*K.k.length)];if(k){k.y0=0;kivilcim(K,k)}}}
  else{for(const k in K.par)K.par[k]-=dt;if(bekF){bek-=dt;if(bek<=0){const f=bekF;bekF=null;f()}}else{if(ruh<2&&ruh>=0)ruh=K.canli?kis(K.zin/18,.2,1):kis(K.mp/K.hedef*.5,0,.5);
-   if(!kart){if(!D.tip.kiv)ip={id:'kiv',s:'Bir mısıra dokun: patlar, oklarının yönündekileri de patlatır.',t:0,o:9};else if(K.canli&&K.sonuk>.15&&K.kiv>0&&K.mp<K.hedef&&!D.tip.sicak)ipucu('sicak','Tava sıcak! Halka bitmeden yine çak, zincir sürsün.',6);else if(K.n>=1&&!K.canli&&D.tip.sicak&&!D.tip.salla&&K.sal>0&&K.kiv<3)ipucu('salla','Boş yerden tutup kaydır: tava sallanır, mısırlar toplanır.',7)}}}
+   if(!kart){if(!D.tip.kiv)ip={id:'kiv',s:dok||matchMedia('(pointer:coarse)').matches?'Mısıra basılı tut: çizgiler yolu gösterir. Bırakınca patlar.':'Mısırın üstüne gel: çizgiler yolu gösterir. Tıklayınca patlar.',t:0,o:9};else if(K.canli&&K.sonuk>.15&&K.kiv>0&&K.mp<K.hedef&&!D.tip.sicak)ipucu('sicak','Tava sıcak! Halka bitmeden yine çak, zincir sürsün.',6);else if(K.n>=1&&!K.canli&&D.tip.sicak&&!D.tip.salla&&K.sal>0&&K.kiv<3)ipucu('salla','Boş yerden tutup kaydır: tava sallanır, mısırlar toplanır.',7)}}}
  gos+=(K.mp-gos)*Math.min(1,dt*7);if(K.mp-gos<.5)gos=K.mp;sar*=Math.max(0,1-dt*9);flas=Math.max(0,flas-dt*7);
  for(const f of fx){f.t+=dt;if(f.vx){f.x+=f.vx*dt;f.y+=f.vy*dt}}fx=fx.filter(f=>f.t<f.o);for(const u of uc)u.t+=dt;uc=uc.filter(u=>u.t<u.b+.55);if(duy.length){duy[0].t+=dt*(duy.length>1?1.5:1);if(duy[0].t>1.15)duy.shift()}for(const y of yz){y.t+=dt;y.y-=dt*24}yz=yz.filter(y=>y.t<y.o)}
 let sonT=0;function dongu(t){const dt=Math.min(.05,(t-sonT)/1000||0);sonT=t;kare(dt);ciz();requestAnimationFrame(dongu)}
