@@ -14,7 +14,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--mint);overscroll
 body{color:var(--ink);font:700 16px/1.35 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p{margin:0;font-weight:400}h1,h2,h3,.f,.btn{font-family:"Lilita One",Nunito,sans-serif;font-weight:400}
 [hidden]{display:none!important}
-#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#bg,#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #c.play{cursor:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
@@ -84,6 +84,7 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <canvas id="c" aria-label="Game area. Drag, move the mouse, or use the arrow keys to run."></canvas>
 <div id="hud" hidden>
   <div id="xp"><i></i><b></b></div><div id="hp"></div><div id="clock" class="f"></div><div id="score" class="f"></div>
@@ -477,14 +478,21 @@ let act = [];
 const stat = k => k === 'all' ? sv.kills + (mode !== 'title' && !banked ? S.kills : 0) : S[k];
 const pickM = () => { act = M.map((m, i) => i).filter(i => !sv.done[i]).slice(0, 3); };
 
-let vw, vh, dpr, sc, S, mode = 'title', banked = true, splat, sx2, sres, ts = 1, acc = 0, hold = 0, shake = 0, T = 0, tq = [], shownScore = 0, fadeT = 0, flash = 0, ending = 0, dirX = 1;
+const bg = $('bg');
+let quality = 1, vw, vh, dpr, sc, S, mode = 'title', banked = true, splat, sx2, sres, ts = 1, acc = 0, hold = 0, shake = 0, T = 0, tq = [], shownScore = 0, fadeT = 0, flash = 0, ending = 0, dirX = 1;
 let parts = [], nums = [], rays = [], trail = [], words = [], comboPop = 0, last = {};
 function resize() {
-  const ow = S && S.W, oh = S && S.H; vw = innerWidth; vh = innerHeight; dpr = Math.min(2.5, devicePixelRatio || 1); cv.width = vw * dpr; cv.height = vh * dpr; sc = Math.sqrt(vw * vh / 640000);
-  A.setRes(Math.max(1, sc * dpr)); const W = vw / sc, H = vh / sc, old = splat; sres = sc * Math.min(1.5, dpr); splat = document.createElement('canvas'); splat.width = W * sres; splat.height = H * sres; sx2 = splat.getContext('2d'); sx2.scale(sres, sres); A.cloth(sx2, W, H); if (old && S) sx2.drawImage(old, 0, 0, W, H);
+  const ow = S && S.W, oh = S && S.H; vw = innerWidth; vh = innerHeight; sc = Math.sqrt(vw * vh / 640000); sharpen();
+  // the juice-stained tablecloth is its own layer, so it is not copied again every frame
+  const W = vw / sc, H = vh / sc; let old = null; if (splat && S) { old = document.createElement('canvas'); old.width = bg.width; old.height = bg.height; old.getContext('2d').drawImage(bg, 0, 0); }
+  sres = sc * Math.min(1.5, devicePixelRatio || 1); splat = bg; bg.width = W * sres; bg.height = H * sres; sx2 = bg.getContext('2d'); sx2.scale(sres, sres); A.cloth(sx2, W, H); if (old) sx2.drawImage(old, 0, 0, W, H);
   if (S) { S.W = W; S.H = H; const fx = W / ow, fy = H / oh; for (const l of [S.en, S.seeds, S.items, S.balls, S.fires]) for (const o of l) { o.x *= fx; o.y *= fy; } S.hx *= fx; S.hy *= fy; S.tx = S.hx; S.ty = S.hy; }
 }
 addEventListener('resize', resize);
+function sharpen() { dpr = Math.max(1, Math.min(2, devicePixelRatio || 1) * quality); cv.width = vw * dpr; cv.height = vh * dpr; A.setRes(Math.max(1, sc * dpr)); }
+// if the device cannot hold 60 fps while playing, trade a little sharpness for speed (never back up, to avoid flicker)
+let spent = 0, frames = 0;
+function watch(ms) { if (ms > 250) return; spent += ms; if (++frames < 90) return; if (spent / frames > 19 && quality > .5 && dpr > 1) { quality -= .25; sharpen(); } spent = 0; frames = 0; }
 const icons = (el, f, w, d) => A.icon(el, f, w, d);
 const show = id => { for (const x of ['title', 'level', 'gift', 'pause', 'over', 'shop']) $(x).hidden = x !== id; if (id) $(id).scrollTop = 0; cv.classList.toggle('play', !id); };
 const fmt = n => Math.round(n).toLocaleString('en-US'), clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
@@ -607,7 +615,7 @@ function hud() {
   put('hp', S.hp + '/' + S.maxHp, () => { const h = $('hp'); h.innerHTML = ''; for (let i = 0; i < S.maxHp; i++) { const x = document.createElement('canvas'); if (i >= S.hp) x.className = 'off'; h.append(x); icons(x, A.heart, vw < 640 ? 26 : 32); } });
   put('xp', (S.xp / S.need).toFixed(3), v => $('xp').firstChild.style.transform = `scaleX(${v})`); put('lv', S.lvl, v => $('xp').lastChild.textContent = 'Level ' + v); put('t', clock(S.t), v => $('clock').textContent = v);
   shownScore += (S.score - shownScore) * .2; if (S.score - shownScore < 1) shownScore = S.score; put('sc', fmt(shownScore), v => $('score').textContent = v);
-  put('cb', S.combo > 4 ? S.combo : 0, v => $('combo').innerHTML = v ? `${v}<small>combo x${Math.min(20, 1 + Math.floor(v / 10))}</small>` : ''); $('combo').style.transform = `scale(${1 + comboPop * .18})`;
+  put('cb', S.combo > 4 ? S.combo : 0, v => $('combo').innerHTML = v ? `${v}<small>combo x${Math.min(20, 1 + Math.floor(v / 10))}</small>` : ''); put('cs', (1 + comboPop * .18).toFixed(2), v => $('combo').style.transform = `scale(${v})`);
   put('fz', S.fzT > 0 ? (S.fzT / 6).toFixed(2) : (S.fz / S.fzNeed).toFixed(2), v => $('fz').querySelector('i').style.transform = `scaleX(${v})`);
   const b = S.boss && S.en.find(e => e.id === S.boss); put('bv', !!b, v => $('bossb').hidden = !v); if (b) { put('bn', b.k, k => $('bossb').firstChild.textContent = G.FRUIT[k].boss); put('bh', Math.max(0, b.hp / b.max).toFixed(3), v => $('bossb').querySelector('i').style.transform = `scaleX(${v})`); }
 }
@@ -617,7 +625,7 @@ const blob = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r
 function txt(t, x, y, s, col, lw) { c.font = `${s}px ${FN}`; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = lw || s * .24; c.strokeStyle = INK; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); }
 function draw(dt) {
   const k = sc * dpr, ox = shake ? (R() - .5) * shake : 0, oy = shake ? (R() - .5) * shake : 0; c.setTransform(k, 0, 0, k, ox * k, oy * k); c.globalAlpha = 1;
-  c.drawImage(splat, 0, 0, S.W, S.H); const fz = S.fzT > 0; if (fz) { c.fillStyle = `rgba(255,120,30,${.17 + .07 * Math.sin(T * 14)})`; c.fillRect(0, 0, S.W, S.H); }
+  c.clearRect(-30, -30, S.W + 60, S.H + 60); const fz = S.fzT > 0; if (fz) { c.fillStyle = `rgba(255,120,30,${.17 + .07 * Math.sin(T * 14)})`; c.fillRect(0, 0, S.W, S.H); }
   if (S.up.stomp) { const q = S.stompT / 4; c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 4; c.beginPath(); c.arc(S.hx, S.hy, 26, -1.57, -1.57 + TAU * q); c.stroke(); }
   for (const f of S.fires) { const a = Math.min(1, f.t * 2.4); c.globalAlpha = a * .32; blob(f.x, f.y, f.r * (.6 + a * .4), '#ff6a1f'); c.globalAlpha = a * .5; blob(f.x, f.y - 3, f.r * .42 * a, '#ffd21f'); } c.globalAlpha = 1;
   // seeds
@@ -651,18 +659,19 @@ function draw(dt) {
 }
 
 // ---- loop ----
-let prev = performance.now();
+let prev = performance.now(), due = 0;
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, (now - prev) / 1000); prev = now; if (!S || document.hidden) return; T += dt; Snd.band();
+  requestAnimationFrame(frame); if (now < due - 3) return; due = Math.max(due + 1000 / 60, now + 8); // at most 60 frames a second
+  const ms = now - prev, dt = Math.min(.05, ms / 1000); prev = now; if (!S || document.hidden) return; T += dt; Snd.band();
   const run = mode === 'play' || mode === 'title' || mode === 'over' && 0;
   if (run) {
     const kx = Object.keys(keys).reduce((a, k) => [a[0] + KM[k][0], a[1] + KM[k][1]], [0, 0]); if (mode === 'play' && (kx[0] || kx[1])) { const d = hyp(kx[0], kx[1]); S.tx = S.hx + kx[0] / d * 130; S.ty = S.hy + kx[1] / d * 130; }
     if (mode === 'title') { S.tx = S.W * (.5 + .36 * Math.sin(T * 1.3)); S.ty = S.H * (.5 + .16 * Math.sin(T * 2.1)); S.inv = 9; S.t = Math.min(S.t, 60); if (S.pend) S.pend = 0; }
     ts += (1 - ts) * Math.min(1, dt * 3); if (hold > 0) hold -= dt; else acc += dt * ts;
-    let n = 0; while (acc >= 1 / 60 && n++ < 4) { acc -= 1 / 60; if (!S.over) { G.step(S, 1 / 60); if (S.ev.length) events(); } } if (n > 4) acc = 0;
+    let n = 0; while (acc >= 1 / 60 - .004 && n++ < 4) { /* the slack absorbs frame jitter: one step per frame */ acc -= 1 / 60; if (!S.over) { G.step(S, 1 / 60); if (S.ev.length) events(); } } if (acc > 1 / 60) acc = 0;
     comboPop = Math.max(0, comboPop - dt * 8); shake = shake > .4 ? shake * Math.pow(.004, dt) : 0; if ((fadeT += dt) > .6) { fadeT = 0; sx2.globalAlpha = .035; A.cloth(sx2, S.W, S.H); sx2.globalAlpha = 1; }
     if (mode === 'play') {
-      hud(); Snd.heat(Math.min(1, S.t / 150 + (S.boss ? .35 : 0) + (S.fzT > 0 ? .6 : 0) + S.combo / 300)); missions();
+      watch(ms); hud(); Snd.heat(Math.min(1, S.t / 150 + (S.boss ? .35 : 0) + (S.fzT > 0 ? .6 : 0) + S.combo / 300)); missions();
       if (S.over && (ending += dt) > 1.1) { finish(); } else if (!S.over && S.pend > 0 && !S.tut) levelUp(); else if (!S.over && tgift > 0 && (tgift -= dt) <= 0) { tgift = 0; gift(); }
     }
   }
