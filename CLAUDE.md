@@ -44,6 +44,21 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 - Sonraya bırakılan fikir: günün tavası.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 
+## Boncuk (`boncuk/`)
+
+Kurallar ve bot sonuçları `boncuk/README.md` içindedir. Her şey tek `index.html` dosyasında, ayarlar tek `CONFIG` bloğunda durur.
+
+### Kullanıcının istekleri
+- Block Blast'in dopamin yapısı olsun; mekaniği ve görünümü olmasın. Blok, ızgara ve Tetris mantığı yasak.
+- Tek mekanik, menüsüz açılış, tek dokunuşla yeni el, hep görünen rekor. Dark pattern yasak.
+- Ayar değişince `node boncuk/test.js 100` çalıştırılır, `GEÇTİ` demeden teslim edilmez.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/32EgDmxuWfxBJ421mkMuoE
+
+### Durum
+- İlk sürüm. Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
