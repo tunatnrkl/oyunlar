@@ -1,3 +1,7 @@
+/* AUDIT LOG
+   1) Stabilite: kart/giysi ekranında sayfa kapanınca geçilen sıra kayboluyordu → devam noktası sıra bitince yazılıyor. Neden: S.run yalnızca sıra başında yazılıyordu.
+      Stabilite: giysi ekranında 1-4 tuşu eski kartı yeniden alıyordu → tuş yalnızca kart ekranı görünürken çalışıyor. Neden: ekran değil, yalnızca mod denetleniyordu.
+*/
 /* İLMEK: kaçan kilim motiflerini iple yakalama oyunu. */
 {
 'use strict';
@@ -150,7 +154,7 @@ function startRow() {
   else for (let i = 0; i < quota(); i++) addMotif();
   path = []; drawing = false; prev = null; fx = []; mode = 'play'; slow = 0;
   fx.push({ t: 0, d: 1.5, ban: G.ev ? EV[G.ev].ad : 'Row ' + G.row, sub: G.ev ? EV[G.ev].tx : 'Target ' + fmt(G.target) });
-  S.run = JSON.parse(JSON.stringify({ ...G, ms: 0, moths: 0, loops: 0, row: G.row - 1 })); save();
+  G.pick = 0; S.run = JSON.parse(JSON.stringify({ ...G, ms: 0, moths: 0, loops: 0, row: G.row - 1 })); save();
   show(null); newOrders(); drawKnit(); makeGround(); hud(); drawCharms(); hint();
 }
 /* Siparişler: hep iki müşteri bekler. Uyan ilmek ödül, uymayan ilmek ceza getirir.
@@ -667,13 +671,14 @@ function drawKilim(cv, woven, lm, rows = ROWS, p = 4) {
 
 /* ---------- Ekranlar ---------- */
 function show(id) { for (const s of ['title', 'pick', 'end', 'sheet', 'gar']) $(s).hidden = s !== id; const t = id === 'title'; $('hud').style.visibility = $('foot').style.visibility = t ? 'hidden' : ''; hint(); }
+const keepRun = () => { S.run = JSON.parse(JSON.stringify({ ...G, ms: 0, moths: 0, loops: 0, pick: 1 })); save(); };
 function rowDone() {
   mode = 'pick'; G.woven.push(G.loops.map(l => ({ k: l.k, s: l.s })).sort((a, b) => b.s - a.s).slice(0, 2)); if (G.ev) G.rer++;
   S.xp++; S.bestRow = Math.max(S.bestRow, G.row); G.left = G.yarn / G.max; if (G.left >= .5) quest('thrift', 1); quest('row', G.row + 1, 1);
   
   if (S.tut > 0) knit((G.loops[G.loops.length - 1].k.find(k => k < 6)) || 0, 1); S.safe = S.lines.length;
   if (G.row === ROWS && !G.endless) { S.won++; finish(true); return; }
-  save(); gift2(showPick);
+  keepRun(); gift2(showPick);
 }
 /* Biten giysiyi arkadaşına giydir. */
 function gift2(next) {
@@ -695,7 +700,7 @@ function deal(n, rare) {
   return out;
 }
 function showPick(re) {
-  mode = 'pick'; const free = G.freePicks > 0, bonus = !free && G.left >= .4;
+  mode = 'pick'; keepRun(); const free = G.freePicks > 0, bonus = !free && G.left >= .4;
   offer = deal(bonus ? 4 : 3, !!G.ev && !free); goldI = -1; offer.forEach((k, i) => { if (goldI < 0 && CH[k].max - (G.ch[k] || 0) >= 2 && rnd() < .07) goldI = i; }); if (goldI >= 0) setTimeout(() => sfx('anka'), 350);
   if (!re) { show('pick'); $('pick').scrollTop = 0; drawKilim($('pk'), G.woven, G.loom); }
   $('pkh').textContent = free ? 'Pack your charms' : 'Row ' + G.row + ' woven';
@@ -711,7 +716,7 @@ function choose(k) {
   startRow();
 }
 function finish(win) {
-  mode = 'end'; if (G.fin && G.fin.length) return gift2(() => finish(win)); if (!win) G.loops.length && G.woven.push(G.loops.map(l => ({ k: l.k, s: l.s })).sort((a, b) => b.s - a.s).slice(0, 2));
+  mode = 'end'; if (!win) G.loops.length && G.woven.push(G.loops.map(l => ({ k: l.k, s: l.s })).sort((a, b) => b.s - a.s).slice(0, 2));
   const rec = G.total > S.best, done = win ? G.row : G.row - 1; S.best = Math.max(S.best, G.total); S.bestLoop = Math.max(S.bestLoop, G.bestLoop); S.bestRow = Math.max(S.bestRow, done);
   if (G.daily) { if (!S.daily || S.daily.d !== G.daily || S.daily.s < G.total) S.daily = { d: G.daily, s: G.total }; }
   let top = 0; for (let i = 0; i < 6; i++) if (G.cnt[i] > G.cnt[top]) top = i;
@@ -728,6 +733,7 @@ function finish(win) {
   if (nl.length) t += ' New loom: ' + nl.map(i => LOOMS[i].ad).join(', ') + '.';
   $('xpt').textContent = t; $('xpbar').innerHTML = o < LOCKS.length ? Array.from({ length: XPER }, (_, i) => `<i class="${i < (S.xp % XPER || (fresh.length ? XPER : 0)) ? 'on' : ''}"></i>`).join('') : '';
   goal('e'); $('eq').innerHTML = questHTML(); $('er').textContent = rank(); $('endless').hidden = !win; $('again').focus({ preventScroll: true }); if (win) sfx('win');
+  if (G.fin && G.fin.length) gift2(() => { show('end'); $('again').focus({ preventScroll: true }); });
 }
 function title() {
   mode = 'title'; G = null; $('order').hidden = $('knit').hidden = true; S.loom = LOOMS[S.loom] && LOOMS[S.loom].ok() ? S.loom : 0; show('title'); demo();
@@ -748,7 +754,7 @@ function rulesSheet(h, from) { $('shc').innerHTML = `<h2 style="font-size:40px">
 function pause() { if (mode !== 'play') return; if (drawing) up(); if (mode !== 'play') return; mode = 'pause'; rulesSheet('Paused', 'play'); }
 
 $('go').onclick = () => { audio(); newRun(S.loom); };
-$('cont').onclick = () => { audio(); G = JSON.parse(JSON.stringify(S.run)); startRow(); };
+$('cont').onclick = () => { audio(); G = JSON.parse(JSON.stringify(S.run)); if (!G.pick) return startRow(); mode = 'pick'; gift2(showPick); };
 $('daily').onclick = () => { audio(); const d = today(), open = LOOMS.map((l, i) => i); newRun(open[+d.replace(/-/g, '') % 3], d); };
 $('how').onclick = () => rulesSheet('Motifs', 'title');
 $('box').onclick = () => {
@@ -768,7 +774,7 @@ $('pau').onclick = pause;
 $('snd').onclick = () => { S.mute = S.mute ? 0 : 1; save(); sndLabel(); audio(); };
 const sndLabel = () => { $('snd').textContent = S.mute ? 'Sound off' : 'Sound on'; if (master) master.gain.value = S.mute ? 0 : .8; };
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); if (AC) AC.suspend(); } else if (AC) AC.resume(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'p') mode === 'pause' ? $('shx').click() : pause(); if (mode === 'pick' && offer[+e.key - 1]) choose(offer[+e.key - 1]); if (e.key === 'm') $('snd').click(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'p') mode === 'pause' ? $('shx').click() : pause(); if (mode === 'pick' && !$('pick').hidden && offer[+e.key - 1]) choose(offer[+e.key - 1]); if (e.key === 'm') $('snd').click(); });
 
 const at = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * dpr / sc, (e.clientY - b.top) * dpr / sc]; };
 let pid = null;
@@ -824,5 +830,4 @@ let last = performance.now();
 function frame(t) { requestAnimationFrame(frame); if (mode === 'title' && S.made % 6 < 4 && !calm) drawPal($('wp'), Math.floor(S.made / 6), S.made, 6, t / 1000); const dt = Math.min(.034, (t - last) / 1000); last = t; if (mode !== 'pause' && mode !== 'pick' && mode !== 'end') { step(dt); draw(); meters(); } }
 const ro = new ResizeObserver(() => { resize(); draw(); }); ro.observe($('field'));
 sndLabel(); logo(); resize(); title(); requestAnimationFrame(frame);
-if (location.protocol === 'file:' || location.hostname === 'localhost') window.__t = { S, step, down, move, up, choose, evalLoop, newRun, draw, meters, get G() { return G; }, get mode() { return mode; }, get offer() { return offer; }, get path() { return path; }, dim: () => [W, H], KINDS, drawKilim, drawPal };
 }

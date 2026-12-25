@@ -63,7 +63,7 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 - Yenilikler: https://claude.ai/artifact/A1oypsKCXLXZ9sVfK5cqXB
 
 ### Durum
-- Son güncelleme: adil ceza ("Almost"), hep yapılabilir sipariş, canlı etiketler.
+- Son güncelleme: denetim sonrası kayıt ve tuş hatası onarımı (`game.js` başındaki AUDIT LOG). Sonraki denetimde önce onu oku.
 - Bilinen kusur: "Almost" fazla bağışlayıcı; 24 giysi 1–1,5 saatte bitiyor.
 - Önerilen, henüz onaylanmamış: üst üste ikinci "Almost" ceza alsın; kilimi bitirince açılan zorluk kademeleri.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
