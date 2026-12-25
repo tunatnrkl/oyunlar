@@ -20,7 +20,7 @@ const ESYA={
  dinamit:{ad:'Dinamit',ne:'Yakın çevreni patlatır',f:2000,k:'Dinamit'},buyuk:{ad:'Büyük patlayıcı',ne:'Geniş alanı patlatır',f:5000,k:'Bomba'},
  isin:{ad:'Işınlayıcı',ne:'Yüzeyde rastgele bir yere atar',f:2000,k:'Işınla'},aktar:{ad:'Güvenli ışınlayıcı',ne:'Yüzeye yumuşak indirir',f:10000,k:'Eve ışınla'}};
 const BINA=[{x:4,k:'kayit',ad:'Kayıt'},{x:8,k:'yakit',ad:'Yakıt'},{x:12,k:'alim',ad:'Alım'},{x:20,k:'garaj',ad:'Garaj'},{x:24,k:'market',ad:'Market'}];
-const BAS_X=16,YAKIT_F=1,TAMIR_F=15;
+const BAS_X=16,YAKIT_F=1,YAK=.33,TAMIR_F=15;
 // telsiz: derinlik (hücre), kim, söz, avans
 const TELSIZ=[[40,'d','Ben Dayı, bu ocağın sahibi. İyi gidiyorsun! Al sana ikramiye.',1000],[80,'d','Bu derinliğe inen az. Kazmaya devam et, ikramiyen hesabında.',3000],[140,'m','Gözler... Karanlıkta gözler var! Beni duyan var mı?',0],
  [280,'d','Aşağıda gaz cepleri var. Toprağa benzer, kazınca patlar. Şu parayla makineni sağlamlaştır.',25000],[328,'m','Makinem sıkıştı, çıkamıyorum... Biri yardım etsin!',0],[360,'m','Bulduk! Aşağısı maden dolu! Dur, o ses de ne?',0],
@@ -59,7 +59,7 @@ class Oyun{
  get far(){return 3.3}
  derece(y=this.s.py){const q=Math.max(0,y)*.7;return Math.round(18+q*.9+(q/52)**3)}
  get agir(){return 1/(1+this.kg/(700*1.55**this.s.sv.motor))} // yük makineyi yavaşlatır
- get hiz(){return[6.5,7.7,9,10.5,12.3,14.3,16.5][this.s.sv.motor]*Math.max(.45,this.agir)}
+ get hiz(){return[8,9.4,11,12.8,14.8,17,19.5][this.s.sv.motor]*Math.max(.45,this.agir)}
  kazSure(y){return .6*20/this.v('matkap')*(1+1.9*y/BOY)}
  get koruma(){return 1-this.v('sogutucu')/100}
  lavH(){return Math.round((this.r()<.5?58:41)*this.koruma)}
@@ -78,12 +78,12 @@ class Oyun{
   else if(this.rota)this.rotaAdim(dt);
   else this.fizik(dt,g);
   if(s.mod!='oyun')return;
-  this.yak((this.kaz?.115:this.ucus?.13:s.py<=0?0:.02)*dt*(1+.5*(1-this.agir)));
+  this.yak((this.kaz||this.ucus?YAK:s.py<=0?0:.05)*dt*(1+.5*(1-this.agir)));
   this.ac();this.binaBak(g);if(s.dev)this.dovus(dt)}
  fizik(dt,g){const s=this.s,V=this.hiz,yer0=this.yer;
   if(g.x)this.yon=g.x>0?2:4;
   const uc=g.y<0&&s.yakit>0;const hx=g.x*V*.85*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:7));
-  if(uc){this.vy-=(13+15*this.agir)*dt;this.vy=Math.max(-V,this.vy);this.ucus=1}else if(g.x&&!yer0)this.ucus=.5;
+  if(uc){this.vy-=(16+16*this.agir)*dt;this.vy=Math.max(-V,this.vy);this.ucus=1}else if(g.x&&!yer0)this.ucus=.5;
   this.vy=Math.min(17,this.vy+12.5*dt);
   if(uc||this.vy<=0){this.vs=Math.max(0,this.vy);if(this.vy<=0)this.firla=0}else this.vs=Math.min(34,(this.vs||0)+12.5*dt); // vs: serbest düşüş hızı
   // yatay
@@ -105,7 +105,7 @@ class Oyun{
   else if(HAZINE[c]){const h=HAZINE[c];s.para+=h.d;s.puan+=HAZ_P*s.tur;this.olay('hazine',{x,y,c})}
   else if(c=='L'){this.olay('lav',{x,y});this.hasar(this.lavH(y),'lav')}
   else if(c=='Z'){this.olay('gaz',{x,y});this.hasar(this.gazH(y),'gaz')}}
- // ---- dokunulan yere kendi gitsin
+ // ---- hedefe kendi gitme: yalnızca bot ve sınama kullanır, oyunda yoktur
  git(x,y){const s=this.s;if(s.mod!='oyun')return false;this.rota={x:Math.max(1,Math.min(EN-2,x)),y:Math.max(-4,Math.min(BOY-3,y)),yol:null,h:Math.hypot(this.vx,this.vy),ilk:true};return true}
  // yukarı ve havadayken yana kazılamaz; görülmeyen hücre toprak sayılır, gizli gaz ele verilmez
  yolBul(hx,hy,uzak){const X=this.cx,Y=this.cy,W=EN,o=5,id=(x,y)=>(y+o)*W+x,H=[[0,X,Y]],u=new Map([[id(X,Y),0]]),il=new Map(),hd=id(hx,hy),dol=this.adet>=this.v('ambar');let en=id(X,Y),ed=Math.hypot(hx-X,hy-Y);
@@ -142,11 +142,11 @@ class Oyun{
  kullan(k){const s=this.s;if(s.mod!='oyun'||!s.esya[k])return false;
   if(k=='yedek'){if(s.yakit>this.v('depo')-1)return false;s.yakit=Math.min(this.v('depo'),s.yakit+25)}
   if(k=='tamir'){if(s.can>this.v('govde')-1)return false;s.can=Math.min(this.v('govde'),s.can+30)}
-  if(k=='dinamit'||k=='buyuk'){if(s.py<.5)return false;this.patlat(this.cx,this.cy,k=='buyuk'?2.9:1.5,k=='buyuk'?150:50)}
+  if(k=='dinamit'||k=='buyuk'){if(s.py<.5)return false;this.patlat(this.cx,this.cy,k=='buyuk'?2.9:1.5,k=='buyuk'?240:120)}
   if(k=='isin'||k=='aktar'){this.kaz=this.rota=null;this.vx=this.vy=0;this.ates=[];if(k=='aktar'){s.px=BAS_X;s.py=0;this.yer=true}else{s.px=2+Math.floor(this.r()*(EN-4));s.py=-4.6-this.r()*1.2;this.firla=1;this.vs=0}this.bina=null}
   s.esya[k]--;this.olay('kullandi',{k,x:s.px,y:s.py});return true}
  patlat(x,y,R,g){const s=this.s;this.kaz=null;s.px=x;s.py=y;if(this.rota)this.rota.yol=null;for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){const p=x+a,q=y+b;if(Math.hypot(a,b)>R||q<1||q>BOY-3||p<1||p>EN-2||q==1&&this.c(p,q)=='X')continue;if(this.c(p,q)!='.')this.koy(p,q,'.')}this.sonAc=-1;
-  if(s.dev&&Math.hypot(s.dev.x-x,s.dev.y-y)<R+2.2)this.devVur(g)}
+  if(s.dev){const u=Math.hypot(s.dev.x-x,s.dev.y-y)-(s.dev.faz==1?1:1.6);if(u<R+.8)this.devVur(Math.round(g*Math.max(.3,Math.min(1,1.25-u*.3))))}}
  odaAc(){for(let q=ODA_Y-1;q<BOY;q++)for(let p=0;p<EN;p++)this.s.G[q*EN+p]=1}
  // ---- deprem: puan 100.000 olunca, dükkândan her çıkışta %5; yeraltı baştan karışır
  dukkandanCik(){const s=this.s;if(s.puan<1e5||this.r()>=.05)return false;s.tohum=this.r()*2**32>>>0;s.H=haritaYap(s.tohum);s.G.fill(0);for(let i=0;i<EN*2;i++)s.G[i]=1;if(s.dev)this.odaAc();this.rota=this.kaz=null;this.sonAc=-1;this.ac();this.olay('deprem');return true}
@@ -163,4 +163,4 @@ class Oyun{
 }
 // kazanınca: yalnızca puan ve tur sayısı kalır
 const yeniTur=s=>Object.assign(yeniKayit(),{puan:s.puan,tur:Math.min(99,s.tur+1)});
-if(typeof module!='undefined')module.exports={Oyun,yeniKayit,yeniTur,MADEN,HAZINE,PARCA,ESYA,BINA,EN,BOY,KAT,ODA_Y,DX,DY,isMaden,katOf,HAM};
+if(typeof module!='undefined')module.exports={YAK,Oyun,yeniKayit,yeniTur,MADEN,HAZINE,PARCA,ESYA,BINA,EN,BOY,KAT,ODA_Y,DX,DY,isMaden,katOf,HAM};

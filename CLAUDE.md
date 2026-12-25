@@ -57,13 +57,13 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Derine indikçe daha sıcak olsun. Yeraltı keşfedilsin, keşfedilmeyen yer görünmesin.
 - "Bir el daha" dedirtsin; hile, baskı ya da para tuzağı olmasın.
 - Oyundaki her şey Motherload'dan (2004) esinlensin: orada olmayan ekstra şey konmasın, orada olan eksik kalmasın.
-- Telefonda makineyi hareket ettirmek kolay olsun. Joystick dokununca çıksın, saydam dursun.
+- Telefonda makineyi hareket ettirmek kolay olsun. Yönlendirme joystick ile olsun: dokunulan yerde çıksın, sürükleyince yeri kaymasın, saydam olsun.
 - Seviye fiyatları bile Motherload ile aynı olsun.
 
 ### Sayfa (yalnızca sahibi görür)
 - Oyun: https://claude.ai/artifact/H48Sv9UdkMqea4BBHqbZrr
 
 ### Durum
-- Son güncelleme: sayılar Motherload vikisine göre eşitlendi (fiyat, puan, derinlik, hasar, deprem, rakip, yeni tur); "Yukarı çık" düğmesi, bedava yakıt ve öbür fazlalar kaldırıldı. Kaynağı bulunamayan sayılar README'de yazılı.
+- Son güncelleme: sabit yerli joystick (dokununca kendi giden makine kaldırıldı), yakıt tüketimi ve patlayıcı hasarı Motherload'a göre düzeltildi. Öbür fazlalar da kaldırılmıştı. Kaynağı bulunamayan sayılar README'de yazılı.
 - Ad, çizim, söz ve hikâye bize ait kalır; Motherload'dan kopyalanmaz.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
