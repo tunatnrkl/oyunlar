@@ -47,3 +47,17 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
+
+## Çatlak Nar (`catlak-nar/`)
+
+Sapanla nar fırlatılan sonsuz zincirleme patlatma oyunu. Kurallar `catlak-nar/README.md` içindedir; `index.html` doğrudan düzenlenir.
+
+Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/2ka9LTaRYr2zHLqzQEjeRu
+
+### Kullanıcının istekleri
+- Telefonda dikey, tek parmak, sonsuz; tek HTML dosyası, tüm ayarlar tek `CONFIG` bloğunda.
+- Block Blast'in dopamin yapısı, ama blok, ızgara ya da Tetris mantığı yok.
+- Reklam, enerji sistemi ve dark pattern yok.
+
+### Durum
+- İlk sürüm. Denge botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
