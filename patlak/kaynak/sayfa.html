@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Kerpop popcorn game</title>
-<meta name="claude:search" content="Kerpop (first released as Patlak) is a browser chain reaction game. The player sparks one popcorn kernel in a pan, kernels pop each other, and the customer's bucket fills; between customers they add new kernels and sauces to their mix. Bright cartoon cinema look; an arcade roguelike deck builder in the spirit of chain reaction puzzlers.">
+<html lang="tr"><head><meta charset="utf-8">
+<title>Patlak mısır oyunu</title>
+<meta name="claude:search" content="Patlak (bir ara adı Kerpop), tarayıcıda oynanan Türkçe bir zincirleme tepkime oyunu. Oyuncu tavadaki bir mısıra kıvılcım çakar, mısırlar birbirini patlatır ve kova dolar; zayıf zincir mısırları yakar, güçlü zincir ödül getirir. Çizgi film görünümlü, chain reaction ve deck builder roguelike türünde arcade game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 /*FONT*/
@@ -17,7 +17,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .ana{background:var(--s);color:#4a1a0c;font:400 28px/1 'Titan One',sans-serif;padding:18px 36px;border-radius:16px;box-shadow:0 7px 0 #b87a00;transition:transform .08s,box-shadow .08s}.ana:hover{background:#ffd65e}.ana:active{transform:translateY(6px);box-shadow:0 1px 0 #b87a00}
 .yan{background:#0b5554;border-radius:12px;padding:10px 20px;min-height:48px;font-weight:800}.yan:hover{background:#0a4847}.sira{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
 #rekor{font-size:19px;text-align:center;max-width:32em;font-weight:800}
-#tavalar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}.tava{background:#0b5554;border-radius:14px;padding:10px 12px;display:grid;justify-items:center;align-content:start;text-align:center;font-size:15px;line-height:1.2}.tava img{width:74px}.tava b{display:block;font-size:18px}.tava[aria-pressed=true]{background:var(--k);color:var(--ko);box-shadow:0 0 0 4px var(--r)}.tava:disabled{cursor:default;color:#b5dcd5}.tava:disabled img{opacity:.35}
+#tavalar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}.tava{background:#0b5554;border-radius:14px;padding:10px 12px;display:grid;justify-items:center;align-content:start;text-align:center;font-size:15px;line-height:1.2}.tava img{width:74px}.tava b{display:block;font-size:18px}.tava[aria-pressed=true]{background:var(--k);color:var(--ko);box-shadow:0 0 0 4px var(--r)}.tava:disabled{cursor:default;color:#b5dcd5}.tava:disabled img{opacity:.35}
 #sec-alt,#son-alt{text-align:center;max-width:36em;font-size:18px}
 #kartlar{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%}.kart{flex:1 1 160px;max-width:260px;background:var(--k);color:var(--ko);border-radius:18px;padding:12px 14px 14px;display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;line-height:1.2;box-shadow:0 7px 0 #c9a96a;transition:transform .12s}.kart:hover,.kart:focus-visible{transform:translateY(-6px)}.kart.n1{background:#c5ecff;box-shadow:0 7px 0 #6fb0cf}.kart.n2{background:var(--s);box-shadow:0 7px 0 #b87a00}.kart.sos{background:#ffd9cf;box-shadow:0 7px 0 #d08a7a}
 .kart img{width:104px}.kart b{font:400 21px/1.1 'Titan One',sans-serif}.kart em{font-style:normal;font-weight:800;font-size:15px;color:#a3261b;margin-top:3px}.kart.n2 em{color:#7a1a10}
@@ -26,17 +26,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:9px;width:100%}li{background:var(--k);color:var(--ko);border-radius:12px;padding:5px 14px 5px 6px;display:flex;align-items:center;gap:8px;line-height:1.2}li img{width:62px;flex:none}li b{display:block;font-size:18px}li.kap{background:#0f6b69;color:var(--k)}
 #ust{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:5}#ust button{width:46px;height:46px;border-radius:12px;background:#0b5554;display:grid;place-items:center}#ust svg{width:26px;stroke:var(--k);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #gorevler,#dur-g{width:100%;max-width:640px}.gor{grid-template-columns:minmax(0,1fr);gap:6px}.gor li{background:#0b5554;color:var(--k);position:relative;overflow:hidden;padding:7px 14px 11px;justify-content:space-between;text-align:start}.gor li b{font-size:16px;flex:none}.gor i{position:absolute;left:0;bottom:0;height:5px;background:var(--s)}.gor .ok{background:var(--k);color:var(--ko)}
-@media(max-width:620px){#tavalar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tava{padding:6px 8px;font-size:14px}.tava img{width:54px}.kart{flex:1 1 100%;max-width:none;grid-template-columns:76px minmax(0,1fr);justify-items:start;text-align:start;column-gap:10px;padding:8px 12px 10px 8px}.kart img{width:76px;grid-row:1/5}#kartlar{gap:12px}.ek>div{gap:13px}}
+@media(max-width:620px){#tavalar{gap:8px}.tava{padding:6px 8px;font-size:14px}.tava img{width:54px}.kart{flex:1 1 100%;max-width:none;grid-template-columns:76px minmax(0,1fr);justify-items:start;text-align:start;column-gap:10px;padding:8px 12px 10px 8px}.kart img{width:76px;grid-row:1/5}#kartlar{gap:12px}.ek>div{gap:13px}}
 @media(max-height:520px){h1{font-size:84px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<canvas id="t" aria-label="Kerpop play area"></canvas><div id="olc"></div>
-<div id="ust" hidden><button id="b-dur" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="b-ses" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path id="ses-y" d=""/></svg></button></div>
-<section class="ek" id="menu"><div><h1 aria-label="Kerpop"><span>K</span><span>E</span><span>R</span><span>P</span><span>O</span><span>P</span></h1><p id="rekor"></p><button class="ana" id="baslat" data-ilk>Light the stove</button><div id="tavalar"></div><div id="gorevler"></div><button class="yan" id="b-album">Kernel album</button></div></section>
-<section class="ek" id="secim" hidden><div><h2 id="sec-bas"></h2><p id="sec-alt"></p><div id="kartlar"></div><button class="yan" id="sec-cikar"></button></div></section>
-<section class="ek" id="son" hidden><div><h2 id="son-bas"></h2><p id="son-alt"></p><div id="son-puan"></div><dl id="son-st"></dl><div class="sira"><button class="ana" id="tekrar" data-ilk>One more batch</button><button class="ana" id="son-devam" hidden>Stay for the late show</button><button class="yan" id="son-bitir">Main menu</button></div><div id="son-ek"></div></div></section>
-<section class="ek" id="dur" hidden><div><h2>Simmering</h2><div class="sira"><button class="ana" id="dur-devam" data-ilk>Resume</button><button class="yan" id="dur-album">Kernel album</button><button class="yan" id="dur-bitir">End the night</button></div><div id="dur-g"></div><p>Your sauces and kernels</p><ul id="dur-l"></ul></div></section>
-<section class="ek" id="album" hidden><div><h2>Kernel album</h2><button class="yan" id="album-geri" data-ilk>Back</button><ul id="album-l"></ul></div></section>
+<canvas id="t" aria-label="Patlak oyun alanı"></canvas><div id="olc"></div>
+<div id="ust" hidden><button id="b-dur" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="b-ses" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path id="ses-y" d=""/></svg></button></div>
+<section class="ek" id="menu"><div><h1 aria-label="Patlak"><span>P</span><span>A</span><span>T</span><span>L</span><span>A</span><span>K</span></h1><p id="rekor"></p><button class="ana" id="baslat" data-ilk>Ocağı yak</button><div id="tavalar"></div><div id="gorevler"></div><button class="yan" id="b-album">Mısır albümü</button></div></section>
+<section class="ek" id="secim" hidden><div><h2 id="sec-bas"></h2><p id="sec-alt"></p><div id="kartlar"></div></div></section>
+<section class="ek" id="son" hidden><div><h2 id="son-bas"></h2><p id="son-alt"></p><div id="son-puan"></div><dl id="son-st"></dl><div class="sira"><button class="ana" id="tekrar" data-ilk>Bir tava daha</button><button class="ana" id="son-devam" hidden>Gece seansına kal</button><button class="yan" id="son-bitir">Ana ekran</button></div><div id="son-ek"></div></div></section>
+<section class="ek" id="dur" hidden><div><h2>Ocak kısıldı</h2><div class="sira"><button class="ana" id="dur-devam" data-ilk>Devam et</button><button class="yan" id="dur-album">Mısır albümü</button><button class="yan" id="dur-bitir">Dükkânı kapat</button></div><div id="dur-g"></div><p>Sosların ve mısırların</p><ul id="dur-l"></ul></div></section>
+<section class="ek" id="album" hidden><div><h2>Mısır albümü</h2><button class="yan" id="album-geri" data-ilk>Geri dön</button><ul id="album-l"></ul></div></section>
 <script>
 {
 /*KOD*/
