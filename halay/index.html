@@ -39,6 +39,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 <div id="ipucu" role="status"></div>
 <div id="son"><h1 id="sb"></h1><b id="sp"></b><p id="sr"></p><p id="sz"></p><div class="bas">Dokun, yeniden başla</div></div>
 <script>
+/* AUDIT LOG
+2026-12-25, 1. denetim (bot başına 100 el + tarayıcıda dokunma ölçümü)
+- Juice, KALDI: canlandırma sürerken dokunuş yutuluyordu. Yutulan dokunuş, 600 ms'de bir basınca 8/42 → 0/42, 900 ms'de 4/28 → 0/28.
+  Neden: hızlı oynayanın girdisi karşılıksız kalıyordu. Şimdi basılan boşluk hatırlanıyor; komşuları değiştiyse yanlış yere girmesin diye oynanmıyor.
+- Goal gradient, KALDI: ilk elde ve rekor geçilince hedef yoktu, yeniden açılınca "0 kaldı" yazıyordu → önde rekor yoksa sıradaki basamak görünüyor (HEDEFLER).
+  Neden: çubuk yalnızca eski rekora bağlıydı ve elin başındaki rekor saklanmıyordu (şimdi D.esk).
+- GEÇTİ, dokunulmadı: Hook, Agency, Tension-release, Reward prediction error, Flow, Restart friction, Stabilite.
+*/
 /*==CONFIG==*/
 const CONFIG={
   // Halka
@@ -54,6 +62,7 @@ const CONFIG={
   KIL_PAYI:3,           // halkada en çok bu kadar yer varken gelen zincir
   KIL_PAYI_PUANI:150,
   BOS_MEYDAN_PUANI:1000,
+  HEDEFLER:[250,500,1000,2500,5000], // önünde rekor yokken gösterilen basamaklar; sonra 10 katlarıyla sürer
   // Zorluk dalgası (hamle sayısıyla)
   DALGA:20,             // bir dalganın boyu
   NEFES:w=>Math.max(2,8-w), // dalganın başındaki misafirsiz hamleler; giderek kısalır
@@ -160,11 +169,12 @@ function hizala(){let sn=0,cs=0;const st=adimAci();vr.forEach((d,i)=>{sn+=Math.s
 
 /* el */
 function kur(){vr=s.r.map((d,i)=>({...d,a:-Math.PI/2+i*TAU/s.r.length,u:1}));taban=-Math.PI/2;vm=s.mis.map(m=>({...m}));
-  gp=hedefP=s.puan;adim=[];ucan=[];parca=[];yazi=[];bekle=0;basili=onizle=null;$('son').classList.remove('ac');rekorKirdi=false;hud()}
-function yeni(){s=yeniEl((Math.random()*2**31)|0,!D.ogrendi);eskiRek=D.rek;D.el=s;kaydet();kur()}
-function hud(){$('puan').textContent=yaz(gp);const r=Math.max(D.rek,gp);
-  $('rek').textContent=!eskiRek?'Rekor '+yaz(r):gp>eskiRek?'Yeni rekor!':'Rekor '+yaz(eskiRek)+' · '+yaz(eskiRek-gp)+' kaldı';
-  $('cub').firstChild.style.width=(eskiRek?Math.min(100,gp/eskiRek*100):0)+'%';$('cub').classList.toggle('gecti',eskiRek>0&&gp>eskiRek);$('cub').style.visibility=eskiRek?'visible':'hidden'}
+  gp=hedefP=s.puan;adim=[];ucan=[];parca=[];yazi=[];bekle=0;basili=onizle=sirada=null;$('son').classList.remove('ac');rekorKirdi=false;hud()}
+function yeni(){s=yeniEl((Math.random()*2**31)|0,!D.ogrendi);eskiRek=D.esk=D.rek;D.el=s;kaydet();kur()}
+function basamak(p){for(let k=1;;k*=10)for(const h of CONFIG.HEDEFLER)if(h*k>p)return h*k}
+function hud(){$('puan').textContent=yaz(gp);const gecti=gp>=eskiRek,h=gecti?basamak(gp):eskiRek;
+  $('rek').textContent=gecti?(eskiRek?'Yeni rekor!':'Rekor '+yaz(Math.max(D.rek,gp)))+' · Hedef '+yaz(h):'Rekor '+yaz(eskiRek)+' · '+yaz(eskiRek-gp)+' kaldı';
+  $('cub').firstChild.style.width=gp/h*100+'%';$('cub').classList.toggle('gecti',gecti&&eskiRek>0)}
 function ipucu(){const t=!D.ogrendi?'Parlayan yere dokun, araya girsin':s.mis.length&&s.hamle<40?'Misafir, sayı bitince araya girer':s.hamle<4?'Boşlukta aynılar buluşursa zincir olur':'';
   const e=$('ipucu');e.textContent=t;e.style.opacity=t?1:0}
 
@@ -203,15 +213,20 @@ function sonEkran(){bitisAni=0;$('sb').textContent='Meydan doldu';$('sp').textCo
   $('sr').textContent=s.puan>eskiRek&&eskiRek?'Yeni rekor!':eskiRek>s.puan?'Rekora '+yaz(eskiRek-s.puan)+' kalmıştı':'Rekorun bu';
   $('sz').textContent=s.enZincir>1?'En uzun zincir: '+s.enZincir:'';$('son').classList.add('ac');$('son').dataset.t=zaman}
 
+// Canlandırma bitince, erken dokunulan boşluk hâlâ duruyorsa hamle oynanır; komşular değiştiyse oynanmaz
+let sirada=null;
+function siradaki(){const o=sirada,n=s.r.length;sirada=null;if(s.bitti)return;
+  const p=n?s.r.findIndex((d,i)=>d.id===o.sag&&s.r[(i-1+n)%n].id===o.sol):o.sag?-1:0;if(p>=0)hamle(p)}
 /* dokunma: bas, sürükleyip yerini seç, bırak */
 const mesgul=()=>adim.length>0||bekle>0||s.bitti;
 function yerBul(px,py){if(py>H-110||py<110||Math.hypot(px-cx,py-cy)<R*.36)return null;
   if(!vr.length)return 0;const n=vr.length,i=Math.round(fark(Math.atan2(py-cy,px-cx),taban)/adimAci()+.5);return((i%n)+n)%n}
-function bak(){onizle=null;if(!basili||mesgul())return;const p=yerBul(basili.x,basili.y);if(p==null)return;
+function bak(){onizle=null;if(!basili||s.bitti)return;const p=yerBul(basili.x,basili.y);if(p==null)return;
+  if(mesgul()){const n=vr.length;onizle={p,ids:new Set(),sol:n?vr[(p-1+n)%n].id:0,sag:n?vr[p].id:0};return}
   const t=kopya(s);t.mis=[];const o=oyna(t,p).find(o=>o.t==='cos');onizle={p,ids:new Set(o?o.g.map(d=>d.id):[]),tutar:o&&o.g.some(d=>d.id<0)}}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();sesAc();if(basili)return;basili={id:e.pointerId,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}bak()});
 cv.addEventListener('pointermove',e=>{if(basili&&e.pointerId===basili.id){basili.x=e.clientX;basili.y=e.clientY;bak()}});
-cv.addEventListener('pointerup',e=>{if(!basili||e.pointerId!==basili.id)return;basili.x=e.clientX;basili.y=e.clientY;bak();const o=onizle;basili=onizle=null;if(o)hamle(o.p)});
+cv.addEventListener('pointerup',e=>{if(!basili||e.pointerId!==basili.id)return;basili.x=e.clientX;basili.y=e.clientY;bak();const o=onizle;basili=onizle=null;if(!o)return;if(mesgul()){sirada=o;nota(620,.05,'triangle',.12)}else hamle(o.p)});
 cv.addEventListener('pointercancel',()=>{basili=onizle=null});
 $('son').addEventListener('pointerdown',e=>{e.preventDefault();sesAc();if(zaman-$('son').dataset.t>450)yeni()});
 addEventListener('keydown',e=>{if(s.bitti&&(e.key===' '||e.key==='Enter'))yeni()});
@@ -259,6 +274,7 @@ function ates(t){const g=1+Math.min(s.seri,CONFIG.SERI_MAX)*.07,b=R*.17*g;
 let once=0;const azHareket=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function ciz(t){requestAnimationFrame(ciz);const dt=Math.min(50,t-once||16);once=t;zaman=t;const sn=dt/1000;
   if(bekle>0)bekle-=dt;else if(adim.length){while(adim.length&&bekle<=0)bekle=adim.shift()();if(basili)bak()}
+  else if(sirada)siradaki();
   if(bitisAni&&t>bitisAni)sonEkran();
   if(gp!==hedefP){gp+=(hedefP-gp)*Math.min(1,sn*10);if(Math.abs(hedefP-gp)<1)gp=hedefP;hud()}
   const st=adimAci(),b=olcu(),ritim=t/260,n=vr.length,sikisik=n>CONFIG.KAPASITE-CONFIG.KIL_PAYI;
@@ -295,7 +311,7 @@ function ciz(t){requestAnimationFrame(ciz);const dt=Math.min(50,t-once||16);once
     const yw=x.measureText(y.t).width/2+6,px=Math.max(yw,Math.min(W-yw,y.x)),py=y.y-y.o*34;x.strokeText(y.t,px,py);x.fillStyle=y.renk;x.fillText(y.t,px,py)}
   x.globalAlpha=1;x.restore()}
 
-boyut();sesYaz();eskiRek=D.rek;
+boyut();sesYaz();eskiRek=D.esk??D.rek;
 if(D.el&&!D.el.bitti&&D.el.r&&D.el.q){s=D.el;kur()}else yeni();
 ipucu();requestAnimationFrame(ciz);
 </script>
