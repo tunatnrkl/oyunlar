@@ -5,7 +5,10 @@
    - Stability FAILED (1 of 3): closing the page mid-run lost its sugar, best score and kills -> the open run is saved on hide and banked at next load.
    - Stability, same audit: boss loot opened after death if the ant died within 0.15 s of the pickup -> loot only opens while alive.
    - Passed, leave alone: juice, hook, agency, tension-release, reward surprise, flow, goal gradient, restart.
-   - Shop powers raise the win rate, but reward gaps are unchanged and every run still ends: not a flow failure. */
+   - Shop powers raise the win rate, but reward gaps are unchanged and every run still ends: not a flow failure.
+   2026-12-25, player report "far too hard to die" (new evidence, overrides the flow pass above)
+   - Flow/tension: a better-dodging bot won 69% fresh, 100% with all shop powers -> now 18% and 72%.
+     Cause: slow fruit, 4 hearts, long mercy time, frequent hearts. First 30 s keep the old speed. */
 (function () {
 'use strict';
 const G = window.Pulp, A = window.Art, Snd = window.Snd, $ = i => document.getElementById(i), TAU = Math.PI * 2, hyp = Math.hypot, INK = A.INK, R = Math.random;

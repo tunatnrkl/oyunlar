@@ -58,7 +58,7 @@ Kurallar ve dosya düzeni `pulp/README.md` içindedir. `index.html` elle düzenl
 
 ### Durum
 - Son güncelleme: karışık boss sırası, komboyu yarıya indiren ceza, kaybetme nedeni, seçilen boss ödülü, füzyon defteri.
-- Bilinen kusur: bütün kalıcı güçler alınınca oyun kolaylaşıyor (botta kazanma %28'den %78'e, 14'er oyun).
+- Kullanıcı "çok zor ölünüyor" dedi; oyun sertleştirildi (iyi kaçan botta kazanma %69'dan %18'e, bütün güçlerle %100'den %72'ye). Yeni ayarı henüz denemedi.
 - Önerilen, henüz onaylanmamış: kazandıkça açılan zorluk kademeleri. Başlangıç zorlaştırılmaz.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 

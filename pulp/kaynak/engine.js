@@ -68,7 +68,7 @@ const PERM = {
 function newGame(o) {
   const b = BALLS[o.ball] || BALLS.iron, P = o.perm || {};
   const S = { t: 0, W: o.W, H: o.H, B: b, perm: P, up: {}, lvl: 1, xp: 0, need: 5, pend: 0, score: 0, kills: 0, combo: 0, comboT: 0, best: 0, fz: 0, fzNeed: 45, fzT: 0, fzN: 0,
-    hx: o.W / 2, hy: o.H / 2, tx: o.W / 2, ty: o.H / 2, vx: 0, vy: 0, hp: 0, maxHp: 4 + (P.hp || 0), inv: 0, balls: [], en: [], seeds: [], fires: [], shots: [], spits: [], items: [], ev: [], q: [],
+    hx: o.W / 2, hy: o.H / 2, tx: o.W / 2, ty: o.H / 2, vx: 0, vy: 0, hp: 0, maxHp: 3 + (P.hp || 0), inv: 0, balls: [], en: [], seeds: [], fires: [], shots: [], spits: [], items: [], ev: [], q: [],
     spawn: 0, ring: 24, bossI: 0, boss: 0, stompT: 0, teslaT: 0, over: null, won: false, sugar: 0, golds: 0, bosses: 0, fused: 0, id: 1, tut: !!o.tut, goldT: 20 + R() * 22, order: ['melon', 'king', 'nut'], by: null, intro: o.tut ? 0 : 2 };
   S.hp = S.maxHp;
   if (o.shuffle) for (let i = 2; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [S.order[i], S.order[j]] = [S.order[j], S.order[i]]; }
@@ -86,7 +86,7 @@ const power = S => (S.B.pow || 1) * (1 + .35 * lv(S, 'power')) * (1 + .1 * (S.pe
 const magR = S => S.fzT > 0 ? 2000 : 85 * Math.pow(1.9, lv(S, 'mag'));
 function add(S, k, x, y, hpM) {
   const F = FRUIT[k], late = Math.max(0, S.t - WIN);
-  const m = hpM || (F.boss ? Math.pow(1.02, late) : (1 + Math.pow(S.t / 80, 1.75)) * Math.pow(1.022, late));
+  const m = hpM || (F.boss ? Math.pow(1.02, late) : (1 + Math.pow(S.t / 62, 2)) * Math.pow(1.022, late));
   const e = { id: S.id++, k, x, y, vx: 0, vy: 0, r: F.r, hp: F.hp * m, max: F.hp * m, cd: [0, 0, 0], flash: 0, ice: 0, a: R() * TAU, t: 0, st: 0, still: 0, kx: 0, ky: 0, burn: 0 };
   S.en.push(e); return e;
 }
@@ -115,7 +115,7 @@ function kill(S, e) {
   if (F.boss) {
     S.bosses++; S.boss = 0; S.sugar += 15 * Math.min(6, S.bosses); S.items.push({ k: 'gift', x: clamp(e.x, 60, S.W - 60), y: clamp(e.y, 60, S.H - 60), t: 0 });
     if (e.k === 'durian' && !S.won) { S.won = true; S.ev.push({ e: 'won' }); }
-  } else if (R() < .009 && S.hp < S.maxHp && !S.items.some(i => i.k === 'heart')) S.items.push({ k: 'heart', x: e.x, y: e.y, t: 0 });
+  } else if (R() < .004 && S.hp < S.maxHp && !S.items.some(i => i.k === 'heart')) S.items.push({ k: 'heart', x: e.x, y: e.y, t: 0 });
   else if (R() < .003) S.items.push({ k: 'magnet', x: e.x, y: e.y, t: 0 });
 }
 function blast(S, x, y, r, d, by) {
@@ -129,7 +129,7 @@ function zap(S, x, y, n, d, not) {
 }
 function ouch(S, by) {
   if (S.inv > 0 || S.fzT > 0 || S.over) return;
-  S.hp--; S.by = by; S.inv = 1.6; S.combo >>= 1; if (S.combo) S.comboT = 2.2; S.ev.push({ e: 'ouch' });
+  S.hp--; S.by = by; S.inv = 1.0; S.combo >>= 1; if (S.combo) S.comboT = 2.2; S.ev.push({ e: 'ouch' });
   for (const e of S.en) { const d = hyp(e.x - S.hx, e.y - S.hy); if (d < 210 && !FRUIT[e.k].boss) { e.kx += (e.x - S.hx) / (d || 1) * 460; e.ky += (e.y - S.hy) / (d || 1) * 460; } }
   if (S.hp <= 0) { S.over = 'dead'; S.ev.push({ e: 'dead' }); }
 }
@@ -163,7 +163,7 @@ function step(S, dt) {
   // enemies
   for (const e of S.en) {
     const F = FRUIT[e.k]; e.t += dt; e.flash -= dt; e.ice -= dt; e.still -= dt;
-    let ax = S.hx - e.x, ay = S.hy - e.y, d = hyp(ax, ay) || 1; ax /= d; ay /= d; let v = F.sp * (1 + Math.min(.45, S.t / 700));
+    let ax = S.hx - e.x, ay = S.hy - e.y, d = hyp(ax, ay) || 1; ax /= d; ay /= d; let v = F.sp * (1 + Math.min(.9, Math.max(0, S.t - 30) / 200));
     if (e.k === 'lemon' || e.k === 'melon' || e.k === 'nut' || e.k === 'durian') { // wind up, then dash
       const per = e.k === 'lemon' ? 3 : 3.8, w = .7, q = (e.t + e.id % 3 * .5) % per;
       if (q > per - w - .45 && q < per - .45) { e.st = 1; v = 0; e.ax = ax; e.ay = ay; } else if (q >= per - .45) { e.st = 2; v = e.k === 'lemon' ? 460 : 520; if (e.ax != null) { ax = e.ax; ay = e.ay; } } else e.st = 0;
@@ -206,7 +206,7 @@ function step(S, dt) {
   // spawning
   if (S.bossI < BOSSES.length ? S.t >= BOSSES[S.bossI][0] : S.t >= WIN + (S.bossI - 3) * 45) { const slot = SLOT[S.bossI], kinds = BOSSES.map(b => b[1]), i = slot ? kinds.indexOf(S.order[S.bossI]) : S.bossI === 3 ? 3 : Math.floor(R() * 4), k = kinds[i], hm = slot ? slot.hp / FRUIT[k].hp : S.bossI > 3 ? [44, 8, 3, 1][i] * Math.pow(1.02, S.t - WIN) : 0; S.bossI++; S.boss = add(S, k, S.hx < S.W / 2 ? S.W + 70 : -70, S.H / 2, hm).id; S.en[S.en.length - 1].slot = slot; S.ev.push({ e: 'boss', k }); }
   if (S.en.length < 130) {
-    const rate = 1.5 + S.t / 32 + Math.pow(S.t / 130, 3) + Math.max(0, S.t - WIN) / 12, wave = .75 + .5 * Math.sin(S.t * .32 - 1); S.spawn += rate * wave * dt * (S.boss ? .55 : 1);
+    const rate = 1.5 + S.t / 22 + Math.pow(S.t / 130, 3) + Math.max(0, S.t - WIN) / 12, wave = .75 + .5 * Math.sin(S.t * .32 - 1); S.spawn += rate * wave * dt * (S.boss ? .55 : 1);
     while (S.spawn > 1) { S.spawn--; const c = Object.keys(FRUIT).filter(k => FRUIT[k].at <= S.t && FRUIT[k].w); let w = 0; const W = k => FRUIT[k].w * (S.t - FRUIT[k].at < 15 && FRUIT[k].at ? 2.2 : 1) * (k === 'berry' ? Math.max(.25, 1 - S.t / 200) : 1); for (const k of c) w += W(k); let r = R() * w, k = c[0]; for (const q of c) if ((r -= W(q)) <= 0) { k = q; break; } const p = edge(S); if (k === 'blue') for (let i = 0; i < 4; i++) add(S, k, p[0] + (R() - .5) * 60, p[1] + (R() - .5) * 60); else add(S, k, p[0], p[1]); }
     if (S.t > S.ring) { S.ring += 26; const k = S.t < 60 ? 'berry' : S.t < 120 ? 'orange' : S.t < 180 ? 'chili' : 'kiwi', n = 12 + (S.t / 16 | 0), rr = Math.min(330, hyp(S.W, S.H) * .33); S.ev.push({ e: 'ring' }); for (let i = 0; i < n; i++) { const a = i / n * TAU, e = add(S, k, S.hx + Math.cos(a) * rr, S.hy + Math.sin(a) * rr); e.still = .9; } }
     if (S.t > S.goldT) { S.goldT += (38 + R() * 30) / (1 + .35 * (S.perm.luck || 0)); const p = edge(S); add(S, 'gold', p[0], p[1]); S.ev.push({ e: 'gold' }); }
