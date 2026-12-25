@@ -450,6 +450,13 @@ window.Snd = { init, band, get on() { return on; }, set(v) { on = v; if (out) ou
 })();
 
 // Pulp! game loop, drawing, input, menus and saved progress.
+/* AUDIT LOG
+   Decisions below stand unless new evidence contradicts them. (criterion, old -> new, why)
+   2026-12-25, audit 1 (287 bot runs: 87 skilled, 100 random, 17 with all shop powers, 83 for hit fairness; plus browser tests)
+   - Stability FAILED (1 of 3): closing the page mid-run lost its sugar, best score and kills -> the open run is saved on hide and banked at next load.
+   - Stability, same audit: boss loot opened after death if the ant died within 0.15 s of the pickup -> loot only opens while alive.
+   - Passed, leave alone: juice, hook, agency, tension-release, reward surprise, flow, goal gradient, restart.
+   - Shop powers raise the win rate, but reward gaps are unchanged and every run still ends: not a flow failure. */
 (function () {
 'use strict';
 const G = window.Pulp, A = window.Art, Snd = window.Snd, $ = i => document.getElementById(i), TAU = Math.PI * 2, hyp = Math.hypot, INK = A.INK, R = Math.random;
@@ -481,7 +488,7 @@ const fmt = n => Math.round(n).toLocaleString('en-US'), clock = t => Math.floor(
 
 function fresh(o) { S = G.newGame(Object.assign({ W: vw / sc, H: vh / sc, ball: sv.ball, perm: sv.perm }, o)); parts = []; nums = []; rays = []; trail = []; words = []; acc = 0; hold = 0; ts = 1; shake = 0; shownScore = 0; flash = 0; ending = 0; last = {}; A.cloth(sx2, S.W, S.H); }
 function start() {
-  Snd.init(); pickM(); fresh({ tut: !sv.taught, shuffle: sv.runs > 0 }); mode = 'play'; banked = false; $('toast').hidden = false; keys = {}; touch = null; show(null); $('hud').hidden = false; Snd.play(true); hud();
+  Snd.init(); pickM(); tgift = 0; fresh({ tut: !sv.taught, shuffle: sv.runs > 0 }); mode = 'play'; banked = false; $('toast').hidden = false; keys = {}; touch = null; show(null); $('hud').hidden = false; Snd.play(true); hud();
   if (!S.tut) word('Go!', 90, '#ffd21f');
   S.pend += sv.perm.head || 0; // Head start upgrades open right away
 }
@@ -565,9 +572,13 @@ const mis = (el, ids) => { el.innerHTML = ids.map(i => { const m = M[i], v = Mat
 function pause() { mode = 'pause'; mis($('pause').querySelector('.mis'), act); fusions($('pause').querySelector('.fuses')); Snd.play(false); mute(); show('pause'); }
 function resume() { if (mode !== 'pause') return; Snd.play(true); Snd.tap(); back(); }
 $('pz').onclick = () => mode === 'play' && pause(); $('res').onclick = resume; $('quit').onclick = () => { mode = 'play'; S.over = 'quit'; finish(); };
-document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play' && !S.over) pause(); });
+// an unfinished run survives a closed page: stashed on hide, banked on the next load
+function stash() { if (!banked) { sv.open = { pay: G.payout(S), kills: S.kills, score: S.score, t: S.t }; store(); } }
+if (sv.open) { const o = sv.open; sv.sugar += o.pay; sv.kills += o.kills; sv.runs++; sv.best = Math.max(sv.best, o.score); sv.bestT = Math.max(sv.bestT, o.t); delete sv.open; store(); }
+addEventListener('pagehide', stash);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { stash(); if (mode === 'play' && !S.over) pause(); } });
 function finish() {
-  mode = 'over'; Snd.play(false); missions(); $('toast').hidden = true; $('hud').hidden = true; const pay = G.payout(S), rec = S.score > sv.best; sv.sugar += pay; const all0 = sv.kills; sv.kills += S.kills; banked = true; sv.runs++; const old = sv.best; if (rec) sv.best = S.score; sv.bestT = Math.max(sv.bestT, S.t); if (!S.tut) sv.taught = 1; store();
+  mode = 'over'; Snd.play(false); missions(); $('toast').hidden = true; $('hud').hidden = true; const pay = G.payout(S), rec = S.score > sv.best; sv.sugar += pay; const all0 = sv.kills; sv.kills += S.kills; banked = true; delete sv.open; sv.runs++; const old = sv.best; if (rec) sv.best = S.score; sv.bestT = Math.max(sv.bestT, S.t); if (!S.tut) sv.taught = 1; store();
   const o = $('over'); o.querySelector('h2').textContent = S.won ? 'Picnic saved!' : rec && old ? 'New best!' : ['Out of ant!', 'Squashed!', 'Fruit 1, ant 0', 'Jammed!'][R() * 4 | 0];
   const bo = S.over === 'dead' && S.boss && S.en.find(e => e.id === S.boss); $('why').hidden = S.over !== 'dead' || !S.by; if (S.by) { $('why').innerHTML = `<canvas></canvas><span><b>Squashed by ${G.NAME[S.by]}</b>${bo ? `<br>${G.FRUIT[bo.k].boss} had ${Math.max(1, Math.ceil(bo.hp / bo.max * 100))}% health left` : ''}</span>`; icons($('why').firstChild, A.ART[S.by], 48); }
   $('bestl').textContent = rec && old ? `Old best: ${fmt(old)}` : `Best: ${fmt(sv.best)}`; o.querySelector('.st').innerHTML = `<div><b>${clock(S.t)}</b>survived</div><div><b>${fmt(S.kills)}</b>smashed</div><div><b>${fmt(S.best)}</b>top combo</div><div><b>+${pay}</b>sugar</div>`;
@@ -649,13 +660,12 @@ function frame(now) {
     comboPop = Math.max(0, comboPop - dt * 8); shake = shake > .4 ? shake * Math.pow(.004, dt) : 0; if ((fadeT += dt) > .6) { fadeT = 0; sx2.globalAlpha = .035; A.cloth(sx2, S.W, S.H); sx2.globalAlpha = 1; }
     if (mode === 'play') {
       hud(); Snd.heat(Math.min(1, S.t / 150 + (S.boss ? .35 : 0) + (S.fzT > 0 ? .6 : 0) + S.combo / 300)); missions();
-      if (S.over && (ending += dt) > 1.1) { finish(); } else if (!S.over && S.pend > 0 && !S.tut) levelUp(); else if (tgift > 0 && (tgift -= dt) <= 0) { tgift = 0; gift(); }
+      if (S.over && (ending += dt) > 1.1) { finish(); } else if (!S.over && S.pend > 0 && !S.tut) levelUp(); else if (!S.over && tgift > 0 && (tgift -= dt) <= 0) { tgift = 0; gift(); }
     }
   }
   draw(run ? dt : 0);
 }
 resize(); title(); requestAnimationFrame(frame); if (document.fonts && document.fonts.load) document.fonts.load('40px "Lilita One"').catch(() => {});
-window.__pulp = { get S() { return S; }, get mode() { return mode; }, sv, get sc() { return sc; } };
 })();
 
 </script>
