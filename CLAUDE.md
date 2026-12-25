@@ -47,3 +47,17 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
+
+## Son Damla (`son-damla/`)
+
+Kurallar ve ölçümler `son-damla/README.md` içindedir. `index.html` doğrudan düzenlenir; tüm ayarlar `CONFIG` bloğundadır. Ayar değişince `node son-damla/araclar/denge.js 100` çalıştırılır (TAMAM demeli).
+
+### Kullanıcının istekleri
+- Tek mekanik, derin ustalık; Block Blast'in dopamin yapısı, ama blok, ızgara ve Tetris mantığı yok.
+- Sonsuz, dikey, tek parmak, menüsüz; tek HTML, internetsiz. Dark pattern yok.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/Lp8YoKeiLg9RiuarWRrMRH
+
+### Durum
+- İlk sürüm. Denge yalnızca botlarla ölçüldü; gerçek oyuncu, telefon ve ses denemesi yok.
