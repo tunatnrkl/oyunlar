@@ -54,7 +54,10 @@ const OCAKLAR=[
  {ad:'Damar Vadisi',ne:'Maden bol, granit bol',maden:1.35,granit:3},
  {ad:'Fare Yuvası',ne:'Altın fareler kaynıyor',fare:4}];
 // gizli yerler: siste görünmez, yakındayken yönü sezilir
-const ODA={M:{ad:'Yeraltı tüccarı'},F:{ad:'Eski ocak'},E:{ad:'Makine enkazı'},B:{ad:'Kristal çan'}},ODALAR=['FBF','MEF','MFBE','MFBE','MFBEM','MFBEM','MFBEMF'],OZEL='CMFEB';
+const ODA={M:{ad:'Yeraltı tüccarı'},F:{ad:'Eski ocak'},E:{ad:'Makine enkazı'},B:{ad:'Kristal çan'},A:{ad:'Eski bir şey'}},ODALAR=['FBF','MEF','MFBE','MFBE','MFBEM','MFBEM','MFBEMF'],OZEL='CMFEBA';
+const BULUNTU=['Kırık testi','Paslı miğfer','Madenci feneri','Ay maskesi','Dinozor kafası','Lav camı hançer','Devin süt dişi'];
+// patronun telsiz mesajları: derinlik (hücre), söz
+const TELSIZ=[[12,'Ben Dayı, kulübedeki. Güzel iniyorsun. Al sana avans.'],[27,'Eskiden burada başka bir makine çalışırdı. Enkazını görürsen selam söyle.'],[50,'Çamur mu var? İyi. Çamur varsa su da var.'],[84,'Yeşil taşlara dikkat. Benim kaşlar öyle gitti.'],[118,'Kristaller çınlıyorsa korkma. Çınlamazsa kork.'],[152,'Kemikler kocaman, değil mi? Onlar küçük olanlarıydı.'],[186,'Bir horultu duyarsan... Neyse, sen kazmana bak.'],[215,'Tamam, anlatıyorum. Aşağıda biri uyuyor. Çok uzun zamandır.'],[232,'Onu ben uyuttum. Artık uyanma vakti. Kaz!']];
 const DX=[0,0,1,0,-1],DY=[0,-1,0,1,0];
 const katOf=y=>Math.max(0,Math.min(KATS-1,Math.floor((y-1)/KAT)));
 function rasgele(t){let a=t>>>0;return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
@@ -80,7 +83,7 @@ function haritaYap(tohum,oc){
   if(k>=4)for(let n=k-2;n--;)solucan.push({y:1+k*KAT+ri(5,KAT-4),x:ri(6,EN-7),d:r()<.5?-1:1,f:r()*9,dalga:ri(1,3),kuy:1});
  }
  // başlangıç: ilk iniş boş geçmesin, ilk alaşım elde olsun
- const c=EN/2;for(const[x,y,m]of[[c,3,'a'],[c,5,'b'],[c+1,6,'a'],[c-1,7,'b'],[c,8,'a']])if(h[i(x,y)]!='C')h[i(x,y)]=m;
+ const c=EN/2;for(const[x,y,m]of[[c,2,'a'],[c,3,'b'],[c,5,'b'],[c+1,6,'a'],[c-1,7,'b'],[c,8,'a']])if(h[i(x,y)]!='C')h[i(x,y)]=m;
  for(let x=0;x<EN;x++){h[x]='.';h[i(x,BOY-1)]='X'}
  for(let y=1;y<BOY;y++)h[i(0,y)]=h[i(EN-1,y)]='X';
  // kalbin odası
@@ -93,12 +96,12 @@ const yeniKayit=(tohum=Math.random()*2**32>>>0)=>{const s={v:1,no:1,ocak:0,tohum
 // keşfedilmemiş bir yere 3x3 oda açar (eski kayıtlara da böyle eklenir)
 function odaKoy(s,k,c,r=Math.random){for(let n=0;n<80;n++){const x=3+Math.floor(r()*(EN-6)),y=1+k*KAT+4+Math.floor(r()*(KAT-8));let ok=y<BOY-10;for(let b=-1;b<=1&&ok;b++)for(let a=-1;a<=1;a++){const i=(y+b)*EN+x+a;if(s.G[i]||(OZEL+'XK').includes(s.H[i])){ok=false;break}}if(!ok)continue;
  for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)s.H[(y+b)*EN+x+a]=b==1?'#':'.';s.H[y*EN+x]=c;return true}return false}
-function odalariKur(s){const r=rasgele(s.tohum^0x5eed);ODALAR.forEach((l,k)=>{for(const c of l)odaKoy(s,k,c,r)});s.oda=1}
-function ocakKur(s){const m=haritaYap(s.tohum,OCAKLAR[s.ocak]);s.H=m.h;s.G=Array(EN*BOY).fill(0);s.fare=m.fareler;s.sol=m.solucan;s.m={x:EN/2,y:0};for(let i=0;i<EN*2;i++)s.G[i]=1;s.sip=null;odalariKur(s)}
+function odalariKur(s){const r=rasgele(s.tohum^0x5eed);ODALAR.forEach((l,k)=>{for(const c of(s.oda==1?'':l)+'A')odaKoy(s,k,c,r)});s.oda=2}
+function ocakKur(s){const m=haritaYap(s.tohum,OCAKLAR[s.ocak]);s.H=m.h;s.G=Array(EN*BOY).fill(0);s.fare=m.fareler;s.sol=m.solucan;s.m={x:EN/2,y:0};for(let i=0;i<EN*2;i++)s.G[i]=1;s.sip=null;s.oda=0;odalariKur(s)}
 
 class Oyun{
  constructor(s){this.s=s;this.o=OCAKLAR[s.ocak];this.ol=[];this.r=Math.random;this.t=0;this.lavT=0;this.kayT=0;this.sonar=null;this.kaz=null;this.git=null;this.vinc=null;this.fareC=[];this.hasar=0;this.bek=0;this.sec=null;
-  const m=s.m;this.px=m.x;this.py=m.y;this.yon=3;this.basladi=false;if(!s.oda)odalariKur(s);if(!s.sip)this.siparisYap();this.kulBuz=s.kulBuz||0;this.kulSonar=s.kulSonar||0}
+  const m=s.m;this.px=m.x;this.py=m.y;this.yon=3;this.basladi=false;if(s.oda!=2)odalariKur(s);s.bulun??={};s.msj??=s.derin>12?TELSIZ.filter(q=>q[0]<=s.derin).length:0;s.dinamit??=0;this.rota=null;if(!s.sip)this.siparisYap();this.kulBuz=s.kulBuz||0;this.kulSonar=s.kulSonar||0}
  olay(ad,v={}){v.ad=ad;this.ol.push(v)}
  c(x,y){return x<0||y<0||x>=EN||y>=BOY?'X':this.s.H[y*EN+x]}
  koy(x,y,c){this.s.H[y*EN+x]=c}
@@ -113,13 +116,13 @@ class Oyun{
  derece(y){return Math.round(18+y*1.1+(y/24)**2.75)}
  vincSure(y){return Math.max(.7,Math.min(4.5,y/16))/(this.var('vinc')?2:1)}
  donusIsi(y=this.s.m.y){if(y<=0)return 0;const u=Math.log(1.6)*y/KAT;return this.ortam(0.0001)*(Math.exp(u)-1)/u*this.vincSure(y)} // çekilirken binecek ısı
- sure(c,y){const u=(y-1)/KAT,k=1.66**(u>5.4?5.4+(u-5.4)*.35:u),z={W:.12,L:.1,C:.3,M:.2,F:.2,E:.3,B:.2,G:2.1,K:3.2,Z:.3}[c]??(isMaden(c)?.55:.46);return z*(c=='W'||c=='L'?1:k)*1.06**(this.s.no-1)/(c=='W'||c=='L'?1:this.matkap)}
+ sure(c,y){const u=(y-1)/KAT,k=1.66**(u>5.4?5.4+(u-5.4)*.35:u),z={W:.12,L:.1,C:.3,M:.2,F:.2,E:.3,B:.2,A:.3,G:2.1,K:3.2,Z:.3}[c]??(isMaden(c)?.55:.46);return z*(c=='W'||c=='L'?1:k)*1.06**(this.s.no-1)/(c=='W'||c=='L'?1:this.matkap)}
  deger(it){return CEVHER[it.id].d*SAN[it.t]*(it.t&&this.var('kazan')?1.3:1)}
  get carpan(){return(1+.02*Object.keys(this.s.defter).length)*(this.var('pazar')?1.12:1)*(this.o.deger||1)*1.25**(this.s.no-1)}
  // iki komşu yükten ne çıkar?
  birles(a,b){if(a.id==b.id&&a.t==b.t)return a.t<2?{it:{id:a.id,t:a.t+1},e:a.t||CEVHER[a.id].n?this.kor:this.ilik}:null;
   if(a.t||b.t)return null;const k=TARIF[[a.id,b.id].sort().join('+')];return k?{it:{id:k,t:0},e:CEVHER[k].u?this.kor:this.ilik,yeni:!this.s.defter[k]}:null}
- inisBasla(durak=-1){const s=this.s;s.mod='kaz';s.isi=s.inis?0:24;s.inis++;this.kulBuz=0;this.kulSonar=0;this.basladi=false;this.duman=this.indi=false;const d=s.durak[durak];s.m=d?{x:d.x,y:d.y}:{x:EN/2,y:0};this.koy(s.m.x,s.m.y,'.');this.px=s.m.x;this.py=s.m.y;this.git=this.kaz=this.vinc=null;this.firin=0;this.tuc=false;this.iz=null;this.yon=3;this.enBas=s.yuk.length;this.ac(s.m.x,s.m.y);this.fareC=[];this.olay('inis',{durak});if(s.inis%5==0)this.sarsinti()}
+ inisBasla(durak=-1){const s=this.s;s.mod='kaz';s.isi=s.inis?0:24;s.inis++;this.kulBuz=0;this.kulSonar=0;this.basladi=false;this.duman=this.indi=false;const d=s.durak[durak];s.m=d?{x:d.x,y:d.y}:{x:EN/2,y:0};this.koy(s.m.x,s.m.y,'.');this.px=s.m.x;this.py=s.m.y;this.git=this.kaz=this.vinc=null;this.firin=0;this.tuc=false;this.rota=null;this.iz=null;this.yon=3;this.enBas=s.yuk.length;this.ac(s.m.x,s.m.y);this.fareC=[];this.olay('inis',{durak});if(s.inis%5==0)this.sarsinti()}
  // eski katlar kurumasın: toprağın bir kısmı madene döner, birkaç su cebi dolar
  sarsinti(){const s=this.s;for(let k=0;k<=s.katE;k++)for(let n=0;n<44;n++){const x=1+Math.floor(this.r()*(EN-2)),y=3+k*KAT+Math.floor(this.r()*(KAT-3));if(this.c(x,y)=='#')this.koy(x,y,n<5&&k?'W':AGIRLIK[k][Math.floor(this.r()*AGIRLIK[k].length)])}for(let k=0;k<=s.katE;k++)if(k==s.katE||this.r()<.4)odaKoy(s,k,'MFBE'[Math.floor(this.r()*4)]);this.olay('sarsinti')}
  ac(x,y){ // çevreyi aydınlat; açık boşlukta ışık biraz daha gider
@@ -136,7 +139,7 @@ class Oyun{
  at(i){const s=this.s;if(s.mod!='kaz'||!s.yuk[i])return;const it=s.yuk.splice(i,1)[0];this.olay('atti',{it})}
  isit(n){if(n>0&&this.firin>0)return;const s=this.s,e=s.isi;s.isi=Math.max(0,s.isi+n);if(e<this.ilik&&s.isi>=this.ilik)this.olay('ilik');if(e<this.kor&&s.isi>=this.kor)this.olay('kor')}
  kir(x,y){const c=this.c(x,y),s=this.s;
-  if(isMaden(c)){if(!this.yukle(c,x,y,this.var('cift')&&this.r()<.2?2:1)){if(this.t>this.bek){this.bek=this.t+1.2;this.olay('dolu',{x,y})}return false}}
+  if(isMaden(c)){if(!this.yukle(c,x,y,this.var('cift')&&this.r()<.2?2:1)){if(this.t>this.bek){this.bek=this.t+1.2;this.rota=null;this.olay('dolu',{x,y})}return false}}
   this.koy(x,y,'.');this.olay('kir',{x,y,c});
   if(c=='W'){this.isit(this.var('buzkalp')?-44:-22);this.olay('su',{x,y})}
   if(c=='L')this.lavYak(x,y);
@@ -147,6 +150,7 @@ class Oyun{
   if(c=='K'){for(let a=0;a<s.H.length;a++)if(s.H[a]=='K')s.H[a]='.';s.mod='son';s.bitti=1;this.olay('kalp',{x,y})}
   return true}
  odaAc(x,y,c){const s=this.s;this.olay('oda',{x,y,c});
+  if(c=='A'){const k=katOf(y),p=Math.round(110*2.1**k*this.carpan);s.bulun[k]=1;s.para+=p;s.toplam+=p;this.olay('buluntu',{x,y,k,p})}
   if(c=='M')this.tuc=true;
   if(c=='F'){this.firin=5;this.kayT=.3}
   if(c=='B'){for(let b=-9;b<=9;b++)for(let a=-9;a<=9;a++){const p=x+a,q=y+b;if(p>0&&p<EN-1&&q>0&&q<BOY-1&&Math.hypot(a,b)<=9.2)s.G[q*EN+p]=1}this.izBul()}
@@ -157,13 +161,32 @@ class Oyun{
   if(i==0){const p=this.yukDeger();s.para+=p;s.toplam+=p;s.yuk=[];this.olay('takas',{p})}
   if(i==1){s.isi=0;this.olay('ayran')}
   if(i==2){const g=[...new Set(AGIRLIK.slice(0,s.katE+2).flat())],v=ALASIM.filter(k=>!s.defter[k]),k=v.find(k=>[...CEVHER[k].n].every(q=>g.includes(q)||s.defter[q]))||v[0];if(k){s.defter[k]=1;this.olay('sir',{k})}}}
+ // dokunulan yere yol: görülmeyen hücre hep toprak sayılır, karanlık ele verilmez
+ git_(x,y){const s=this.s;if(s.mod!='kaz'||this.vinc)return false;x=Math.max(1,Math.min(EN-2,x));y=Math.max(0,Math.min(BOY-2,y));
+  if(y==s.m.y&&x==s.m.x){this.rota=null;return false}this.rota={x,y};this.basladi=true;return true}
+ yolBul(hx,hy){const m=this.s.m,H=[[0,m.x,m.y]],u=new Map([[m.y*EN+m.x,0]]),il=new Map(),hedef=hy*EN+hx,dolu=this.s.yuk.length>=this.goz;
+  const it=n=>{let i=H.push(n)-1;while(i){const p=i-1>>1;if(H[p][0]<=H[i][0])break;[H[p],H[i]]=[H[i],H[p]];i=p}},al=()=>{const b=H[0],s=H.pop();if(H.length){H[0]=s;let i=0;for(;;){let k=2*i+1;if(k>=H.length)break;if(k+1<H.length&&H[k+1][0]<H[k][0])k++;if(H[i][0]<=H[k][0])break;[H[k],H[i]]=[H[i],H[k]];i=k}}return b};
+  while(H.length){const[d,x,y]=al(),i=y*EN+x;if(d>u.get(i))continue;if(i==hedef)break;
+   for(let k=1;k<5;k++){const a=x+DX[k],b=y+DY[k];if(a<1||a>EN-2||b<0||b>BOY-2||b==0&&hy>0&&m.y>0)continue;const j=b*EN+a,c=this.s.G[j]?this.s.H[j]:'#';if(c=='X')continue;
+    let g=c=='.'?.12:this.sure(c,b)+.1;if(j!=hedef){if(c=='L')g+=14;if(c=='Z')g+=9;if(isMaden(c))g+=dolu?40:1.6;if(c=='W')g+=1;if(OZEL.includes(c))g+=2}
+    const n=d+g;if(n<(u.get(j)??1e9)){u.set(j,n);il.set(j,i);it([n,a,b])}}}
+  if(!il.has(hedef))return null;const yol=[];for(let i=hedef;i!=null&&i!=m.y*EN+m.x;i=il.get(i))yol.unshift([i%EN,Math.floor(i/EN)]);return yol}
+ rotaYon(){const r=this.rota,m=this.s.m;if(!r)return 0;if(m.x==r.x&&m.y==r.y){this.rota=null;return 0}
+  if(this.kaz&&r.k==m.y*EN+m.x)return r.d;
+  r.yol=this.yolBul(r.x,r.y);if(!r.yol){this.rota=null;return 0}const[x,y]=r.yol[0];r.k=m.y*EN+m.x;for(let d=1;d<5;d++)if(m.x+DX[d]==x&&m.y+DY[d]==y)r.d=d;return r.d}
+ // dinamit
+ dinFiyat(){return Math.round(45*1.75**this.s.katE/5)*5}
+ dinAl(){const s=this.s,f=this.dinFiyat();if(s.dinamit>=5||s.para<f)return false;s.para-=f;s.dinamit++;this.olay('aldi',{k:'dinamit'});return true}
+ dinamitle(){const s=this.s,m=s.m;if(s.mod!='kaz'||!s.dinamit||m.y<1||this.vinc)return false;s.dinamit--;this.basladi=true;this.olay('dinamit',{x:m.x,y:m.y});const son=[];
+  for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const x=m.x+a,y=m.y+b,c=this.c(x,y);if(Math.hypot(a,b)>2.3||y<1||'XK.L'.includes(c)||OZEL.includes(c))continue;if(isMaden(c)&&!this.yukle(c,x,y))continue;this.koy(x,y,'.');if(c=='Z')son.push([x,y]);if(c=='W')this.isit(-10)}
+  for(const[x,y]of son)this.gaz(x,y);this.kaz=null;this.ac(m.x,m.y);this.izBul();return true}
  izBul(){const m=this.s.m;this.iz=null;let en=10.5;for(let b=-10;b<=10;b++)for(let a=-10;a<=10;a++){const x=m.x+a,y=m.y+b;if(x<1||x>EN-2||y<1||y>=BOY||this.s.G[y*EN+x]||!OZEL.includes(this.s.H[y*EN+x]))continue;const d=Math.hypot(a,b);if(d<en){en=d;this.iz={a:Math.atan2(b,a),d}}}}
  parcaSec(i){const p=this.sec[i];this.s.parca.push(p);this.sec=null;this.olay('parca',{p})}
  lavYak(x,y){this.isit(this.var('deri')?7:14);this.olay('lav',{x,y})}
  gaz(x,y){this.olay('gaz',{x,y});if(!this.var('gazci'))this.isit(9);
   const son=[];for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const p=x+a,q=y+b,c=this.c(p,q);if(q<1||'XK.L'.includes(c)||OZEL.includes(c))continue;if(isMaden(c)){if(!this.yukle(c,p,q))continue}this.koy(p,q,'.');if(c=='Z')son.push([p,q]);if(c=='W')this.isit(-10)}
   for(const[p,q]of son)this.gaz(p,q);this.ac(x,y)}
- varis(){const s=this.s,m=s.m;if(m.y>s.derin){s.derin=m.y}
+ varis(){const s=this.s,m=s.m;if(m.y>s.derin){s.derin=m.y;const q=TELSIZ[s.msj];if(q&&m.y>=q[0]){const p=Math.round(25*1.9**katOf(m.y));s.msj++;s.para+=p;s.toplam+=p;this.olay('telsiz',{s:q[1],p})}}
   this.ac(m.x,m.y);const vi=!!this.iz;this.izBul();if(this.iz&&!vi)this.olay('sezdi');const k=katOf(m.y);
   const yk=Math.floor((m.y-1)/(KAT/2));if(m.y>0&&yk>(s.yarim||0)){s.yarim=yk;s.durak.push({x:m.x,y:m.y,k});if(k>s.katE){s.katE=k;this.olay('kat',{k})}else this.olay('durak',{k})}
   if(m.y==0){if(this.indi)this.ust()}else this.indi=true}
@@ -180,7 +203,7 @@ class Oyun{
  acik(k){return(GELISIM[k].ac||0)<=this.s.katE||this.s.no>1}
  al(k){const s=this.s,f=this.fiyat(k);if(s.sv[k]>=GELISIM[k].max||s.para<f||!this.acik(k))return false;s.para-=f;s.sv[k]++;this.olay('aldi',{k});return true}
  vincle(){const s=this.s;if(s.mod!='kaz'||this.vinc||s.m.y<=0)return false;
-  this.duman=s.isi>=this.kor;this.git=this.kaz=null;
+  this.duman=s.isi>=this.kor;this.git=this.kaz=this.rota=null;
   // tünelden yukarı yol
   const g=new Map([[s.m.y*EN+s.m.x,-1]]),q=[[s.m.x,s.m.y]];let son=null;while(q.length){const[x,y]=q.shift();if(y==0){son=y*EN+x;break}for(let d=1;d<5;d++){const a=x+DX[d],b=y+DY[d],i=b*EN+a;if(b<0||g.has(i)||a<0||a>=EN)continue;if('.LWZ'.includes(this.c(a,b))){g.set(i,y*EN+x);q.push([a,b])}}}
   let yol=[];if(son!=null)for(let i=son;i!=-1;i=g.get(i))yol.unshift([i%EN,Math.floor(i/EN)]);
@@ -188,11 +211,11 @@ class Oyun{
   yol[0]=[this.px,this.py];this.vinc={yol,t:0,sure:this.vincSure(s.m.y),y0:s.m.y};this.basladi=true;this.olay('vinc',{duman:this.duman});return true}
  buzKullan(){const s=this.s;if(s.mod!='kaz'||this.kulBuz>=s.sv.buz)return false;this.kulBuz++;this.isit(-35);this.olay('buz');return true}
  sonarKullan(){const s=this.s;if(s.mod!='kaz'||!s.sv.sonar||this.kulSonar>=1+s.sv.sonar)return false;this.kulSonar++;this.sonar={x:s.m.x,y:s.m.y,r:6+1.5*s.sv.sonar,t:7};this.olay('sonar');return true}
- patla(){const s=this.s;s.isi=100;const y=[...s.yuk].sort((a,b)=>this.deger(b)-this.deger(a)),kalan=y.slice(0,this.var('sigorta')?Math.ceil(y.length/2):1);const kayip=y.length-kalan.length;s.yuk=kalan;this.vinc=this.git=this.kaz=null;this.duman=false;this.olay('patladi',{x:this.px,y:this.py,kayip});s.mod='enkaz';this.enkazT=2.1}
+ patla(){const s=this.s;s.isi=100;const y=[...s.yuk].sort((a,b)=>this.deger(b)-this.deger(a)),kalan=y.slice(0,this.var('sigorta')?Math.ceil(y.length/2):1);const kayip=y.length-kalan.length;s.yuk=kalan;this.vinc=this.git=this.kaz=this.rota=null;this.duman=false;this.olay('patladi',{x:this.px,y:this.py,kayip});s.mod='enkaz';this.enkazT=2.1}
  adim(dt,yon=0){const s=this.s;this.t+=dt;
   if(s.mod=='enkaz'){this.enkazT-=dt;if(this.enkazT<=0){s.mod='ust';this.basladi=false;s.m={x:EN/2,y:0};this.px=s.m.x;this.py=0;this.sat()}return}
   if(s.mod!='kaz'||this.sec||this.tuc)return;
-  if(yon)this.basladi=true;if(!this.basladi)return;
+  if(yon){this.basladi=true;this.rota=null}if(!this.basladi)return;
   let kazi=false,acikta=false;
   if(this.vinc){const v=this.vinc;v.t+=dt;const p=Math.min(1,v.t/v.sure)*(v.yol.length-1),i=Math.floor(p),a=v.yol[i],b=v.yol[Math.min(v.yol.length-1,i+1)];this.px=a[0]+(b[0]-a[0])*(p-i);this.py=a[1]+(b[1]-a[1])*(p-i);
    this.isit(this.ortam(v.y0*(1-Math.min(1,v.t/v.sure)))*dt);
@@ -200,7 +223,7 @@ class Oyun{
    if(v.t>=v.sure){s.m={x:Math.round(this.px),y:0};this.py=0;this.vinc=null;this.basladi=true;return this.ust()}}
   else{const m=s.m;
    if(this.git){const g=this.git;g.t+=dt*g.h;const e=Math.min(1,g.t);this.px=g.x0+(g.x-g.x0)*e;this.py=g.y0+(g.y-g.y0)*e;acikta=!g.k;kazi=g.k;if(g.t>=1){m.x=g.x;m.y=g.y;this.git=null;this.varis();if(s.mod!='kaz')return}}
-   if(!this.git){
+   if(!this.git){if(this.rota)yon=this.rotaYon();
     if(yon){this.yon=yon;const x=m.x+DX[yon],y=m.y+DY[yon],c=this.c(x,y);
      if(c=='.')this.gitB(x,y,8.5,false);
      else if(c=='X'){this.kaz=null;this.px=m.x;this.py=m.y}
@@ -232,6 +255,6 @@ class Oyun{
    for(let n=0;n<7;n++){const[x,y]=this.solParca(w,n);if(Math.hypot(x-this.px,y-this.py)<.8){w.bek=2.6;
      if(n>=5&&w.kuy){w.kuy=0;const p=Math.round(45*1.95**katOf(w.y)*this.carpan);this.s.para+=p;this.s.toplam+=p;this.olay('kuyruk',{x,y,p})}
      else{this.isit(this.var('deri')?7:14);this.olay('isirik',{x,y});w.d*=-1}break}}}}
- yeniOcak(oc,tut){const s=this.s;s.no++;s.ocak=oc;s.tohum=Math.random()*2**32>>>0;s.parca=tut?[tut]:[];s.sv={matkap:0,sogutucu:0,ambar:0,far:0,sonar:0,buz:0};s.para=0;s.durak=[];s.derin=0;s.katE=0;s.yarim=0;s.rekor=0;s.yuk=[];s.isi=0;s.mod='ust';s.kalpG=0;s.bitti=0;ocakKur(s)}
+ yeniOcak(oc,tut){const s=this.s;s.no++;s.ocak=oc;s.tohum=Math.random()*2**32>>>0;s.parca=tut?[tut]:[];s.bulun={};s.msj=0;s.dinamit=0;s.sv={matkap:0,sogutucu:0,ambar:0,far:0,sonar:0,buz:0};s.para=0;s.durak=[];s.derin=0;s.katE=0;s.yarim=0;s.rekor=0;s.yuk=[];s.isi=0;s.mod='ust';s.kalpG=0;s.bitti=0;ocakKur(s)}
 }
 if(typeof module!='undefined')module.exports={Oyun,yeniKayit,KATLAR,CEVHER,GELISIM,PARCA,OCAKLAR,TARIF,ALASIM,EN,BOY,KAT,KATS,DX,DY,isMaden,katOf};

@@ -56,11 +56,11 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Kazı makinesiyle maden çıkarılsın, satılsın, makine güçlensin.
 - Derine indikçe daha sıcak olsun. Yeraltı keşfedilsin, keşfedilmeyen yer görünmesin.
 - "Bir el daha" dedirtsin; hile, baskı ya da para tuzağı olmasın.
+- Motherload'dan (2004) esinlensin. Telefonda makineyi hareket ettirmek kolay olsun.
 
 ### Sayfa (yalnızca sahibi görür)
 - Oyun: https://claude.ai/artifact/H48Sv9UdkMqea4BBHqbZrr
 
 ### Durum
-- Son güncelleme: karanlıkta sezilen gizli yerler, yeraltı tüccarı, daha hızlı ilk alaşım.
-- Benzer eski oyun: Motherload (2004). Kopyası gibi durmasın; fark, ısıyla kaynatma.
+- Son güncelleme: dokununca giden makine, yön tuşları seçeneği, dinamit, telsizdeki Dayı, buluntular.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
