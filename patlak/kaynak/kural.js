@@ -1,5 +1,6 @@
 /* AUDIT LOG (yeni kanıt olmadan buradaki ayarı değiştirme ya da geri alma)
 2026-12-25 Juice: boş yere, kömüre, müşteri geçişinde ve kart kilidinde dokunuş karşılıksız → aynı karede halka ve tık sesi, kartta basılma; neden: ölçümde bu dört girdi 350 ms içinde hiçbir tepki vermiyordu
+2026-12-25 Stabilite: kazanç yalnızca müşteri bitince yazılıyordu → sayfa gizlenirken ve kapanırken de yazılıyor; neden: müşteri ortasında kapatınca 9 patlama, 46 puan ve 9'luk zincir kayda 0 geçiyordu
 */
 // ===== KURALLAR: ekrandan bağımsız simülasyon =====
 const TAU=Math.PI*2,R=300,KR=17;

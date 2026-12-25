@@ -35,7 +35,7 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 
 ### Sayfalar (yalnızca sahibi görür)
 - Oyun: https://claude.ai/artifact/YCZiXZ2LK4SpRaAcmLcyS2
-- Son notlar: https://claude.ai/artifact/JfQ3GrrEeJaWLwk8aQrYQL
+- Son notlar: https://claude.ai/artifact/8UiXrBrThpBh8CiY2p61Ay
 
 ### Durum
 - Son güncelleme: 8. müşteriden sonra dikleşen hedefler, ileride 3 mısırlık ceza, sipariş seçimi (rahat, cesur, riskli), 3 yıldız eşiği 4 kat, büyük zincirde daha az yazı.

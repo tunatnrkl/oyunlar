@@ -48,6 +48,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 {
 /* AUDIT LOG (yeni kanıt olmadan buradaki ayarı değiştirme ya da geri alma)
 2026-12-25 Juice: boş yere, kömüre, müşteri geçişinde ve kart kilidinde dokunuş karşılıksız → aynı karede halka ve tık sesi, kartta basılma; neden: ölçümde bu dört girdi 350 ms içinde hiçbir tepki vermiyordu
+2026-12-25 Stabilite: kazanç yalnızca müşteri bitince yazılıyordu → sayfa gizlenirken ve kapanırken de yazılıyor; neden: müşteri ortasında kapatınca 9 patlama, 46 puan ve 9'luk zincir kayda 0 geçiyordu
 */
 // ===== KURALLAR: ekrandan bağımsız simülasyon =====
 const TAU=Math.PI*2,R=300,KR=17;
@@ -418,7 +419,9 @@ addEventListener('keydown',e=>{const k=e.key;if(oyn()){const Y={ArrowLeft:[-1,0]
 const geriD=()=>geri==='menu'?menu():ekran(geri);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Ses.kur();if(b.dataset.o!==undefined)return secti(+b.dataset.o);Ses.tik();if(b.dataset.tava){D.tava=b.dataset.tava;kaydet();document.querySelectorAll('.tava').forEach(t=>t.setAttribute('aria-pressed',t===b));return}
  ({baslat:basla,tekrar:basla,'b-album':album,'dur-album':album,'album-geri':geriD,'b-dur':()=>dur(true),'dur-devam':()=>dur(false),'dur-bitir':()=>bitti(false,true),'son-bitir':()=>{if(sonF){D.oyun++;kaydet()}menu()},'son-devam':()=>secimAc(),'b-ses':()=>sesA(!D.ses)}[b.id]||(()=>{}))()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ekr===null)dur(true);Ses.muzik(false)}else if(ekr===null&&!demoMu)Ses.muzik(true)});
+// yarım kalan müşterinin kazancı da sayfa kapanırken yazılsın
+const sakla=()=>{if(!demoMu)kaydetKosu()};addEventListener('pagehide',sakla);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){sakla();if(ekr===null)dur(true);Ses.muzik(false)}else if(ekr===null&&!demoMu)Ses.muzik(true)});
 addEventListener('resize',boyut);
 
 // ---- döngü ----
