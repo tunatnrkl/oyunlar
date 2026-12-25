@@ -14,6 +14,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
 </style></head><body>
 <canvas id="c" aria-label="Son Damla oyun alanı"></canvas>
 <script id="cekirdek">
+/* AUDIT LOG — buradaki kararlar yeni kanıt olmadan bozulmaz
+   1. denetim, 2026-12-25, 100 el bot + tarayıcı
+   KALDI (1. kez) Goal gradient: hedef = canlı rekor (ilk elde ve rekordan sonra puanın kendisi) → sıradaki basamak ya da
+     daha yakınsa rekor. Neden: ilk elde "667 → Rekor 667" görünüyor, çubuk hep dolu kalıyordu; önde hedef yoktu.
+   Temizlik: oyunda kalmış deneme kancası (window.SonDamla) kaldırıldı.
+   GEÇTİ: Juice, Hook, Agency, Tension-release, Reward prediction error, Flow, Restart friction, Stabilite. Denge ayarları değişmedi. */
 /* Bütün ayarlar burada. Değiştirdikten sonra: node araclar/denge.js */
 const CONFIG = {
   alan:   { en: 390, boy: 760, ust: 92, kenar: 14 },           // oyun alanı; ust = puanın durduğu şerit
@@ -37,6 +43,7 @@ const CONFIG = {
     seriEsik: 8,        // en az bu kadar patlatan seriyi büyütür, azı sıfırlar
     seriEnCok: 8,       // en yüksek çarpan
     kilPayi: 13, kilPayiKat: 2,  // en yakın damla bu kadar yakınken bırakmak
+    ilkHedef: 100, hedefBasamak: [1, 2, 5],  // çubuğun hedefi: 100, 200, 500, 1.000... ya da daha yakınsa rekor
   },
   kurtulus: { mesafe: 16, yavas: 0.4, sure: 0.55 },            // son an yavaşlaması; her patlamada yeniden dolar
   damla: {
@@ -300,6 +307,11 @@ function damlaCiz(x, y, r, vx, vy, renk) { // hıza göre uzayan damla
   const v = Math.hypot(vx, vy), u = Math.min(0.28, v / 600);
   ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(vy, vx)); ctx.scale(1 + u, 1 - u * 0.6); daire(0, 0, r, renk); ctx.restore();
 }
+function siradakiHedef() { // hep puandan büyük: sıradaki basamak, daha yakınsa rekor
+  let b = C.puan.ilkHedef, i = 0; const carp = C.puan.hedefBasamak;
+  while (b * carp[i] <= s.puan) if (++i === carp.length) { i = 0; b *= 10; }
+  return rekorBasta > s.puan ? Math.min(b * carp[i], rekorBasta) : b * carp[i];
+}
 function ciz(zaman, dt) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = G.zemin; ctx.fillRect(0, 0, W, H);
   const sx = (Math.random() - 0.5) * sars, sy = (Math.random() - 0.5) * sars;
@@ -363,10 +375,11 @@ function ciz(zaman, dt) {
   gosterilen += (s.puan - gosterilen) * Math.min(1, dt * 10);
   yaz(bicim(gosterilen), 18, 36, 30, G.yazi, 'left');
   if (s.seri > 0) yaz('×' + s.carpan(), A.en - 18, 36, 24, seriRengi(), 'right');
-  const hedef = Math.max(kayit.rekor, 1), oran = Math.min(1, s.puan / hedef);
+  const hedef = siradakiHedef(), oran = s.puan / hedef;
   ctx.fillStyle = 'rgba(255,246,232,.2)'; ctx.fillRect(18, 60, A.en - 36, 5);
-  ctx.fillStyle = oran >= 1 && s.puan ? G.ben : G.yazi; ctx.fillRect(18, 60, (A.en - 36) * oran, 5);
-  yaz(!kayit.rekor ? 'İlk rekorunu yaz' : rekorGecti ? 'Rekor sende' : 'Rekor ' + bicim(kayit.rekor), A.en - 18, 79, 13, G.yazi, 'right', 600);
+  ctx.fillStyle = hedef === rekorBasta ? G.ben : G.yazi; ctx.fillRect(18, 60, (A.en - 36) * oran, 5);
+  yaz('Hedef ' + bicim(hedef), 18, 79, 13, G.yazi, 'left', 600);
+  yaz(!rekorBasta ? 'İlk rekorunu yaz' : rekorGecti ? 'Rekor sende' : 'Rekor ' + bicim(rekorBasta), A.en - 18, 79, 13, G.yazi, 'right', 600);
 
   if (!basladi) {
     yaz('Son Damla', A.en / 2, 190, 36);
@@ -412,7 +425,6 @@ function kare(zaman) {
   requestAnimationFrame(kare);
 }
 boyutla(); yeni(); requestAnimationFrame(kare);
-window.SonDamla = { get el() { return s; } }; // deneme için
 })();
 </script>
 </body></html>

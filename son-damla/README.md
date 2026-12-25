@@ -10,6 +10,7 @@ Tek parmakla, dikey ekranda oynanan sonsuz bir zincirleme patlatma oyunu. `index
 | Zincirdeki her damla tutuşturma menzilini biraz uzatır | `zincir` |
 | Puan zincirin karesiyle büyür; 8+ zincirler çarpanı artırır, küçüğü sıfırlar | `puan.seri*` |
 | Damla dibindeyken bırakmak (kıl payı) puanı ikiye katlar | `puan.kilPayi*` |
+| Çubuk sıradaki hedefi gösterir: 100, 200, 500, 1.000... ya da daha yakınsa rekor | `puan.ilkHedef`, `puan.hedefBasamak` |
 | Son anda zaman kısa süre yavaşlar | `kurtulus` |
 | 13 saniye sıkışma, 5 saniye nefes; her dalga öncekinden kalabalık | `dalga` |
 

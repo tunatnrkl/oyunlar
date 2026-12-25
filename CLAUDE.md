@@ -50,7 +50,7 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 
 ## Son Damla (`son-damla/`)
 
-Kurallar ve ölçümler `son-damla/README.md` içindedir. `index.html` doğrudan düzenlenir; tüm ayarlar `CONFIG` bloğundadır. Ayar değişince `node son-damla/araclar/denge.js 100` çalıştırılır (TAMAM demeli).
+Kurallar ve ölçümler `son-damla/README.md` içindedir. `index.html` doğrudan düzenlenir; tüm ayarlar `CONFIG` bloğundadır. Ayar değişince `node son-damla/araclar/denge.js 100` çalıştırılır (TAMAM demeli). Denetim kararları aynı dosyanın başındaki `AUDIT LOG` içindedir; yeni kanıt olmadan bozulmaz.
 
 ### Kullanıcının istekleri
 - Tek mekanik, derin ustalık; Block Blast'in dopamin yapısı, ama blok, ızgara ve Tetris mantığı yok.
