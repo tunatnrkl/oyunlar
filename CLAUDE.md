@@ -47,3 +47,23 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
+
+## İlmek: Kement (`ilmek-kement/`)
+
+`ilmek/` klasöründekinden ayrı bir oyun. Dosya düzeni `ilmek-kement/README.md` içindedir.
+
+### Kullanıcının istekleri
+- Oyun İngilizce olsun.
+- Sipariş dışı ilmek ceza alsın; örgü (atkı, tişört vb.) gibi bir amaç olsun.
+- Hile, baskı ya da para tuzağı yok.
+- Her güncellemeden sonra `yenilikler.html` dosyasının en üstüne yeni bölüm: başlıklar birbirinden ve eskilerden bambaşka, her madde en çok 50 kelime, ayrı sayfa olarak güncellenir.
+
+### Sayfalar (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/LvuRhWvn2tN84ZtH2Ui9tC
+- Yenilikler: https://claude.ai/artifact/A1oypsKCXLXZ9sVfK5cqXB
+
+### Durum
+- Son güncelleme: adil ceza ("Almost"), hep yapılabilir sipariş, canlı etiketler.
+- Bilinen kusur: "Almost" fazla bağışlayıcı; 24 giysi 1–1,5 saatte bitiyor.
+- Önerilen, henüz onaylanmamış: üst üste ikinci "Almost" ceza alsın; kilimi bitirince açılan zorluk kademeleri.
+- Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.

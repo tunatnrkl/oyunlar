@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>İlmek</title>
+<meta name="claude:search" content="İlmek is a free English-language arcade game with roguelite runs. Draw yarn with a finger or mouse to lasso runaway kilim motifs, fill customer orders, avoid mistakes that unravel your knitting, and make scarves, socks and T-shirts for cold animal friends. Pixel-stitched Anatolian art. Similar to lasso, order-filling and score-multiplier games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:dark;--night:#23100f;--night2:#38191a;--wool:#f4e6c9;--ink:#2a1210;--gold:#f4b431;--dim:#cfae94;--ground:#96202b;
+--zig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h24v3h-3v3h-3v3h-3v3h-6v-3h-3v-3h-3v-3h-3z' fill='%23000'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--wool);font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,.num{font-family:Handjet,"Alegreya Sans",sans-serif;font-weight:700;line-height:1.05;margin:0}
+p{margin:0}
+[hidden]{display:none!important}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#hud{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 14px;min-height:76px}
+#rowno{font-size:30px;white-space:nowrap}
+#rowno small{font-size:19px;color:var(--dim)}
+#ev{font-size:14px;color:var(--gold);line-height:1.1;max-width:110px}
+#goal{display:grid;gap:3px}
+#goal canvas{width:100%;height:26px;display:block}
+#goal div{display:flex;justify-content:space-between;font-size:22px}
+#goal .t{color:var(--dim)}
+#yarn{display:grid;grid-template-columns:52px 40px;align-items:center;gap:4px}
+#yarn canvas{width:52px;height:52px}
+#yarn b{font-size:26px;text-align:right}
+#field{position:relative;background:var(--ground)}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}
+#hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 60px);background:var(--wool);color:var(--ink);padding:9px 16px;font-size:18px;font-weight:700;line-height:1.2;text-align:center;pointer-events:none;box-shadow:0 5px 0 #0005}
+#order{position:absolute;left:10px;top:8px;display:flex;gap:7px;pointer-events:none}
+#order div{display:flex;align-items:center;min-height:42px;background:var(--wool);color:var(--ink);padding:2px 5px;box-shadow:0 4px 0 #0005}
+#order b{font:800 21px/1 Handjet;padding:0 7px;white-space:nowrap}
+#order canvas{width:36px;height:36px;display:block}
+#order .new{animation:tug .4s}
+#order div{transition:transform .12s,background .12s}#order canvas{transition:opacity .12s,transform .12s}
+#order .hit{background:#ffd23f;transform:scale(1.12);transform-origin:0 0;box-shadow:0 0 0 3px #fff8e6}
+#order .no{background:#d9a79a}
+#order .got{background:#8fd39c;transform:scale(1.06)}#order .hit .got{background:none}
+#knit.torn{box-shadow:0 0 0 3px #ff8a6b}#knit.torn b{color:#ff8a6b}
+#knit{position:absolute;right:10px;top:8px;display:flex;align-items:center;gap:6px;background:var(--night);padding:3px 9px 3px 5px;pointer-events:none;box-shadow:0 4px 0 #0005}
+#knit canvas{width:46px;height:auto;display:block}#knit b{font:800 21px/1 Handjet}
+#knit.up{animation:up .45s}#knit.down{animation:dn .45s}
+@keyframes up{40%{transform:scale(1.3);background:#a1640c}}
+@keyframes dn{20%,60%{transform:translateX(-7px);background:#c8301f}40%,80%{transform:translateX(7px);background:#c8301f}}
+.goal2{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;gap:14px;align-items:center;background:#4a2220;padding:10px 14px;text-align:left}
+.goal2 canvas{width:100%;display:block}.goal2 h3{font-size:25px}.goal2 p{font-size:15px;line-height:1.2;color:var(--dim)}
+.gbar{height:10px;background:var(--night);margin:7px 0}.gbar i{display:block;height:100%;background:var(--gold)}
+#end .goal2{margin:14px 0}
+#gar .in{text-align:center;display:grid;gap:14px;justify-items:center}#gar h2{font-size:46px}#gar canvas{width:min(230px,42vw)}#gk{color:var(--gold);font-weight:700}
+#wardrobe{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#wardrobe canvas{width:90px}
+@keyframes tug{from{transform:translateY(-60px)}60%{transform:translateY(8px)}}
+#hint{z-index:1}
+#foot{display:flex;gap:8px;align-items:center;padding:6px 12px;min-height:58px}
+#charms{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none;padding:2px}
+#charms button{position:relative;flex:none;width:44px;height:44px;background:var(--night2)}
+#charms canvas,.ic canvas{width:100%;height:100%;display:block;image-rendering:pixelated;padding:5px}
+#charms i{position:absolute;right:1px;bottom:-1px;font:700 16px Handjet;color:var(--gold)}
+#charms span{color:var(--dim);font-size:15px;align-self:center}
+.sq{flex:none;min-width:44px;height:44px;padding:0 12px;background:var(--night2);font-weight:700;font-size:15px}
+#tip{position:absolute;left:12px;right:12px;bottom:10px;background:var(--wool);color:var(--ink);padding:10px 14px;pointer-events:none;max-width:460px;box-shadow:0 5px 0 #0005}
+.over{position:fixed;inset:0;overflow-y:auto;display:grid;z-index:5}
+.dark{background:var(--night)}
+.in{margin:auto;width:min(1040px,100%);padding:20px 16px 26px}
+.big{display:inline-flex;justify-content:center;align-items:center;min-height:56px;padding:6px 26px;background:var(--gold);color:var(--ink);font:800 27px/1 Handjet;box-shadow:0 6px 0 #a1640c;transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 #a1640c}
+.alt{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:4px 18px;background:#5a2526;font-weight:700}
+.alt:hover{background:#71302f}
+/* başlangıç */
+#title{pointer-events:none;grid-template-rows:minmax(0,1fr) auto}
+#title>*{pointer-events:auto}
+#logo{pointer-events:none;display:grid;place-items:center;align-content:center;gap:14px;padding:20px 16px}
+#logo canvas{width:min(560px,88vw);display:block}
+#logo p{font-size:20px;font-weight:700;text-align:center;max-width:24em;background:var(--night);padding:8px 16px}
+#menu{background:var(--night);padding:26px 16px 18px;position:relative}
+#menu:before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:var(--night);-webkit-mask:var(--zig) center/24px 12px repeat-x;mask:var(--zig) center/24px 12px repeat-x;transform:scaleY(-1)}
+#menu>div{max-width:760px;margin:auto;display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+#looms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#looms button{height:52px;font:700 19px/1 Handjet;position:relative;color:var(--wool);background:var(--c);opacity:.55}
+#looms button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 3px var(--gold)}
+#looms button.lock{color:#ffffff90;background:repeating-linear-gradient(90deg,#49302b 0 3px,#2d1917 3px 7px)}
+#loomtx{min-height:46px;font-size:16px;text-align:center;color:var(--dim)}
+/* kartlar */
+.split{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:34px;align-items:center}
+.split>canvas{max-height:84vh;width:auto!important;max-width:100%;justify-self:center}
+.split>canvas,.kil{width:100%;display:block;image-rendering:pixelated}
+#pick h2,#end h2{font-size:42px}
+#pick .sub,#end .sub{color:var(--dim);margin:6px 0 16px;font-size:18px}
+#cards{display:grid;gap:12px}
+.card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--wool);color:var(--ink);padding:12px 16px 12px 12px;position:relative;transition:transform .12s;animation:deal .35s backwards}
+.card:hover{transform:translateX(8px)}
+.card .ic{width:64px;height:64px;background:var(--rc)}
+.card h3{font-size:26px}
+.card p{line-height:1.25}
+.card em{font-style:normal;font-weight:700;font-size:15px;color:#7b4a12}
+.card.r2 em{color:#9c1f2b}
+@keyframes deal{from{transform:translateY(40px);opacity:0}}
+#next{margin-top:16px;color:var(--dim)}
+#next b{color:var(--gold)}
+.card.gold{background:#ffd968;box-shadow:0 0 0 4px #fff3d6,0 0 34px #ffc52e99}
+#goal #hb{display:block;height:7px;background:#4a2220}
+#heat{display:block;height:100%;width:0;background:var(--gold)}
+#heat.hot{background:#fff3b0;box-shadow:0 0 12px var(--gold)}
+.qs{text-align:left}.qs>b{font:700 23px/1 Handjet;color:var(--gold)}
+.qs ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qs li{position:relative;background:#4a2220;padding:8px 10px 12px;font-size:15px;line-height:1.15;display:flex;justify-content:space-between;gap:8px}
+.qs li b{white-space:nowrap}.qs li i{position:absolute;left:0;bottom:0;height:4px;background:var(--gold)}
+#end .qs{margin-bottom:20px}#end .qs ul{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.qs ul{grid-template-columns:minmax(0,1fr);gap:4px}.qs li{padding:5px 10px 8px}#menu>div{gap:10px}#order canvas{width:27px;height:27px}#order b,#knit b{font-size:18px}#order{gap:5px;left:6px}#knit{right:6px;padding:2px 6px 2px 3px;gap:3px}#knit canvas{width:36px}.goal2{grid-template-columns:58px minmax(0,1fr) 58px;gap:10px;padding:8px}.goal2 h3{font-size:22px}#loomtx{min-height:0}}
+/* bitiş */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stats b{display:block;font:700 34px/1 Handjet}
+.stats span{font-size:15px;color:var(--dim)}
+#xp{margin:14px 0 20px}
+#xpbar{display:flex;gap:5px;margin-top:6px}
+#xpbar i{flex:1;height:12px;background:#5a2526}
+#xpbar i.on{background:var(--gold)}
+#chest{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px;margin-top:18px}
+#chest p{font-size:15px;line-height:1.25;margin-top:6px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px 22px;margin:14px 0 22px}
+.list div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;line-height:1.2;font-size:16px}
+.list canvas{width:44px;height:44px;image-rendering:pixelated}
+@media(max-width:640px){
+ .split{grid-template-columns:minmax(0,1fr);gap:16px}
+ .split>canvas{width:auto;max-width:62%;max-height:17vh;margin:auto}
+ #end .split>canvas{max-height:36vh}
+ #pick h2,#end h2{font-size:34px}
+ #pick .sub{margin:2px 0 10px}
+ .card{padding:8px 12px 8px 8px}.card .ic{width:54px;height:54px}.card{grid-template-columns:54px minmax(0,1fr)}
+ .card h3{font-size:23px}.card p{font-size:16px}
+ #hud{gap:10px;padding:6px 10px}
+}
+@media(max-height:800px) and (min-width:641px){#logo canvas{width:360px}#logo{gap:8px;padding:10px}#menu{padding-top:18px}}
+@media(max-height:560px){#logo p{display:none}#logo canvas{width:min(300px,60vw)}#menu{padding-top:16px}#loomtx{min-height:0}}
+@media(prefers-reduced-motion:reduce){.card,#order .new,#knit{animation:none!important}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div><div id="rowno" class="num"></div><div id="ev"></div></div>
+    <div id="goal"><div class="num"><span id="sc">0</span><span class="t" id="tg"></span></div><canvas id="band"></canvas><div id="hb" title="Golden Thread"><i id="heat"></i></div></div>
+    <div id="yarn" title="Yarn left"><canvas id="ball"></canvas><b class="num" id="yn"></b></div>
+  </header>
+  <main id="field"><canvas id="cv"></canvas><div id="hint" hidden></div><div id="order" hidden></div><div id="knit" hidden><canvas id="kc"></canvas><b id="kt"></b></div><div id="tip" hidden></div></main>
+  <footer id="foot"><div id="charms"></div><button class="sq" id="snd">Sound on</button><button class="sq" id="pau">Pause</button></footer>
+</div>
+
+<section class="over" id="title">
+  <div id="logo"><canvas id="lg" role="img" aria-label="İlmek"></canvas><p>Winter is coming. Loop the runaway motifs, fill orders and knit your friends something warm.</p></div>
+  <div id="menu"><div>
+    <div class="row"><button class="big" id="go">Start weaving</button><button class="big" id="cont" hidden></button></div>
+    <div class="goal2"><canvas id="wp"></canvas><div><h3 id="wn"></h3><div class="gbar"><i id="wb"></i></div><p id="wd"></p></div><canvas id="wg"></canvas></div><div id="looms"></div><p id="loomtx"></p>
+    <div class="row"><button class="alt" id="daily">Daily kilim</button><button class="alt" id="box">Chest</button><button class="alt" id="how">Motifs</button></div>
+  </div></div>
+</section>
+
+<section class="over dark" id="pick" hidden><div class="in split">
+  <canvas id="pk"></canvas>
+  <div><h2 id="pkh"></h2><p class="sub" id="pks"></p><div id="cards"></div>
+  <p id="next"></p><div style="margin-top:12px"><button class="alt" id="reroll"></button></div></div>
+</div></section>
+
+<section class="over dark" id="end" hidden><div class="in split">
+  <canvas id="ek"></canvas>
+  <div><h2 id="eh"></h2><p class="sub" id="es"></p>
+  <div class="stats"><div><b id="e1"></b><span>total score</span></div><div><b id="e2"></b><span>best loop</span></div><div><b id="e3"></b><span>your record</span></div></div>
+  <div class="goal2"><canvas id="ep"></canvas><div><h3 id="en"></h3><div class="gbar"><i id="eb"></i></div><p id="ed"></p></div><canvas id="eg"></canvas></div>
+  <div id="xp"><span id="xpt"></span><div id="xpbar"></div></div><div class="qs"><b id="er"></b><ul id="eq"></ul></div>
+  <div class="row" style="justify-content:flex-start"><button class="big" id="again">One more loop</button><button class="alt" id="endless">Keep weaving</button><button class="alt" id="home">Back to loom</button></div></div>
+</div></section>
+
+<section class="over dark" id="gar" hidden><div class="in"><h2 id="gh"></h2><div class="row"><canvas id="gp"></canvas><canvas id="gg"></canvas></div><p id="gt"></p><p id="gk"></p><button class="big" id="gx">Wonderful</button></div></section>
+
+<section class="over dark" id="sheet" hidden><div class="in"><div id="shc"></div><button class="big" id="shx">Close</button> <button class="alt" id="quit" hidden>Abandon this kilim</button></div></section>
+
+<script src="game.js"></script>
+</body>
+</html>
