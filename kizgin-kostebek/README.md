@@ -17,6 +17,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Köstebek suratlı makineyle karanl�
 | Alaşımlar (18), her biri kalıcı +%2 satış | | `CEVHER`, `TARIF` |
 | Sandıktan 3 parçadan 1'i (16 çeşit) | | `PARCA` |
 | Her 5 inişte sarsıntı, eski katlarda yeni damar | | `sarsinti` |
+| Gizli yerler: tüccar, eski ocak, enkaz, kristal çan | 10 hücreden sezilir, ne olduğu söylenmez | `ODALAR`, `odaAc`, `izBul` |
 | Dipteki dev uyanınca yeni ocak | %12 sıcak, %25 değerli | `yeniOcak`, `OCAKLAR` |
 
 | Dosya | İçerik |
@@ -25,7 +26,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Köstebek suratlı makineyle karanl�
 | `kaynak/` | Kurallar, ses, çizim, arayüz, yazı tipleri. `python3 kaynak/yap.py` ile `index.html` üretilir |
 | `araclar/denge.js` | Botla denge ölçümü: `node araclar/denge.js 1` (düşünen), `node araclar/denge.js 1 rasgele` |
 
-Son ölçüm: düşünen bot ocağı 34–41 dakikada bitirdi, inişler çoğunlukla 40–80 saniye sürdü.
+Son ölçüm: düşünen bot ocağı 35–37 dakikada, rastgele oynayan 147 dakikada bitirdi. İlk alaşım 25–28 saniyede geliyor. Araç, kata göre olaysız geçen süreyi de yazar.
 
 İlerleme yalnızca cihazda (`localStorage`, `kizgin-kostebek-1`) durur. Dış istek, reklam ve satın alma yoktur.
 

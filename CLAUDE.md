@@ -61,4 +61,6 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Oyun: https://claude.ai/artifact/H48Sv9UdkMqea4BBHqbZrr
 
 ### Durum
-- İlk sürüm hazır. Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+- Son güncelleme: karanlıkta sezilen gizli yerler, yeraltı tüccarı, daha hızlı ilk alaşım.
+- Benzer eski oyun: Motherload (2004). Kopyası gibi durmasın; fark, ısıyla kaynatma.
+- Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
