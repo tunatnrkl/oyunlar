@@ -1,35 +1,36 @@
 # Kızgın Köstebek
 
-Tek dosyalık, internetsiz bir kazı oyunu. Köstebek suratlı makineyle karanlık yeraltına inilir, maden toplanır, satılır, makine güçlenir.
+Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler; ad, çizim, ses, söz ve hikâye bize aittir.
 
-**Asıl fikir: ısı hem düşman hem fırın.** Derine indikçe ısı artar. Isınan ambarda yan yana duran madenler birbirine kaynar: iki aynısı külçe, bazı farklı ikililer gizli alaşım olur. Isı dolarsa makine patlar.
+**Açmak için:** `index.html` dosyasını tarayıcıda aç. Gitmek istediğin yere dokun, makine kendisi gider. Sürükleyince elle sürülür: yukarı uçar, aşağı ve yana kazar. Mola ekranından yön tuşları açılır. Klavye: oklar, boşluk (yukarı çık), F yedek yakıt, R tamir, X dinamit, C büyük patlayıcı, Q ışınlayıcı, M güvenli ışınlayıcı.
 
-**Açmak için:** `index.html` dosyasını tarayıcıda aç. Gitmek istediğin yere dokun, makine yolu bulup kazar. Sürükleyince elle sürülür; ok tuşları da çalışır. Mola ekranından ekrana yön tuşları açılır. Boşluk yukarı çeker, Q buz, R sonar, F dinamit, M ses, P mola.
+**Döngü:** kaz, yakıt bitmeden yüzeye uç, sat, yakıt al, onar, makineyi büyüt, daha derine in.
 
-| Kural | Değer | Yer (`kaynak/kural.js`) |
-|---|---|---|
-| Kaynama / kor eşiği | 40 / 72 (100 üzerinden) | `ILIK`, `KOR` |
-| Külçe / heykel | 3 / 10 kat değer | `SAN` |
-| Kor ısıda dönüş | Satışa +%25 | `sat` |
-| Patlama | En değerli yük kalır, gerisi yanar; para gitmez | `patla` |
-| Isınma, kat başına | 1,6 kat | `ortam` (`donusIsi` ile aynı tabanı kullanmalı) |
-| Kayanın sertliği, kat başına | 1,66 kat, son katta yavaşlar | `sure` |
-| Alaşımlar (18), her biri kalıcı +%2 satış | | `CEVHER`, `TARIF` |
-| Sandıktan 3 parçadan 1'i (16 çeşit) | | `PARCA` |
-| Her 5 inişte sarsıntı, eski katlarda yeni damar | | `sarsinti` |
-| Gizli yerler: tüccar, eski ocak, enkaz, kristal çan | 10 hücreden sezilir, ne olduğu söylenmez | `ODALAR`, `odaAc`, `izBul` |
-| Dokunulan yere yol: istenmeyen madenden, gazdan, lavdan kaçınır; görülmeyen hücreyi toprak sayar | | `yolBul`, `rotaYon` |
-| Dinamit (en çok 5), 7 buluntu, telsiz mesajları | | `dinamitle`, `BULUNTU`, `TELSIZ` |
-| Dipteki dev uyanınca yeni ocak | %12 sıcak, %25 değerli | `yeniOcak`, `OCAKLAR` |
+| Kural | Yer (`kaynak/kural.js`) |
+|---|---|
+| 10 maden, 4 hazine | `MADEN`, `HAZINE` |
+| 6 parça: matkap, gövde, motor, depo, radyatör, ambar | `PARCA` |
+| 6 eşya | `ESYA` |
+| Yüzeyde 5 bina: kayıt, yakıt, alım, garaj, market | `BINA` |
+| Yer çekimi, uçuş, sert iniş hasarı; yalnızca aşağı ve yere basarken yana kazılır | `fizik`, `kazBas` |
+| Yük ağırlığı makineyi yavaşlatır | `agir`, `hiz` |
+| Kaya kazılmaz, patlatılır; lav görünür, gaz görünmez; ikisi de derinde daha çok yakar | `lavH`, `gazH` |
+| Deprem tünel çökertir, yüzeye giden yol hep kalır | `deprem` |
+| Telsiz mesajları ve avanslar | `TELSIZ` |
+| Dipte iki aşamalı kapışma | `dovus`, `devVur` |
+| Yakıt ya da can biterse patlar, son kayda dönülür | `ol2` |
+
+Motherload'da olmayıp bilerek duranlar: karanlık (keşfedilmeyen yer görünmez), sıcaklık göstergesi, dokununca kendi giden makine.
 
 | Dosya | İçerik |
 |---|---|
 | `index.html` | Oyunun birleşmiş hali. Elle düzenlenmez |
 | `kaynak/` | Kurallar, ses, çizim, arayüz, yazı tipleri. `python3 kaynak/yap.py` ile `index.html` üretilir |
-| `araclar/denge.js` | Botla denge ölçümü: `node araclar/denge.js 1` (düşünen), `node araclar/denge.js 1 rasgele` |
+| `araclar/denge.js` | Botla denge ölçümü: `node araclar/denge.js 1` |
+| `araclar/sina.js` | Fizik ve yol bulma sınaması: `node araclar/sina.js 30` |
 
-Son ölçüm: düşünen bot ocağı 27–40 dakikada, rastgele oynayan 147 dakikada bitirdi. İlk alaşım 20–29 saniyede geliyor. Araç, kata göre olaysız geçen süreyi de yazar.
+Son ölçüm: bot oyunu 87–171 dakikada bitirdi, ilk parçayı 2–4 dakikada aldı.
 
-İlerleme yalnızca cihazda (`localStorage`, `kizgin-kostebek-1`) durur. Dış istek, reklam ve satın alma yoktur.
+İlerleme yalnızca cihazda (`localStorage`, `kizgin-kostebek-2`) durur; ilk sürümün kaydı (`-1`) bu kurallara çevrilemez. Dış istek, reklam ve satın alma yoktur.
 
 Yazı tipleri: Paytone One ve Nunito, SIL Open Font License 1.1, dosyaya gömülüdür.
