@@ -16,6 +16,8 @@ Tek dosyalık, internetsiz bir mısır patlatma oyunu. Bir mısıra kıvılcım 
 | Kovanın %65'i dolmuşken kıvılcım biter | Gecede bir kez son kıvılcım | `sans` |
 | Kıvılcım artar | Puana dönüşür | |
 
+Yeni el tek dokunuşla başlar: ilk müşteride tava 30 mısırla doludur, açılış sosu 2. müşteriden sonra seçilir. Yakacak mısır ya da kıvılcım kalmayınca zincir beklemeden söner.
+
 Müşteri hedefleri `HEDEF`, tanelerin gittiği yol `menzil` içindedir.
 
 | Dosya | İçerik |

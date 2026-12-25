@@ -1,6 +1,15 @@
 /* AUDIT LOG (yeni kanıt olmadan buradaki ayarı değiştirme ya da geri alma)
 2026-12-25 Juice: boş yere, kömüre, müşteri geçişinde ve kart kilidinde dokunuş karşılıksız → aynı karede halka ve tık sesi, kartta basılma; neden: ölçümde bu dört girdi 350 ms içinde hiçbir tepki vermiyordu
 2026-12-25 Stabilite: kazanç yalnızca müşteri bitince yazılıyordu → sayfa gizlenirken ve kapanırken de yazılıyor; neden: müşteri ortasında kapatınca 9 patlama, 46 puan ve 9'luk zincir kayda 0 geçiyordu
+2026-12-25 Tam denetim. Gerçek sayfa 390x844, iyi (önizlemeye bakan) ve rastgele bot 100'er el, hamle 1 sn + oyunun kendi süresi. Eşiğe %10'dan yakın = KALDI
+2026-12-25 Hook: 30 sn içinde büyük ödül %94,5 (rastgele %89, ilk kez oynayan %79) → %99,5 (%99, %100); neden: ilk tava seyrekti. İlk tava 30 mısır, ilk hedef 70 → 40
+2026-12-25 Flow, boşluk: en uzun ödülsüz süre 13,2 → 8,5 sn; neden: yakacak şey kalmasa da tava 1,3 sn bekliyordu (artık 0,3), seçim ekranı 1,7 → 1 sn, 12. müşteride ilk 6 patlama 0 → yarım puan
+2026-12-25 Flow, kaçınılmaz kayıp: iyi botun 350 kaybında ilk 12 müşteride 12 → 2; neden: 9. müşterinin hedefi eksik kıvılcımı saymıyordu. Hedef 9-12: 8000, 15000, 25000, 42000 → 5300, 12000, 20000, 34000. HÂLÂ KALDI (1): kalan 2 el 11. müşteride, gece seansında da 3
+2026-12-25 Restart: 2 dokunuş → 1 dokunuş, 0,64 sn; neden: açılış sosu ekranı araya giriyordu, sos 2. müşteriden sonraya alındı
+2026-12-25 HÂLÂ KALDI (1) Ödül aralığı: el içi en uzun/ortalama, iyi botta p90 2,80 → 2,73 (eşik 3, pay için 2,70), ellerin %4'ü 3'ü aşıyor; neden: uzun zincirin sonu ile seçim ekranları üst üste biniyor
+2026-12-25 HÂLÂ KALDI (1) Gerilim: iki bot birlikte medyan 5 → 6, ama yalnız rastgele botta 2; neden: rastgele oyuncu 2-3. müşteride eleniyor
+2026-12-25 Denendi, işe yaramadı: çuvalı yeniden doldurma (iyi oyuncuya çok kolay), sosu sıraya koyma, yağmur aralığını sabitleme ya da 10'da başlatma, son kıvılcım eşiği 0,5
+2026-12-25 ÖLÇÜLEMEDİ: gerçek telefonda akıcılık, seslerin kulağa nasıl geldiği
 */
 // ===== KURALLAR: ekrandan bağımsız simülasyon =====
 const TAU=Math.PI*2,R=300,KR=17;
@@ -57,8 +66,8 @@ const MUS=[
  {ad:'Şair Leyla',s:'Başım dönüyor, ne güzel!',z:'don',q:'Bu müşteride tava dönüyor.'},{ad:'Şoför Bülent',s:'Yol uzun, kova büyük olsun.'},
  {ad:'Acelesi Olan Bey',s:'Film başladı bile!',z:'acele',q:'Bir kıvılcım eksik.'},
  {ad:'Opera Sanatçısı',s:'Kreşendo duymak isterim!'},{ad:'Profesör Vural',s:'Harika bir zincir tepkimesi.'},
- {ad:'Film Yıldızı',s:'Beni şaşırt.',z:'yildiz',q:'Zincirin ilk 6 patlaması puansız.'}];
-const HEDEF=[70,260,480,850,1300,2000,3000,4500,8000,15000,25000,42000];
+ {ad:'Film Yıldızı',s:'Beni şaşırt.',z:'yildiz',q:'Zincirin ilk 6 patlaması yarım puan.'}];
+const HEDEF=[40,260,480,850,1300,2000,3000,4500,5300,12000,20000,34000];
 const hedef=n=>n<=12?HEDEF[n-1]:Math.round(42000*Math.pow(1.6,n-12)/50)*50;
 const musteri=n=>MUS[(n-1)%12];
 
@@ -68,12 +77,12 @@ const var_=(K,s)=>K.sos.includes(s);
 const SIP={rahat:{ad:'Rahat sipariş',a:'Her zamanki gibi.',kiv:0,kat:1},cesur:{ad:'Cesur sipariş',a:'Bir kıvılcım eksik, puan 1,5 kat.',kiv:1,kat:1.5},risk:{ad:'Riskli sipariş',a:'Tek kıvılcım: 2 kat puan, bedava sos.',kiv:99,kat:2,sos:1}};
 const sipVar=n=>n%4===3;
 function musteriBasla(K){K.n++;const m=musteri(K.n);K.z=m.z;K.hedef=hedef(K.n);K.mp=0;K.kiv=3+(var_(K,'kibrit')?1:0)+(0)-(K.z==='acele'?1:0);if(K.sip)K.kiv=Math.max(1,K.kiv-SIP[K.sip].kiv);
- K.sal=K.z==='salla'?0:3+(var_(K,'bilek')?3:0)-(K.tava==='vok'?1:0);K.kap=20+(var_(K,'kepce')?6:0);K.geri=0;K.t=0;
+ K.sal=K.z==='salla'?0:3+(var_(K,'bilek')?3:0)-(K.tava==='vok'?1:0);K.kap=(K.n===1?30:20)+(var_(K,'kepce')?6:0);K.geri=0;K.t=0;
  K.des=[...K.cuval];for(let i=K.des.length-1;i>0;i--){const j=Math.floor(K.rng()*(i+1));[K.des[i],K.des[j]]=[K.des[j],K.des[i]]}
  K.k=[];K.s=[];K.ol=[];K.zin=0;K.canli=false;K.sonuk=0;doldur(K)}
 function mk(K,o,x,y){const T=TUR[o.t];return{t:o.t,o,x,y,vx:0,vy:0,a:K.rng()*TAU,hp:T.hp||1,r:KR*(T.b||1),st:0,tm:0,y0:0}}
 const icte=(K,x,y,p)=>K.tava==='kare'?Math.abs(x)<=262-p&&Math.abs(y)<=262-p:Math.hypot(x,y)<=R-p;
-function doldur(K){let n=0;while(K.k.length<K.kap&&K.des.length){const o=K.des.pop();let en=null,ed=-1;for(let i=0;i<9;i++){let x,y;do{x=(K.rng()*2-1)*R;y=(K.rng()*2-1)*R}while(!icte(K,x,y,34));let d=1e9;for(const k of K.k)d=Math.min(d,uz(k.x,k.y,x,y));if(d>ed){ed=d;en=[x,y]}if(d>70)break}const k=mk(K,o,en[0],en[1]);k.y0=n*.035;K.k.push(k);n++}
+function doldur(K){let n=0;while(K.k.length<K.kap&&K.des.length){const o=K.des.pop();let en=null,ed=-1;for(let i=0;i<9;i++){let x,y;do{x=(K.rng()*2-1)*R;y=(K.rng()*2-1)*R}while(!icte(K,x,y,34));let d=1e9;for(const k of K.k)d=Math.min(d,uz(k.x,k.y,x,y));if(d>ed){ed=d;en=[x,y]}if(d>70)break}const k=mk(K,o,en[0],en[1]);k.y0=n*.02;K.k.push(k);n++}
  if(n&&K.k.length>4&&K.rng()<(var_(K,'sans')?.75:.38)&&!K.k.some(k=>k.t==='gizem'))yagdir(K,1,'gizem');return n}
 // canlı zincire yukarıdan mısır düşür (çuvaldan kopya, kalıcı değil)
 function yagdir(K,n,t){for(let i=0;i<n;i++){let en=null,ed=-1;for(let q=0;q<6;q++){let x,y;do{x=(K.rng()*2-1)*R;y=(K.rng()*2-1)*R}while(!icte(K,x,y,34));let d=1e9;for(const k of K.k)if(k.st<2)d=Math.min(d,uz(k.x,k.y,x,y));if(d>ed){ed=d;en=[x,y]}}
@@ -99,7 +108,7 @@ const canliMi=K=>K.k.some(k=>k.t!=='yanik');
 function patla(K,k){k.st=2;if(k.t==='yanik'){K.ol.push({e:'kul',x:k.x,y:k.y});return}K.zn++;K.zin++;const T=TUR[k.t];if(k.t==='seker')K.zin+=2;if(!K.zc[k.t]){K.zc[k.t]=1;if(var_(K,'karisik'))K.zin+=2}
  let p=deger(K,k)*K.zin;if(k.t==='altin')p*=K.zin;if(var_(K,'tuz')&&K.zn%10===0)p*=5;if(K.z==='sari'&&k.t==='sari')p=Math.ceil(p/2);if(K.zn>=ATES&&!K.ates){K.ates=true;K.atesS=(K.atesS||0)+1;const y=K.k.filter(q=>q.t==='yanik'&&!q.st);y.forEach(q=>{q.st=2;K.ol.push({e:'kul',x:q.x,y:q.y})});K.ol.push({e:'ates',n:y.length})}if(K.ates)p*=2;
  let giz=null;if(k.t==='gizem'){K.gizS=(K.gizS||0)+1;giz=['yag','zin','cak','kiv','para'][Math.floor(K.rng()*5)];if(giz==='zin')K.zin+=8;if(giz==='para')p+=20*K.zin;if(giz==='kiv')K.kiv++;if(giz==='yag')yagdir(K,yagSay(K));K.ol.push({e:'giz',g:giz,x:k.x,y:k.y})}
- p=Math.round(p*seriKat(K));if(K.z==='yildiz'&&K.zn<=6)p=0;
+ p=Math.round(p*seriKat(K));if(K.z==='yildiz'&&K.zn<=6)p=Math.ceil(p/2);
  K.mp+=p;K.puan+=p;K.zp+=p;K.pat++;K.ces[k.t]=(K.ces[k.t]||0)+1;K.enZ=Math.max(K.enZ,K.zin);K.enP=Math.max(K.enP,K.zp);
  K.ol.push({e:'pat',k,p,z:K.zin,x:k.x,y:k.y});
  const del=k.t==='ayna'?9:k.ilk&&var_(K,'sis')?9:0;
@@ -133,7 +142,7 @@ function adimla(K){const dt=ADIM;K.t+=dt;
  K.s=K.s.filter(s=>{if(!tasi(K,s,dt))return false;if(s.cin){s.cin=0;K.ol.push({e:'cin',x:s.x,y:s.y});if(var_(K,'kenar'))K.zin++}
   for(const k of C)if(!k.st&&k.y0<=0&&k!==s.src&&!s.g.includes(k)&&uz(s.x,s.y,k.x,k.y)<k.r+5){vur(K,k,Math.atan2(s.vy,s.vx));s.g.push(k);if(s.del--<=0)return false}return true});
  K.k=K.k.filter(k=>k.st<2||(k.don!==undefined&&k.don<8));
- if(K.canli){const mesgul=K.s.length||K.k.some(k=>k.st||k.y0>0);if(mesgul)K.sonuk=0;else{K.sonuk+=dt;if(K.sonuk>=(var_(K,'sabir')?2.6:1.3)){K.canli=false;K.ol.push({e:'sondu',z:K.zin,p:K.zp});if(K.mp>=K.hedef){const e=K.seri||0;K.seri=K.mp>=K.hedef*2?e+1:0;const b=K.kiv*Math.round(K.hedef*.15);const sb=K.sip?Math.round(K.mp*(SIP[K.sip].kat-1)):0;K.puan+=b+sb;K.ol.push({e:'doydu',b,sb,eski:e})}else if(K.kiv<=0){if(!K.sans&&K.mp>=K.hedef*.65){K.sans=1;K.kiv=1;if(!K.des.length)K.des=[...K.cuval].slice(0,14);doldur(K);K.ol.push({e:'sans'})}else K.ol.push({e:'gitti'})}else{if(K.zn<ESIK&&K.n>1)yak(K);doldur(K);if(!canliMi(K))K.ol.push({e:'gitti'})}}}}}
+ if(K.canli){const mesgul=K.s.length||K.k.some(k=>k.st||k.y0>0);if(mesgul)K.sonuk=0;else{K.sonuk+=dt;if(K.sonuk>=(K.kiv<=0||!canliMi(K)?.3:var_(K,'sabir')?2.6:1.3)){K.canli=false;K.ol.push({e:'sondu',z:K.zin,p:K.zp});if(K.mp>=K.hedef){const e=K.seri||0;K.seri=K.mp>=K.hedef*2?e+1:0;const b=K.kiv*Math.round(K.hedef*.15);const sb=K.sip?Math.round(K.mp*(SIP[K.sip].kat-1)):0;K.puan+=b+sb;K.ol.push({e:'doydu',b,sb,eski:e})}else if(K.kiv<=0){if(!K.sans&&K.mp>=K.hedef*.65){K.sans=1;K.kiv=1;if(!K.des.length)K.des=[...K.cuval].slice(0,14);doldur(K);K.ol.push({e:'sans'})}else K.ol.push({e:'gitti'})}else{if(K.zn<ESIK&&K.n>1)yak(K);doldur(K);if(!canliMi(K))K.ol.push({e:'gitti'})}}}}}
 // kıvılcım önizlemesi: tanelerin yolları ve ilk vuracakları
 // iki kuşak: y/h kıvılcımın kendisi, y2/h2 onun patlatacaklarının etkisi
 function onizle(K,k){const A=izle(K,k,true),y2=[],h2=[];for(const q of new Set(A.h)){if(q.hp>1||q.t==='yanik')continue;const B=izle(K,q,false);y2.push(...B.y);for(const z of B.h)if(z!==k&&!A.h.includes(z)&&!h2.includes(z))h2.push(z)}const f=z=>z.t!=='yanik';return{y:A.y,h:A.h.filter(f),y2,h2:h2.filter(f)}}
