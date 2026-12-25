@@ -34,6 +34,10 @@ button:focus-visible{outline:3px solid #ffc629;outline-offset:-6px}
 <button id="son"><span id="sPuan">0</span><span id="sRekor"></span><span id="sNeden"></span><span id="sYeni">Yeniden</span></button>
 
 <script id="ayar">
+/* AUDIT LOG (kriter, eski → yeni, neden)
+   1) Goal gradient: rekor ya da ilk hedef aşılınca hedef yoktu → sıradaki yuvarlak basamak gösterilir. İlk elde atışların %65-87'si hedefsizdi (bot, 100 el).
+   2) Juice: hareket sürerken bırakış sessiz ve izsizdi → ses, halka, nar sapanda gergin bekler. Tarayıcıda 0 yeni ses ölçüldü.
+   3) Stabilite: sıradaki atış "Son atış" uyarısı gösterilmeden eli bitirebiliyordu → uyarı varken sıradaki atış düşer. Tarayıcıda yeniden üretildi. */
 /* ============ CONFIG: oyunun bütün ayarları buradadır ============ */
 const CONFIG = {
   // Tepsi (birim: 360 genişlikte sanal nokta)
@@ -66,7 +70,7 @@ const CONFIG = {
   ACILIS_ILK: [6, 3, 2], ACILIS: [4, 4, 3],
 
   // Puan: zincirin n'inci narı = TANE * n * seri çarpanı
-  TANE: 10, SERI_EN_COK: 10, SERI_SABIR: 2, KURTARMA: 100, TEMIZ: 500, ILK_HEDEF: 1000,
+  TANE: 10, SERI_EN_COK: 10, SERI_SABIR: 2, KURTARMA: 100, TEMIZ: 500, ILK_HEDEF: 1000, HEDEF_BASAMAK: [1, 2.5, 5],
 
   // Coşku
   UNVAN: [[4, "Şerbet gibi"], [7, "Nar yağmuru"], [11, "Bereket"], [16, "Tufan"]],
@@ -333,7 +337,7 @@ function zeminCiz() {
 
 /* ---- Coşku durumu ---- */
 let oyun, parca = [], halka = [], yazilar = [], sarsinti = 0, hiz = 1, dondur = 0, parlak = 0, ates = 0, gPuan = 0, puanZip = 0, gosZ = 0, gosZt = 0, seriZip = 0, rekorOldu = false, nisan = null, kuyruk = null, bitis = null, zaman = 0, ziplama = new Map(), dalT = 1, elT = 1, uyari = 0;
-const hedef = () => kayit.rekor || C.ILK_HEDEF;
+const basamak = p => { for (let m = C.ILK_HEDEF; ; m *= 10) for (const k of C.HEDEF_BASAMAK) if (m * k > p) return m * k; };
 function yeni(j) {
   try { oyun = j ? Oyun.yukle(j) : null; if (oyun && (oyun.evre !== "hazir" || !Array.isArray(oyun.narlar))) oyun = null; } catch (e) { oyun = null; }
   if (!oyun) { oyun = new Oyun((Date.now() ^ Math.random() * 1e9) >>> 0, !kayit.el); if (lq) lq.clearRect(0, 0, 9999, 9999); }
@@ -390,7 +394,7 @@ function durdu(e) {
   // eski lekeler yıkanır
   lq.save(); lq.globalCompositeOperation = "destination-out"; lq.fillStyle = "rgba(0,0,0,.16)"; lq.fillRect(0, 0, leke.width, leke.height); lq.restore();
   kayit.oyun = oyun.kaydet(); yaz();
-  if (kuyruk) { const k = kuyruk; kuyruk = null; firlat(k); }
+  if (kuyruk) { const k = kuyruk; kuyruk = null; if (!oyun.alarm) firlat(k); }
 }
 function bitti(e) {
   const eski = kayit.rekor, p = oyun.puan; bitis = { n: e.n, t: 0, acildi: false }; nisan = kuyruk = null;
@@ -420,7 +424,7 @@ tv.addEventListener("pointermove", e => {
   if (!parmak || e.pointerId !== parmak.id) return; nisan = hesap(...nokta(e)); const k = nisan ? 1 + Math.floor(nisan.g * 8) : 0;
   if (k !== sonKademe) { if (k > sonKademe) { ton(180 + k * 34, .045, .12, "triangle"); titre(3); } sonKademe = k; }
 });
-tv.addEventListener("pointerup", e => { if (!parmak || e.pointerId !== parmak.id) return; const n = hesap(...nokta(e)); parmak = null; nisan = null; sesAc(); if (n && !bitis) { if (oyun.evre === "hazir") firlat(n); else kuyruk = n; } });
+tv.addEventListener("pointerup", e => { if (!parmak || e.pointerId !== parmak.id) return; const n = hesap(...nokta(e)); parmak = null; nisan = null; sesAc(); if (n && !bitis) { if (oyun.evre === "hazir") firlat(n); else { kuyruk = n; ton(300, .08, .22, "triangle", 440); titre(8); halka.push({ x: C.EN / 2, y: C.ATIS_Y, r: 18, R: 46, t: 0, s: .25, k: 5, c: "#fff" }); } } });
 tv.addEventListener("pointercancel", () => { parmak = nisan = null; });
 tv.addEventListener("contextmenu", e => e.preventDefault());
 function firlat(n) { if (!oyun.at(n.a, n.g)) return; hisir(.2, .2 + n.g * .3, 500, 2600, "bandpass"); ton(170, .16, .4, "sine", 420); titre(12); sarsinti = 2 + n.g * 2; uyari = 0; }
@@ -446,11 +450,11 @@ function ustCiz() {
   for (let i = 0; i < 9; i++) { const x = 12 + i * 43, a = (i % 2 ? .5 : -2.4) + Math.sin(zaman * 1.3 + i) * .06; g.save(); g.translate(x, y - 34); g.rotate(a); g.fillStyle = i % 3 ? RENK.yaprak : "#237d47"; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(12, -9, 27, 0); g.quadraticCurveTo(12, 9, 0, 0); g.fill(); g.restore(); }
   const buy = kis(dalT * 3, 0, 1), yakin = k <= 1; for (const d of oyun.dal) { const s = yakin ? Math.sin(zaman * 9) * .13 : Math.sin(zaman * 1.6 + d.x) * .05; g.save(); g.translate(d.x, y - 33); g.rotate(s); narCiz(0, 17, (yakin ? 15 : 11.5) * buy, d.o, false, Math.PI); g.restore(); }
   // puan ve rekor yolu
-  const p = gPuan, h = hedef(), oran = kis(p / h, 0, 1), yk = !rekorOldu && kayit.rekor > oyun.puan && oran >= C.REKOR_YAKIN, by = Math.min(UST - 82, 82), z = 1 + puanZip * .13;
+  const p = gPuan, gecti = rekorOldu || oyun.puan >= kayit.rekor, h = gecti ? basamak(oyun.puan) : Math.min(kayit.rekor, basamak(oyun.puan)), oran = kis(p / h, 0, 1), sonRekor = !gecti && h === kayit.rekor, yk = sonRekor && oran >= C.REKOR_YAKIN, by = Math.min(UST - 82, 82), z = 1 + puanZip * .13;
   g.save(); g.translate(C.EN / 2, by - 22); g.scale(z, z); metin(sayi(p), 0, 0, 42, "#fff"); g.restore();
   const bx = 70, bw = 220, n = yk ? Math.sin(zaman * 7) * .5 + .5 : 0; g.fillStyle = RENK.koyu; g.beginPath(); g.roundRect(bx, by + 5, bw, 9, 5); g.fill();
-  if (oran > .02) { g.fillStyle = rekorOldu || yk ? RENK.altin : "#ff4d68"; g.beginPath(); g.roundRect(bx, by + 5 - n, bw * (rekorOldu ? 1 : oran), 9 + n * 2, 5); g.fill(); }
-  metin(rekorOldu ? "Yeni rekor" : kayit.rekor ? (yk ? "Rekora " + sayi(Math.max(0, h - p)) : "Rekor " + sayi(h)) : p >= h ? "İlk hedef tamam" : "İlk hedef " + sayi(h), C.EN / 2, by + 26, yk ? 16 + n : 14, yk || rekorOldu ? RENK.altin : "#b9cdf6");
+  if (oran > .02) { g.fillStyle = rekorOldu || yk ? RENK.altin : "#ff4d68"; g.beginPath(); g.roundRect(bx, by + 5 - n, bw * oran, 9 + n * 2, 5); g.fill(); }
+  metin(rekorOldu ? "Yeni rekor, sırada " + sayi(h) : yk ? "Rekora " + sayi(Math.max(0, h - p)) : sonRekor ? "Rekor " + sayi(h) : kayit.rekor && !gecti ? "Sıradaki " + sayi(h) + ", rekor " + sayi(kayit.rekor) : "Hedef " + sayi(h), C.EN / 2, by + 26, yk ? 16 + n : 14, yk || rekorOldu ? RENK.altin : "#b9cdf6");
   // seri çarpanı ve kalan sabır
   if (oyun.seri) { const c = oyun.carpan(), s = 1 + Math.max(0, seriZip) * .5; g.save(); g.translate(34, by - 18); g.scale(s, s); metin("×" + c, 0, 0, 22 + Math.min(c, 10), RENK.altin); g.restore(); for (let i = 0; i <= C.SERI_SABIR; i++) { g.globalAlpha = i <= oyun.sabir ? 1 : .22; g.drawImage(taneR[2], 15 + i * 13, by + 1, 12, 12); } g.globalAlpha = 1; }
 }
@@ -489,10 +493,10 @@ function ciz(dt) {
   // eldeki nar ve lastik
   if (!bitis) {
     let ex = C.EN / 2, ey = C.ATIS_Y; const r = C.YARICAP[oyun.el] * Math.min(1, elT * 5);
-    if (cek) { ex -= Math.cos(nisan.a) * nisan.g * 20; ey += Math.sin(nisan.a) * nisan.g * 20; }
-    g.strokeStyle = "#0b5f6c"; g.lineWidth = 7 - (cek ? nisan.g * 3 : 0); g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(C.EN / 2 - 52, C.ATIS_Y - 6); if (hazir || cek) g.lineTo(ex, ey + 13); g.lineTo(C.EN / 2 + 52, C.ATIS_Y - 6); g.stroke();
+    const tut = cek ? nisan : kuyruk; if (tut) { ex -= Math.cos(tut.a) * tut.g * 20; ey += Math.sin(tut.a) * tut.g * 20; }
+    g.strokeStyle = "#0b5f6c"; g.lineWidth = 7 - (cek ? nisan.g * 3 : 0); g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(C.EN / 2 - 52, C.ATIS_Y - 6); if (hazir || tut) g.lineTo(ex, ey + 13); g.lineTo(C.EN / 2 + 52, C.ATIS_Y - 6); g.stroke();
     g.fillStyle = "#0b5f6c"; for (const q of [-52, 52]) { g.beginPath(); g.arc(C.EN / 2 + q, C.ATIS_Y - 6, 8, 0, TAU); g.fill(); }
-    if (hazir) narCiz(ex, ey, r, oyun.el, false, 0); narCiz(332, C.BOY - 22, 11, oyun.sonraki, false, 0);
+    if (hazir || kuyruk) narCiz(ex, ey, r, oyun.el, false, 0); narCiz(332, C.BOY - 22, 11, oyun.sonraki, false, 0);
     if (hazir && !oyun.atis && !parmak && !kayit.el) { const t = zaman % 1.9 / 1.9, q = kis(t * 1.7, 0, 1), y = C.ATIS_Y + q * 40; g.globalAlpha = t > .75 ? (1 - t) * 4 : .95; g.fillStyle = "#fff"; g.strokeStyle = RENK.gece; g.lineWidth = 4; g.beginPath(); g.arc(C.EN / 2 + 62, y, 17, 0, TAU); g.fill(); g.stroke(); g.globalAlpha = 1; metin("Geri çek, bırak", C.EN / 2, C.CIZGI - 24, 25, RENK.gece, RENK.sir); }
     else if (al && hazir && !cek) metin("Son atış: çizgiyi boşalt", C.EN / 2, C.CIZGI - 22, 22, RENK.nar, RENK.sir);
   }

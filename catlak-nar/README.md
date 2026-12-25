@@ -11,7 +11,8 @@ Tek dosyalık, internetsiz, sonsuz bir zincirleme patlatma oyunu. Geri çek, bı
 - Altın çekirdekli narın vakti sürprizdir ama 8 ile 16 nar arasında kesin gelir; patlayınca tepsinin tamamını bir kademe olgunlaştırır.
 - Daldan nar düşer; hangisinin düşeceği ve kaç atış kaldığı görünür. Zamanla sıklaşır.
 - Durduğunda çizginin altında kalan nar uyarı verir. Aynı nar bir atış sonra hâlâ oradaysa el biter. İlk 4 atışta elenme yoktur.
-- Uyarı varken eldeki nar hep çatlaktır (son atışta kurtuluş).
+- Uyarı varken eldeki nar hep çatlaktır (son atışta kurtuluş). Narlar dururken verilen atış sırada bekler; uyarı çıkarsa düşer, oyuncu yeniden nişan alır.
+- Puanın altında hep bir hedef görünür: rekor ya da sıradaki yuvarlak basamak (1.000, 2.500, 5.000, 10.000...).
 - Süre sınırı, reklam, enerji ve satın alma yoktur. Rekor ve yarım kalan el yalnızca cihazda (`localStorage`, `catlak-nar-1`) durur.
 
 ## Ayarlar

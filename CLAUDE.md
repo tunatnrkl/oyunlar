@@ -60,4 +60,4 @@ Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/2ka9LTaRYr2zHLqzQEj
 - Reklam, enerji sistemi ve dark pattern yok.
 
 ### Durum
-- İlk sürüm. Denge botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+- Bir denetim turu yapıldı (AUDIT LOG `index.html` başında; kararları yeni kanıt olmadan bozma). Denge botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
