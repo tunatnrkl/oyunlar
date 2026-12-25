@@ -1,18 +1,18 @@
 // Botla denge ölçümü: node araclar/denge.js [oyun sayısı] [dusunen|rasgele]
 const K=require('../kaynak/kural.js');const N=+process.argv[2]||1,TIP=process.argv[3]||'dusunen',{EN,BOY,MADEN,isMaden}=K;
 function hedef(o){const s=o.s,X=o.cx,Y=o.cy;let en=null,ep=0;for(let b=-3;b<=3;b++)for(let a=-4;a<=4;a++){const x=X+a,y=Y+b;if(y<1||!o.gor(x,y))continue;const c=o.c(x,y);let v=isMaden(c)?MADEN[c].d:K.HAZINE[c]?K.HAZINE[c].d:0;if(!v||o.yasak.has(y*EN+x))continue;if(b<0&&a==0)continue;if(v<MADEN[K.HAM[Math.min(9,Math.floor(o.enIyi*.62))]].d&&!K.HAZINE[c])continue;v/=(Math.abs(a)+Math.abs(b)*1.2+.6);if(v>ep){ep=v;en=[x,y]}}return en}
-function oyna(){const o=new K.Oyun(K.yeniKayit()),s=o.s;let t=0,al=[],inis=0,sure=[],iz=[],k50=null,ned={},kayit=JSON.stringify(s),der=[];o.yasak=new Set();o.enIyi=0;const dt=1/20;
- while(t<4*3600){ // yüzey işleri
-  if(o.adet){const g=o.sat();iz.push(g.top)}if(s.yakit<2&&s.para<2)s.yakit=4;o.yakitAl();
+function oyna(){const o=new K.Oyun(K.yeniKayit()),s=o.s;if(TIP=='son'){for(const k in s.sv)s.sv[k]=K.PARCA[k].v.length-1;s.para=3e6;s.yakit=150;s.can=180}let t=0,al=[],inis=0,sure=[],iz=[],k50=null,ned={},kayit=JSON.stringify(s),der=[];o.yasak=new Set();o.enIyi=0;const dt=1/20;
+ while(t<(TIP=='son'?1:5)*3600){ // yüzey işleri
+  if(o.adet){const g=o.sat();iz.push(g.top)}o.yakitAl();
   for(;;){const u=Object.keys(K.PARCA).filter(k=>s.sv[k]+1<K.PARCA[k].v.length&&!(k=='sogutucu'&&s.derin<100)).sort((a,b)=>o.fiyat(a)-o.fiyat(b))[0];if(!u||s.para-o.fiyat(u)<30||!o.al(u))break;al.push((t/60).toFixed(1))}
-  o.yakitAl();o.tamirAl();t+=14;kayit=JSON.stringify(s);
+  if(s.derin>=K.ODA_Y||o.dibe){while(s.esya.tamir<8&&o.esyaAl('tamir'));while(s.esya.buyuk<40&&o.esyaAl('buyuk'));}if(o.dukkandanCik())ned.deprem=(ned.deprem||0)+1;o.yakitAl();o.tamirAl();t+=14;if(s.sv.govde==6&&s.sv.matkap>4&&s.sv.sogutucu==5&&s.para>250000)o.dibe=1;if(!o.caresiz)kayit=JSON.stringify(s);
   inis++;const b0=t;let ip=0,yan=0;s.px=16;s.py=0;o.rota=null;let don=false,bekle=0,eski='';
-  while(s.mod=='oyun'){o.enIyi=Math.max(0,K.HAM.split('').filter(k=>MADEN[k].f<=s.py/BOY).length-1);
-   const gerek=(s.py/o.hiz*1.25+3)*.13*1.5+.6;
-   if(!don&&(o.adet>=o.v('ambar')||s.yakit<gerek||s.can<o.v('govde')*.35&&s.py>90)){don=true;o.eve()}
-   if(don&&!o.rota&&!o.kaz&&s.py>0)o.eve();if(don&&s.py<=0&&!o.rota)break;
-   if(s.dev&&!don){if(!s.k50){s.k50=1;k50=t/60}if(!o.rota)o.git(Math.round(s.dev.x),BOY-4)}
-   else if(!don&&!o.rota&&!o.kaz){if(TIP=='rasgele')o.git(o.cx+Math.floor(Math.random()*7)-3,o.cy+Math.floor(Math.random()*6)-1);else{const h=hedef(o);if(h){o.git(...h);const i=h[1]*EN+h[0];ip=(eski==i?ip+1:0);eski=i;if(ip>1)o.yasak.add(i)}else o.git(o.cx+(o.sert(o.cx,o.cy+1)?(Math.random()<.5?-1:1):0),o.cy+(o.sert(o.cx,o.cy+1)?0:3))}}
+  while(s.mod=='oyun'){o.enIyi=Math.max(0,K.HAM.split('').filter(k=>MADEN[k].m+25<=s.py).length-1);
+   const gerek=(s.py/o.hiz*1.25+3)*.13*1.5+.6,eve=()=>o.git(o.adet?12:8,0);
+   if(!don&&(o.adet>=o.v('ambar')||s.yakit<gerek||s.can<o.v('govde')*.35&&s.py>90)){don=true;eve()}
+   if(don&&!o.rota&&!o.kaz&&s.py>0)eve();if(don&&s.py<=0&&!o.rota)break;
+   if(s.dev&&!don){if(!s.k50){s.k50=1;k50=t/60}const u=Math.hypot(s.dev.x-s.px,s.dev.y-s.py);if(s.can<90)o.kullan('tamir');if(!s.esya.buyuk){don=true;eve()}else if(u<4&&t>(o.bb||0)){o.bb=t+.8;o.kullan('buyuk')}else if(u>4&&!o.rota)o.git(Math.round(s.dev.x+(s.px>s.dev.x?3:-3)),BOY-4)}
+   else if(!don&&!o.rota&&!o.kaz){if(TIP=='rasgele')o.git(o.cx+Math.floor(Math.random()*7)-3,o.cy+Math.floor(Math.random()*6)-1);else{const h=o.dibe?null:hedef(o);if(h){o.git(...h);const i=h[1]*EN+h[0];ip=(eski==i?ip+1:0);eski=i;if(ip>1)o.yasak.add(i)}else o.git(o.cx+(o.sert(o.cx,o.cy+1)?(Math.random()<.5?-1:1):0),o.cy+(o.sert(o.cx,o.cy+1)?0:3))}}
    o.adim(dt);t+=dt*1.1;for(const e of o.ol){if(e.ad=='patladi')ned[e.ned]=(ned[e.ned]||0)+1}o.ol=[];if(t-b0>1500){s.takildi=1;break}}
   sure.push(t-b0);der.push(s.derin*5);if(s.mod=='son')break;if(s.mod=='bitti'){const y=JSON.parse(kayit);for(const k in s)delete s[k];Object.assign(s,y);s.mod='oyun';o.kaz=o.rota=null;o.sonAc=-1;t+=5}else if(s.takildi){s.px=16;s.py=0;o.kaz=o.rota=null;ned.takildi=(ned.takildi||0)+1;s.takildi=0}}
  return{t:t/60,son:s.mod,inis,al,sure,iz,k50,ned,der,sv:s.sv}}
