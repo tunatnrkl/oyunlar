@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Patlak mısır oyunu</title>
+<meta name="claude:search" content="Patlak, tarayıcıda oynanan Türkçe bir zincirleme tepkime oyunu. Oyuncu tavadaki bir mısıra kıvılcım çakar, mısırlar birbirini patlatır ve müşterinin kovası dolar; aralarda çuvala yeni mısırlar ve soslar eklenir. Renkli çizgi film görünümlü, chain reaction ve deck builder roguelike türünde bir arcade game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+/*FONT*/
+:root{color-scheme:light;--k:#fff3d6;--r:#e23a2e;--s:#ffc629;--ko:#17302f}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;background:#12827f;color:var(--k);font:600 17px/1.3 'Baloo 2','Trebuchet MS',sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+[hidden]{display:none!important}#t{position:fixed;inset:0;touch-action:none;display:block}#olc{position:fixed;height:env(safe-area-inset-top,0px);width:0}
+h1,h2{font-weight:400;font-family:'Titan One','Arial Black',sans-serif;margin:0;text-align:center;line-height:1}h2{font-size:clamp(30px,6vw,46px)}b{font-weight:800}p,dl,dd{margin:0}
+h1{font-size:clamp(76px,19vw,168px);color:var(--k);-webkit-text-stroke:.09em var(--r);paint-order:stroke fill;text-shadow:0 .075em 0 #8e1a14;display:flex;letter-spacing:.02em}
+h1 span:nth-child(1){transform:rotate(-7deg)}h1 span:nth-child(2){transform:translateY(-.09em) rotate(4deg);color:var(--s)}h1 span:nth-child(3){transform:rotate(-3deg)}h1 span:nth-child(4){transform:translateY(-.06em) rotate(5deg);color:var(--s)}h1 span:nth-child(5){transform:rotate(-4deg)}h1 span:nth-child(6){transform:translateY(-.05em) rotate(7deg);color:var(--s)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.ek{position:fixed;inset:0;overflow-y:auto;display:grid;place-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.ek>div{width:100%;max-width:960px;display:grid;gap:16px;justify-items:center}
+#menu{background:rgba(13,100,98,.62)}#secim,#son,#dur,#album{background:rgba(8,62,62,.93)}
+.ana{background:var(--s);color:#4a1a0c;font:400 28px/1 'Titan One',sans-serif;padding:18px 36px;border-radius:16px;box-shadow:0 7px 0 #b87a00;transition:transform .08s,box-shadow .08s}.ana:hover{background:#ffd65e}.ana:active{transform:translateY(6px);box-shadow:0 1px 0 #b87a00}
+.yan{background:#0b5554;border-radius:12px;padding:10px 20px;min-height:48px;font-weight:800}.yan:hover{background:#0a4847}.sira{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+#rekor{font-size:19px;text-align:center;max-width:32em;font-weight:800}
+#tavalar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}.tava{background:#0b5554;border-radius:14px;padding:10px 12px;display:grid;justify-items:center;align-content:start;text-align:center;font-size:15px;line-height:1.2}.tava img{width:74px}.tava b{display:block;font-size:18px}.tava[aria-pressed=true]{background:var(--k);color:var(--ko);box-shadow:0 0 0 4px var(--r)}.tava:disabled{cursor:default;color:#b5dcd5}.tava:disabled img{opacity:.35}
+#sec-alt,#son-alt{text-align:center;max-width:36em;font-size:18px}
+#kartlar{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%}.kart{flex:1 1 160px;max-width:260px;background:var(--k);color:var(--ko);border-radius:18px;padding:12px 14px 14px;display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;line-height:1.2;box-shadow:0 7px 0 #c9a96a;transition:transform .12s}.kart:hover,.kart:focus-visible{transform:translateY(-6px)}.kart.n1{background:#c5ecff;box-shadow:0 7px 0 #6fb0cf}.kart.n2{background:var(--s);box-shadow:0 7px 0 #b87a00}.kart.sos{background:#ffd9cf;box-shadow:0 7px 0 #d08a7a}
+.kart img{width:104px}.kart b{font:400 21px/1.1 'Titan One',sans-serif}.kart em{font-style:normal;font-weight:800;font-size:15px;color:#a3261b;margin-top:3px}.kart.n2 em{color:#7a1a10}
+#son-puan{font:400 clamp(60px,13vw,104px)/.95 'Titan One',sans-serif;color:var(--s)}#son-st{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:center;text-align:center}dt{font-size:15px}dd{font:400 27px/1 'Titan One',sans-serif}
+#son-ek{display:grid;gap:8px;justify-items:center;width:100%;max-width:520px;text-align:center}.yeni{background:var(--k);color:var(--ko);border-radius:12px;padding:6px 16px 6px 8px;display:flex;align-items:center;gap:8px;text-align:start;width:100%}.yeni img{width:58px}.cub{width:100%;height:14px;background:#0b4645;border-radius:7px;overflow:hidden}.cub i{display:block;height:100%;background:var(--s)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:9px;width:100%}li{background:var(--k);color:var(--ko);border-radius:12px;padding:5px 14px 5px 6px;display:flex;align-items:center;gap:8px;line-height:1.2}li img{width:62px;flex:none}li b{display:block;font-size:18px}li.kap{background:#0f6b69;color:var(--k)}
+#ust{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:5}#ust button{width:46px;height:46px;border-radius:12px;background:#0b5554;display:grid;place-items:center}#ust svg{width:26px;stroke:var(--k);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:620px){#tavalar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tava{padding:6px 8px;font-size:14px}.tava img{width:54px}.kart{flex:1 1 100%;max-width:none;grid-template-columns:76px minmax(0,1fr);justify-items:start;text-align:start;column-gap:10px;padding:8px 12px 10px 8px}.kart img{width:76px;grid-row:1/5}#kartlar{gap:12px}.ek>div{gap:13px}}
+@media(max-height:520px){h1{font-size:84px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="t" aria-label="Patlak oyun alanı"></canvas><div id="olc"></div>
+<div id="ust" hidden><button id="b-dur" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="b-ses" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path id="ses-y" d=""/></svg></button></div>
+<section class="ek" id="menu"><div><h1 aria-label="Patlak"><span>P</span><span>A</span><span>T</span><span>L</span><span>A</span><span>K</span></h1><p id="rekor"></p><button class="ana" id="baslat" data-ilk>Ocağı yak</button><div id="tavalar"></div><button class="yan" id="b-album">Mısır albümü</button></div></section>
+<section class="ek" id="secim" hidden><div><h2 id="sec-bas"></h2><p id="sec-alt"></p><div id="kartlar"></div><button class="yan" id="sec-cikar"></button></div></section>
+<section class="ek" id="son" hidden><div><h2 id="son-bas"></h2><p id="son-alt"></p><div id="son-puan"></div><dl id="son-st"></dl><div class="sira"><button class="ana" id="tekrar" data-ilk>Bir tava daha</button><button class="ana" id="son-devam" hidden>Gece seansına kal</button><button class="yan" id="son-bitir">Ana ekran</button></div><div id="son-ek"></div></div></section>
+<section class="ek" id="dur" hidden><div><h2>Ocak kısıldı</h2><div class="sira"><button class="ana" id="dur-devam" data-ilk>Devam et</button><button class="yan" id="dur-album">Mısır albümü</button><button class="yan" id="dur-bitir">Dükkânı kapat</button></div><p>Sosların ve çuvalındakiler</p><ul id="dur-l"></ul></div></section>
+<section class="ek" id="album" hidden><div><h2>Mısır albümü</h2><button class="yan" id="album-geri" data-ilk>Geri dön</button><ul id="album-l"></ul></div></section>
+<script>
+{
+/*KOD*/
+}
+</script></body></html>
