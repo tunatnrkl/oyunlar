@@ -44,6 +44,24 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 - Sonraya bırakılan fikir: günün tavası.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 
+## Pulp! (`pulp/`)
+
+Kurallar ve dosya düzeni `pulp/README.md` içindedir. `index.html` elle düzenlenmez, `kaynak/` değiştirilip `yap.py` çalıştırılır.
+
+### Kullanıcının istekleri
+- Oyun İngilizce olsun ve mantığı hemen anlaşılsın; açıklama gerektiren kural eklenmez.
+- "Bir el daha" dedirtsin, ama hile, baskı ya da para tuzağıyla değil.
+- Ödül ve ceza iyi otursun. Emin olunmayan değişiklik eklenmez, önce ölçülür.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/AWqT1WoQ4pjwst2ZQhf5A2
+
+### Durum
+- Son güncelleme: karışık boss sırası, komboyu yarıya indiren ceza, kaybetme nedeni, seçilen boss ödülü, füzyon defteri.
+- Bilinen kusur: bütün kalıcı güçler alınınca oyun kolaylaşıyor (botta kazanma %28'den %78'e, 14'er oyun).
+- Önerilen, henüz onaylanmamış: kazandıkça açılan zorluk kademeleri. Başlangıç zorlaştırılmaz.
+- Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
