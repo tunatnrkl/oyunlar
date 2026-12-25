@@ -29,6 +29,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 </div>
 
 <script id="ayar">
+/* AUDIT LOG (yeni kanıt olmadan bu kararlar bozulmaz)
+   1. denetim, 2026-12-25
+   - Goal gradient (1. KALDI): ilk elde hedef yok, rekor aşılınca hedef = kendi puanı -> önde rekor yoksa sıradaki yuvarlak
+     puan hedef olur. Neden: çubuk yalnızca eski rekora bağlıydı.
+   - Stabilite (1. KALDI): kapanışta son 0,5 sn'nin rekoru kayboluyordu (puan 5.410, kayıtlı 410) -> gizlenince hemen yazılır.
+     Neden: bekleyen kayıt yalnızca çizim döngüsünde yazılıyordu.
+   - Stabilite (aynı denetim): boşa atılıştan hemen sonra yakalanınca son hamle yutuluyordu -> yakalanınca bekleme sıfırlanır.
+     Neden: 0,16 sn bekleme, %4 hıza düşen zamanda 1,1 sn'lik haktan uzun sürüyordu.
+   - GEÇTİ, dokunulmadı: Juice, Hook, Agency, Tension-release, Reward prediction error, Flow, Restart friction. */
 /* ==================== TÜM AYARLAR BURADA ==================== */
 const CONFIG = {
   alan:   { en: 360, boyMin: 540, boyMax: 800, ust: 74 },          // dünya birimi; ust = puan şeridi
@@ -41,7 +50,7 @@ const CONFIG = {
   kabuk:  { ilk: 35, artis: 0.006, enCok: 1 },                 // kabuklu damla: ilk vuruş çatlatır, ikincisi patlatır
   zincir: { yaricap: 13, buyume: 0.6, yaricapMax: 38,              // her patlama bir sonrakini genişletir
             gecikme: 0.06, gecikmeMin: 0.018, buyuk: 12 },         // buyuk = "büyük patlama" sayılan boy
-  puan:   { taban: 10 },                                           // zincirin i. damlası: taban x i x çarpan
+  puan:   { taban: 10, hedefIlk: 1000, hedefler: [1, 2.5, 5, 10] }, // zincirin i. damlası: taban x i x çarpan; önde rekor yoksa sıradaki yuvarlak hedef
   seri:   { esik: 5, sure: 4.5, max: 9 },                          // esik ve üstü zincir çarpanı artırır
   kurtulus: { sure: 1.1, yavas: 0.04, kazan: 12, itme: 95 },      // atkı: yakalanınca son hamle hakkı; kazan boyunda zincir geri verir
   dalga:  { sure: 20, nefes: 0.28, nefesKat: 0.25,                 // dalganın son %28'i nefes
@@ -222,7 +231,7 @@ class Oyun {
     // yakalanma
     if (!this.atil && this.dokunulmaz <= 0 && this.kurtul <= 0)
       for (const e of this.d) if (e.fitil < 0 && Math.hypot(e.x - k.x, e.y - k.y) < k.r + e.r - 3) {
-        if (this.atki) { this.kurtul = C.kurtulus.sure; this.olay.push({ ad: 'yakalandi', x: k.x, y: k.y }); } else this.bitir();
+        if (this.atki) { this.kurtul = C.kurtulus.sure; this.bekle = 0; this.olay.push({ ad: 'yakalandi', x: k.x, y: k.y }); } else this.bitir();
         break;
       }
   }
@@ -356,7 +365,7 @@ function birak(e) {
 sahne.addEventListener('pointerup', birak); sahne.addEventListener('pointercancel', birak);
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { bas = null; oyun.nisan(false); if (durum === 'oyna') durum = 'dur'; ac?.suspend(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { bas = null; oyun.nisan(false); if (durum === 'oyna') durum = 'dur'; if (kirli) { kirli = false; yaz(); } ac?.suspend(); } });
 
 /* ---------- olaylar -> gösteri ---------- */
 const OVGU = [[40, 'EFSANE'], [28, 'ŞAHESER'], [20, 'MUHTEŞEM'], [12, 'HARİKA']];
@@ -502,14 +511,19 @@ function ciz(dt) {
   hud();
   if (durum === 'bekle') baslangic(); else if (durum === 'bitti') son(); else if (durum === 'dur') { g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(0, 0, W, H); metin('Kaydır, devam et', W / 2, H * 0.42, 26, INK, 'center', 8); }
 }
+function siradaki(p) { // puanın üstündeki ilk yuvarlak sayı
+  const P = CONFIG.puan; if (p < P.hedefIlk) return P.hedefIlk;
+  const b = 10 ** Math.floor(Math.log10(p)); return b * P.hedefler.find(h => h * b > p);
+}
 function hud() {
   if (durum === 'bitti') return;
-  const y = 30 + ustPay / S, bolum = kayit.rekor > 0 && eskiRekor > 0 ? Math.min(1, oyun.puan / eskiRekor) : 0;
+  const y = 30 + ustPay / S, hedefP = oyun.puan < eskiRekor ? eskiRekor : siradaki(oyun.puan), bolum = oyun.puan / hedefP;
   metin(Math.round(gorPuan).toLocaleString('tr'), 16, y, 30, INK, 'left', 7);
-  if (eskiRekor > 0) { // rekor hep görünür, çubuk dolar
+  { // rekor hep görünür, çubuk önündeki hedefe dolar
     const x = 16, w = W - 32, by = y + 26; g.lineCap = 'round'; g.lineWidth = 7; g.strokeStyle = '#e4e3ea'; g.beginPath(); g.moveTo(x + 3, by); g.lineTo(x + w - 3, by); g.stroke();
     g.strokeStyle = rekorKirdi ? G.atki : INK; if (bolum > 0.005) { g.beginPath(); g.moveTo(x + 3, by); g.lineTo(x + 3 + (w - 6) * bolum, by); g.stroke(); }
-    metin('Rekor ' + kayit.rekor.toLocaleString('tr'), W - 58, y + 1, 14, INK, 'right', 5);
+    if (eskiRekor > 0) metin('Rekor ' + kayit.rekor.toLocaleString('tr'), W - 58, y + 1, 14, INK, 'right', 5);
+    if (hedefP !== eskiRekor) metin('Hedef ' + hedefP.toLocaleString('tr'), W - 16, by + 16, 14, INK, 'right', 5);
   }
 }
 function baslangic() {
