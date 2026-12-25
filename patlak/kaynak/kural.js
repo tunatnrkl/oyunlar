@@ -1,3 +1,6 @@
+/* AUDIT LOG (yeni kanıt olmadan buradaki ayarı değiştirme ya da geri alma)
+2026-12-25 Juice: boş yere, kömüre, müşteri geçişinde ve kart kilidinde dokunuş karşılıksız → aynı karede halka ve tık sesi, kartta basılma; neden: ölçümde bu dört girdi 350 ms içinde hiçbir tepki vermiyordu
+*/
 // ===== KURALLAR: ekrandan bağımsız simülasyon =====
 const TAU=Math.PI*2,R=300,KR=17;
 const kis=(v,a,b)=>v<a?a:v>b?b:v,uz=(a,b,c,d)=>Math.hypot(a-c,b-d);

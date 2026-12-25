@@ -69,7 +69,7 @@ const ileri=()=>sosHak>0?sosAc():D.oyun&&sipVar(K.n+1)?sipAc():sonraki();
 const ores=n=>res('o'+n,x=>{for(let i=0;i<3;i++)kibritCiz(x,(i-1)*38,20,62,i<n?1:0,1)});
 function sipAc(){opt=Object.keys(SIP);sekilS=2;const g=musteri(K.n+1);$('sec-bas').textContent='Sipariş seç';$('sec-alt').textContent=`${g.ad}: ${sayi(hedef(K.n+1))} puan.${g.q?' '+g.q:''}`;$('kartlar').innerHTML=opt.map((s,i)=>`<button class="kart n${i}" data-o="${i}" ${i?'':'data-ilk'}><img alt="" src="${ores(3-i)}"><b>${SIP[s].ad}</b><span>${SIP[s].a}</span></button>`).join('');kilit=performance.now()+400;ekran('secim')}
 function sosAc(ilk){sosHak--;opt=secenekS(K);if(opt.length<3){sosHak=0;return ileri()}sekilS=1;$('sec-bas').textContent='Bir sos seç';$('sec-alt').textContent=ilk?'Geceye bununla başlıyorsun.':'Gece boyu seninle kalır.';$('kartlar').innerHTML=opt.map((s,i)=>`<button class="kart sos" data-o="${i}" ${i?'':'data-ilk'}><img alt="" src="${sres(s)}"><b>${SOS[s].ad}</b><span>${SOS[s].a}</span></button>`).join('');kilit=performance.now()+400;ekran('secim')}
-function secti(i){if(performance.now()<kilit||!opt[i])return;Ses.tik();if(sekilS===2){K.sip=opt[i];return sonraki()}if(sekilS)K.sos.push(opt[i]);else ekle(K,opt[i]);ileri()}
+function secti(i){if(!opt[i])return;Ses.tik();if(performance.now()<kilit)return;if(sekilS===2){K.sip=opt[i];return sonraki()}if(sekilS)K.sos.push(opt[i]);else ekle(K,opt[i]);ileri()}
 
 function bitti(film,biz){const e=acikT(),onceP=D.pat;const r0=D.rekor;kaydetKosu();if(!film)D.oyun++;if(!film)D.enM=Math.max(D.enM,K.n-1);const yT=Object.keys(TAVA).filter(t=>TAVA[t].f&&!D.acikT.includes(t)&&(([a,b])=>a>=b)(TAVA[t].f(D)));D.acikT.push(...yT);
  const kosuBas=D.pat-K.pat,yM=Object.keys(ACIL).filter(t=>ACIL[t]>kosuBas&&ACIL[t]<=D.pat&&!(K.gos||[]).includes(t));K.gos=[...(K.gos||[]),...yM];kaydet();Ses.muzik(false);
@@ -89,7 +89,9 @@ const oyn=()=>ekr===null&&!demoMu&&!bekF&&K;
 const dn=e=>[(e.clientX-TX)/TS,(e.clientY-TY)/TS];
 function enY(x,y,m){let b=null,d=m;for(const k of K.k)if(!k.st&&k.y0<=0&&k.t!=='yanik'){const u=uz(k.x,k.y,x,y)-k.r;if(u<d){d=u;b=k}}return b}
 const esik=()=>(dok?26:12)/TS*.7;
-tv.addEventListener('pointerdown',e=>{if(!oyn())return;Ses.kur();dok=e.pointerType!=='mouse';if(kart&&kart.t>.4)kart.t=Math.max(kart.t,kart.o-.25);const[x,y]=dn(e),k=enY(x,y,esik());par0={id:e.pointerId,x,y,k,t:performance.now()};sec=k;try{tv.setPointerCapture(e.pointerId)}catch(_){}});
+// karşılığı olmayan dokunuş da duyulsun ve görünsün
+const bosDok=e=>{const[x,y]=dn(e);fx.push({k:'hal',x,y,t:0,o:.3});Ses.tik()};
+tv.addEventListener('pointerdown',e=>{if(!oyn()){if(ekr===null&&!demoMu)bosDok(e);return}Ses.kur();dok=e.pointerType!=='mouse';if(kart&&kart.t>.4)kart.t=Math.max(kart.t,kart.o-.25);const[x,y]=dn(e),k=enY(x,y,esik());if(!k)bosDok(e);par0={id:e.pointerId,x,y,k,t:performance.now()};sec=k;try{tv.setPointerCapture(e.pointerId)}catch(_){}});
 addEventListener('pointermove',e=>{if(!oyn())return;const[x,y]=dn(e);bak=[kis(x/R,-1,1),kis(y/R,-1,1)];if(!par0){if(e.pointerType==='mouse')sec=enY(x,y,esik());return}if(par0.id!==e.pointerId)return;if(par0.k!==null)sec=enY(x,y,esik());else if(!par0.bit&&uz(x,y,par0.x,par0.y)>75&&performance.now()-par0.t<900){par0.bit=1;sallaY(x-par0.x,y-par0.y)}});
 function sallaY(dx,dy){if(K.z==='salla')yaz(TX,TY,'Bu müşteride sallamak yok','#ff9a80',Math.min(26,W/16));else if(!salla(K,dx,dy))yaz(TX,TY,'Sallama hakkın bitti','#ff9a80',Math.min(28,W/15));else{D.tip.salla=1;if(ip&&ip.id==='salla')ip=null}}
 function cak(k){if(kivilcim(K,k)){D.tip.kiv=1;if(ip&&ip.id==='kiv')ip=null;sec=null}else if(K.kiv<=0)yaz(TX,TY,'Kıvılcım bitti','#ff9a80',28)}

@@ -35,10 +35,11 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 
 ### Sayfalar (yalnızca sahibi görür)
 - Oyun: https://claude.ai/artifact/YCZiXZ2LK4SpRaAcmLcyS2
-- Son notlar: https://claude.ai/artifact/Ej4bE3B2ewouA6xk8Wrz71
+- Son notlar: https://claude.ai/artifact/JfQ3GrrEeJaWLwk8aQrYQL
 
 ### Durum
 - Son güncelleme: 8. müşteriden sonra dikleşen hedefler, ileride 3 mısırlık ceza, sipariş seçimi (rahat, cesur, riskli), 3 yıldız eşiği 4 kat, büyük zincirde daha az yazı.
+- Denetim: ayar değiştirmeden önce `patlak/kaynak/kural.js` başındaki AUDIT LOG okunur.
 - Sonraya bırakılan fikir: günün tavası.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 
