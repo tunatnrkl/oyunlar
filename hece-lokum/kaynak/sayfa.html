@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Hece Lokum</title>
+<meta name="claude:search" content="Hece Lokum, süresiz ve tek dokunuşla oynanan Türkçe bir hece bulmacası. Oyuncu üstünde hece yazan lokumları tepsiye bırakır; yan yana ya da üst üste gelen heceler kelime olunca patlar, düşenler zincirleme patlayabilir. Pastel lokum kutusu görünümünde; 2048 ve Suika gibi rahat, birleştirmeli bir oyun.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONT*/
+:root{color-scheme:light;--ink:#4a1431;--pink:#ff9dbb;--rose:#e0356f;--cream:#fff4e6;--d:"Paytone One",Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--pink) radial-gradient(circle at 14px 14px,#ffb0c8 5px,transparent 5.5px) 0 0/28px 28px;color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0;font-weight:400}h1,h2{font-family:var(--d)}
+button{font:800 16px Figtree,system-ui,sans-serif;color:inherit;border:0;border-radius:14px;min-height:44px;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #0a6c8a;outline-offset:2px}button:disabled{opacity:.45}
+#app{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;padding:8px 12px 10px;gap:6px}
+#top{display:flex;align-items:center;gap:10px}#sc{font:400 38px/1 var(--d);flex:1;font-variant-numeric:tabular-nums}#sc small{display:block;font:700 14px/1.2 Figtree,sans-serif}
+.sm{background:var(--cream);width:48px;height:44px;padding:0;display:grid;place-items:center}.sm svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#mid{flex:1;position:relative;min-height:0}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+#bot{display:flex;gap:10px}#swap,#tea{flex:1;background:var(--cream);height:58px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 0 #d9a77f}#swap:active,#tea:active{transform:translateY(3px);box-shadow:0 1px 0 #d9a77f}
+#swap b{font:400 22px/1 var(--d);background:#ffd24d;padding:9px 12px;border-radius:10px}#tea svg{width:30px;height:40px}#tea.on{background:#ffd24d}
+#tea span i{display:block;width:74px;height:8px;border-radius:4px;background:#edcfae;overflow:hidden;margin-top:3px}#tea i u{display:block;height:100%;background:var(--rose);width:0;transition:width .3s}
+.scr{position:fixed;inset:0;display:none;overflow:auto;padding:16px;background:rgba(74,20,49,.45)}.scr.on{display:flex}
+.pan{margin:auto;background:var(--cream);width:100%;max-width:440px;border-radius:26px;padding:24px;display:grid;gap:14px;text-align:center}
+#home{background:var(--pink) radial-gradient(circle at 14px 14px,#ffb0c8 5px,transparent 5.5px) 0 0/28px 28px}#home .pan{box-shadow:0 10px 0 #c9597f}
+h1{font-size:clamp(50px,14vw,66px);line-height:.95;color:var(--rose)}h2{font-size:34px;line-height:1.1}
+#pic{width:100%;max-width:330px;margin:auto;aspect-ratio:660/342}
+.go{background:var(--rose);color:#fff;font:400 26px/1 var(--d);padding:17px;box-shadow:0 5px 0 #96204a}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #96204a}
+.alt{background:#ffdcae;padding:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#fin{font:400 66px/1 var(--d);color:var(--rose)}#fw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#fw span{background:#ffdcae;border-radius:10px;padding:4px 10px;font-weight:700}
+#alb .pan{max-width:760px}#ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}#ag div{background:#ffe6c4;border-radius:14px;padding:8px 2px;font-size:14px;font-weight:700}#ag b{display:block;font-size:32px;line-height:1.25;font-weight:400}#ag .no{color:#b98a6a;background:#faead3}#ag .no b{font-family:var(--d);color:#dcb48c}
+</style></head><body>
+<div id="app"><div id="top"><div id="sc">0</div><button class="sm" id="snd" aria-label="Ses"></button><button class="sm" id="men" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+<div id="mid"><canvas id="cv" aria-label="Oyun tepsisi"></canvas></div>
+<div id="bot"><button id="swap"><span>Sıradaki</span><b id="nx"></b></button><button id="tea"><svg viewBox="0 0 30 40" aria-hidden="true"><ellipse cx="15" cy="36" rx="13" ry="3" fill="#fff" stroke="#4a1431" stroke-width="1.5"/><path d="M7 4h16c0 9-4 10-4 15s4 6 4 11c0 4-3 5-8 5s-8-1-8-5c0-5 4-6 4-11S7 13 7 4z" fill="#ffffffaa" stroke="#4a1431" stroke-width="1.8"/><path d="M8 9h14c-1 6-4 6-4 10s4 7 4 11c0 3-3 4-7 4s-7-1-7-4c0-4 4-7 4-11S9 15 8 9z" fill="#c43d17"/></svg><span id="tl">Çay<i><u id="tb"></u></i></span></button></div></div>
+<div class="scr on" id="home"><div class="pan"><h1>Hece<br>Lokum</h1><canvas id="pic" width="660" height="342"></canvas><p style="font-size:18px">Heceleri yan yana koy, kelime patlasın. Süre yok, acele yok.</p><button class="go" id="play">Oyna</button><button class="alt" id="ab">Kelime kutusu</button><p id="best"></p></div></div>
+<div class="scr" id="menu"><div class="pan"><h2>Mola</h2><p>Lokumu bir sütuna bırak. Yan yana ya da üst üste gelen heceler kelime olursa patlar, sıra fark etmez.</p><p>Noktalar bitince alttan yeni sıra gelir. Tepsi taşarsa oyun biter. Çay, dokunduğun yeri eritir; tepsi taşarsa seni bir kez kurtarır.</p><button class="go" id="res">Devam et</button><div class="two"><button class="alt" id="hl"></button><button class="alt" id="ab2">Kelime kutusu</button></div><button class="alt" id="new">Baştan başla</button></div></div>
+<div class="scr" id="end"><div class="pan"><h2>Tepsi doldu</h2><div id="fin">0</div><p id="em"></p><div id="fw"></div><button class="go" id="again">Bir el daha</button><button class="alt" id="ab3">Kelime kutusu</button></div></div>
+<div class="scr" id="alb"><div class="pan"><h2>Kelime kutusu</h2><p id="ac"></p><div id="ag"></div><button class="go" id="ax">Geri</button></div></div>
+<script>
+/*KOD*/
+</script></body></html>

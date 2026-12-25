@@ -47,3 +47,18 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
+
+## Hece Lokum (`hece-lokum/`)
+
+Kurallar ve dosya düzeni `hece-lokum/README.md` içindedir. `index.html` elle düzenlenmez, `kaynak/` değiştirilip `yap.py` çalıştırılır.
+
+### Kullanıcının istekleri
+- Oyun Türkçe ve basit olsun. Parça havadayken kelime aratmak zor ve eğlencesiz bulundu; süre baskısı ve harf arama geri gelmesin.
+- "Bir el daha" dedirtsin, ama hile, baskı ya da para tuzağıyla değil, eğlenceli olduğu için.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/WiJHF3MS3HZZSgPKWZrr6B
+
+### Durum
+- Denge yalnızca botlarla ölçüldü; gerçek oyuncu geri bildirimi bekleniyor, sesler dinlenmedi.
+- Bilinen kusur: çok iyi oynayanda el fazla uzayabilir.
