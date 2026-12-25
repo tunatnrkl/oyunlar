@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>İlmek kilim oyunu</title>
+<meta name="claude:search" content="İlmek, tarayıcıda oynanan Türkçe bir aksiyon-bulmaca oyunu. Oyuncu bir iğneyi gezdirip böcekleri ipine dizer, renk sırasıyla kilim desenleri kurar ve ipi çekerek puan alır; her çekiş ekrandaki kilime işlenir. Kanaviçe görünümlü gece kumaşı, güveler, makaslar, hediyeler ve boss içeren roguelike arcade game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+/*FONT*/
+:root{color-scheme:dark;--kr:#f6e6c6;--al:#b5273a;--ko:#2b1230;--gu:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#1e0c26;color:var(--kr);font:500 17px/1.4 'Alegreya Sans','Trebuchet MS',sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+#t{position:fixed;inset:0;touch-action:none;display:block}
+h2{font:400 clamp(34px,6vw,50px)/1.05 Rakkas,serif;margin:0}b{font-weight:800}p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffe9a6;outline-offset:3px}
+.ek{position:fixed;inset:0;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;place-items:center}
+.ek>div{width:100%;max-width:900px;display:grid;gap:18px;justify-items:center}
+#hediye,#son,#dur,#defter,#sandik{background:rgba(26,8,32,.86)}
+.ana{background:var(--kr);color:#8f1230;font:400 28px/1 Rakkas,serif;padding:15px 34px 17px;border-radius:6px;box-shadow:0 5px 0 #a58a62,0 12px 22px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s}
+.ana:hover{background:#fff4da}.ana:active{transform:translateY(4px);box-shadow:0 1px 0 #a58a62}
+.yan{background:#6d1a3a;border-radius:6px;padding:10px 18px;min-height:48px;font-weight:800;box-shadow:inset 0 0 0 3px #6d1a3a,inset 0 0 0 4.5px rgba(246,230,198,.35)}
+.yan:hover{background:#8a2348}.yan small{display:block;font-weight:500;font-size:14px;opacity:.85}
+.sirali{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#logo{width:min(560px,88vw);height:auto;display:block}
+#rekor{font-size:18px;text-align:center;max-width:34em;text-shadow:0 1px 6px #1e0c26,0 0 14px #1e0c26}
+#igneler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:760px}
+.igne{text-align:start;background:rgba(43,18,48,.92);border-radius:6px;padding:9px 12px 10px;min-height:76px;display:grid;align-content:start;gap:1px;position:relative}
+.igne b{font-size:17px}.igne span{font-size:14px;line-height:1.25;color:#e2cbd6}.igne i{height:5px;width:62px;border-radius:9px 2px 2px 9px;background:var(--r);margin-bottom:5px;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.igne:disabled{cursor:default}.igne:disabled b{color:#b79bb0}.igne:disabled span{color:#c3a9bb}
+.igne[aria-pressed=true]{background:#8f1d3a;box-shadow:0 0 0 2px var(--kr)}.igne[aria-pressed=true] span{color:#f9e3d8}
+#gece-sec{display:flex;align-items:center;gap:12px;background:rgba(43,18,48,.92);border-radius:6px;padding:4px 6px}#gece-sec p{text-align:center;min-width:200px;font-size:15px}#gece-sec b{display:block;font-size:17px}
+#gece-sec button{width:44px;height:44px;font:400 30px/1 Rakkas,serif;border-radius:6px;background:#6d1a3a}#gece-sec button:disabled{opacity:.35}
+#kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+.kart{background:#6d1a3a;border-radius:8px;padding:20px 16px 14px;display:grid;justify-items:center;align-content:start;gap:7px;text-align:center;box-shadow:inset 0 0 0 5px #6d1a3a,inset 0 0 0 7px rgba(246,230,198,.45),0 8px 20px rgba(0,0,0,.35);transition:transform .12s}
+.kart:hover,.kart:focus-visible{transform:translateY(-5px)}.kart.n1{background:#1c4f7e;box-shadow:inset 0 0 0 5px #1c4f7e,inset 0 0 0 7px rgba(246,230,198,.55),0 8px 20px rgba(0,0,0,.35)}.kart.n2{background:#f6e6c6;color:#4a1230;box-shadow:inset 0 0 0 5px #f6e6c6,inset 0 0 0 8px #d59a22,0 8px 26px rgba(0,0,0,.4)}
+.kart img{width:84px;height:84px;object-fit:contain}.kart b{font:400 25px/1.05 Rakkas,serif}.kart span{line-height:1.3}.kart em{font-style:normal;font-size:14px;opacity:.85;align-self:end}
+#hed-alt{font-size:18px;text-align:center}
+.kilim{max-width:min(560px,100%);max-height:38vh;width:auto;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}#kilim-ara{max-height:20vh}
+#son-nine{font-size:19px;text-align:center}#son-puan{font:400 clamp(52px,11vw,84px)/.95 Rakkas,serif;color:#ffe9a6}
+#son-st{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:center;margin:0}#son-st div{text-align:center}dt{font-size:15px;color:#dcc2d0}dd{margin:0;font:400 24px/1.1 Rakkas,serif}
+#son-ek{display:grid;gap:4px;text-align:center;max-width:620px}.yeni{background:#f6e6c6;color:#4a1230;border-radius:6px;padding:8px 14px}
+#dugmeler{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:5}
+#dugmeler button{width:46px;height:46px;border-radius:6px;background:rgba(43,18,48,.85);display:grid;place-items:center}#dugmeler svg{width:26px;height:26px;stroke:var(--kr);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+ul{list-style:none;margin:0;padding:0}
+#desenler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}#desenler li{background:#f6e6c6;color:#2b1230;border-radius:6px;padding:10px 12px;display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;line-height:1.25}
+#desenler img{width:60px}#desenler b{font:400 22px/1 Rakkas,serif}#desenler em{font-style:normal;font-weight:800;color:#8f1230}#desenler li.gizli{background:#4b2b4d;color:#ead5e0}#desenler .gizli em{color:#ffe9a6}
+.sira{display:flex;gap:4px;align-items:center;min-height:20px;font-weight:800}.sira i{width:13px;height:13px;flex:none;box-sizing:border-box}.sA{background:#d63a35;border-radius:50%}.sB{border:4px solid #1d6fb5;border-radius:50%}.sC{background:#c98a10;transform:rotate(45deg) scale(.88)}.sD{border:4px solid #1f8a4a;transform:rotate(45deg) scale(.88)}
+#kilimler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;width:100%}#kilimler img{width:100%}#kilimler p{text-align:center}#kilimler b{font:400 22px/1 Rakkas,serif}.bos{grid-column:1/-1}
+#dur-hed{display:grid;gap:6px;width:100%;max-width:560px}#dur-hed li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:rgba(75,43,77,.7);border-radius:6px;padding:7px 12px}#dur-hed img{width:36px}
+@media(max-width:620px){.ek>div{gap:14px}#igneler{grid-template-columns:repeat(2,minmax(0,1fr))}.igne{padding:8px 10px}#kartlar{grid-template-columns:minmax(0,1fr);gap:10px}.kart{grid-template-columns:60px minmax(0,1fr);justify-items:start;text-align:start;padding:14px 16px;gap:2px 14px}.kart img{width:60px;height:60px;grid-row:1/4}.kart em{align-self:start}#desenler,#kilimler{grid-template-columns:minmax(0,1fr)}.yan{padding:8px 13px}#kilim-ara{max-height:17vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="t" aria-label="İlmek oyun alanı"></canvas>
+<div id="dugmeler" hidden><button id="b-dur" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="b-ses" aria-pressed="true" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path id="ses-yol" d=""/></svg></button></div>
+<section class="ek" id="menu"><div>
+ <h1 style="margin:0"><canvas id="logo" role="img" aria-label="İlmek"></canvas></h1>
+ <p id="rekor"></p>
+ <button class="ana" id="baslat" data-ilk>Dokumaya başla</button>
+ <div id="gece-sec" hidden><button id="gece-eksi" aria-label="Önceki gece">‹</button><p><b id="gece-ad"></b><span id="gece-a"></span></p><button id="gece-arti" aria-label="Sonraki gece">›</button></div>
+ <div id="igneler"></div>
+ <div class="sirali"><button class="yan" id="gunluk"></button><button class="yan" id="b-defter"></button><button class="yan" id="b-sandik"></button></div>
+</div></section>
+<section class="ek" id="hediye" hidden><div><h2>Ninenden bir hediye seç</h2><p id="hed-alt"></p><div id="kartlar"></div><img class="kilim" id="kilim-ara" alt="Şimdiye kadar dokuduğun kilim"></div></section>
+<section class="ek" id="son" hidden><div><h2 id="son-bas"></h2><p id="son-nine"></p><img class="kilim" id="son-kilim" alt="Bu gece dokuduğun kilim"><div id="son-puan"></div><dl id="son-st"></dl><div class="sirali"><button class="ana" id="tekrar" data-ilk>Bir gece daha</button><button class="ana" id="son-devam" hidden>Dokumaya devam et</button><button class="yan" id="son-bitir">Ana ekran</button></div><div id="son-ek"></div></div></section>
+<section class="ek" id="dur" hidden><div><h2>İğne dinleniyor</h2><div class="sirali"><button class="ana" id="dur-devam" data-ilk>Devam et</button><button class="yan" id="dur-defter">Desen defteri</button><button class="yan" id="dur-bitir">Geceyi bitir</button></div><ul id="dur-hed"></ul></div></section>
+<section class="ek" id="defter" hidden><div><h2>Desen defteri</h2><p id="defter-say" style="text-align:center;max-width:36em"></p><button class="yan" id="defter-geri" data-ilk>Geri dön</button><ul id="desenler"></ul></div></section>
+<section class="ek" id="sandik" hidden><div><h2>Çeyiz sandığı</h2><button class="yan" id="sandik-geri" data-ilk>Geri dön</button><ul id="kilimler"></ul></div></section>
+<script>
+{
+/*KOD*/
+}
+</script></body></html>
