@@ -59,7 +59,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | `araclar/deprem.js` | Depremden sonra depolardan yüzeye yol kalıyor mu: `node araclar/deprem.js KAYIT_KLASÖRÜ` |
 | `GUNLUK.md` | Geliştirme günlüğü: her turda sıkan şeyler, yapılanlar, ölçümler |
 
-**Son ölçüm (26 Aralık 2026):** durmadan oynayan 8 bot ortalama 7,8 saatte bitirdi (7,5–8,6). Rahat oynayan 3 bot 11,3–11,9 saatte bitirdi, bu hedeflenen 10 saatin üstünde. Hiçbir botta yeni bir şey görmeden 25 dakikadan uzun süre geçmedi. Bunlar bot ölçümüdür; gerçek oyuncu ve gerçek telefon denemesi yok, sesler kulakla dinlenmedi.
+**Son ölçüm (26 Aralık 2026):** durmadan oynayan 12 bot ortalama 7,9 saatte bitirdi (7,5–8,6). Rahat oynayan 3 bot 11,3–11,9 saatte bitirdi, bu hedeflenen 10 saatin üstünde. Hiçbir usta botta yeni bir şey görmeden 26 dakikadan uzun süre geçmedi. Bunlar bot ölçümüdür; gerçek oyuncu ve gerçek telefon denemesi yok, sesler kulakla dinlenmedi.
 
 Tarayıcı isteyen denetimlerden önce bu klasörde `python3 -m http.server 8765` çalıştırılır.
 

@@ -137,3 +137,7 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Yerin kalbi uyanıkken oyuncu odanın dışında kalırsa neyin saldırdığı görünmüyordu; savaş sırasında ok artık düşmanı gösterir, damar oku gizlenir.
 - README ve CLAUDE.md güncel; bütün denetimler `araclar/` içinde.
 - Bitti: 08:53
+- 360x640 ve 844x390 ekranda 4. ve 7. katta gerçek joystick oynanışı; düğme, ok ve kart örtüşmesi yok.
+- Seri sayarken maden adı, "Çift!" ve hasar sayısı sayacın üstüne binmiyor, yanında çıkıyor. "Az kaldı" hangi katın dibi olduğunu söylüyor. "Onar" çantada varsa gazın yarısı kadar pay bırakıyor.
+- Dört usta botu son hâlle: 8,04 / 8,17 / 7,76 / 8,10 saat; en uzun yeniliksiz süre 26 dakika.
+- Bitti: 08:58
