@@ -119,5 +119,10 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - 1,5., 4. ve 7. saatten alınan kayıtlarla gerçek joystick oynanışı. En çok sıkan üç şey: (1) depo, bekçi odası ve bina önü zemininde aşağı itince hiçbir şey olmuyordu; (2) gaz kartı her kazışta yeniden açılıyordu ve çantadaki tamir robotunu önermiyordu; (3) yatay tutuşta fırının büyütme düğmesi ekran dışındaydı.
 - Yapılanlar: dökme zeminde aşağı basılı tutunca makine en yakın kazılabilir yere kayar. Gaz kartı "Onar" düğmesi çıkarır (yetiyorsa), "Geri dön"den sonra 5 saniye susar ama yine kazdırmaz. Yatay fırın iki sütun oldu, üç tarif sığıyor. Kasaba yapısı düğmesi taşmıyor.
 - Son oyun kaydında 40 saniyede 54'lük seri: canlı.
-- Bitti: 08:31
 - Bitti: 08:28
+
+## Süre kalırsa 7: Uzun oturum ve eve dönen oyuncu
+- Başladı: 08:28
+- Köşe hatasının ikizleri: (1) altı boşken kenara yarım basan makine aşağı itince inmiyordu (225 denemede 83); şimdi çukura ortalanıyor: 0. (2) Kuyuda düşerken yana itince bir karelik tünele girilemiyordu (120 denemede 9'u girdi); artık tünel ağzına tutunuyor: hepsi giriyor.
+- Yeni denetimler: `araclar/asagi.js`, `araclar/yandan.js`.
+- Bitti: 08:31

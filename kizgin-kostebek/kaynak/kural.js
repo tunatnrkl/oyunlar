@@ -282,6 +282,8 @@ class Oyun{
   if(this.dik>0){this.dik=this.cy<this.dkC?0:this.dik-dt;g={x:0,y:g.y}}
   if(g.y<-.5&&Math.abs(g.x)<.35){const X=this.acikYan();this.asX=X;if(X==null&&s.py>.9&&s.yakit>0&&s.sv.motor<7&&this.dolu(this.cx,this.cy-1)&&Math.abs(this.vy)<3){if((this.tutT=(this.tutT||0)+dt)>.3){this.tutT=0;if(this.eveTut())return}}else this.tutT=0;if(X!=null&&Math.abs(X-s.px)>.05)g={x:Math.max(-.9,Math.min(.9,(X-s.px)*3)),y:g.y}}else this.asX=null;
   if(g.y>.5&&Math.abs(g.x)<.35&&this.yer&&!s.dev&&(this.c(this.cx,this.cy+1)=='X'||this.agX!=null)){if((this.agT=(this.agT||0)+dt)>.25){const X=this.agX=this.asagiYan()??(this.agX!=null&&Math.abs(this.agX-s.px)>.08&&Math.abs(this.agX-s.px)<1?this.agX:null);if(X!=null)g={x:Math.abs(X-s.px)>1?Math.sign(X-s.px)*.8:Math.max(-.8,Math.min(.8,(X-s.px)*3)),y:0}}}else{this.agT=0;this.agX=null}
+  // altı boş ama kenara yarım basıyorsa aşağı itince çukura ortalanır
+  if(g.y>.5&&Math.abs(g.x)<.5&&this.yer&&this.agX==null&&s.py>=0&&!this.dolu(this.cx,this.cy+1)){const k=this.cx-s.px;if(Math.abs(k)>.04)g={x:Math.max(-.8,Math.min(.8,k*4+Math.sign(k)*.12)),y:0}}
   if(g.x)this.yon=g.x>0?2:4;
   const kopru=yer0&&s.py<.03&&s.py>-.03&&Math.abs(g.x)>.4&&g.y<.4; // yüzeyde yana sürerken çukurun üstünden geçer
   const uc=g.y<0&&s.yakit>0;const hx=g.x*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:7));
@@ -291,6 +293,8 @@ class Oyun{
   const bc=this.bacada;if(bc&&g.y<=0){if(!this.buhar){this.buhar=1;this.olay('baca',{x:bc.x,y:s.py});bc.g=1}this.vy=Math.max(-19,this.vy-70*dt);this.ucus=0;s.px+=(bc.x-s.px)*Math.min(1,dt*6)*(g.x?0:1)}else if(!bc)this.buhar=0;
   if(this.suda&&this.vy>2.4){this.vy=2.4;this.vs=0}
   if(uc||this.vy<=0){this.vs=Math.max(0,this.vy);if(this.vy<=0)this.firla=0}else this.vs=Math.min(34,(this.vs||0)+12.5*dt);if(!s.ders.dusme&&s.sev<20&&!tuy&&this.vs>5&&s.py>1&&!this.firla&&!this.dolu(this.cx,this.cy+1)&&!this.dolu(this.cx,this.cy+2)){this.olay('hizli');s.ders.dusme=1;this.ilkD=this.t} // vs: serbest düşüş hızı
+  // kuyudan geçerken yana itiyorsa bir karelik tünelin ağzına tutunur, önünden kayıp gitmez
+  if(!yer0&&!s.dev&&Math.abs(g.x)>.45&&Math.abs(g.x)>Math.abs(g.y)*.7){const d=Math.sign(g.x),X=this.cx+d,yy=s.py+this.vy*dt,Y=Math.round(yy);if(Y>0&&Math.abs(yy-Y)<.32&&Math.abs(s.px-this.cx)<.25&&!this.dolu(X,Y)&&this.dolu(X,Y+1)&&this.dolu(X,Y-1)){s.py+=(Y-s.py)*Math.min(1,dt*24);this.vy=this.vs=this.firla=0;this.vx=d*Math.max(Math.abs(this.vx),3)}}
   // yatay
   let nx=s.px+this.vx*dt,duv=0;const y0=Math.round(s.py-.37),y1=Math.round(s.py+.44),d=Math.sign(this.vx);
   if(d){const kx=Math.round(nx+d*.38);if(kx!=Math.round(s.px))for(let y=y0;y<=y1;y++)if(this.dolu(kx,y)){nx=kx-d*.88;this.vx=0;duv=d;break}}s.px=nx;
