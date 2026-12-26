@@ -36,3 +36,13 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Süre: 8,76 / 8,01 / 10,41 / 10,20 saat, ortalama 9,35. Hedefin üstünde; Tur 5'te gelecek yetenekler hız katacağı için ayar orada yapılacak.
 - Düzeltilen: buhar bacası göle denk gelebiliyordu; yer adı ile ipucu üst üste biniyordu; eski kayıtta görülmüş kareler hiç değişmiyor (altı kayıtta sınandı).
 - Bitti: 06:08
+
+## Tur 5: Makine ve kasaba
+- Başladı: 06:08
+- En çok sıkan üç şey: (1) yeni parça yalnızca bir sayıyı büyütüyordu; (2) motor, depo, radyatör ve ambarın 12 seviyesi neredeyse aynı görünüyordu; (3) madenciler evlerinin önünde kıpırdamadan duruyordu.
+- Yapılanlar: her parçanın 4., 8. ve 12. seviyesinde yeni bir yetenek (18 tane: kayayı delmek, yukarı kazmak, kalkan, mıknatıs, lavdan maden çıkarmak gibi). Her seviyenin kendi rengi ve boyu var, garajda "Şimdi" ile "Yeni" sırayla görünür. Madenciler işe yürür, çalışır, eve döner; yanlarına gelince ilerlemene göre konuşur, parça takınca sevinir. Yenilen Dayı da kasabaya yerleşir. Kasabanın göğü ve süsü üç hâlden geçer: tozlu gün batımı, çiçekli gündüz, fenerli gece.
+- Sınama: yeteneklerin 21 kural sınaması geçti. Eski takımdaki bir sınamanın bekleme süresi uzatıldı.
+- Düzeltilen: 360x640 ekranda garajın "Tak" düğmesi ekranın dışında kalıyordu.
+- Kare süresi: ekran kartı olmayan bu makinede ağır yeraltı sahnesinde 24-33 ms, oyun kodunun payı 2 ms. Gerçek telefonda ölçülmedi.
+- Süre: yetenekler oyunu kısalttı: 5,71 / 6,35 / 6,25 / 6,10 saat, ortalama 6,10. Hedefin altında, Tur 6'da son katlara iş eklenerek düzeltilecek.
+- Bitti: 06:15
