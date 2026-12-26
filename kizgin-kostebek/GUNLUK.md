@@ -106,3 +106,10 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Yapılanlar: yukarı basılı tutunca makine, kazılmış tünellerden yüzeye giden en kısa yolu izler; bırakınca durur, kazı yapmaz. Yakıt ve ambar uyarıları bunu söyler. (7. seviye motordan sonra yukarı kazılabildiği için orada devreye girmez.)
 - Kayıt yine yalnızca basınca. İlk parçadan sonra Dayı telsizle hatırlatır, kaydedilmemiş emek varken defterin yanında ünlem durur, 10 dakikayı geçince iniş özetine eklenir.
 - Bitti: 08:07
+
+## Süre kalırsa 6: Orta ve son oyunu elle oynama
+- Başladı: 08:07
+- Büyük hata: yukarı iterken makine tavanın köşesine yarım kare sürtünce asılı kalıyordu. Rastgele kazılmış 60 tünelde 840 başlangıcın 189'unda (%22) oluyordu, yakıt boşa bitiyordu. Artık kendi sütununa ortalanıyor: 840'ta 0.
+- Çapraz itişte duvara dayanınca da (663 / 840) kalıyordu; 0,3 saniye ilerleyemezse dik itiş sayılıyor: 0.
+- Yeni denetim: `araclar/tavan.js`.
+- Bitti: 08:15
