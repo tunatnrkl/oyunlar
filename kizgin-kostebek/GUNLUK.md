@@ -116,3 +116,8 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Ciddi hata: mola ekranındaki müzik düğmesi, dükkân çizimiyle aynı kimliği taşıdığı için bütün kartı kaplıyordu; "Devam"a basılamıyordu ve yeraltındayken kapatıp dönen oyuncu oyuna giremiyordu. Müzik düğmesi eklendiğinden beri vardı. Eski denetimler düğmeye kodla bastığı için görmemişti.
 - Yeni denetim: `araclar/dugme.js`, her ekrandaki her düğmeye parmağın gerçekten ulaşıp ulaşmadığına üç boyutta bakar.
 - Bitti: 08:19
+- 1,5., 4. ve 7. saatten alınan kayıtlarla gerçek joystick oynanışı. En çok sıkan üç şey: (1) depo, bekçi odası ve bina önü zemininde aşağı itince hiçbir şey olmuyordu; (2) gaz kartı her kazışta yeniden açılıyordu ve çantadaki tamir robotunu önermiyordu; (3) yatay tutuşta fırının büyütme düğmesi ekran dışındaydı.
+- Yapılanlar: dökme zeminde aşağı basılı tutunca makine en yakın kazılabilir yere kayar. Gaz kartı "Onar" düğmesi çıkarır (yetiyorsa), "Geri dön"den sonra 5 saniye susar ama yine kazdırmaz. Yatay fırın iki sütun oldu, üç tarif sığıyor. Kasaba yapısı düğmesi taşmıyor.
+- Son oyun kaydında 40 saniyede 54'lük seri: canlı.
+- Bitti: 08:31
+- Bitti: 08:28

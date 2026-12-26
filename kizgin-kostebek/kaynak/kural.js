@@ -221,7 +221,7 @@ class Oyun{
  // bir gaz cebinin şu an götüreceği can; ol: öldürür mü
  gazTehlike(y=this.cy){if(this.s.sv.sogutucu>10)return{n:0,ol:false};const n=this.gazH(Math.max(GAZ_Y,y));return{n,ol:n>=this.s.can}}
  // gaz bölgesine girmeden sorulur: 1 ilk kez, 2 ölümcülken. true dönerse makine durur
- gazSor(y){const s=this.s;if(this.sorma||s.sv.sogutucu>10||y<GAZ_Y||s.dev&&s.dev.tip==1&&y>=ODA_Y)return false;const g=this.gazTehlike(y),k=g.ol?2:s.ders.gaz?0:1;if(k<=this.gazIzin)return false;this.gazSordu=1;this.olay('gazUyari',{n:g.n,ol:g.ol,can:s.can,y});return true}
+ gazSor(y){const s=this.s;if(this.sorma||s.sv.sogutucu>10||y<GAZ_Y||s.dev&&s.dev.tip==1&&y>=ODA_Y)return false;const g=this.gazTehlike(y),k=g.ol?2:s.ders.gaz?0:1;if(k<=this.gazIzin)return false;this.gazSordu=1;if(this.t<(this.gazSus||0))return true;this.olay('gazUyari',{n:g.n,ol:g.ol,can:s.can,y});return true}
  // yüzeye çıkmaya yetecek yakıt, biraz payıyla
  get donus(){const s=this.s;return s.py<=0?0:(s.py/this.hiz*1.25+1.2)*YAK*(1+.5*(1-this.agir))*this.iyi(3)}
  ac(hep){const s=this.s,x=this.cx,y=this.cy;if(!hep&&this.sonAc==y*EN+x)return;this.sonAc=y*EN+x;const R=this.far;let yeni=0;for(let b=-5;b<=5;b++)for(let a=-5;a<=5;a++){const p=x+a,q=y+b;if(Math.hypot(a,b)>R||p<0||p>=EN||q<0||q>=BOY)continue;const i=q*EN+p;if(!s.G[i]){s.G[i]=1;yeni++}}
@@ -271,6 +271,9 @@ class Oyun{
  // yukarı basılı tutulurken çıkış görünmüyorsa, kazılmış ve görülmüş tünellerden yüzeye giden en kısa yol; kazma yok, bırakınca durur
  eveTut(){const s=this.s,X=this.cx,Y=this.cy;if(Y<1||s.dev)return false;const il=new Map([[Y*EN+X,-1]]),L=[Y*EN+X];let son=-1;for(let n=0;n<L.length;n++){const i=L[n];if(i<EN){son=i;break}for(const j of[i-EN,i-1,i+1,i+EN]){const x=j%EN;if(x<1||x>EN-2||j<0||j>=EN*(BOY-2)||il.has(j)||j>=EN&&(s.H[j]!='.'||!s.G[j]))continue;il.set(j,i);L.push(j)}}
   if(son<0)return false;const yol=[];for(let i=son;i>=0;i=il.get(i))yol.unshift([i%EN,i/EN|0]);this.rota={x:yol[yol.length-1][0],y:0,yol,i:0,h:0,tut:1};return true}
+ // dökme zeminde (depo, bekçi odası, bina önü) aşağı basılı tutulunca en yakın kazılabilir sütun; aradaki tek kare toprak kazılır
+ asagiYan(){const x=this.cx,y=this.cy;if(!this.yer||this.c(x,y+1)!='X')return null;const ilk=this.yon==4?-1:1,ac=[1,1];
+  for(let n=1;n<13;n++)for(const i of[0,1]){const X=x+n*(i?-ilk:ilk),c=this.c(X,y);if(!ac[i])continue;if(X<1||X>EN-2||c!='.'&&c!='#'&&!isMaden(c)){ac[i]=0;continue}if(!this.sert(X,y+1))return X;if(c!='.')ac[i]=0}return null}
  // rüzgâr: duvara değmeden düz yukarı uçtukça hız birikir (en çok bir buçuk katı); yana dönünce ya da tavana değince söner
  ruzBak(dt,duz){const e=this.ruz||0;this.ruz=duz&&!this.s.dev&&this.s.py>10?Math.min(1,e+dt/2.4):Math.max(0,e-dt*(this.s.py<11?6:2.5));if(this.ruz>=1&&e<1)this.olay('ruzgar')}
  fizik(dt,g){const s=this.s,V=this.hiz,yer0=this.yer;
@@ -278,6 +281,7 @@ class Oyun{
   if(g.y<-.45&&Math.abs(g.x)<.8&&s.py>.9){if(Math.hypot(s.px-(this.dkX??-9),s.py-(this.dkY??-9))<.02)this.dkT=(this.dkT||0)+dt;else{this.dkT=0;this.dkX=s.px;this.dkY=s.py}if(this.dkT>.3){this.dik=2.5;this.dkC=this.cy;this.dkT=0}}else this.dkT=this.dik=0;
   if(this.dik>0){this.dik=this.cy<this.dkC?0:this.dik-dt;g={x:0,y:g.y}}
   if(g.y<-.5&&Math.abs(g.x)<.35){const X=this.acikYan();this.asX=X;if(X==null&&s.py>.9&&s.yakit>0&&s.sv.motor<7&&this.dolu(this.cx,this.cy-1)&&Math.abs(this.vy)<3){if((this.tutT=(this.tutT||0)+dt)>.3){this.tutT=0;if(this.eveTut())return}}else this.tutT=0;if(X!=null&&Math.abs(X-s.px)>.05)g={x:Math.max(-.9,Math.min(.9,(X-s.px)*3)),y:g.y}}else this.asX=null;
+  if(g.y>.5&&Math.abs(g.x)<.35&&this.yer&&!s.dev&&(this.c(this.cx,this.cy+1)=='X'||this.agX!=null)){if((this.agT=(this.agT||0)+dt)>.25){const X=this.agX=this.asagiYan()??(this.agX!=null&&Math.abs(this.agX-s.px)>.08&&Math.abs(this.agX-s.px)<1?this.agX:null);if(X!=null)g={x:Math.abs(X-s.px)>1?Math.sign(X-s.px)*.8:Math.max(-.8,Math.min(.8,(X-s.px)*3)),y:0}}}else{this.agT=0;this.agX=null}
   if(g.x)this.yon=g.x>0?2:4;
   const kopru=yer0&&s.py<.03&&s.py>-.03&&Math.abs(g.x)>.4&&g.y<.4; // yüzeyde yana sürerken çukurun üstünden geçer
   const uc=g.y<0&&s.yakit>0;const hx=g.x*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:7));
