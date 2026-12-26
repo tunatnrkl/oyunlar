@@ -12,7 +12,8 @@ Tek dosyalık, internetsiz, sonsuz bir telefon oyunu. İpe boncuk dizileri sokar
 | Art arda patlatma | Seri çarpanı, en çok 8. Üç patlamasız hamlede biter; noktalar kalan hakkı gösterir |
 | İpi tamamen boşaltmak | Seriyle çarpılan ek puan |
 | Yer yokken patlatıp kurtulmak | Kıl payı ödülü. Ekran yalnızca çıkış olduğunu söyler, yerini göstermez |
-| Hiçbir dizi sığmaz, patlatmaz | El biter |
+| Hiçbir dizi sığmaz, patlatmaz | El biter. Son 12 hamlede kaçan en büyük patlama halkada tekrar oynar |
+| Puan basamağı geçilir | Çubuk sıradaki hedefe döner; rekor araya giriyorsa hedef rekordur |
 
 Nişan alırken yalnızca ilk patlama ışır; zincirin devamı oyuncunun hesabı ya da sürprizidir. Dizilerin dağıtımı yalnızca hamle sayısına bakar; puana, rekora ya da sıkışmaya göre değişmez.
 
@@ -22,8 +23,10 @@ Bütün ayarlar `index.html` içindeki `CONFIG` bloğundadır.
 
 | Bot | Ortanca puan | Ortanca süre | İlk 30 sn büyük patlama |
 |---|---|---|---|
-| Rastgele | 2.018 | 1,4 dk | 47/100 |
-| Acemi (yalnız ilk patlamayı görür) | 5.510 | 2,7 dk | 92/100 |
-| İyi (simetri kurar, bir hamle ileri bakar) | 28.402 | 8,4 dk | 99/100 |
+| Rastgele | 1.992 | 1,2 dk | 41/100 |
+| Acemi (yalnız ilk patlamayı görür) | 4.153 | 2,1 dk | 93/100 |
+| İyi (simetri kurar, bir hamle ileri bakar) | 29.418 | 8,2 dk | 100/100 |
+
+**Denetim:** `node boncuk/olcum.js 100` 12 oyun hissi tekniğinin sayılarını üç botla ölçer. Denenen ve elenen her şey `AUDIT_LOG.md` içindedir.
 
 Rekor ve yarım kalan el yalnızca cihazda durur (`boncuk-1`, `localStorage` ve yedeği IndexedDB). Dış istek, reklam ve satın alma yoktur.

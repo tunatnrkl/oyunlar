@@ -24,12 +24,14 @@ const CONFIG = {
   acilis: { kat: 3, fazla: 3, tetikEnGec: 3 },
   // Dalga: her satır bir evre. renk: renk sayısı, boy: 1/2/3 boncukluk dizi ağırlığı, cift: ikizli dizi payı
   dalga: [
-    { hamle: 12, ad: 'nefes',  renk: 4, boy: [5, 4, 1], cift: .40 },
-    { hamle: 10, ad: 'sıkış',  renk: 5, boy: [3, 5, 2], cift: .25 },
-    { hamle: 7,  ad: 'nefes',  renk: 4, boy: [5, 4, 1], cift: .40 },
-    { hamle: 12, ad: 'sıkış',  renk: 5, boy: [2, 5, 3], cift: .20 },
-    { hamle: 7,  ad: 'nefes',  renk: 5, boy: [5, 4, 1], cift: .40 },
-    { hamle: 14, ad: 'sıkış',  renk: 6, boy: [2, 5, 3], cift: .15 },
+    { hamle: 5, ad: 'nefes', renk: 4, boy: [5, 4, 1], cift: 0.4 },
+    { hamle: 8, ad: 'sıkış', renk: 5, boy: [0, 4, 6], cift: 0.2 },
+    { hamle: 8, ad: 'nefes', renk: 3, boy: [6, 3, 0], cift: 0.6 },
+    { hamle: 9, ad: 'sıkış', renk: 5, boy: [0, 4, 6], cift: 0.15 },
+    { hamle: 8, ad: 'nefes', renk: 3, boy: [6, 3, 0], cift: 0.6 },
+    { hamle: 10, ad: 'sıkış', renk: 6, boy: [0, 4, 6], cift: 0.1 },
+    { hamle: 8, ad: 'nefes', renk: 4, boy: [6, 3, 0], cift: 0.6 },
+    { hamle: 11, ad: 'sıkış', renk: 6, boy: [0, 3, 7], cift: 0.1 },
   ],
   enCokRenk: 8,            // her dönüşte bir renk eklenir, bunu geçmez
   dongu: 2,                // liste bitince son kaç evre yeniden döner
@@ -37,6 +39,8 @@ const CONFIG = {
   puan: { boncuk: 10, koy: 1, bosIp: 300, kurtulus: 100 },
   seri: { sabir: 3, enCok: 8 },   // kaç patlamasız hamlede seri biter, en yüksek çarpan
   buyuk: { zincir: 3, boncuk: 8 },// "büyük patlama" sayılma eşiği
+  hedef: { ilk: 300, basamak: [1, 1.5, 2, 3, 5, 7] }, // sıradaki puan hedefi: 300, 500, 700, 1000, 1500...
+  hata: { geri: 12, fark: 3 },  // el bitince son kaç hamlede kaçan fırsat aranır, en az kaç boncuk fark etmeli
   uyari: 5,                // bu kadar yer kalınca ip gerilir
 };
 /* ============ KURALLAR: ekrandan bağımsız, botlar da bunu oynar ============ */
@@ -108,6 +112,7 @@ const Kural = (C => {
   function oyna(s, e, yer) {
     const d = s.el[e], once = durum(s), r = coz(s.ip, yer, d);
     if (r.ip.length > C.kapasite) return null;
+    s.iz = (s.iz || []).concat({ ip: s.ip, el: s.el.slice(), sil: r.adim.reduce((t, a) => t + a.length, 0) }).slice(-C.hata.geri);
     if (r.adim.length) { s.seri = Math.min(C.seri.enCok, s.seri + 1); s.bos = 0; }
     else if (++s.bos >= C.seri.sabir) s.seri = 0;
     const silinen = r.adim.reduce((t, a) => t + a.length, 0);
@@ -118,7 +123,30 @@ const Kural = (C => {
     s.ip = r.ip; s.puan += r.kazanc; s.hamle++; s.enZincir = Math.max(s.enZincir, r.adim.length);
     s.el[e] = dizi(s); r.durum = durum(s); return r;
   }
-  return { evre, coz, olur, durum, yeni, oyna };
+  // Son hamlelerde, eldeki iki diziyle patlatılabilecekken kaçan en büyük fırsat.
+  // Oyuncu sonraki dört hamlede zaten o kadar patlattıysa kaçmış sayılmaz.
+  function kacan(s) {
+    let en = null; const iz = s.iz || [], say = a => a.reduce((t, x) => t + x.length, 0);
+    iz.forEach((x, k) => {
+      const oldu = iz.slice(k, k + 4).reduce((t, y) => t + y.sil, 0), dene = (n, h) => {
+        if (n >= C.patlama && n - oldu >= C.hata.fark && (!en || n - oldu > en.fark)) en = { fark: n - oldu, sil: n, ip: x.ip, once: iz.length - k, hamle: h }; };
+      x.el.forEach((d, a) => { for (let y = 0; y < Math.max(1, x.ip.length); y++) {
+        const r = coz(x.ip, y, d); if (r.ip.length > C.kapasite) continue;
+        dene(say(r.adim), [[d, y]]);
+        x.el.forEach((f, b) => { if (b !== a) for (let q = 0; q < Math.max(1, r.ip.length); q++) {
+          const z = coz(r.ip, q, f); if (z.ip.length <= C.kapasite) dene(say(r.adim) + say(z.adim), [[d, y], [f, q]]); } });
+      } });
+    });
+    return en;
+  }
+  // En yakın hedef: sıradaki puan basamağı, araya giriyorsa rekor.
+  function hedef(p, rekor) {
+    const b = C.hedef.basamak; let on = 0, h = 0;
+    for (let k = 100; !h; k *= 10) for (const x of b) { const v = Math.round(x * k); if (v < C.hedef.ilk) continue; if (v > p) { h = v; break; } on = v; }
+    if (rekor > p && rekor <= h) return { on, puan: rekor, rekor: true };
+    return { on: rekor <= p ? Math.max(on, rekor) : on, puan: h, rekor: false };
+  }
+  return { evre, coz, olur, durum, yeni, oyna, kacan, hedef };
 })(CONFIG);
 </script>
 <script>
@@ -145,7 +173,7 @@ function yedegiOku() { try {
 
 let s, V = [], parca = [], ucan = [], kilit = false, bitti = null, secili = -1, parmak = null, nisan = null;
 let W = 0, H = 0, R = 0, D = 0, mx = 0, my = 0, tepsi = 0, sarsinti = 0, parlama = 0, basliRekor = 0, gosterPuan = 0, ipucu = null, sira = 0;
-let sprite = [], oynandi = false, hedefPuan = 0;
+let sprite = [], oynandi = false, hedefPuan = 0, hedef = null, gecilen = null, oynat = 0, isikli = null;
 const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- ses ---- */
@@ -212,13 +240,38 @@ function diz() { const a0 = -TAU / 4, n = s.ip.length; V = s.ip.map((c, i) => ye
 /* ---- el akışı ---- */
 function baslat(devam) {
   s = devam && kayit.el ? kayit.el : Kural.yeni((Date.now() ^ (Math.random() * 1e9)) | 0);
-  bitti = null; secili = -1; nisan = null; kilit = false; parca = []; ucan = []; basliRekor = kayit.rekor; gosterPuan = hedefPuan = s.puan; diz();
+  bitti = null; secili = -1; nisan = null; kilit = false; parca = []; ucan = []; basliRekor = kayit.rekor; gosterPuan = hedefPuan = s.puan; hedef = Kural.hedef(s.puan, basliRekor); gecilen = null; oynat++; isikli = null; diz();
   ipucu = null;
   if (!kayit.rekor && s.hamle === 0) { let en = -1; s.el.forEach((d, e) => { for (let y = 0; y < s.ip.length; y++) {
     const n = Kural.coz(s.ip, y, d).adim.length; if (n > en) { en = n; ipucu = { e, y }; } } }); }
   if (Kural.durum(s) === 'bitti') bitir(); else { kayit.el = s; sakla(); }
 }
-function bitir() { bitti = { t: performance.now(), yeni: s.puan > basliRekor && s.puan > 0 }; kayit.el = null; sakla(); ses(220, .4, 'sine', .14); ses(150, .6, 'sine', .14, .25); }
+function bitir() {
+  bitti = { t: performance.now(), yeni: s.puan > basliRekor && s.puan > 0, kacan: Kural.kacan(s) };
+  kayit.el = null; sakla(); ses(220, .4, 'sine', .14); ses(150, .6, 'sine', .14, .25); if (bitti.kacan) tekrar(bitti.kacan);
+}
+// Kaçan fırsat halkada döner: dizi girer, zincir kat kat patlar, başa sarar.
+async function tekrar(k) {
+  const no = ++oynat, dur = async ms => { await bekle(ms); return no !== oynat; };
+  if (await dur(700)) return;
+  for (let tur = 0; ; tur++) {
+    let ip = k.ip; V = ip.map((c, i) => yeniTop(c, -TAU / 4 + i * TAU / Math.max(1, ip.length))); isikli = null;
+    if (await dur(700)) return;
+    for (const [d, yer] of k.hamle) {
+      const n = V.length, a = n ? hedefler(V)[0] + (yer - .5) * TAU / n : -TAU / 4, r = Kural.coz(ip, yer, d);
+      V.splice(yer, 0, ...d.map((c, i) => ({ ...yeniTop(c, a + (i - (d.length - 1) / 2) * .06), giren: true }))); if (!tur) ses(520, .06, 'sine', .05);
+      if (await dur(750)) return;
+      for (const adim of r.adim) {
+        isikli = new Set(adim); if (await dur(260)) return;
+        if (!tur) patSesi(1, 1);
+        adim.forEach(i => { const [x, y] = nokta(V[i].a); sac(x, y, V[i].c, 6, 2); });
+        V = V.filter((_, i) => !isikli.has(i)); isikli = null; if (await dur(240)) return;
+      }
+      ip = r.ip;
+    }
+    if (await dur(1300)) return;
+  }
+}
 const bekle = ms => new Promise(r => setTimeout(r, ms));
 function sac(x, y, renk, n, hiz) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = hiz * (.4 + Math.random());
   parca.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, o: 1, c: RENK[renk][0], r: 2 + Math.random() * 3.5 }); } }
@@ -308,10 +361,17 @@ function kare(t) {
 
   // üst: puan, rekora giden yol, seri
   yazi(Math.round(gosterPuan).toLocaleString('tr-TR'), W / 2, 38, 42, '#fff');
-  const en = Math.min(W - 48, 300), bx = (W - en) / 2, gecti = !basliRekor || hedefPuan >= basliRekor;
-  g.fillStyle = 'rgba(255,255,255,.13)'; g.beginPath(); g.roundRect(bx, 66, en, 7, 4); g.fill();
-  if (basliRekor) { g.fillStyle = '#ffd86b'; g.beginPath(); g.roundRect(bx, 66, Math.max(7, en * (gecti ? 1 : gosterPuan / basliRekor)), 7, 4); g.fill(); }
-  yazi(!basliRekor ? 'ilk rekorunu kur' : gecti ? 'yeni rekor' : 'rekor ' + kayit.rekor.toLocaleString('tr-TR'), W / 2, 86, 14, '#cfc6f5', 'center', 700);
+  const nf = n => n.toLocaleString('tr-TR'), en = Math.min(W - 48, 300), bx = (W - en) / 2;
+  const h0 = Kural.hedef(Math.floor(gosterPuan), basliRekor);
+  if (h0.puan > hedef.puan) { gecilen = { puan: hedef.puan, rekor: hedef.rekor, t }; ses(880, .18, 'triangle', .1); ses(1320, .25, 'triangle', .08, .08); titre(20); }
+  hedef = h0;
+  const dolu = Math.max(0, Math.min(1, (gosterPuan - hedef.on) / (hedef.puan - hedef.on))), kutla = gecilen && t - gecilen.t < 1300;
+  g.fillStyle = 'rgba(255,255,255,.13)'; g.beginPath(); g.roundRect(bx, 64, en, 10, 5); g.fill();
+  g.fillStyle = kutla ? '#fff' : '#ffd86b'; g.beginPath(); g.roundRect(bx, 64, Math.max(10, en * (kutla ? 1 : dolu)), 10, 5); g.fill();
+  const rekorum = Math.max(basliRekor, hedefPuan);
+  if (kutla) yazi(gecilen.rekor ? 'Rekor geçildi!' : nf(gecilen.puan) + ' geçildi!', W / 2, 88, 17, '#ffd86b');
+  else { yazi(basliRekor ? 'rekor ' + nf(rekorum) : 'ilk rekorunu kur', bx, 88, 14, '#cfc6f5', 'left', 700);
+    yazi(hedef.rekor ? 'rekora ' + nf(Math.max(1, Math.ceil(hedef.puan - gosterPuan))) : 'hedef ' + nf(hedef.puan), bx + en, 88, 14, '#ffd86b', 'right', 700); }
   // ses düğmesi
   g.save(); g.translate(W - 30, 24); g.fillStyle = g.strokeStyle = '#cfc6f5'; g.lineWidth = 2;
   g.beginPath(); g.moveTo(-9, -4); g.lineTo(-4, -4); g.lineTo(2, -9); g.lineTo(2, 9); g.lineTo(-4, 4); g.lineTo(-9, 4); g.closePath(); g.fill();
@@ -326,7 +386,7 @@ function kare(t) {
   if (gergin) { kalp -= dt; if (kalp <= 0) { ses(70, .12, 'sine', .14); kalp = .35 + bos * .13; } }
 
   // nişan: araya gireceği yer açılır, ilk patlayacaklar ışır (zincirin devamı oyuncunun hesabı)
-  let liste = V, isik = null, hayalet = null, olmaz = false;
+  let liste = V, isik = isikli, hayalet = null, olmaz = false;
   if (nisan && secili >= 0) {
     const d = s.el[secili], c = Kural.coz(s.ip, nisan.yer, d); olmaz = c.ip.length > C.kapasite;
     const h = hedefler(V), a = V.length ? h[0] + (nisan.yer - .5) * TAU / V.length : -TAU / 4;
@@ -340,11 +400,12 @@ function kare(t) {
     const [x, y] = nokta(b.a), par = isik && isik.has(i);
     if (par) { g.fillStyle = `rgba(255,255,255,${.35 + .25 * Math.sin(t / 90)})`; g.beginPath(); g.arc(x, y, boy * .72, 0, TAU); g.fill(); }
     g.globalAlpha = b.hayalet && olmaz ? .35 : 1; top_(b.c, x, y, boy * (par ? 1.1 : 1)); g.globalAlpha = 1;
+    if (b.giren) { g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, boy * .54, 0, TAU); g.stroke(); }
     if (b.hayalet) { g.strokeStyle = olmaz ? '#ff5d74' : '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, boy * .54, 0, TAU); g.stroke(); }
   });
 
   // orta: kalan yer
-  const orta = ucan.length === 0 && !(ipucu && !parmak);
+  const orta = ucan.length === 0 && !bitti && !(ipucu && !parmak);
   if (orta) { yazi(Math.max(0, bos), mx, my - 8, Math.min(52, R * .42), gergin ? '#ff8fa0' : 'rgba(255,255,255,.55)');
     yazi('boş yer', mx, my + 24, 14, gergin ? '#ff8fa0' : 'rgba(255,255,255,.45)', 'center', 700); }
   if (s.seri > 1 && !bitti && orta) { const y = my - Math.min(R * .5, 70);
@@ -385,14 +446,16 @@ function kare(t) {
   }
 
   if (bitti) {
-    const a = Math.min(1, (t - bitti.t) / 350); g.globalAlpha = a; g.fillStyle = 'rgba(15,9,36,.86)'; g.fillRect(0, 0, W, H);
-    yazi('İp doldu', W / 2, H * .24, 28, '#cfc6f5');
-    yazi(s.puan.toLocaleString('tr-TR'), W / 2, H * .36, 64, '#fff');
-    yazi(bitti.yeni ? 'Yeni rekor!' : 'rekora ' + (kayit.rekor - s.puan).toLocaleString('tr-TR') + ' kaldı', W / 2, H * .45, bitti.yeni ? 30 : 19, '#ffd86b');
-    yazi('en uzun zincir ' + s.enZincir + ' · ' + s.hamle + ' hamle', W / 2, H * .52, 16, '#cfc6f5', 'center', 700);
-    const y = H * .68, b = 1 + .03 * Math.sin(t / 250);
-    g.fillStyle = '#ff4d67'; g.beginPath(); g.roundRect(W / 2 - 100 * b, y - 29 * b, 200 * b, 58 * b, 29 * b); g.fill();
-    yazi('Dokun, yine diz', W / 2, y, 20, '#fff'); g.globalAlpha = 1;
+    const a = Math.min(1, (t - bitti.t) / 350), k = bitti.kacan, ust = my - Math.min(R * .42, 58); g.globalAlpha = a;
+    if (k) {
+      yazi(k.once > k.hamle.length ? k.once + ' hamle önce' : 'Son anda', mx, ust, 17, '#cfc6f5');
+      yazi(k.sil + ' boncuk', mx, my - 14, Math.min(34, R * .26), '#fff'); yazi('patlatabilirdin', mx, my + 18, 17, '#ffd86b');
+    } else { yazi('İp doldu', mx, ust + 16, 28, '#fff'); yazi('en uzun zincir ' + s.enZincir, mx, my + 6, 16, '#cfc6f5', 'center', 700); }
+    yazi(bitti.yeni ? 'Yeni rekor!' : 'rekora ' + nf(kayit.rekor - s.puan) + ' kaldı', mx, my + Math.min(R * .5, 62), bitti.yeni ? 24 : 16, '#ffd86b');
+    g.fillStyle = '#130e2b'; g.fillRect(0, tepsi - 6, W, H - tepsi + 6);
+    const y = tepsi + (H - tepsi) / 2, b = 1 + .03 * Math.sin(t / 250);
+    g.fillStyle = '#e8304f'; g.beginPath(); g.roundRect(W / 2 - 120 * b, y - 31 * b, 240 * b, 62 * b, 31 * b); g.fill();
+    yazi('Dokun, yine diz', W / 2, y, 21, '#fff'); g.globalAlpha = 1;
   }
 }
 addEventListener('resize', () => { olcu(); });

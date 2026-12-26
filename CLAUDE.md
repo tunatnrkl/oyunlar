@@ -57,7 +57,9 @@ Kurallar ve bot sonuçları `boncuk/README.md` içindedir. Her şey tek `index.h
 - Oyun: https://claude.ai/artifact/32EgDmxuWfxBJ421mkMuoE
 
 ### Durum
-- İlk sürüm. Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+- Son güncelleme: kaçan fırsat tekrarı, sıradaki puan hedefi, sertleşen dalga. Sıradaki zayıf halka: Clutch.
+- Geliştirmeden önce `boncuk/AUDIT_LOG.md` okunur; elenmiş deneme tekrarlanmaz, her deneme oraya yazılır.
+- Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 
 ## İlmek (`ilmek/`)
 
