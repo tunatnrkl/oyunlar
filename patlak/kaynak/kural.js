@@ -10,6 +10,12 @@
 2026-12-25 HÂLÂ KALDI (1) Gerilim: iki bot birlikte medyan 5 → 6, ama yalnız rastgele botta 2; neden: rastgele oyuncu 2-3. müşteride eleniyor
 2026-12-25 Denendi, işe yaramadı: çuvalı yeniden doldurma (iyi oyuncuya çok kolay), sosu sıraya koyma, yağmur aralığını sabitleme ya da 10'da başlatma, son kıvılcım eşiği 0,5
 2026-12-25 ÖLÇÜLEMEDİ: gerçek telefonda akıcılık, seslerin kulağa nasıl geldiği
+2026-12-26 Game feel turu. Zayıftan güçlüye: combo escalation, tension-release, goal gradient, clutch, ödül aralığı, flow, juice, agency, hook, restart. A/B aynı tohum, 100'er el; kurallar değişmedi, skor ve eleme dağılımı aynı kaldı
+2026-12-26 Combo: 24. patlamadan sonraki sesin %100'ü aynı tepe notaydı (7050 Hz) → %3, tepe 3525 Hz; 40+ patlamada ses gücü 0,51 → 0,92; 10/20/35/55/80'de tını katmanı, akor, halka, büyüyen ×N; neden: perde z=24'te tavana vuruyordu
+2026-12-26 Gerilim: hedefe %70+ ya da son kıvılcımda yükselen ses 0,5 → 6,1/an (davul hızlanır, kenar kararır, kova titrer, dolunca patlama ve beyaz parlama); neden: yaklaşırken hiçbir sinyal yoktu
+2026-12-26 Hedef: kovada "X kaldı", dolan kısım canlı, boş kısım soluk (değişen piksel 0→%35: 13 → 17); hedefe varmayan zincirde kalan puan yazar, son kıvılcımda "Müthiş" yerine "Yetmedi!"; neden: kova %0 ile %33'te neredeyse aynıydı
+2026-12-26 Denendi, işe yaramadı: kenar karartmasını her karede tuvale boyamak (4x yavaş işlemcide çizim +%25; ayrı CSS katmanı yapıldı), kırmızı kenar (turuncu ateş zemininde görünmüyor), ×N'i %92 opak yapmak (mısırları bastırıyor), boş kısmı soldurmadan yalnız dolguyu koyulaştırmak (fark az)
+2026-12-26 ÖLÇÜLEMEDİ: oyuncunun gerçekten daha çok oynayıp oynamayacağı; bot hissi ölçmez, telefonda dinlenmedi
 */
 // ===== KURALLAR: ekrandan bağımsız simülasyon =====
 const TAU=Math.PI*2,R=300,KR=17;

@@ -18,6 +18,8 @@ Tek dosyalık, internetsiz bir mısır patlatma oyunu. Bir mısıra kıvılcım 
 
 Yeni el tek dokunuşla başlar: ilk müşteride tava 30 mısırla doludur, açılış sosu 2. müşteriden sonra seçilir. Yakacak mısır ya da kıvılcım kalmayınca zincir beklemeden söner.
 
+Zincir 10, 20, 35, 55 ve 80'de ses ve görüntü bir kademe atlar (`KAD`, `kaynak/ses.js`). Hedefe yaklaşırken ve son kıvılcımda davul hızlanır.
+
 Müşteri hedefleri `HEDEF`, tanelerin gittiği yol `menzil` içindedir.
 
 | Dosya | İçerik |
