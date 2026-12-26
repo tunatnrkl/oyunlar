@@ -51,9 +51,18 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Başladı: 06:15
 - En çok sıkan üç şey: (1) 3. saatten sonra yeni olan tek şey daha büyük sayılardı; (2) Dayı ve yerin kalbi nereden vurduğunu belli etmiyordu, kaybeden nedenini anlamıyordu; (3) oyunu bitirince yeni tura başlamak için hiçbir neden yoktu.
 - Yapılanlar: 5.-11. katlarda altı uyuyan bekçi; her birini yenince ninninin bir dizesi gelir, altı dize kalbin kapısını açar. Her saldırı önce kırmızı alanla, adıyla ve can kaybıyla gösterilir; yorulan bekçiye matkapla dalınır. Kaza raporu hangi saldırının vurduğunu ve nasıl kaçılacağını yazar. Kasabaya dört yapı daha (dönme dolap, gözlemevi, deniz feneri, bulut sarayı), evlere konak seviyesi. Bitince üç ocaktan biri seçilir (altı farklı kural), koleksiyon taşınır, makineye taç takılır.
-- Bot ölçümü (12 bot, 11'i ilk denemede; biri takıldı, bot düzeltilip yeniden koştu): ortalama 8,3 saat, en kısa 6,76, en uzun 10,10.
-- En uzun yeniliksiz boşluk: 12 botun 7'sinde 30 dakikanın altında, ötekilerde 32-36 dakika. Yani hedef çoğu botta tuttu, hepsinde değil.
+- Bot ölçümü (11 bot; biri dövüşte takıldı, bot düzeltilip yeniden koştu): ortalama 8,3 saat, en kısa 6,76, en uzun 10,10.
+- En uzun yeniliksiz boşluk: 11 botun 8'inde 30 dakikanın altında, üçünde 32, 34 ve 36 dakika. Yani hedef çoğu botta tuttu, hepsinde değil.
 - Bekçiler: aynı kattaki makineyle 72 dövüşün 71'i kazanılabiliyor.
 - Düzeltilen: özel bir kareyi kazarken dinamit atınca makine karenin içinde kalıyordu; dövüşte derinlik yerine rastgele sayı yazıyordu.
 - Sınama: kural, dokunma, eski kayıt (6 kayıt) ve bekçi sınamaları geçti. Kare süresi tek başına ölçümde 16,7 ms.
 - Bitti: 06:44
+
+## Tur 7: Telefon ve son cila
+- Başladı: 06:45
+- En çok sıkan üç şey: (1) alttaki geniş düğmeler tam kazılan yeri ve başparmağın yerini kapatıyordu; (2) ilk katlarda toprağın kırılma sesi matkap sesinin altında kayboluyordu, yakıt uyarısı neredeyse duyulmuyordu; (3) müzik saatlerce aynı kalıbı çalıyordu.
+- Yapılanlar: Ambar, Harita ve Defter simgeli düğme olup sol alta, eşyalar sağ alta alındı; ortası joystick'e kaldı. Hepsi 58x60, aralarında 9 piksel var. Ambar düğmesi dolduğu kadar renklenir. Yakıt ve can yazısı yerine damla ve kalp simgesi. Kazarken makine ekranın biraz üstünde durur, altı daha çok görünür. "Ambar doldu" uzun yazısı bir kez çıkar, sonra iki kelime.
+- Ses: 80 efekt çevrimdışı işlenip yüksekliği ölçüldü. Genel ses iki katına çıktı, matkap yarıya indi, her katın kırılma sesi matkabın 0-2 dB yakınına geldi, uyarılar 12-16 dB yükseldi, kutlamalar kısıldı. Müzik 8 ölçüde bir ezgi değiştirir, üç bölümde bir susar. Sesler kulakla dinlenmedi, yalnızca ölçüldü.
+- Uzun oyun: botun 7,55 saatlik oyunundan 62 kayıt ve 56 türde 321 olay gerçek arayüzde üç ekran boyunda oynatıldı. Kod hatası çıkmadı, ekrandan taşan yazı yok.
+- Kare süresi tek başına 16,7 ms.
+- Bitti: 06:50
