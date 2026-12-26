@@ -149,3 +149,11 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Bulunan kusur: Dayı'nın telsizi ipuçlarının arkasında bekliyor, sıra taşınca silinebiliyordu (12 denemede 3). Artık sıranın başına geçer, silinmez: 16'da 16.
 - Ölçüm botu kaya ardındaki tek hedefe takılıp 48 dakika bekleyebiliyordu; hedef başına 45 saniye sınırı kondu.
 - Bitti: 09:23
+
+## Süre kalırsa 9: Son oyun turu
+- Başladı: 09:24
+- Gaz kartında kısa çubuğun sayısı taşmıyor; "Gaz!" yazısı seri sayacına, "Depo" oku ipucuna binmiyor.
+- Gerçek dokunuş: Kaydet 20/20. Dört depodan aşağı basılı tutup çıkma: kurallarla 20/20, dokunuşla denenen 9/9.
+- Kare süresi tek sayfada ortanca 16,7 ms; derinde en yavaş %5'i 33 ms. Arayüz sınaması tek başına 57/57; ama bir çalışmada 47 geçti yazdı, sebebi bulunamadı. Aynı anda birden çok açılınca kendi içinde çakışıyor ve yalancı hata veriyor.
+- Çalışma 05:39'da başladı, 09:40'ta bitti: 4 saat 1 dakika.
+- Bitti: 09:40
