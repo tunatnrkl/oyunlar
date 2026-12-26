@@ -63,7 +63,8 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 - Yenilikler: https://claude.ai/artifact/A1oypsKCXLXZ9sVfK5cqXB
 
 ### Durum
-- Son güncelleme: denetim sonrası kayıt ve tuş hatası onarımı (`game.js` başındaki AUDIT LOG). Sonraki denetimde önce onu oku.
+- Son güncelleme: son dikiş, kıl payı kurtuluş kutlaması, telefonda görünen yeniden başlama düğmesi. Denetim ve deneme geçmişi `game.js` başındaki AUDIT LOG'da; önce onu oku.
+- Sıradaki en zayıf halka: gerilim (sıraların yaklaşık beşte biri tek ilmekte bitiyor); hedef ve ip devri ayarları çözmedi.
 - Bilinen kusur: "Almost" fazla bağışlayıcı; 24 giysi 1–1,5 saatte bitiyor.
 - Önerilen, henüz onaylanmamış: üst üste ikinci "Almost" ceza alsın; kilimi bitirince açılan zorluk kademeleri.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.

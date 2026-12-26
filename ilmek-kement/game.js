@@ -1,5 +1,11 @@
 /* AUDIT LOG
    1) Stabilite: kart/giysi ekranında sayfa kapanınca geçilen sıra kayboluyordu → devam noktası sıra bitince yazılıyor. Neden: S.run yalnızca sıra başında yazılıyordu.
+   2) TÜR: ip çizerek yakalama + tur içi kart seçimli puan oyunu. Hamle: hangi motifleri tek ilmeğe almak. Tur: bir kilim (~90 sn, sıralar alt aşama).
+      Baskı: azalan yumak + sıra hedefi. Patlama: sıra dolması, Golden Thread, giysi. Kayıp: ip bitmesi, güve kesiği, sipariş dışı ilmek.
+      Clutch: ip bitince çizilen ilmek siliniyordu → "son dikiş" (yumağın %14'ü / 2,5 sn) + %15 altında sıra geçince kutlama ve nadir 4. kart. Düşük ipten kurtulma %30/38/34 → 35/46/48 (acemi/orta/usta). TUTULDU.
+      Clutch (yalnız düşük ipte fazla ip ve yazı): fark yok. GERİ ALINDI, tekrar deneme.
+      Gerilim: ip devri (%45; %30 + sipariş %16), hedef artışı (her sıra hafif/sert, yalnız 1-3, 1-4, 2-4): fark yok ya da acemi 1-2 sıra geriye düştü. HEPSİ GERİ ALINDI.
+      Zero friction: "One more loop" telefonda ekran dışındaydı (y=857/760) → düğme sırası alta yapışık. 4 ekran boyunda görünür. TUTULDU.
       Stabilite: giysi ekranında 1-4 tuşu eski kartı yeniden alıyordu → tuş yalnızca kart ekranı görünürken çalışıyor. Neden: ekran değil, yalnızca mod denetleniyordu.
 */
 /* İLMEK: kaçan kilim motiflerini iple yakalama oyunu. */
@@ -148,7 +154,7 @@ function startRow() {
   G.row++; G.ev = eventOf(G.row);
   G.score = 0; G.shown = 0; G.target = target(G.row); if (G.ev === 'bayram') G.target = Math.round(G.target * 1.35 / 10) * 10;
   G.max = 6000 * (1 + .2 * has('uzun')) * (1 + (worn(0) ? .04 : 0) + (worn(3) ? .04 : 0) + .01 * clamp(S.made - 6, 0, 12)) * (loom().yarn || 1) * (G.ev === 'kisa' ? .6 : 1);
-  G.yarn = G.max; G.ms = []; G.moths = []; G.n = 0; G.loops = []; G.chain = 0; G.fever = 0; G.streak = G.streak || 0; G.oops = 0; G.forgive = worn(4) ? 1 : 0; G.boost = 1; G.tG = 5 + rnd() * 22; G.gift = G.row > 1 && rnd() < .7; G.tF = .6; G.shield = 2 * has('nazar');
+  G.grace = 1; G.clutch = 0; G.yarn = G.max; G.ms = []; G.moths = []; G.n = 0; G.loops = []; G.chain = 0; G.fever = 0; G.streak = G.streak || 0; G.oops = 0; G.forgive = worn(4) ? 1 : 0; G.boost = 1; G.tG = 5 + rnd() * 22; G.gift = G.row > 1 && rnd() < .7; G.tF = .6; G.shield = 2 * has('nazar');
   G.tM = G.row === 1 ? 999 : 5; G.tS = 0; G.tJ = 0; G.tA = 8 + rnd() * 30; G.anka = rnd() < .4; G.wind = rnd() * TAU; G.t = 0; G.burn = 0; G.seen3 = 0;
   if (S.tut < 1) { for (const [k, x, y] of [[0, .4, .45], [0, .52, .5], [0, .46, .62], [1, .75, .3], [2, .2, .25], [1, .8, .7], [2, .2, .78]]) { const m = addMotif(k, x * W, y * H); m.gold = 0; } G.tS = 6; G.anka = false; }
   else for (let i = 0; i < quota(); i++) addMotif();
@@ -300,8 +306,9 @@ function addPoint(p) {
     }
   }
   path.push(p);
-  if (G.yarn <= 0) { G.yarn = 0; up(); }
+  if (G.yarn <= 0) { G.yarn = 0; lastStitch(d); }
 }
+function lastStitch(d) { if (G.grace === 1) { say('Last stitch!', 'Close this loop now', 1); sfx('card'); } G.grace -= d / (G.max * .14); if (G.grace <= 0) up(); }
 const gapOK = () => { const a = path[0], b = path[path.length - 1], g = Math.hypot(a.x - b.x, a.y - b.y), l = plen(path); return l > 90 && g <= Math.max(60, l * .42); };
 function up() {
   if (!drawing) return; drawing = false; prev = null;
@@ -337,7 +344,8 @@ function tieLoop(poly) {
   stop = calm ? 0 : .05 + Math.min(.12, big * .15); shake = calm ? 0 : Math.min(16, 3 + big * 22);
   chord(e.n, G.chain, e.good); hud();
   if (S.tut < 4 && (S.tut === 0 || (S.tut === 3 ? G.chain > 1 || ++G.seen3 > 5 : e.ord))) { S.tut++; if (S.tut === 1) { newOrders(); drawKnit(); G.tS = 0; } hint(); }
-  if (G.score >= G.target && mode === 'play') { mode = 'rowdone'; drawing = false; path = []; prev = null; slow = 1; G.wait = 1.7; setTimeout(() => sfx('win'), 350); }
+  if (G.score >= G.target && mode === 'play') {
+    if (G.yarn < G.max * .15) { G.clutch = 1; fx = fx.filter(f => !f.top); say('Saved by a thread!', 'A rare card is waiting', 1.7); puff(cx, cy, '#ffd23f', 60); puff(cx, cy, '#fff8e6', 30); shake = calm ? 0 : 18; setTimeout(() => sfx('fever'), 120); } mode = 'rowdone'; drawing = false; path = []; prev = null; slow = 1; G.wait = 1.7; setTimeout(() => sfx('win'), 350); }
   return true;
 }
 
@@ -402,7 +410,8 @@ function step(dt) {
     if (G.fever) { G.fever = Math.max(0, G.fever - dt); if (rnd() < dt * 26) parts.push({ x: rnd() * W, y: H + 5, vx: 0, vy: -260 - rnd() * 260, t: 0, d: 1.1, c: '#ffd23f', s: 4, r: rnd() * 6 }); } else if (S.tut >= 1) G.yarn -= 42 * dt * (has('sabir') && !drawing ? .25 : 1);
     spawn(dt); moveMoths(q);
     if (drawing) { prev = null; if (path.length > 5 && gapOK()) { const ms = G.ms.filter(m => m.age > .2 && pip(m, path)), mo = G.moths.filter(m => pip(m, path)); if (ms.length || mo.length) prev = { ms, e: evalLoop(ms, mo.length, plen(path)) }; } }
-    if (G.yarn <= 0) { G.yarn = 0; if (drawing) up(); if (mode === 'play') { if (G.score < G.target) { mode = 'faildone'; G.wait = 1.6; sfx('lose'); fx.push({ t: 0, d: 1.6, ban: 'Out of yarn', sub: 'Only ' + fmt(G.target - G.score) + ' to go' }); } } }
+    if (G.yarn <= 0 && drawing && mode === 'play') G.grace -= dt / 2.5;
+  if (G.yarn <= 0 && !(drawing && G.grace > 0 && mode === 'play')) { G.yarn = 0; if (drawing) up(); if (mode === 'play') { if (G.score < G.target) { mode = 'faildone'; G.wait = 1.6; sfx('lose'); fx.push({ t: 0, d: 1.6, ban: 'Out of yarn', sub: 'Only ' + fmt(G.target - G.score) + ' to go' }); } } }
   }
 }
 function tieDone(f) {
@@ -701,7 +710,7 @@ function deal(n, rare) {
 }
 function showPick(re) {
   mode = 'pick'; keepRun(); const free = G.freePicks > 0, bonus = !free && G.left >= .4;
-  offer = deal(bonus ? 4 : 3, !!G.ev && !free); goldI = -1; offer.forEach((k, i) => { if (goldI < 0 && CH[k].max - (G.ch[k] || 0) >= 2 && rnd() < .07) goldI = i; }); if (goldI >= 0) setTimeout(() => sfx('anka'), 350);
+  offer = deal(bonus || G.clutch ? 4 : 3, (!!G.ev || !!G.clutch) && !free); goldI = -1; offer.forEach((k, i) => { if (goldI < 0 && CH[k].max - (G.ch[k] || 0) >= 2 && rnd() < .07) goldI = i; }); if (goldI >= 0) setTimeout(() => sfx('anka'), 350);
   if (!re) { show('pick'); $('pick').scrollTop = 0; drawKilim($('pk'), G.woven, G.loom); }
   $('pkh').textContent = free ? 'Pack your charms' : 'Row ' + G.row + ' woven';
   $('pks').textContent = free ? `${G.freePicks} to choose.` : G.ev ? 'Special row cleared: the first card is rare.' + (bonus ? ' Yarn to spare, so one extra card.' : '') : bonus ? Math.round(G.left * 100) + '% of your yarn left: one extra card.' : 'Finish with 40% of your yarn for an extra card.';
