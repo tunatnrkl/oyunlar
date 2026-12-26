@@ -32,7 +32,7 @@ const ESYA={
  yildiz:{ad:'Yıldız bombası',ne:'Her yeri patlatır',f:100000,k:'Yıldız'},
  varil:{ad:'Yakıt varili',ne:'Yeraltı deposuna 100 litre',f:1000,k:'Varil'},
  isin:{ad:'Işınlayıcı',ne:'Yüzeyde rastgele bir yere atar',f:2000,k:'Işınla'},aktar:{ad:'Güvenli ışınlayıcı',ne:'Yüzeye yumuşak indirir',f:10000,k:'Eve ışınla'}};
-const BINA=[{x:5,k:'pano',ad:'İlan'},{x:10,k:'kayit',ad:'Kayıt'},{x:15,k:'yakit',ad:'Yakıt'},{x:20,k:'alim',ad:'Alım'},{x:29,k:'isle',ad:'Fırın'},{x:34,k:'garaj',ad:'Garaj'},{x:39,k:'market',ad:'Market'}];
+const BINA=[{x:10,k:'kayit',ad:'Kayıt'},{x:15,k:'yakit',ad:'Yakıt'},{x:20,k:'alim',ad:'Alım'},{x:29,k:'isle',ad:'Fırın'},{x:34,k:'garaj',ad:'Garaj'},{x:39,k:'market',ad:'Market'}];
 const BAS_X=24,YAKIT_F=1,YAK=.33,TAMIR_F=15;
 // telsiz: derinlik (hücre), kim, söz, avans
 const TELSIZ=[[40,'d','Ben Dayı, bu ocağın sahibi. İyi gidiyorsun! Al sana ikramiye.',1000],[80,'d','Bu derinliğe inen az. Kazmaya devam et, ikramiyen hesabında.',3000],[140,'m','Gözler... Karanlıkta gözler var! Beni duyan var mı?',0],
@@ -41,7 +41,7 @@ const TELSIZ=[[40,'d','Ben Dayı, bu ocağın sahibi. İyi gidiyorsun! Al sana i
  [610,'m','Kapı açılmış! Biz sandık ki dünya burada biter. Aşağısı bambaşka.',50000],[745,'m','Buralar kapkara cam gibi. Sesim yankılanıyor, sanki biri cevap veriyor.',0],[890,'m','Mantarlar ışık saçıyor. Fenerimi kapattım, daha iyi görüyorum!',100000],[1040,'m','Taşlar tüy gibi hafif. Nabız gibi bir ses var, duyuyor musun?',0],[1190,'m','Bu bir nabız. Yerin bir kalbi var ve bize kızgın.',250000]];
 // kat hedefleri: her katta üç tane. s.say sayaçlarından okunur
 const KH=[['b',12],['d',20],['e',20],['f',25],['g',30],['i',30],['j',35],['k',35],['l',40],['m',40],['n',45],['o',50]];
-const KOZEL=[['islenen',1,'İlk ürününü fırından al'],['siparis',1,'İlandan bir siparişi teslim et'],['kaya',3,'Patlatarak 3 kaya kır'],['depo',1,'Bozuk yeraltı deposunu onar'],['hazine',4,'4 hazine bul'],['parca',900,'Toplam 900 maden topla'],['dayi',1,'Dayı’yı yen'],['taki',10,'Fırından 10 takı çeşidi al'],['siparis',10,'10 sipariş teslim et'],['kaya',40,'Patlatarak 40 kaya kır'],['parca',4000,'Toplam 4.000 maden topla'],['kalp',1,'Yerin kalbini yatıştır']];
+const KOZEL=[['islenen',1,'İlk ürününü fırından al'],['hazine',1,'Bir hazine bul'],['kaya',3,'Patlatarak 3 kaya kır'],['depo',1,'Bozuk yeraltı deposunu onar'],['hazine',4,'4 hazine bul'],['parca',900,'Toplam 900 maden topla'],['dayi',1,'Dayı’yı yen'],['taki',10,'Fırından 10 takı çeşidi al'],['hazine',10,'10 hazine bul'],['kaya',40,'Patlatarak 40 kaya kır'],['parca',4000,'Toplam 4.000 maden topla'],['kalp',1,'Yerin kalbini yatıştır']];
 const HODUL=[250,800,2000,6000,20000,50000,120000,250000,400000,700000,1200000,2000000];
 const HEDEF=KSIN.flatMap((y,k)=>[{k,s:'derin',n:(KSIN[k+1]??KALP_Y+1)-1,ad:'Dibine in'},{k,s:'m_'+KH[k][0],n:KH[k][1],ad:KH[k][1]+' '+MADEN[KH[k][0]].ad.toLocaleLowerCase('tr')+' topla'},{k,s:KOZEL[k][0],n:KOZEL[k][1],ad:KOZEL[k][2]}]);
 // madenci seviyesi: beşin katlarında kalıcı ustalık
@@ -55,7 +55,6 @@ const ESER=['Kırık testi','Bakır ayna','Taş balta','Kristal küre','Dev diş
 const KURT=[{k:1,ad:'Matkapçı Veli',ne:'%8 hızlı kazarsın'},{k:2,ad:'Fırıncı Ayşe',ne:'Fırın %15 hızlı pişirir'},{k:3,ad:'Tamirci Zeki',ne:'Onarım yarı fiyatına'},{k:4,ad:'Pompacı Nuri',ne:'Yakıtın %10 az gider'},{k:5,ad:'Doktor Defne',ne:'Lav ve gaz %10 az yakar'},{k:7,ad:'Aşçı Fatma',ne:'Seviyen %15 hızlı dolar'},{k:8,ad:'Kuyumcu Selim',ne:'Takılar %5 pahalı satılır'},{k:9,ad:'Haritacı Deniz',ne:'Eser sinyali daha uzaktan gelir'}];
 // her katın tek bir kuralı
 const KATK=['','Kil yumuşak, matkabın daha hızlı kazar.','Aynı madenler burada daha çok yan yana.','Kristaller çınlar: seri ödülü iki kat.','Kemiklerin arasında hazine çok.','Lava değen maden çift çıkar.','','Gaz cepleri sık. Yeşil dumana dikkat.','Kara cam sesi taşır: eser sinyali uzaktan gelir.','Mantarlar ışık saçar, daha uzağı görürsün.','Yer çekimi az: düşmek acıtmaz, yakıt az gider.','Nabız hızlı: seri ödülü üç kat.'];
-const ISTEYEN=['Kapıcı Hasan','Terzi Nigar','Berber Kemal','Çaycı Rıza','Öğretmen Suna','Balıkçı İdris','Postacı Mine','Simitçi Tarık','Saatçi Leyla','Bekçi Osman'];
 const DX=[0,0,1,0,-1],DY=[0,-1,0,1,0];
 const katOf=y=>{let k=0;while(k<KATS-1&&y>=KSIN[k+1])k++;return k};
 function rasgele(t){let a=t>>>0;return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
@@ -82,7 +81,9 @@ function odalar(s,r){const H=s.H,G=s.G,bosMu=(x,y,a,b)=>{for(let j=-b;j<=b;j++)f
  // her katta iki sandık ve bir zengin damar (tek madenden sekiz on parça)
  for(let k=0;k<KATS;k++){for(let n=0;n<2;n++){const q=yer(k,1,1);if(q)H[q[1]*EN+q[0]]='S'}
   const q=yer(k,3,2);if(!q)continue;let en='a';for(let j=0;j<5;j++){const c=madenSec(q[1],r);if(HAM.indexOf(c)>HAM.indexOf(en))en=c}for(let j=-2;j<=2;j++)for(let i=-3;i<=3;i++)if(Math.hypot(i/2.6,j/1.7)<=1&&r()<.8)H[(q[1]+j)*EN+q[0]+i]=en}}
-const ekle6=s=>{const o={eser:{},kurt:[],yolcu:[],dpo:DEPO.map(()=>({ac:0,yakit:0})),ust:{},yolda:[],sip:null,rk:{},tes:0,sandik:null,boya:null,son:0};for(const k in o)if(s[k]==null)s[k]=o[k];s.v=6;return s};
+const ekle6=s=>{const o={eser:{},kurt:[],yolcu:[],dpo:DEPO.map(()=>({ac:0,yakit:0})),ust:{},yolda:[],rk:{},sandik:null,boya:null,son:0};for(const k in o)if(s[k]==null)s[k]=o[k];s.v=6;return s};
+// sipariş panosu kalktı: eski kayıtta yarım kalan siparişe verilen madenler ambarına geri döner, yeri kazılır toprak olur
+const sipSil=s=>{const q=s.sip,o=q&&q.sec!=null&&q.L[q.sec];if(o&&q.v>0){s.ust??={};s.ust[o.c]=(s.ust[o.c]||0)+q.v}delete s.sip;delete s.tes;for(let x=4;x<7;x++)if(s.H[EN+x]=='X')s.H[EN+x]='#';return s};
 const kapiAc=h=>{for(let y=ODA_A-2;y<ODA_A;y++)for(let x=22;x<27;x++)h[y*EN+x]='.'};
 // madenler birkaç günlük kazıdan sonra tazelenir: tüneller olduğu gibi kalır
 function tazele(s){const H=haritaYap(s.tohum,s.yendi);for(let i=EN;i<EN*BOY;i++)if(s.H[i]=='.'&&s.G[i]&&H[i]!='X')H[i]='.';for(let i=EN*2;i<EN*BOY;i++)if(s.G[i]&&H[i]!='.'&&H[i]!='X')s.G[i]=0;s.H=H;odalar(s,rasgele(s.tohum^77))}
@@ -236,7 +237,7 @@ class Oyun{
   if((b?b.k:null)!=this.bina){const e=this.bina,h=this.hizmet;this.bina=b?b.k:null;this.hizmet=0;this.durak=0;this.onar=this.akan=false;this.pompa=0;if(e){this.olay('binaCik',{k:e});if(h&&e!='kayit')this.dukkandanCik()}}
   if(!b||this.rota)return;const dur=!g.x&&!g.y&&this.yer;
   if(b.k=='yakit'){if(this.akan){this.akis=1;this.pompa+=Math.max(9,this.v('depo')/1.8)*dt;const n=Math.floor(this.pompa);if(n){this.pompa-=n;this.yakitAl(n)}if(s.yakit>=this.v('depo')-.01||s.para<=0){this.akan=false;this.olay('pompaBitti',{dolu:s.yakit>=this.v('depo')-.01})}}}
-  else if('isle garaj market pano'.includes(b.k)){if(dur&&!this.durak){this.durak=1;this.hizmet=b.k=='pano'?0:1;if(b.k=='pano')this.sipBak();this.olay('bina',{k:b.k})}
+  else if('isle garaj market'.includes(b.k)){if(dur&&!this.durak){this.durak=1;this.hizmet=1;this.olay('bina',{k:b.k})}
    if(this.onar){this.pompa+=Math.max(120,this.v('govde')*TAMIR_F/2)*dt;const n=Math.floor(this.pompa);if(n){this.pompa-=n;this.tamirAl(n)}if(!this.tamirF()||s.para<1){this.onar=false;this.olay('onarBitti',{tam:!this.tamirF()})}}}}
  // yanında durulan istasyona basmak. dönen değer: iş görüldü mü
  bas(){const s=this.s,k=this.bina;if(s.mod!='oyun')return false;
@@ -251,12 +252,6 @@ class Oyun{
  // İstasyonun yanındaki küçük düğmedir; kullanılınca 15 dakika görünmez. Hiçbiri ilerlemek için gerekmez
  armaganVar(k){const s=this.s;if(s.sure<(s.rek.t||0)||s.derin<60)return false;return k=='yakit'?!(s.rek.y>0):k=='firin'?s.firin.y.some(f=>f&&f.kal>20):!s.rek.x&&this.satDeger>0}
  armagan(k){const s=this.s;if(!this.armaganVar(k))return false;if(k=='yakit')s.rek.y=300;else if(k=='firin'){for(const f of s.firin.y)if(f)f.kal=0}else s.rek.x=1;s.rek.t=s.sure+900;return true}
- // ---- siparişler: üç ilandan biri seçilir, süresi yoktur, istenince değiştirilir
- sipBak(){const s=this.s;if(s.sip)return;const L=HAM.split('').filter(c=>c=='a'||MADEN[c].m+25<=Math.max(40,s.derin)),A=this.v('ambar'),sc=(a,b)=>L[Math.min(L.length-1,Math.floor(L.length*(a+this.r()*(b-a))))],kim=ISTEYEN.slice().sort(()=>this.r()-.5),al=[];
-  s.sip={sec:null,v:0,L:[[.35,.6,.45,1.6],[.6,.85,.3,2],[.85,1,.18,2.6]].map(([a,b,p,k],i)=>{let c=sc(a,b),t=9;while(al.includes(c)&&t--)c=sc(0,1);al.push(c);const n=Math.max(2,Math.min(60,Math.round(A*p)));return{c,n,kim:kim[i],p:Math.floor(n*this.deger(c)*k),x:Math.round(8+n*(1+HAM.indexOf(c))*.6)}})}}
- sipSec(i){const q=this.s.sip;if(!q||q.v&&q.sec!=i)return false;q.sec=q.sec==i&&!q.v?null:i;return true}
- teslim(){const s=this.s,q=s.sip;if(!q||q.sec==null)return 0;const o=q.L[q.sec];let n=0;for(const d of[s.ust,s.yuk])while(q.v<o.n&&d[o.c]>0){d[o.c]--;if(!d[o.c])delete d[o.c];q.v++;n++}if(!n)return 0;
-  if(q.v>=o.n){s.para+=o.p;this.xpAl(o.x);s.tes++;this.sayac('siparis');s.sip=null;this.sipBak();this.olay('teslim',{o,tam:1})}else this.olay('teslim',{o,n});return n}
  sandikAl(i){const s=this.s,q=s.sandik&&s.sandik[i];if(!q)return null;s.sandik=null;if(q.t=='para')s.para+=q.n;else if(q.t=='esya')s.esya[q.k]+=q.n;else this.xpAl(q.n);return q}
  // bitmeye en yakın hedef: {i, v} ya da null
  get yakin(){const s=this.s,son=katOf(Math.max(1,s.derin));let en=null,o=.5;for(let i=0;i<(son+1)*3;i++){if(s.hed[i])continue;const h=HEDEF[i],v=(s.say[h.s]||0)/h.n;if(v>o&&v<1){o=v;en={i,v:s.say[h.s]}}}return en}
@@ -317,4 +312,4 @@ class Oyun{
 }
 // kazanınca: yalnızca puan ve tur sayısı kalır
 const yeniTur=s=>Object.assign(yeniKayit(),{puan:s.puan,tur:Math.min(99,s.tur+1),boya:s.boya,rk:s.rk});
-if(typeof module!='undefined')module.exports={sur6,kayit5,DEPO,DEPO_X,ESER,KURT,HEDEF,HODUL,TARIF,FIRIN,ISI_Y,KSIN,KALP_Y,ODA_A,sevXp,genislet,enkazBirak,GAZ_Y,BAS_X,KEN,YAK,Oyun,yeniKayit,yeniTur,MADEN,HAZINE,PARCA,ESYA,BINA,EN,BOY,ODA_Y,DX,DY,isMaden,katOf,HAM};
+if(typeof module!='undefined')module.exports={sipSil,sur6,kayit5,DEPO,DEPO_X,ESER,KURT,HEDEF,HODUL,TARIF,FIRIN,ISI_Y,KSIN,KALP_Y,ODA_A,sevXp,genislet,enkazBirak,GAZ_Y,BAS_X,KEN,YAK,Oyun,yeniKayit,yeniTur,MADEN,HAZINE,PARCA,ESYA,BINA,EN,BOY,ODA_Y,DX,DY,isMaden,katOf,HAM};

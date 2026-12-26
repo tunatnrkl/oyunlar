@@ -6,7 +6,6 @@ function hedef(o,mak){const s=o.s,X=o.cx,Y=o.cy;let en=null,ep=0;for(let b=-4;b<
 function oyna(no){const o=new K.Oyun(K.yeniKayit()),s=o.s;o.sorma=1;let t=0,al=[],inis=0,sure=[],ned={},kayit=JSON.stringify(s),olay=[],kaz=[],sevT={};o.yasak=new Set();const dt=1/22;
  const topla=()=>{for(let i=0;i<4;i++)o.firinAl(i)};
  while(t<SAAT*3600){topla();while(o.adet&&s.firin.y.filter(Boolean).length<o.firGoz){const q=o.secenek().filter(q=>q.deger-q.ham>o.yukDeger*.03)[0];if(!q||ORTA&&Math.random()<.5||!o.firinKoy(q.t,q.id))break}
-  o.sipBak();if(s.sip.sec==null){const i=s.sip.L.map((q,i)=>[(s.yuk[q.c]||0)/q.n+(ORTA?Math.random():0),i]).sort((a,b)=>b[0]-a[0])[0];o.sipSec(i[1])}for(let i=0;i<3&&o.teslim();i++)o.sipSec(1);
   if(s.sandik)o.sandikAl(0);
   if(o.adet)o.sat();if(!s.yakit&&!s.para)s.para=5;o.yakitAl();
   const hz=s.sv.govde>=(s.yendi?10:6)&&s.sv.sogutucu>=(s.yendi?10:4)&&s.sv.motor>4;let sav=0;
@@ -37,5 +36,5 @@ function oyna(no){const o=new K.Oyun(K.yeniKayit()),s=o.s;o.sorma=1;let t=0,al=[
   if(s.mod=='oyun'&&o.pay)o.pay=Math.max(1.35,o.pay*.93);sure.push(t-b0);if(s.mod=='son'){topla();break}
   if(s.mod=='bitti'){const y=JSON.parse(kayit);for(const k in s)delete s[k];Object.assign(s,y);s.mod='oyun';o.kaz=o.rota=null;o.sonAc=-1;t+=15}
   if(inis%8==0&&process.env.IZ)console.log(no,(t/3600).toFixed(1),'y'+s.derin,'m'+mak,Math.round(s.para/1000)+'k',Object.values(s.sv).join(),'f'+s.firin.l,'sev'+s.sev,JSON.stringify(ned));if(inis%8==0)kaz.push((t/3600).toFixed(1)+'sa y'+s.derin+' m'+mak+' +'+Math.round(o.yukDeger/1000)+'k')}
- const q=[...sure].sort((a,b)=>a-b);return`#${no} ${TIP} ${s.mod=='son'?'BİTTİ':'kaldı'} ${(t/3600).toFixed(1)} saat, iniş ${inis}, ölüm ${JSON.stringify(ned)}, iniş süresi orta/uzun ${q[q.length>>1]|0}/${q[q.length*.9|0]|0} sn, madenci ${s.sev}, kalan para ${Math.round(s.para/1e6)}M, hedef ${Object.keys(s.hed).length}/36, sipariş ${s.tes}, eser ${Object.keys(s.eser).length}, madenci ${s.kurt.length}, seri ${s.rk.seri}, parça ${s.say.parca}, taki ${s.say.taki}\n  seviye saatleri ${JSON.stringify(sevT)}\n  ${olay.join(' ')}\n  ${kaz.join(' | ')}\n  ${JSON.stringify(s.sv)}`}
+ const q=[...sure].sort((a,b)=>a-b);return`#${no} ${TIP} ${s.mod=='son'?'BİTTİ':'kaldı'} ${(t/3600).toFixed(1)} saat, iniş ${inis}, ölüm ${JSON.stringify(ned)}, iniş süresi orta/uzun ${q[q.length>>1]|0}/${q[q.length*.9|0]|0} sn, madenci ${s.sev}, kalan para ${Math.round(s.para/1e6)}M, hedef ${Object.keys(s.hed).length}/36, eser ${Object.keys(s.eser).length}, madenci ${s.kurt.length}, seri ${s.rk.seri}, parça ${s.say.parca}, taki ${s.say.taki}\n  seviye saatleri ${JSON.stringify(sevT)}\n  ${olay.join(' ')}\n  ${kaz.join(' | ')}\n  ${JSON.stringify(s.sv)}`}
 for(let i=0;i<N;i++)console.log(oyna(i+1));

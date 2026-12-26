@@ -2,7 +2,7 @@
 
 Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler; ad, çizim, ses, söz ve hikâye bize aittir.
 
-**Açmak için:** `index.html` dosyasını tarayıcıda aç. Parmağını koyduğun yerde joystick çıkar, sen bırakana kadar yeri değişmez: yukarı uçar, aşağı ve yana kazar. Kayıt, yakıt, alım ve yeraltı depoları, önünde çıkan düğmeye ya da binanın kendisine basınca çalışır; ilan panosu, fırın, garaj ve market önünde durunca açılır. Klavye: oklar ya da WASD, E istasyon düğmesi, F yedek yakıt, R tamir, X dinamit, C büyük patlayıcı, V yıldız bombası, Q ışınlayıcı, M güvenli ışınlayıcı, H harita, J defter.
+**Açmak için:** `index.html` dosyasını tarayıcıda aç. Parmağını koyduğun yerde joystick çıkar, sen bırakana kadar yeri değişmez: yukarı uçar, aşağı ve yana kazar. Kayıt, yakıt, alım ve yeraltı depoları, önünde çıkan düğmeye ya da binanın kendisine basınca çalışır; fırın, garaj ve market önünde durunca açılır. Klavye: oklar ya da WASD, E istasyon düğmesi, F yedek yakıt, R tamir, X dinamit, C büyük patlayıcı, V yıldız bombası, Q ışınlayıcı, M güvenli ışınlayıcı, H harita, J defter.
 
 **Döngü:** kaz, yakıt bitmeden yüzeye uç, madeni pişir ya da sat, makineyi büyüt, daha derine in.
 
@@ -12,12 +12,11 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | 15 maden (30'dan 96.000'e), 4 hazine | `MADEN`, `HAZINE` |
 | 6 parça, 12'şer seviye | `PARCA`, `FY` |
 | 8 eşya | `ESYA` |
-| Yüzeyde 7 bina: ilan panosu, kayıt, yakıt, alım, fırın, garaj, market | `BINA`, `binaBak`, `bas` |
+| Yüzeyde 6 bina: kayıt, yakıt, alım, fırın, garaj, market | `BINA`, `binaBak`, `bas` |
 | Fırın: tek maden külçe olur (1,5 kat), iki çeşit maden takı olur (2,1 kat); kazarken ve oyun kapalıyken de pişer; 6 fırın seviyesi | `TARIF`, `FIRIN`, `secenek`, `firinKoy`, `donusSure` |
 | Madenci seviyesi 1–50, beşin katlarında kalıcı ustalık | `sevXp`, `USTALIK` |
 | Her katta 3 hedef; üçü bitince satışlar kalıcı %1 artar. Hedef, katına inilmeden tamamlanmaz | `HEDEF`, `HODUL`, `hedBak`, `pay` |
 | Seri: 4,5 saniye ara vermeden bulunan maden, üçüncüden sonra artan ek para verir (en çok %15, kristalde 2, dipte 3 katı) | `seri` |
-| İlan panosu: üç siparişten biri seçilir, süresi yoktur, teslim başlayana kadar değiştirilebilir | `sipBak`, `teslim` |
 | Her katın bir kuralı vardır | `KATK` |
 | Her katta gizli odada bir eser; yaklaşınca halka ve bip hızlanır. Eser makineye boya açar, on ikisi altın yapar. Ölünce kaybolmaz | `ESER`, `sinyal`, `BOYA` |
 | 8 kayıp madenci: yüzeye çıkarılınca kasabaya yerleşir, kalıcı bir iyilik yapar | `KURT`, `dost` |
@@ -39,7 +38,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 
 **Makine** `kaynak/makine.js` içindedir. Altı parçanın her seviyesi çizimde görünür: matkap ucu bakırdan kora 12 renk; gövde rengi, egzoz sayısı, depo boyu ve içindeki yakıt, pervane, sırttaki kasa ve içindeki madenler. Garajdaki büyük resim aynı koddur.
 
-**Kasaba** `kaynak/kasaba.js` içindedir: ilan panosu, defter ve mühür (kayıt), köy tulumbası (yakıt), terazi (alım), kuzine (fırın), alet çantası (garaj), şeker makinesi (market).
+**Kasaba** `kaynak/kasaba.js` içindedir: defter ve mühür (kayıt), köy tulumbası (yakıt), terazi (alım), kuzine (fırın), alet çantası (garaj), şeker makinesi (market).
 
 | Dosya | İçerik |
 |---|---|
@@ -48,7 +47,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | `araclar/denge.js` | Botla denge ölçümü: `node araclar/denge.js 1 usta` ya da `orta` |
 | `araclar/sina.js` | Fizik ve yol bulma sınaması: `node araclar/sina.js 30` |
 
-Son ölçüm: durmadan oynayan `usta` bot 7,0 ve 8,1 saatte, oyalanan `orta` bot 8,5 ve 10,9 saatte bitirdi. Gerçek oyuncu ölçümü yoktur.
+Son ölçüm: durmadan oynayan `usta` bot 6,3 ve 6,6 saatte, oyalanan `orta` bot 12,1 saatte bitirdi (hedef 8 ve 10). Gerçek oyuncu ölçümü yoktur.
 
 İlerleme yalnızca cihazda (`localStorage`, `kizgin-kostebek-2`) durur. Eski kayıtlar (`v:3`, `v:4`, `v:5`) olduğu gibi taşınır, altına yeni katlar eklenir (`genislet`); depolar, eserler ve madenciler kazılmamış yerlere konur (`sur6`); `v:2`'den para, parçalar ve eşyalar gelir. Dış istek ve satın alma yoktur.
 
