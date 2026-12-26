@@ -62,3 +62,16 @@ Kurallar ve denge tablosu `fitil/README.md` içindedir. `index.html` doğrudan d
 
 ### Durum
 - İlk sürüm. Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+
+## Kim Yedi? (`kim-yedi/`)
+
+Kurallar ve denge tablosu `kim-yedi/README.md` içindedir. `index.html` doğrudan düzenlenir, ayarlar `CONFIG` bloğundadır; kural, söz ya da ayar değişince `node kim-yedi/araclar/bot.js 100` çalıştırılır.
+
+### Kullanıcının istekleri
+- Bilmecemsi olsun, bağımlılık yapsın, insan kendini zeki hissetsin.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/NZfko4wjJBnev3fquXyYL3
+
+### Durum
+- İlk sürüm. Zorluk yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
