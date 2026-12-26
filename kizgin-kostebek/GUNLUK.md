@@ -83,3 +83,12 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Botlar (8 oyun): 7,09 7,42 7,97 7,85 6,75 7,06 7,62 8,47; ortalama 7,5 saat. En uzun yeniliksiz boşluk 13-28 dakika: 30 dakika hedefi ilk kez sekiz oyunun hepsinde tuttu.
 - Rahat oynayan bot 10,9-12,7 saat sürüyor; hedefin (yaklaşık 10) biraz üstünde.
 - Bitti: 07:35
+
+## Süre kalırsa 3: İlk beş dakika
+- Başladı: 07:35
+- En çok sıkan üç şey: (1) yukarı itince makine tavana dayanıp duruyor, çıkış ararken yakıt bitiyordu (gerçek joystickle oynayan betik üç kez böyle patladı); (2) garaja giderken oyuncu kendi kuyusuna düşüyordu; (3) ilk inişte uyarısız düşme hasarı canın üçte birini alıyordu.
+- Yapılanlar: yukarı itilen makine aynı sıradaki en yakın açıklığa kayar. Yüzeyde yana sürerken çukurun üstüne kalas serilir, inmek için durmak ya da aşağı itmek yeter. İlk hızlı düşüş çarpmadan önce yazılır ve yalnızca 1 can götürür; yüzeye iniş hiç can götürmez.
+- Yukarı dönüş sürenin dörtte biriydi: düz kuyuda uçtukça hız bir buçuk katına kadar birikir, çizgiler ve ses eşlik eder. Düz kuyu kazmak artık bir hüner.
+- Gerçek arayüzde ölçüm: ilk satış 20. saniyede, ilk parça 71. saniyede.
+- Botlar (8 oyun): 7,91 8,55 8,10 7,50 7,29 7,77 6,97 7,38; ortalama 7,7 saat. En uzun yeniliksiz boşluk 14-44 dakika, beş oyunda 30 dakikayı aşıyor. Rahat bot 10,6-13,3 saat.
+- Bitti: 07:55

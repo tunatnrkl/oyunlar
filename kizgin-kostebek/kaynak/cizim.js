@@ -252,6 +252,10 @@ const makineHal=o=>{const s=o.s,L=[];for(const c of Object.keys(s.yuk).sort().re
 let bk=1;function makineKoy(g,o,dt,X,Y,B,t,dev){const hb=Math.min(5.2,C.w*.62/B/1.1,C.h*.3/B);if(dt)bk+=((dev?hb:1)-bk)*Math.min(1,dt*(dev?30:7));if(bk<1.01&&!dev)bk=1;const s=o.s,as=o.kaz&&o.yon==3;if(o.yon==2||o.yon==4)C.myon=o.yon;const f=C.myon==4?-1:1,h=makineHal(o);
  C.ma+=((as?1.571:o.yer?0:Math.min(.24,Math.abs(o.vx)*.024))-C.ma)*Math.min(1,dt*(as?16:11));C.mf+=dt*(o.kaz?3.4+s.sv.matkap*.5:.12);const dx=o.px-C.mx;C.mx=o.px;if(Math.abs(dx)<1&&(o.yer||o.kaz))C.mp+=dx*f*.95;if(as)C.mp+=dt*1.2;
  C.ezv+=(-C.ez*260-C.ezv*17)*dt;C.ez+=C.ezv*dt;const isi=s.py<1?0:Math.max(0,Math.min(1,(o.derece()/o.isiSinir-.72)/.36)),kr=s.mod=='oyun'&&(h.can<.3||s.py>=GAZ_Y&&!s.dev&&o.gazTehlike().ol);
+ // rüzgâr çizgileri: düz kuyuda hız toplandıkça belirir
+ if(o.ruz>.25&&!C.az){g.save();g.strokeStyle='#fff';g.lineCap='round';g.lineWidth=B*.045;for(let i=0;i<7;i++){const u=kesir(t*2.6+i*.37),a=X(o.px)+B*(.5+(i%2?1:-1)*(.36+.13*(i%3))),b=Y(o.py)-B*1.1+u*B*3.1,l=B*(.35+.5*o.ruz);g.globalAlpha=(o.ruz-.25)*.62*Math.sin(u*Math.PI);g.beginPath();g.moveTo(a,b);g.lineTo(a,b+l);g.stroke()}g.restore()}
+ // yüzeyde çukurun üstünden geçerken paletlerin altına kalas serilir
+ if(o.yer&&Math.abs(s.py)<.03)for(let x=Math.floor(o.px);x<=Math.ceil(o.px);x++){if(o.dolu(x,1)||Math.abs(x-o.px)>=1)continue;const a=X(x)-B*.06,b=Y(1);g.fillStyle='#1b0d14';g.fillRect(a,b-B*.02,B*1.12,B*.17);g.fillStyle='#b9793a';g.fillRect(a+B*.03,b+B*.01,B*1.06,B*.11);g.fillStyle='#7d4a20';for(const k of[.1,.95])g.fillRect(a+B*k,b+B*.04,B*.05,B*.05)}
  g.save();g.translate(X(o.px)+B/2,Y(o.py)+B*(1.0-.455*bk-Math.sin(C.ma)*.06));g.scale(B*.97*f*bk,B*.97*bk);g.rotate(C.ma);if(C.hv>0){C.hv-=dt;if(!C.az)g.translate(Math.sin(t*80)*.05,0)}
  makine(g,{...h,t,isi,kazi:!!o.kaz,ucus:o.ucus&&!o.kaz?1:0,palet:C.mp,faz:C.mf,korku:kr?1:0,ez:C.az?0:C.ez,bak:Math.min(3,Math.abs(o.vx)*.4)+(o.kaz?1.5:0),baky:o.ucus?-.8:o.vy>3?.9:0,yanip:1});g.restore();
  if(C.hv>0&&!C.az&&C.hv>.22){g.fillStyle='#ff503040';daire(g,X(o.px)+B/2,Y(o.py)+B/2,B*.62)}

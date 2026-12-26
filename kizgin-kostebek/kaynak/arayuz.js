@@ -228,11 +228,13 @@ function olaylar(){const L=oy.ol;oy.ol=[];for(const e of L){const s=oy.s,k=katOf
  else if(e.ad=='sert'){if(e.c=='X'&&e.y==KAPI_K&&!s.kalp){if(!(oy.kapiT>oy.t)){oy.kapiT=oy.t+8;Ses.nabiz();ipYaz(`Kapı ninniyle açılır: ${Object.keys(s.nin).length} / 6 dize sende. Haritadaki notalara bak.`,4.5)}continue}if(e.c!='G')continue;Ses.hayir();ders('kaya','Bu kaya kazılmaz. Etrafından dolan ya da patlat.',3.5)}
  else if(e.ad=='lav'){Ses.lav();sac(e.x+.5,e.y+.5,22,['#ff6233','#ffb02e'],5,.1)}
  else if(e.ad=='gaz'){Ses.gaz();C.sars=1;sac(e.x+.5,e.y+.5,40,['#cdf25a','#ffcb3d','#fff'],8,.13,3);sac(e.x+.5,e.y+.5,10,'#b9d86a',3,.3,-1,2);yazi(e.x,e.y,'Gaz!','#cdf25a',1.4)}
- else if(e.ad=='hasar'){if(e.ned=='dev'){C.hv=.15;C.sars=Math.max(C.sars,.25)}else{C.hv=.35;C.sars=Math.max(C.sars,Math.min(1.1,.4+e.n/25));titre(50);yazi(e.x,e.y-.7,'-'+Math.max(1,Math.round(e.n)),'#ff8a7a',1.2);if(e.ned=='dusme'){C.ezv=17;Ses.nota(80,.25,.4,'sine',0,.5);ders('dusme','Hızlı düşmek gövdeyi ezer. Yukarı uçarak yavaşla.',4)}if(e.ned=='ates')Ses.lav()}}
+ else if(e.ad=='hasar'){if(e.ned=='dev'){C.hv=.15;C.sars=Math.max(C.sars,.25)}else{C.hv=.35;C.sars=Math.max(C.sars,Math.min(1.1,.4+e.n/25));titre(50);yazi(e.x,e.y-.7,'-'+Math.max(1,Math.round(e.n)),'#ff8a7a',1.2);if(e.ned=='dusme'){C.ezv=17;Ses.nota(80,.25,.4,'sine',0,.5);}if(e.ned=='ates')Ses.lav()}}
  else if(e.ad=='kon'){C.ezv=9;Ses.nota(95,.1,.12,'sine',0,.6)}
  else if(e.ad=='deprem'){Ses.gaz();Ses.hisir(1.6,.5,300,0,60);C.sars=1.7;titre([80,40,80,40,80]);C.fa=null;ipucu(e.dmr?`Deprem! ${tl(e.dmr.y*METRE)} metrede ${MADEN[e.dmr.c].ad.toLocaleLowerCase('tr')} damarı açıldı. Haritanda parlıyor.`:'Deprem! Kuyuların duruyor, eski galeriler yeni madenle doldu.',5)}
  else if(e.ad=='damarBitti'){Ses.kutla(1);titre([20,30,20]);sac(e.x+.5,e.y+.5,30,[MRENK[e.c][0],MRENK[e.c][1],'#ffcb3d'],6,.09,3,1);hale(e.x,e.y,3,MRENK[e.c][1]);yazi(e.x,e.y-.8,`Damar bitti! +${tl(e.p)}`,'#ffe27a',1.35)}
  else if(e.ad=='telsiz')telsiz(e);
+ else if(e.ad=='ruzgar'){Ses.hisir(.55,.18,500,0,1700);titre(12);ders('ruzgar','Düz kuyuda hız topluyorsun! Düz kazılan kuyudan daha çabuk dönülür.',4)}
+ else if(e.ad=='hizli')ipucu('Hızlı düşüyorsun! Yukarı it, yoksa yere çarpınca canın gider.',4,1);
  else if(e.ad=='bosaldi')telsiz({kim:'d',s:'Buranın madeni bitti. Yüzeye çık: toprak sallanacak, yenisi gelecek.'});
  else if(e.ad=='bina')binaAc(e.k);
  else if(e.ad=='binaCik'){KS.kayitli=0;if(bin)kapaBina()}

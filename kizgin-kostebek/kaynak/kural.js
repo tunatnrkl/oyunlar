@@ -18,7 +18,7 @@ const FIRIN={goz:[1,2,2,3,3,4],kap:[12,20,35,55,85,130],f:[0,3000,25000,250000,1
 const HAZINE={1:{ad:'Dinozor kemiği',d:1000},2:{ad:'Hazine sandığı',d:5000},3:{ad:'Yaratık iskeleti',d:25000},4:{ad:'Kayıp tılsım',d:250000}};
 const FY=[0,750,2000,5000,20000,100000,500000,1000000,1800000,3000000,4500000,6000000];
 // 7. seviyeden sonra parçaların fiyatı ayrışır: hepsi birden değil, sırayla alınır
-const ZAM=[,,,,,1.3,1.3,1.7,1.7,2.5,3.1,3.6],FARK={depo:.7,motor:.85,matkap:1,ambar:1.12,govde:1.25,sogutucu:1};
+const ZAM=[,,,,,1.3,1.3,1.7,1.7,2.6,3.3,3.9],FARK={depo:.7,motor:.85,matkap:1,ambar:1.12,govde:1.25,sogutucu:1};
 const PARCA={
  matkap:{ad:'Matkap',ne:'Daha hızlı kazar',v:[20,28,40,50,70,95,120,150,185,225,270,320],l:['Paslı uç','Çelik uç','Altın uç','Zümrüt uç','Yakut uç','Elmas uç','Yıldız uç','Safir uç','Kehribar uç','Obsidyen uç','Ay uç','Kor uç']},
  govde:{ad:'Gövde',ne:'Daha çok hasar kaldırır',v:[10,17,30,50,80,120,180,260,360,480,640,850],l:['Teneke','Demir','Tunç','Çelik','Platin','Titan','Kalkanlı','Safir','Kehribar','Obsidyen','Ay taşı','Kor']},
@@ -265,21 +265,28 @@ class Oyun{
   s.py=u.y;if(u.n<=0){this.sur=null;this.vx=u.d*3;this.vy=0;this.yer=this.dolu(this.cx,this.cy+1);s.yer.push({t:'ray',x:Math.min(u.x0,this.cx),n:Math.abs(this.cx-u.x0)+1,y:u.y,g:1});this.olay('vagonBitti')}}
  // buhar bacasının içinde miyim
  get bacada(){const s=this.s;if(s.py<KSIN[5]-2||s.py>KSIN[6]+2)return null;return s.yer.find(y=>y.t=='baca'&&Math.abs(s.px-y.x)<.7&&s.py>y.y-1.5&&s.py<y.y+y.h)}
+ // yukarı itilirken tavana dayanınca aynı sıradaki en yakın açıklığa kendiliğinden kayar (en çok beş kare)
+ acikYan(){const x=this.cx,y=this.cy;if(!this.dolu(x,y-1))return this.asX!=null&&Math.abs(this.asX-this.s.px)>.1&&Math.abs(this.asX-this.s.px)<.9?this.asX:null;if(this.s.py-y>.2)return null;const ilk=this.yon==4?-1:1,ac=[1,1];
+  for(let n=1;n<6;n++)for(const i of[0,1]){const X=x+n*(i?-ilk:ilk);if(!ac[i])continue;if(X<1||X>EN-2||this.dolu(X,y)){ac[i]=0;continue}if(!this.dolu(X,y-1))return X}return null}
+ // rüzgâr: duvara değmeden düz yukarı uçtukça hız birikir (en çok bir buçuk katı); yana dönünce ya da tavana değince söner
+ ruzBak(dt,duz){const e=this.ruz||0;this.ruz=duz&&!this.s.dev&&this.s.py>10?Math.min(1,e+dt/2.4):Math.max(0,e-dt*(this.s.py<11?6:2.5));if(this.ruz>=1&&e<1)this.olay('ruzgar')}
  fizik(dt,g){const s=this.s,V=this.hiz,yer0=this.yer;
+  if(g.y<-.5&&Math.abs(g.x)<.35){const X=this.acikYan();this.asX=X;if(X!=null&&Math.abs(X-s.px)>.05)g={x:Math.max(-.9,Math.min(.9,(X-s.px)*3)),y:g.y}}else this.asX=null;
   if(g.x)this.yon=g.x>0?2:4;
+  const kopru=yer0&&s.py<.03&&s.py>-.03&&Math.abs(g.x)>.4&&g.y<.4; // yüzeyde yana sürerken çukurun üstünden geçer
   const uc=g.y<0&&s.yakit>0;const hx=g.x*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:7));
-  if(uc){this.vy-=(16+16*this.agir)*dt;this.vy=Math.max(-V,this.vy);this.ucus=1}else if(g.x&&!yer0)this.ucus=.5;
+  if(uc){this.vy-=(16+16*this.agir)*dt;this.ruzBak(dt,this.vy<=-V*.9&&Math.abs(this.vx)<V*.35);this.vy=Math.max(-V*(1+.5*this.ruz),this.vy);this.ucus=1}else if(g.x&&!yer0)this.ucus=.5;if(!uc)this.ruzBak(dt,false);
   const dal=g.y>0&&!yer0,tuy=this.kat==10||s.kur===2; // aşağı itince dalar, motoru güçlü olan daha hızlı iner
   const ay=tuy;this.vy=Math.min(dal?Math.max(17,V):ay?5.5:17,this.vy+(dal?22:ay?5:12.5)*dt);
   const bc=this.bacada;if(bc&&g.y<=0){if(!this.buhar){this.buhar=1;this.olay('baca',{x:bc.x,y:s.py});bc.g=1}this.vy=Math.max(-19,this.vy-70*dt);this.ucus=0;s.px+=(bc.x-s.px)*Math.min(1,dt*6)*(g.x?0:1)}else if(!bc)this.buhar=0;
   if(this.suda&&this.vy>2.4){this.vy=2.4;this.vs=0}
-  if(uc||this.vy<=0){this.vs=Math.max(0,this.vy);if(this.vy<=0)this.firla=0}else this.vs=Math.min(34,(this.vs||0)+12.5*dt); // vs: serbest düşüş hızı
+  if(uc||this.vy<=0){this.vs=Math.max(0,this.vy);if(this.vy<=0)this.firla=0}else this.vs=Math.min(34,(this.vs||0)+12.5*dt);if(!s.ders.dusme&&s.sev<20&&!tuy&&this.vs>5&&!this.firla&&!this.dolu(this.cx,this.cy+1)&&!this.dolu(this.cx,this.cy+2)){this.olay('hizli');s.ders.dusme=1;this.ilkD=this.t} // vs: serbest düşüş hızı
   // yatay
   let nx=s.px+this.vx*dt,duv=0;const y0=Math.round(s.py-.37),y1=Math.round(s.py+.44),d=Math.sign(this.vx);
   if(d){const kx=Math.round(nx+d*.38);if(kx!=Math.round(s.px))for(let y=y0;y<=y1;y++)if(this.dolu(kx,y)){nx=kx-d*.88;this.vx=0;duv=d;break}}s.px=nx;
   // dikey
   let ny=s.py+this.vy*dt;const x0=Math.round(s.px-.34),x1=Math.round(s.px+.34);this.yer=false;
-  if(this.vy>=0){const ky=Math.floor(ny+1);if(ky>Math.floor(s.py+.93))for(let x=x0;x<=x1;x++)if(this.dolu(x,ky)){ny=ky-1;const v=this.vs;const ma=this.c(x,ky)=='M'&&g.y<=0&&(v>2.2||this.vy>2.2);this.vy=this.vs=0;if(ma){this.vy=-Math.min(19,V*.55+7);ny=ky-1.02;this.firla=0;this.olay('zipla',{x,y:ky});break}this.yer=true;if((this.firla||v>7.5)&&s.sev<20&&!tuy){this.hasar(this.firla?5+Math.floor(this.r()*5):Math.min(8,3+Math.floor((v-7.5)/5.2)),'dusme');this.firla=0;if(s.mod!='oyun')return}else if(v>4)this.olay('kon');break}}
+  if(this.vy>=0){const ky=Math.floor(ny+1);if(ky>Math.floor(s.py+.93))for(let x=x0;x<=x1;x++)if(this.dolu(x,ky)||ky==1&&kopru){ny=ky-1;const v=this.vs;const ma=this.c(x,ky)=='M'&&g.y<=0&&(v>2.2||this.vy>2.2);this.vy=this.vs=0;if(ma){this.vy=-Math.min(19,V*.55+7);ny=ky-1.02;this.firla=0;this.olay('zipla',{x,y:ky});break}this.yer=true;if((this.firla||v>7.5)&&s.sev<20&&!tuy&&ky>1){this.hasar(this.firla?5+Math.floor(this.r()*5):this.t-(this.ilkD??-9)<3?1:/* ilk düşüş yalnız uyarır */Math.min(8,3+Math.floor((v-7.5)/5.2)),'dusme');this.firla=0;if(s.mod!='oyun')return}else if(v>4)this.olay('kon');break}}
   else{const ky=Math.round(ny-.38);if(ky!=Math.round(s.py))for(let x=x0;x<=x1;x++)if(this.dolu(x,ky)){ny=ky+.88;this.vy=0;break}if(ny<TAVAN){ny=TAVAN;this.vy=0}}
   s.py=ny;
   // kazmaya başla; motor güçlenince havada yana, sonra yukarı da kazar
@@ -341,7 +348,7 @@ class Oyun{
   if(this.dolu(x,y)){const X=this.cx,Y=this.cy;if(this.sert(x,y)||y<Y){if(r.hata){this.rotaBit();return}r.hata=1;r.yol=null;return}
    if(y==Y&&!this.dolu(X,Y+1)){r.hata=(r.hata||0)+1;r.yol=null;if(r.hata>2)this.rotaBit();return}
    s.px=X;s.py=Y;this.yer=true;r.h=0;r.kaz=1;if(!this.kazBas(x,y,y>Y?3:x>X?2:4))this.rotaBit();return}
-  const dx=x-s.px,dy=y-s.py,u=Math.hypot(dx,dy),V=this.hiz;if(!ic)r.h=Math.min(V,(r.h||0)+dt*22);const a=r.h*dt;if(Math.abs(dx)>.05)this.yon=dx>0?2:4;this.ucus=1;
+  const dx=x-s.px,dy=y-s.py,u=Math.hypot(dx,dy);if(!ic)this.ruzBak(dt,dy<-.01&&Math.abs(dx)<.05&&(r.h||0)>=this.hiz*.9);const V=this.hiz*(1+.5*this.ruz);if(!ic)r.h=Math.min(V,(r.h||0)+dt*22);const a=r.h*dt;if(Math.abs(dx)>.05)this.yon=dx>0?2:4;this.ucus=1;
   if(u<=a){s.px=x;s.py=y;r.i++;this.vx=this.vy=0;if(r.i>=r.yol.length){const[p,q]=r.yol[r.yol.length-1];if(p==r.x&&q==r.y||!r.kaz&&true)this.rotaBit();else r.yol=null}else if(a-u>1e-6&&!this.dolu(...r.yol[r.i]))this.rotaAdim(dt*(1-u/a),1)}
   else{s.px+=dx/u*a;s.py+=dy/u*a;this.vx=0;this.vy=0}}
  rotaBit(){this.rota=null;this.vs=this.firla=0;this.ucus=0;this.vx=this.vy=0;this.yer=this.dolu(this.cx,this.cy+1);this.olay('vardi')}
