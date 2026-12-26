@@ -92,3 +92,10 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Gerçek arayüzde ölçüm: ilk satış 20. saniyede, ilk parça 71. saniyede.
 - Botlar (8 oyun): 7,91 8,55 8,10 7,50 7,29 7,77 6,97 7,38; ortalama 7,7 saat. En uzun yeniliksiz boşluk 14-44 dakika, beş oyunda 30 dakikayı aşıyor. Rahat bot 10,6-13,3 saat.
 - Bitti: 07:55
+
+## Süre kalırsa 4: Orta oyunda yeni kat bekleme
+- Başladı: 07:55
+- En çok sıkan üç şey: (1) yeni katın kapısı olan radyatör en son alınan parçaydı, oyuncu aynı katta 40 dakika bekliyordu; (2) Kor'a girmek için gereken 6. seviye gövde bir saat birikim istiyordu; (3) düşme uyarısı yüzeye inerken boşuna çıkıyordu.
+- Yapılanlar: radyatör %30 ucuzladı, fark matkap, motor, ambar ve gövdeye dağıldı. 6. seviye ucuzladı, 9 ve sonrası pahalandı. Uyarı yalnızca yeraltında.
+- Botlar (8 oyun): 7,52 8,56 7,69 7,49 7,87 7,90 7,82 7,62; ortalama 7,8 saat. En uzun yeniliksiz boşluk 16-25 dakika; yani hiçbir oyunda yarım saat yeniliksiz geçmiyor. Ortalama her 32 saniyede kayda değer bir olay var.
+- Bitti: 08:01

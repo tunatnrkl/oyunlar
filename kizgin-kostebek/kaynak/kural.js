@@ -18,7 +18,7 @@ const FIRIN={goz:[1,2,2,3,3,4],kap:[12,20,35,55,85,130],f:[0,3000,25000,250000,1
 const HAZINE={1:{ad:'Dinozor kemiği',d:1000},2:{ad:'Hazine sandığı',d:5000},3:{ad:'Yaratık iskeleti',d:25000},4:{ad:'Kayıp tılsım',d:250000}};
 const FY=[0,750,2000,5000,20000,100000,500000,1000000,1800000,3000000,4500000,6000000];
 // 7. seviyeden sonra parçaların fiyatı ayrışır: hepsi birden değil, sırayla alınır
-const ZAM=[,,,,,1.3,1.3,1.7,1.7,2.6,3.3,3.9],FARK={depo:.7,motor:.85,matkap:1,ambar:1.12,govde:1.25,sogutucu:1};
+const ZAM=[,,,,,1.35,1.2,2.1,2.25,3.7,5,6.2],FARK={depo:.7,motor:.9,matkap:1.1,ambar:1.2,govde:1.3,sogutucu:.7};
 const PARCA={
  matkap:{ad:'Matkap',ne:'Daha hızlı kazar',v:[20,28,40,50,70,95,120,150,185,225,270,320],l:['Paslı uç','Çelik uç','Altın uç','Zümrüt uç','Yakut uç','Elmas uç','Yıldız uç','Safir uç','Kehribar uç','Obsidyen uç','Ay uç','Kor uç']},
  govde:{ad:'Gövde',ne:'Daha çok hasar kaldırır',v:[10,17,30,50,80,120,180,260,360,480,640,850],l:['Teneke','Demir','Tunç','Çelik','Platin','Titan','Kalkanlı','Safir','Kehribar','Obsidyen','Ay taşı','Kor']},
@@ -280,7 +280,7 @@ class Oyun{
   const ay=tuy;this.vy=Math.min(dal?Math.max(17,V):ay?5.5:17,this.vy+(dal?22:ay?5:12.5)*dt);
   const bc=this.bacada;if(bc&&g.y<=0){if(!this.buhar){this.buhar=1;this.olay('baca',{x:bc.x,y:s.py});bc.g=1}this.vy=Math.max(-19,this.vy-70*dt);this.ucus=0;s.px+=(bc.x-s.px)*Math.min(1,dt*6)*(g.x?0:1)}else if(!bc)this.buhar=0;
   if(this.suda&&this.vy>2.4){this.vy=2.4;this.vs=0}
-  if(uc||this.vy<=0){this.vs=Math.max(0,this.vy);if(this.vy<=0)this.firla=0}else this.vs=Math.min(34,(this.vs||0)+12.5*dt);if(!s.ders.dusme&&s.sev<20&&!tuy&&this.vs>5&&!this.firla&&!this.dolu(this.cx,this.cy+1)&&!this.dolu(this.cx,this.cy+2)){this.olay('hizli');s.ders.dusme=1;this.ilkD=this.t} // vs: serbest düşüş hızı
+  if(uc||this.vy<=0){this.vs=Math.max(0,this.vy);if(this.vy<=0)this.firla=0}else this.vs=Math.min(34,(this.vs||0)+12.5*dt);if(!s.ders.dusme&&s.sev<20&&!tuy&&this.vs>5&&s.py>1&&!this.firla&&!this.dolu(this.cx,this.cy+1)&&!this.dolu(this.cx,this.cy+2)){this.olay('hizli');s.ders.dusme=1;this.ilkD=this.t} // vs: serbest düşüş hızı
   // yatay
   let nx=s.px+this.vx*dt,duv=0;const y0=Math.round(s.py-.37),y1=Math.round(s.py+.44),d=Math.sign(this.vx);
   if(d){const kx=Math.round(nx+d*.38);if(kx!=Math.round(s.px))for(let y=y0;y<=y1;y++)if(this.dolu(kx,y)){nx=kx-d*.88;this.vx=0;duv=d;break}}s.px=nx;
