@@ -56,7 +56,11 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Kazı makinesiyle maden çıkarılsın, satılsın, makine güçlensin.
 - Derine indikçe daha sıcak olsun. Yeraltı keşfedilsin, keşfedilmeyen yer görünmesin.
 - "Bir el daha" dedirtsin; hile, baskı ya da para tuzağı olmasın.
-- Oyundaki her şey Motherload'dan (2004) esinlensin: orada olmayan ekstra şey konmasın, orada olan eksik kalmasın.
+- Temel Motherload'dan (2004) gelir. Kullanıcı sonra onun ötesine geçme izni verdi; yeni özellikler birlikte elenir, paket paket eklenir.
+- Ölüm sürpriz olmasın: gaz gibi tehlikeler sayılarla önceden söylensin.
+- Dükkânlar oyunu durdurmasın, "Çık" düğmesi olmasın; makine yürüyünce kapansın. Ekranlar sıradan liste gibi durmasın, kendine özgü olsun.
+- Makine özenle çizilsin; matkap ucu ve parçalar seviyeye göre değişsin.
+- Matkap huyu, yavru köstebek ve günün madeni eklenmeyecek.
 - Telefonda makineyi hareket ettirmek kolay olsun. Yönlendirme joystick ile olsun: dokunulan yerde çıksın, sürükleyince yeri kaymasın, saydam olsun.
 - Seviye fiyatları bile Motherload ile aynı olsun.
 
@@ -64,6 +68,8 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Oyun: https://claude.ai/artifact/H48Sv9UdkMqea4BBHqbZrr
 
 ### Durum
-- Son güncelleme: sabit yerli joystick (dokununca kendi giden makine kaldırıldı), yakıt tüketimi ve patlayıcı hasarı Motherload'a göre düzeltildi. Öbür fazlalar da kaldırılmıştı. Kaynağı bulunamayan sayılar README'de yazılı.
+- Son güncelleme (Paket 1): gaz uyarısı ve dumanı, kaza raporu, enkaz, harita ve bayraklar, yakıt dönüş çizgisi, 48 kare genişlik; baştan çizilen makine, dev eşya biçiminde binalar, mahzen dükkânlar.
+- Sırada, kullanıcı onayladıkça: Paket 2 (12 kat, yaklaşık 5.000 m, 12 seviye, yeni madenler, madenci seviyesi, kat hedefleri), Paket 3 (1000 metrede bir yeraltı deposu, kat kuralları, gizli odalar), Paket 4 (kazı hissi, kayıp madenciler, siparişler).
+- Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz; yakıtı oyuncu taşır, madenler yüzeyde satılır.
 - Ad, çizim, söz ve hikâye bize ait kalır; Motherload'dan kopyalanmaz.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
