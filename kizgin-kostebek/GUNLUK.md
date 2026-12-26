@@ -113,3 +113,6 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Çapraz itişte duvara dayanınca da (663 / 840) kalıyordu; 0,3 saniye ilerleyemezse dik itiş sayılıyor: 0.
 - Yeni denetim: `araclar/tavan.js`.
 - Bitti: 08:15
+- Ciddi hata: mola ekranındaki müzik düğmesi, dükkân çizimiyle aynı kimliği taşıdığı için bütün kartı kaplıyordu; "Devam"a basılamıyordu ve yeraltındayken kapatıp dönen oyuncu oyuna giremiyordu. Müzik düğmesi eklendiğinden beri vardı. Eski denetimler düğmeye kodla bastığı için görmemişti.
+- Yeni denetim: `araclar/dugme.js`, her ekrandaki her düğmeye parmağın gerçekten ulaşıp ulaşmadığına üç boyutta bakar.
+- Bitti: 08:19

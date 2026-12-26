@@ -1,0 +1,14 @@
+// Her ekrandaki her düğmenin üstünde başka bir şey var mı, yeterince büyük mü, ekrandan taşıyor mu.
+// Kullanım: kizgin-kostebek içinde http sunucusu (8765) açıkken node araclar/dugme.js [kayit.json]
+const{chromium}=require('playwright'),fs=require('fs');
+let kay=null;if(process.argv[2]){const s=JSON.parse(fs.readFileSync(process.argv[2])).s;s.G=Object.values(s.G).join('');s.H=Object.values(s.H).join('');Object.assign(s,{px:22,py:0,mod:'oyun',dev:null,msj:99,yakit:900,can:90});kay=JSON.stringify(s)}
+(async()=>{const b=await chromium.launch();let top=0,kus=0;for(const[w,h]of[[390,844],[360,640],[844,390]]){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true}),p=await c.newPage();p.on('pageerror',e=>{kus++;console.log('HATA',e.message)});
+ if(kay)await p.addInitScript(v=>{localStorage.setItem('kizgin-kostebek-2',v);localStorage.setItem('kizgin-kostebek-2-kayit',v)},kay);await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(900);
+ const bak=async ad=>{await p.waitForTimeout(650);const r=await p.evaluate(()=>{const L=[];for(const b of document.querySelectorAll('button')){if(b.disabled||!b.offsetParent)continue;const k=b.closest('#perde');if(!document.getElementById('perde').hidden&&!k)continue;b.scrollIntoView&&k&&b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect();if(!r.width)continue;const x=r.x+r.width/2,y=r.y+r.height/2,e=document.elementFromPoint(x,y),ad=(b.id||b.className||'')+' "'+b.innerText.replace(/\s+/g,' ').slice(0,24)+'"';let k_=e&&(b.contains(e)||e.contains(b)&&e==b)?'':'örtülü: '+(e?(e.id||e.className||e.tagName):'dışarıda');if(r.width<38||r.height<34)k_+=` küçük ${r.width|0}x${r.height|0}`;if(r.left<-1||r.right>innerWidth+1)k_+=' yandan taşıyor';L.push([ad,k_])}return L});
+  top+=r.length;for(const[a,k]of r)if(k){kus++;console.log(w+'x'+h,ad,a,k)}if(!r.length)console.log(w+'x'+h,ad,'düğme yok')};
+ const kapat=async()=>{await p.evaluate(()=>{const d=document.getElementById('dv');if(d&&!document.getElementById('perde').hidden)d.click()});await p.waitForTimeout(300)};
+ await bak('açılış');await p.evaluate(()=>{document.getElementById('acilis').hidden||document.getElementById('basla').click()});await kapat();
+ for(const id of['mola','yukB','harB','defB']){await p.evaluate(i=>document.getElementById(i).click(),id);await bak(id);if(id=='defB'){const n=await p.locator('#kart [data-k]').count();for(let i=0;i<n;i++){await p.evaluate(i=>document.querySelectorAll('#kart [data-k]')[i].click(),i);await bak('defter '+i)}}await kapat()}
+ await p.evaluate(()=>{const s=__o().s;s.para=5e6;s.yakit=3;s.can=5;s.yuk={a:4,b:3,c:2}});
+ for(const[ad,x]of[['kayıt',10],['yakıt',15],['alım',20],['fırın',29],['garaj',34],['market',39],['ev',7.5],['yapı',44.8]]){await p.evaluate(x=>{const o=__o();o.s.px=x;o.s.py=0;o.vx=0},x);await p.waitForTimeout(500);await bak(ad)}
+ await c.close()}console.log('düğme',top,'kusur',kus);await b.close()})();
