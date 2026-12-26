@@ -62,4 +62,5 @@ Kurallar ve ölçümler `halay/README.md` içindedir. `index.html` doğrudan dü
 
 ### Durum
 - 2. tur: erken baskı, kurtuluş ödülü ve görünür seri. Kararlar `index.html` başındaki AUDIT LOG'da.
+- 3. tur: uzun zincir ödülü, kapıda bekleyen misafir, yakın hedef basamakları. Sıradaki zayıf halka: akış dalgası.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
