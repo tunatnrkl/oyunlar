@@ -74,3 +74,12 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Ekonomi asansöre göre yeniden kuruldu: 5. ve 6. seviye %30, 7 ve sonrası %70 pahalı.
 - Botlar (8 oyun): 7,81 7,57 7,78 8,62 7,46 8,27 8,27 7,47; ortalama 7,9 saat. Yarım saati aşan yeniliksiz boşluk 5 oyunda var, birinde 66 dakika.
 - Bitti: 07:21
+
+## Süre kalırsa 2: Orta oyunun boşlukları
+- Başladı: 07:21
+- En çok sıkan üç şey: (1) ısı sınırına dayanan oyuncu katı bitiriyor, yeni maden ise şansa bağlı depremle geliyordu; kötü şansta bot iki saat boş gezdi; (2) deprem yalnızca bir sarsıntıydı, "şimdi nereye" demiyordu; (3) 4. ve 5. saatlerde parça fiyatları gelirin önüne geçiyordu.
+- Yapılanlar: çalışılan katın madeninin yarısı alınınca telsiz haber verir, yüzeye dönünce deprem kesin olur. Her deprem en derin yerine yakın zengin bir damar açar: haritada parlar, yeraltında kenardaki ok yönünü ve uzaklığını gösterir, bitirince ek para verir.
+- Fiyatlar seviye seviye ayarlandı (`ZAM`): 5-8 arası biraz, 9-11 daha çok pahalı.
+- Botlar (8 oyun): 7,09 7,42 7,97 7,85 6,75 7,06 7,62 8,47; ortalama 7,5 saat. En uzun yeniliksiz boşluk 13-28 dakika: 30 dakika hedefi ilk kez sekiz oyunun hepsinde tuttu.
+- Rahat oynayan bot 10,9-12,7 saat sürüyor; hedefin (yaklaşık 10) biraz üstünde.
+- Bitti: 07:35

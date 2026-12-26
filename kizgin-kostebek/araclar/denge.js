@@ -28,7 +28,7 @@ function oyna(no){const o=new K.Oyun(K.yeniKayit(TOH?+TOH+no:undefined)),s=o.s;o
     if(ILK&&e.ad=='maden'&&!ilkler.maden){ilkler.maden=1;yaz('ilk maden',e.c)}
     if(DEGER.has(e.ad))yaz(e.ad,e.ad=='yer'?e.t:e.ad=='kat'?e.k:e.i??e.n??'')}o.ol=[];const kt=K.katOf(Math.max(1,s.derin));if(kt!=sonKat){sonKat=kt;yaz('kat',kt+1)}};ele();if(!o.caresiz)kayit=JSON.stringify(s);
   inis++;const b0=t;s.px=K.BAS_X;s.py=0;o.rota=null;o.kaz=null;let kx=0,ky=0,tk=0,don=false,dene={},sonA=0,sonT=t;
-  let mak=Math.min(K.ISI_Y[s.sv.sogutucu]+8,BOY-4);while(mak>380&&o.gazH(mak)>o.v('govde')*.8-(o.kork||0))mak-=10;if(!s.yendi&&!sav)mak=Math.min(mak,K.ODA_Y-3);else if(!s.kalp&&!sav)mak=Math.min(mak,K.KALP_Y-3);if(o.ist&&!sav)mak=Math.min(mak,Math.max(60,MADEN[o.ist].m+190));if(sav)mak=BOY-4;if(ACEMI)mak=Math.min(mak,s.derin+45);
+  let dmN=0;let mak=Math.min(K.ISI_Y[s.sv.sogutucu]+8,BOY-4);while(mak>380&&o.gazH(mak)>o.v('govde')*.8-(o.kork||0))mak-=10;if(!s.yendi&&!sav)mak=Math.min(mak,K.ODA_Y-3);else if(!s.kalp&&!sav)mak=Math.min(mak,K.KALP_Y-3);if(o.ist&&!sav)mak=Math.min(mak,Math.max(60,MADEN[o.ist].m+190));if(sav)mak=BOY-4;if(ACEMI)mak=Math.min(mak,s.derin+45);
   // bekçi: dayanacak hâldeyse haritadaki notaya gider, yorulunca matkapla vurur
   const BQ=!sav&&s.yer.filter(q=>q.t=='bekci'&&!s.nin[q.b]&&q.y+4<mak&&K.KSIN[q.k]<=s.derin&&o.v('matkap')>=K.BEKCI[q.b].ref*.75&&s.can>=K.BEKCI[q.b].z*4.5&&(s.sv.sogutucu>10||s.can>=o.gazH(q.y)*1.4+K.BEKCI[q.b].z*2)&&(o.bkB?.[q.b]||0)<t).sort((a,b)=>a.b-b.b)[0];
   {const di=K.DEPO.reduce((a,D,i)=>s.dpo[i].ac&&D.y<=(BQ?BQ.y:mak)-4?i:a,-1);if(di>=0&&o.asansorIn(di)){t+=3;globalThis.AS=(globalThis.AS||0)+1}}
@@ -45,6 +45,8 @@ function oyna(no){const o=new K.Oyun(K.yeniKayit(TOH?+TOH+no:undefined)),s=o.s;o
    if((t-b0>960&&!s.dev||t-b0>1500&&s.dev?.tip!=2)&&!don&&!sav){don=true;eve()}
    if(o.adet!=sonA){sonA=o.adet;sonT=t}else if(t-sonT>75&&!don&&!sav&&!s.dev&&s.py>mak-30){sonT=t;if(o.adet>o.v('ambar')*.35&&!o.ist||o.adet>o.v('ambar')*.7){don=true;eve()}else mak=Math.max(40,mak-14)}
    if(!don&&(o.adet>=o.v('ambar')*(ORTA?.8:1)||s.yakit<o.donus*(o.yPay||1.35)+.4||s.can<o.v('govde')*.35&&s.py>90&&!s.dev)){don=true;eve()}
+   if(sav==1&&s.yendi&&!s.dev&&!s.kalp&&!don&&mak>=BOY-4){don=true;eve()}/* Kor yenildi: kaydetmek için döner */
+   if(!don&&!sav&&!s.dev&&o.bosD===(s.dep||0)&&!hedef(o,mak)){don=true;eve()}/* telsiz: burası bitti, yüzeye çık */
    if(don&&!o.rota&&!o.kaz&&s.py>0)eve();if(don&&s.py<=0&&!o.rota)break;
    if(!s.dev&&s.py>370&&s.can<Math.min(o.v('govde')*.8,o.gazH(mak)*1.15))o.kullan('tamir');
    if((s.dev?.tip==3||s.dev&&s.dev.tip!=2&&!s.esya.buyuk&&s.py>500)&&!don){const d=s.dev,OX=d.ox??d.x,dx=d.x-s.px,h=d.haz,g={x:0,y:0};if(!don)o.rota=null;if(!don&&s.can<(K.BEKCI[d.b]?.z||45)*1.3&&!o.kullan('tamir')){(o.bkB??={})[d.b]=t+2400;don=true;g.x=s.px<OX?-1:1;eve();t+=2}else if(d.yor>.15){g.x=Math.sign(dx);if(d.y<s.py-1)g.y=-1}else if(h&&h.ad=='dalga'&&h.t<.35||h&&h.ad=='lazer'&&h.t<.4||o.ates.some(f=>f.yer?Math.abs(f.x-s.px)<2.5:!f.tas&&Math.hypot(f.x-s.px,f.y-s.py)<2.4))g.y=Math.random()<.85?-1:0;else if(h&&h.ad=='tas'&&h.x.some(x=>Math.abs(x-s.px)<1.2))g.x=s.px>OX?-1:1;else if(Math.abs(dx)<4&&Math.abs(s.px-OX)<6)g.x=-Math.sign(dx);o.adim(dt,g);t+=dt*YAVAS;ele();if(d.b!=null&&s.nin[d.b])yaz('bekci',d.b);continue}
@@ -54,7 +56,7 @@ function oyna(no){const o=new K.Oyun(K.yeniKayit(TOH?+TOH+no:undefined)),s=o.s;o
    else if(!don&&!o.rota&&!o.kaz&&(o.cx==kx&&o.cy==ky?++tk:(kx=o.cx,ky=o.cy,tk=0))>3){ // sıkıştı: birkaç kare öteden dolanır
      if(tk>30){don=true;eve()}else{o.git(o.cx+Math.floor(Math.random()*13)-6,Math.min(mak,o.cy+Math.floor(Math.random()*7)-4));o.adim(dt);t+=.4}}
    else if(!don&&!o.rota&&!o.kaz){const h=sav?null:hedef(o,mak);if(h){o.git(...h);const i=h[1]*EN+h[0];dene[i]=(dene[i]||0)+1;if(dene[i]>2)o.yasak.add(i)}
-     else if(!sav&&s.derin>60&&o.cy>mak-172&&(kes=kesif(o,mak,kes,yas))){const dx=kes[0]-o.cx,dy=kes[1]-o.cy,u=Math.max(1,Math.hypot(dx,dy)/6);let gx=Math.round(o.cx+dx/u),gy=Math.min(mak,Math.round(o.cy+dy/u));for(let i=0;i<4&&o.sert(gx,gy);i++)gx+=i%2?-i-1:i+1;if(++kesN>6||o.sert(gx,gy)){kesN=0;o.G2=1;for(let b=-2;b<=2;b++)for(let a=-3;a<=3;a++)yas.add((kes[1]+b)*EN+kes[0]+a);kes=null}else o.git(gx,gy);if(o.cx+','+o.cy!=kesY){kesY=o.cx+','+o.cy;kesN=0}}
+     else if(!sav&&s.derin>60&&o.cy>mak-172&&(kes=s.dmr&&dmN<40&&s.dmr.y<=mak&&++dmN&&!yas.has(s.dmr.y*EN+s.dmr.x)&&(s.dmr.y>=o.cy-6||o.cy<s.derin-60)?[s.dmr.x,s.dmr.y]:kesif(o,mak,kes,yas))){const dx=kes[0]-o.cx,dy=kes[1]-o.cy,u=Math.max(1,Math.hypot(dx,dy)/6);let gx=Math.round(o.cx+dx/u),gy=Math.min(mak,Math.round(o.cy+dy/u));for(let i=0;i<4&&o.sert(gx,gy);i++)gx+=i%2?-i-1:i+1;if(++kesN>6||o.sert(gx,gy)){kesN=0;o.G2=1;for(let b=-2;b<=2;b++)for(let a=-3;a<=3;a++)yas.add((kes[1]+b)*EN+kes[0]+a);kes=null}else o.git(gx,gy);if(o.cx+','+o.cy!=kesY){kesY=o.cx+','+o.cy;kesN=0}}
      else if(!sav&&s.derin>60&&o.cy>mak-172&&o.adet>o.v('ambar')*.2){don=true;eve()}
      else if(o.cy<mak-3){const b=o.sert(o.cx,o.cy+1);
        // açık tünelden hızla iner
