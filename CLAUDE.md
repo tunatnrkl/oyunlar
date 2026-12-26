@@ -69,9 +69,11 @@ Kurallar ve denge tablosu `kim-yedi/README.md` içindedir. `index.html` doğruda
 
 ### Kullanıcının istekleri
 - Bilmecemsi olsun, bağımlılık yapsın, insan kendini zeki hissetsin.
+- Zeka sorularından oluşsun; ilk sürümün görünümü ve yapısı beğenildi, korunur.
 
 ### Sayfa (yalnızca sahibi görür)
 - Oyun: https://claude.ai/artifact/NZfko4wjJBnev3fquXyYL3
 
 ### Durum
-- İlk sürüm. Zorluk yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+- Son güncelleme: beş yeni soru türü (örüntü, terazi, sıra, hesap, uymayan) eklendi.
+- Zorluk yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.

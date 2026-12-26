@@ -1,46 +1,46 @@
 // Denge ölçümü: node araclar/bot.js [el sayısı]. Kuralları index.html içinden okur.
-const fs = require('fs'), path = require('path');
-const m = fs.readFileSync(process.env.KURAL || path.join(__dirname, '../index.html'), 'utf8');
+const m = require('fs').readFileSync(require('path').join(__dirname, '../index.html'), 'utf8');
 const K = new Function(m.slice(m.indexOf('/* ===== CONFIG'), m.indexOf('/* ===== KURAL SONU')) +
-  ';return {CONFIG,KURAL,IFADE,dosyaYaz,varsay,coz,enSuclanan,zar,tam,zorluk}')();
+  ';return {CONFIG,YAZAR,dosyaYaz,kimYaz,cevap,enSuclanan,zar,tam,tekUc,tartar,dunyalar}')();
 const EL = +process.argv[2] || 100, EN = 60;
 const orta = (a, q = .5) => a.slice().sort((x, y) => x - y)[Math.floor((a.length - 1) * q)];
-const sec = (r, L) => L[K.tam(r, L.length)];
-const an = (d, L, f) => { const p = d.kisi.map((_, i) => L.includes(i) ? f(i) : -1e9), e = Math.max(...p); return L.filter(i => p[i] === e); };
-const adi = (d, i) => d.kisi.filter(x => x.soz.a === i || x.soz.b === i).length;
-// Her insan hatası: tek bir sözü yanlış değerlendirme olasılığı p
-const akil = p => (d, L, r) => {
-  const uy = L.filter(c => { const T = K.varsay(d, c)[0].map(x => K.zar(r) < p ? !x : x); return K.KURAL[d.kural].f(c, T); });
-  return sec(r, uy.length ? uy : L);
+const enCok = (r, L, f) => { const p = L.map(f), e = Math.max(...p), A = L.filter((_, i) => p[i] === e); return A[K.tam(r, A.length)]; };
+// Düşünmeden, yalnızca görünüşe bakarak seçen ezberler
+const EZBER = {
+  kim: (d, L, r) => { const e = K.enSuclanan(d); return L.includes(e) ? e : enCok(r, L, () => 0); },
+  oruntu: (d, L, r) => enCok(r, L, i => d.hucre.filter(c => c.ad === d.sik[i].ad && c.esya.join() === d.sik[i].esya.join()).length), // en çok görülen
+  terazi: (d, L, r) => enCok(r, L, i => d.T.reduce((a, t) => a + (t.sag.includes(i) - t.sol.includes(i)) * t.yon * d.yon, 0)), // en çok aşağıda (yukarıda) duran
+  sira: (d, L, r) => enCok(r, L, i => d.I.filter(q => q.a === i || q.b === i).length), // adı en çok geçen
+  hesap: (d, L, r) => enCok(r, L, i => -Math.abs(i - 1.5)), // ortadaki sayı
+  uymayan: (d, L, r) => { const o = d.kisi.reduce((a, k) => a + k.esya.length, 0) / d.n; return enCok(r, L, i => Math.abs(d.kisi[i].esya.length - o)); }, // eşya sayısı en farklı
 };
-const BOT = {
-  'rastgele': (d, L, r) => sec(r, L),
-  'en çok suçlanan': (d, L, r) => { const e = K.enSuclanan(d); return L.includes(e) ? e : sec(r, L); },
-  'adı en çok geçen': (d, L, r) => sec(r, an(d, L, i => adi(d, i))),
-  'adı hiç geçmeyen': (d, L, r) => sec(r, an(d, L, i => -adi(d, i))),
-  'dalgın akıl (%12 hata)': akil(.12), 'dikkatli akıl (%3 hata)': akil(.03),
-};
-const T = {}, ilk = {}; let ms = 0, enMs = 0, dosya = 0;
+const akil = p => (d, L, r) => L.includes(d.suclu) && K.zar(r) < (1 - p) ** d.adim ? d.suclu : enCok(r, L, () => 0);
+const BOT = { 'rastgele': (d, L, r) => enCok(r, L, () => 0), 'ezberci': (d, L, r) => EZBER[d.tur](d, L, r), 'dalgın akıl (adımda %12 hata)': akil(.12), 'dikkatli akıl (adımda %3 hata)': akil(.03) };
+const T = {}; let top = 0, enMs = 0;
 for (const [ad, f] of Object.entries(BOT)) {
-  const c = [], seri = []; let dg = 0, top = 0;
+  const c = []; let dg = 0, n = 0;
   for (let e = 0; e < EL; e++) {
-    const r = { tohum: e * 7919 + 13 }, rb = { tohum: e * 104729 + 7 }; let k = 0, hak = K.CONFIG.hak, d, s = 1, es = 1;
+    const r = { tohum: e * 7919 + 13 }, rb = { tohum: e * 104729 + 7 }; let k = 0, hak = K.CONFIG.hak, d;
     while (hak && k < EN) {
-      const t = performance.now(); d = K.dosyaYaz(r, k, d); const g = performance.now() - t; ms += g; enMs = Math.max(enMs, g); dosya++;
-      if (K.coz(d) !== d.suclu) throw Error('hatalı dosya');
-      let L = d.kisi.map((_, i) => i), temiz = true; top++;
-      while (hak) { const a = f(d, L, rb); if (a === d.suclu) { if (temiz) { dg++; s *= d.kisi.length; es = Math.max(es, s); } k++; if (k % K.CONFIG.paket === 0) hak = Math.min(K.CONFIG.hak, hak + 1); break; } hak--; temiz = false; s = 1; L = L.filter(i => i !== a); }
+      const t = performance.now(); d = K.dosyaYaz(r, k, d); enMs = Math.max(enMs, performance.now() - t); top++; n++;
+      if (K.cevap(d) !== d.suclu) throw Error('hatalı soru ' + JSON.stringify(d));
+      let L = Array.from({ length: d.n }, (_, i) => i), temiz = true;
+      while (hak) { const a = f(d, L, rb); if (a === d.suclu) { dg += temiz; k++; if (k % K.CONFIG.paket === 0) hak = Math.min(K.CONFIG.hak, hak + 1); break; } hak--; temiz = false; L = L.filter(i => i !== a); }
     }
-    c.push(k); seri.push(es);
+    c.push(k);
   }
-  T[ad] = { 'dosya ort.': orta(c), '%10': orta(c, .1), '%90': orta(c, .9), 'ilk seferde %': Math.round(100 * dg / top), 'en iyi şans 1/': orta(seri), [`${EN} dosyaya varan`]: c.filter(x => x >= EN).length };
+  T[ad] = { 'soru ort.': orta(c), '%10': orta(c, .1), '%90': orta(c, .9), 'ilk seferde %': Math.round(100 * dg / n), [EN + ' soruya varan']: c.filter(x => x >= EN).length };
 }
 console.table(T);
-// Zor bölgede ezberler işe yarıyor mu? (rastgele ~%22-25 olmalı)
-const z = {}, tur = {}, yer = [0, 0, 0, 0, 0]; for (const ad of Object.keys(BOT).slice(0, 4)) z[ad] = [0, 0, 0];
-const r = { tohum: 99 }; let d; const adet = [0, 0, 0];
-for (let i = 0; i < 3000; i++) { const k = i % 30, b = Math.floor(k / 10); d = K.dosyaYaz(r, k, d); adet[b]++; tur[d.kural] = (tur[d.kural] || 0) + 1; if (d.kisi.length === 5) yer[d.suclu]++;
-  for (const ad in z) z[ad][b] += BOT[ad](d, d.kisi.map((_, i) => i), r) === d.suclu; }
-console.table(Object.fromEntries(Object.entries(z).map(([a, v]) => [a, Object.fromEntries(v.map((x, i) => [`dosya ${i * 10 + 1}-${i * 10 + 10} %`, Math.round(100 * x / adet[i])]))])));
-console.log('kurallar', tur, '5 kişide suçlunun yeri', yer.join(' '), `üretim ort ${(ms / dosya).toFixed(1)} ms, en çok ${enMs.toFixed(0)} ms`);
-if (process.argv[3]) for (const k of [0, 2, 4, 8, 12, 19, 24, 30]) { d = K.dosyaYaz(r, k, d); console.log(`\n#${k + 1} [${K.KURAL[d.kural].m}]`); d.kisi.forEach((x, i) => console.log(`  ${i === d.suclu ? '*' : ' '} ${x.ad} (${x.esya}): ${K.IFADE[x.soz.t].m(x.soz, j => d.kisi[j].ad)}`)); }
+const Z = {}, r = { tohum: 77 }; let genis = 0;
+for (const t of ['kim', ...Object.keys(K.YAZAR)]) {
+  const s = Z[t] = {};
+  for (const [ad, h, k] of [['kolay', .4, 1], ['orta', 1.8, 7], ['zor', 3.4, 19]]) {
+    let g = 0, sans = 0; const N = 250, yer = {};
+    for (let i = 0; i < N; i++) { const d = t === 'kim' ? K.kimYaz(r, k) : K.YAZAR[t](r, h); d.tur = t; d.n ||= d.kisi.length; sans += 1 / d.n; g += EZBER[t](d, Array.from({ length: d.n }, (_, i) => i), r) === d.suclu;
+      if (t === 'terazi' && i < 25) { genis++; if (K.tekUc(K.dunyalar(d.n, d.n === 3 ? 24 : 14).filter(w => d.T.every(q => K.tartar(q, w))), d.n, d.yon) !== d.suclu) throw Error('terazi geniş aralıkta bozuldu'); } }
+    s[ad + ' ezber/şans %'] = Math.round(100 * g / N) + ' / ' + Math.round(100 * sans / N);
+  }
+}
+console.table(Z);
+console.log(`${top} soru üretildi ve baştan çözüldü, hatalı yok; ${genis} terazi daha geniş ağırlık aralığında da doğrulandı; en yavaş üretim ${enMs.toFixed(0)} ms`);

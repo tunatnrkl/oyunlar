@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kim Yedi?</title>
-<meta name="claude:search" content="Kim Yedi?, Türkçe, sonsuz bir mantık bilmecesi oyunu. Bir tatlı kaybolur, hayvanlar ifade verir, bazıları yalan söyler; sözleri karşılaştırıp yiyeni bulursun. Yalancı ve doğrucu bilmeceleri ile dedektiflik karışımı; renkli, çizgi hayvanlı, telefonda dikey ve internetsiz çalışır.">
+<meta name="claude:search" content="Kim Yedi?, Türkçe, sonsuz bir zeka soruları oyunu. Yalancıyı bulma, 3x3 örüntü, terazi, sıralama, yiyecekli hesap ve uymayanı bulma soruları karışık gelir; her sorunun tek cevabı vardır. Mantık bilmecesi ve IQ testi tarzında; renkli, çizgi hayvanlı, telefonda dikey ve internetsiz çalışır.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -52,6 +52,31 @@ h1{white-space:nowrap;font-size:clamp(23px,7vw,32px);line-height:1.02;font-weigh
 .balon[data-n=y] .iy,.balon[data-n=d] .id{display:block}
 .balon:not([data-n]) i{border:2px dashed #35143155;border-radius:9px}
 .vur i{animation:vur .25s}@keyframes vur{from{transform:scale(2.6) rotate(-20deg);opacity:0}}
+#govde{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:12px;padding:12px 0}
+#govde[hidden],#liste[hidden]{display:none}
+#govde svg{display:block;width:100%;height:100%;overflow:visible}
+#sahne{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#siklar{flex:0 1 auto;display:grid;gap:9px;grid-template-columns:repeat(var(--s),1fr)}
+.sik{position:relative;background:#fff;border-radius:18px;height:clamp(76px,14.5vh,122px);padding:9px 6px 5px;display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:15px;transition:transform .2s cubic-bezier(.3,1.8,.5,1),background .2s;box-shadow:0 4px 0 #35143126}
+.sik svg{flex:1 1 0;height:0!important;min-height:0}.sik span{line-height:18px;padding-top:4px}
+.sik.sayi{font-size:32px;justify-content:center;height:clamp(62px,10vh,84px);padding-top:12px}
+.sik.sec{transform:translateY(-6px);box-shadow:0 0 0 4px var(--al),0 9px 0 #35143126}
+.sik.elendi{opacity:.4}.sik.dogru{background:var(--dogru);box-shadow:0 0 0 4px var(--murekkep)}
+.sik.buldu svg,.sik.buldu.sayi{animation:zip .55s 3}
+#tablo{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:6px;height:100%;max-height:390px;aspect-ratio:1.08;max-width:100%;margin:auto}
+#tablo div{background:#ffffffb8;border-radius:14px;padding:7px 4px 3px;min-height:0}
+#tablo .bos{background:none;border:3px dashed var(--murekkep);display:grid;place-items:center;font-weight:800;font-size:38px;line-height:1}
+#tablo .bos.dolu{display:block;background:#fff;border-style:solid}
+#sahne:empty{display:none}#sahne:empty+#siklar{margin:auto 0;gap:12px}#sahne:empty+#siklar .sik{height:clamp(96px,21vh,176px)}
+#siklar.dar{gap:6px}#siklar.dar .sik{font-size:13px;padding-inline:2px}
+#teraziler{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:100%;max-height:400px;margin:auto 0;width:100%}
+#teraziler div{background:#ffffffb8;border-radius:16px;padding:8px;min-height:0}#teraziler div:nth-child(3):last-child,#teraziler.iki div{grid-column:1/-1}
+#kuyruk{display:flex;gap:7px;justify-content:center;align-items:center;font-size:14px;font-weight:800}
+#kuyruk i{width:46px;height:46px;border-radius:50%;background:#ffffff90;display:grid;place-items:center;font-style:normal;font-size:19px;padding-top:4px}
+#kuyruk i.hedef{background:var(--al);color:#fff;font-size:26px;width:56px;height:56px}
+.ipucu{background:#fff;border-radius:14px;padding:11px 15px 8px;font-size:clamp(16px,4.7vw,19px);line-height:1.15}
+.islem{display:flex;align-items:center;justify-content:center;gap:7px;flex:0 1 78px;min-height:0;background:#ffffffb8;border-radius:16px;padding:6px 10px;font-weight:800;font-size:27px}
+.islem svg{flex:0 1 58px;height:100%!important}.islem b{padding-top:6px}.islem.soru{background:#fff;box-shadow:0 0 0 3px var(--murekkep)}
 #alt{margin:0 calc(50% - 50vw);padding:12px max(14px,calc(50vw - 226px)) 16px;height:168px;display:flex;flex-direction:column;gap:10px;justify-content:space-between;background:#fff;border-top:10px solid;border-image:repeating-linear-gradient(90deg,var(--al) 0 14px,#fff 14px 28px) 10}
 #soz{margin:0;font-size:16px;line-height:1.25;flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;text-wrap:balance}
 #soz b{font-weight:800;font-size:21px;line-height:1.2}
@@ -64,12 +89,12 @@ h1{white-space:nowrap;font-size:clamp(23px,7vw,32px);line-height:1.02;font-weigh
 .kirinti{position:fixed;width:12px;height:9px;border-radius:3px;pointer-events:none;left:0;top:0}
 #son{position:fixed;inset:0;background:var(--murekkep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;border:0}
 #son[hidden]{display:none}
-#son p{margin:0;max-width:330px}#son svg{width:150px;overflow:visible}
+#son p{margin:0;max-width:330px}#son svg{width:150px;overflow:visible}#sonSik{background:#fff;color:var(--murekkep);border-radius:20px;padding:14px 22px 10px;font-weight:800;font-size:30px}#sonSik svg{display:block;height:110px}#sonSik span{font-size:18px}
 #son strong{font-size:84px;line-height:.95;font-weight:800;color:#ffd23f}
 #son h2{margin:0;font-size:28px;font-weight:800;line-height:1.1}
 #son button{margin-top:16px;width:min(320px,100%)}
-@media(max-height:690px){#oyun{padding-top:0}#ust{height:40px}#bas{margin:0 0 4px}#bas svg{display:none}h1{font-size:22px}#kural{padding:7px 10px 4px;font-size:17px}#liste{margin:3px 0;gap:3px}.balon{min-height:44px}.yuz span{font-size:13px;line-height:15px;margin-top:-5px}#alt{height:124px;padding-block:5px 7px;gap:4px;border-top-width:7px}#tus{height:46px}#soz{font-size:14.5px;line-height:1.18}#soz b{font-size:18px}}
-@media(max-width:340px){#adim{visibility:hidden;width:0}#soz,#soz b{font-size:13px}#soz{min-height:0}#alt{height:130px}}
+@media(max-height:690px){#oyun{padding-top:0}#ust{height:40px}#bas{margin:0 0 4px}#bas svg{display:none}h1{font-size:22px}#kural{padding:7px 10px 4px;font-size:17px}#liste{margin:3px 0;gap:3px}.balon{min-height:44px}.yuz span{font-size:13px;line-height:15px;margin-top:-5px}#alt{height:124px;padding-block:5px 7px;gap:4px;border-top-width:7px}#tus{height:46px}#soz{font-size:14.5px;line-height:1.18}#soz b{font-size:18px}#govde{gap:7px;padding:7px 0}#sahne{gap:5px}.sik{height:74px;padding:6px 4px 2px;font-size:13px}.sik.sayi{height:54px;font-size:26px;padding-top:8px}.ipucu{padding:7px 12px 4px;font-size:15.5px}#kuyruk i{width:34px;height:34px;font-size:16px}#kuyruk i.hedef{width:42px;height:42px;font-size:21px}}
+@media(max-width:340px){#adim{visibility:hidden;width:0}#soz,#soz b{font-size:13px}#soz{min-height:0}#alt{height:130px}.islem{font-size:20px;gap:4px;padding-inline:4px}.sik{font-size:11.5px}#siklar.dar .sik{font-size:11px}#soz b{line-height:1.05}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -77,9 +102,10 @@ h1{white-space:nowrap;font-size:clamp(23px,7vw,32px);line-height:1.02;font-weigh
 <main id="oyun">
   <div id="ust"><b id="no"></b><div id="adim" aria-hidden="true"></div><span id="rekor"></span><div id="hak" role="img"></div>
   <button id="ses" aria-label="Ses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="acik" d="M15.5 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/><path class="kapali" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
-  <div id="bas"><h1 id="soru"></h1><svg viewBox="0 0 120 60" aria-hidden="true"><ellipse cx="60" cy="36" rx="56" ry="20" fill="#351431"/><ellipse cx="60" cy="31" rx="56" ry="20" fill="#fff"/><ellipse cx="60" cy="31" rx="38" ry="12" fill="#f3e3ea"/><g fill="#c4762c"><path d="M42 27l8-3 3 6-7 3zM68 33l6-2 2 5-6 1z"/><circle cx="60" cy="28" r="2.5"/><circle cx="80" cy="28" r="2"/><circle cx="52" cy="37" r="2"/><circle cx="98" cy="38" r="2.2"/></g></svg></div>
+  <div id="bas"><h1 id="soru"></h1><svg id="tabak" viewBox="0 0 120 60" aria-hidden="true"><ellipse cx="60" cy="36" rx="56" ry="20" fill="#351431"/><ellipse cx="60" cy="31" rx="56" ry="20" fill="#fff"/><ellipse cx="60" cy="31" rx="38" ry="12" fill="#f3e3ea"/><g fill="#c4762c"><path d="M42 27l8-3 3 6-7 3zM68 33l6-2 2 5-6 1z"/><circle cx="60" cy="28" r="2.5"/><circle cx="80" cy="28" r="2"/><circle cx="52" cy="37" r="2"/><circle cx="98" cy="38" r="2.2"/></g></svg></div>
   <div id="kural"></div>
   <ul id="liste"></ul>
+  <div id="govde" hidden><div id="sahne"></div><div id="siklar"></div></div>
   <div id="alt"><p id="soz" aria-live="polite"></p><button id="tus"></button></div>
 </main>
 <section id="son" hidden></section>
@@ -89,6 +115,7 @@ h1{white-space:nowrap;font-size:clamp(23px,7vw,32px);line-height:1.02;font-weigh
 const CONFIG = {
   hak: 3, paket: 5, // her paketin son dosyası "büyük dosya"dır, çözünce bir hak geri gelir
   dalga: [0, 0.4, 0.8, -0.4, 1.4], // paket içindeki zorluk: sıkıştırır, nefes aldırır, daha çok sıkıştırır
+  ilkPaket: ['kim', 'oruntu', 'terazi', 'uymayan', 'kim'], // ilk beş sorunun türü; sonraki paketler karışık
   // Şüpheli sayısı: [zorluk, sayı]
   kisi: [[-9, 3], [1, 4], [3.6, 5]],
   // Kurallar ve ifadeler hangi zorlukta açılır, ne sıklıkta gelir
@@ -96,6 +123,7 @@ const CONFIG = {
   ifade: { yedi: [-9, 3], yemedi: [-9, 3], ben: [-9, 1.5], var: [0.4, 3], yok: [0.4, 2], ust: [1, 1.5], alt: [1, 1.5], yan: [1.3, 2],
     yalanci: [1.8, 4], dogrucu: [2.4, 2.5], ikili: [2.4, 2.5], ikisiDegil: [2.8, 2], sucluYalanci: [3.8, 1.5], sucluDogrucu: [4.4, 1.5] },
   kolayEle: 0.75, // en çok suçlanan gerçekten suçluysa bu olasılıkla dosya yeniden yazılır (ezber tutmasın)
+  kolayTerazi: 0.92, // aynı eleme, terazide 'en çok aşağıda duran' ezberi için
   hizli: 20, // bu saniyeden kısa çözümde süre övülür
   damga: 230, sesSeviyesi: 0.45, kayit: 'kim-yedi-1',
   rutbe: ['Çaylak', 'Meraklı', 'Burnu keskin', 'Hafiye', 'Müfettiş', 'Başmüfettiş', 'Efsane'],
@@ -168,7 +196,7 @@ function enSuclanan(d) { // ezberci bakış: adı en çok "yedi" diye geçen
   for (const { soz: s } of d.kisi) { if (s.t === 'yedi') p[s.a] += 2; if (s.t === 'ikili') { p[s.a]++; p[s.b]++; } }
   const e = Math.max(...p); return e && p.filter(x => x === e).length === 1 ? p.indexOf(e) : -1;
 }
-function dosyaYaz(r, k, onceki) {
+function kimYaz(r, k, onceki) {
   const h = zorluk(k), n = CONFIG.kisi.findLast(([z]) => h >= z)[1], hedef = tam(r, n);
   for (let deneme = 0; ; deneme++) {
     const kural = agirlikli(r, CONFIG.kural, h), esyalar = Object.keys(ESYA);
@@ -183,11 +211,171 @@ function dosyaYaz(r, k, onceki) {
       const im = JSON.stringify(s); if (gor.has(im)) iyi = false; gor.add(im); if (META.includes(t)) meta++; x.soz = s;
     });
     if (!iyi || meta > n - 2 || h >= 2 && !meta && kural !== 'herkesYalan' && deneme < 3000) continue;
-    if (onceki && onceki.kural === kural && deneme < 40 && h >= 1.3) continue; // üst üste aynı kural seyrek
+    if (onceki?.kural === kural && deneme < 40 && h >= 1.3) continue; // üst üste aynı kural seyrek
     if (coz(d) !== hedef) continue;
     if (h >= 0.8 && enSuclanan(d) === hedef && zar(r) < CONFIG.kolayEle) continue;
     d.suclu = hedef; return d;
   }
+}
+/* ----- Yeni soru türleri. Her biri { tur, n: şık sayısı, suclu: doğru şık, adim: zorluk için ipucu sayısı, ... } döndürür;
+   h zorluk. Tek cevaplılık her türde bütün olasılıklar denenerek kanıtlanır ("tek*" işlevleri). ----- */
+const ESYALAR = Object.keys(ESYA), esyaAdi = { sapka: 'Şapka', gozluk: 'Gözlük', atki: 'Atkı' };
+const sec1 = (r, L) => L[tam(r, L.length)];
+
+// ÖRÜNTÜ: 3x3 tabloda boş kare. Kurallar tek tek özelliklere uygulanır
+const DESEN = { // g(x, y) görünen değer; tutarsızsa undefined, yoksa boş karenin değeri
+  satir: g => [0, 1].every(y => g(0, y) === g(1, y) && g(1, y) === g(2, y)) && g(0, 2) === g(1, 2) ? g(0, 2) : undefined,
+  sutun: g => DESEN.satir((x, y) => g(y, x)),
+  birer: (g, D) => { // her satır ve sütunda her değer aynı sayıda
+    const say = L => D.map(v => L.filter(q => q === v).length).join(), h = say([g(0, 0), g(1, 0), g(2, 0)]);
+    return D.find(v => { const q = (x, y) => x === 2 && y === 2 ? v : g(x, y); return [0, 1, 2].every(i => say([0, 1, 2].map(j => q(j, i))) === h && say([0, 1, 2].map(j => q(i, j))) === h); });
+  },
+  yalniz: g => typeof g(0, 0) === 'boolean' && [0, 1].every(y => g(2, y) === (g(0, y) !== g(1, y))) ? g(0, 2) !== g(1, 2) : undefined,
+  yalnizS: g => DESEN.yalniz((x, y) => g(y, x)),
+};
+const DESENADI = { satir: 'satıra göre değişiyor', sutun: 'sütuna göre değişiyor', birer: 'her sırada eşit sayıda', yalniz: 'ilk ikiden yalnız birinde varsa sonuncuda da var', yalnizS: 'üst ikiden yalnız birinde varsa altta da var' };
+const tekDesen = (g, D) => { const s = new Set(Object.values(DESEN).map(f => f(g, D)).filter(v => v !== undefined)); return s.size === 1 ? [...s][0] : undefined; };
+function oruntuYaz(r, h) {
+  for (;;) {
+    const adlar = karistir(r, HAYVAN).slice(0, 3), aktif = karistir(r, ESYALAR).slice(0, h < 1 ? 1 : h < 2.6 ? 2 : 3);
+    const ortak = { ad: sec1(r, ['satir', 'sutun', 'birer']) }, tablo = {}, p = karistir(r, [0, 1, 2]), yon = zar(r) < .5 ? 1 : 2;
+    const kur = (k, D) => {
+      const v = D.length === 3 ? D : karistir(r, sec1(r, [[true, false, false], [true, true, false]])), b = [0, 1, 2].map(() => [zar(r) < .5, zar(r) < .5]);
+      return { satir: (x, y) => v[y], sutun: (x, y) => v[x], birer: (x, y) => v[(x + yon * p[y]) % 3], yalniz: (x, y) => x < 2 ? b[y][x] : b[y][0] !== b[y][1], yalnizS: (x, y) => y < 2 ? b[x][y] : b[x][0] !== b[x][1] }[k];
+    };
+    for (const e of aktif) ortak[e] = sec1(r, h < 1 ? ['satir', 'sutun'] : h < 2 ? ['satir', 'sutun', 'birer'] : ['birer', 'yalniz', 'yalnizS', 'sutun']);
+    for (const e in ortak) tablo[e] = kur(ortak[e], e === 'ad' ? adlar : [true, false]);
+    if (new Set(Object.values(ortak)).size < Math.min(2, aktif.length + 1)) continue;
+    if (aktif.some(e => new Set([0, 1, 2, 3, 4, 5, 6, 7].map(i => tablo[e](i % 3, i / 3 | 0))).size < 2)) continue;
+    if (Object.keys(ortak).some(e => tekDesen(tablo[e], e === 'ad' ? adlar : [true, false]) !== tablo[e](2, 2))) continue;
+    const hucre = (x, y) => ({ ad: tablo.ad(x, y), esya: ESYALAR.filter(e => aktif.includes(e) && tablo[e](x, y)) });
+    const dogru = hucre(2, 2), boz = (c, e) => e === 'ad' ? { ...c, ad: boskaAd } : { ...c, esya: ESYALAR.filter(q => c.esya.includes(q) !== (q === e)) };
+    const boskaAd = sec1(r, adlar.filter(a => a !== dogru.ad)), [a, b] = karistir(r, [...aktif, 'ad']); // iki özelliğin dört birleşimi: şıklara bakıp cevap sezilmez
+    const L = karistir(r, [dogru, boz(dogru, a), boz(dogru, b), boz(boz(dogru, a), b)]);
+    return { tur: 'oruntu', n: 4, sik: L, suclu: L.indexOf(dogru), adim: 1 + aktif.length, kurallar: ortak, hucre: [0, 1, 2, 3, 4, 5, 6, 7].map(i => hucre(i % 3, i / 3 | 0)) };
+  }
+}
+
+// TERAZİ: ağırlıkları sağlayan bütün dünyalar aynı en ağırı (en hafifi) veriyorsa geçerli
+const YIYECEK = ['Simit', 'Karpuz', 'Baklava', 'Çay', 'Lokum', 'Kiraz'];
+const topla = (L, w) => L.reduce((a, i) => a + w[i], 0);
+const tartar = (t, w) => Math.sign(topla(t.sag, w) - topla(t.sol, w)) === t.yon;
+const DUNYA = {};
+function dunyalar(n, m) { return DUNYA[n + '.' + m] ||= Array.from({ length: m ** n }, (_, i) => Array.from({ length: n }, () => { const v = i % m + 1; i = i / m | 0; return v; })); }
+function tekUc(W, n, yon) { // her dünyada aynı kişi tek başına uçta mı
+  for (let a = 0; a < n; a++) if (W.every(w => w.every((v, i) => i === a || (v - w[a]) * yon < 0))) return a;
+  return -1;
+}
+const suz = (T, n) => T.reduce((W, t) => W.filter(w => tartar(t, w)), dunyalar(n, n === 3 ? 14 : 10));
+function teraziYaz(r, h) {
+  const n = h < 1.2 ? 3 : 4, yon = h > .6 && zar(r) < .4 ? -1 : 1, B = h < .8 ? [[1, 1]] : h < 2 ? [[1, 1], [1, 2], [2, 1]] : [[1, 1], [1, 2], [2, 1], [2, 2]];
+  for (;;) {
+    const w = karistir(r, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, n); let T = [], W = dunyalar(n, n === 3 ? 14 : 10);
+    for (let i = 0; i < 7 && tekUc(W, n, yon) < 0; i++) {
+      const [a, b] = sec1(r, B), k = karistir(r, w.map((_, i) => i)), sol = k.slice(0, a), sag = k.slice(a, a + b);
+      if (a === 2 && b === 1 && zar(r) < .4) sol[1] = sol[0]; if (b === 2 && a === 1 && zar(r) < .4) sag[1] = sag[0];
+      const t = { sol, sag, yon: Math.sign(topla(sag, w) - topla(sol, w)) }, Y = W.filter(q => tartar(t, q)); if (Y.length < W.length) { T.push(t); W = Y; }
+    }
+    if (tekUc(W, n, yon) < 0) continue;
+    for (const t of T.slice()) { const K = T.filter(q => q !== t); if (tekUc(suz(K, n), n, yon) >= 0) T = K; } // gereksiz tartıyı at
+    if (T.length < 2 || T.length > 4 || h >= 1.2 && T.every(t => t.sol.length + t.sag.length < 3)) continue;
+    const c = tekUc(suz(T, n), n, yon), aday = w.map((_, i) => i).filter(i => !T.some(t => t.yon && (t.yon === yon ? t.sol : t.sag).includes(i)));
+    const net = w.map((_, i) => T.reduce((a, t) => a + (t.sag.includes(i) - t.sol.includes(i)) * t.yon * yon, 0));
+    if (h >= .8 && (aday.length === 1 || net.every((v, i) => i === c || v < net[c])) && zar(r) < CONFIG.kolayTerazi) continue; // "en çok aşağıda duran" ezberi tutmasın
+    return { tur: 'terazi', n, yon, T, suclu: c, adim: T.length, yiyecek: karistir(r, YIYECEK).slice(0, n) };
+  }
+}
+
+// SIRA: ipuçlarına uyan bütün dizilişlerde aranan yerde aynı kişi varsa geçerli. p[i]: i. kişinin yeri (0 en ön)
+const cikma = ad => `${ad}'${'şkptçfhs'.includes(ad.at(-1)) ? 't' : 'd'}${de(ad) === 'de' ? 'e' : 'a'}n`;
+const IPUCU = {
+  once: { h: -9, m: (a, b) => `${a}, ${cikma(b)} önde.`, f: (p, a, b) => p[a] < p[b] },
+  yan: { h: -9, m: (a, b) => `${a} ile ${b} arka arkaya.`, f: (p, a, b) => Math.abs(p[a] - p[b]) === 1 },
+  onDegil: { h: -9, m: a => `${a} en önde değil.`, f: (p, a) => p[a] > 0 },
+  arkaDegil: { h: 1, m: a => `${a} en arkada değil.`, f: (p, a) => p[a] < p.length - 1 },
+  ayri: { h: 1.3, m: (a, b) => `${a} ile ${b} arka arkaya değil.`, f: (p, a, b) => Math.abs(p[a] - p[b]) > 1 },
+  ara: { h: 1.3, m: (a, b) => `${a} ile ${b} arasında tam 1 kişi var.`, f: (p, a, b) => Math.abs(p[a] - p[b]) === 2 },
+  uc: { h: 2.4, m: a => `${a} uçlardan birinde.`, f: (p, a) => p[a] === 0 || p[a] === p.length - 1 },
+};
+const DIZI = {};
+function dizilis(n) { const f = L => L.length < 2 ? [L] : L.flatMap((x, i) => f(L.filter((_, j) => j !== i)).map(q => [x, ...q])); return DIZI[n] ||= f(Array.from({ length: n }, (_, i) => i)); }
+const uyar = (q, p) => IPUCU[q.t].f(p, q.a, q.b);
+function tekKisi(I, n, yer) { const s = new Set(dizilis(n).filter(p => I.every(q => uyar(q, p))).map(p => p.indexOf(yer))); return s.size === 1 ? [...s][0] : -1; }
+function siraYaz(r, h) {
+  const n = h < 1.3 ? 3 : h < 3.2 ? 4 : 5, tip = Object.keys(IPUCU).filter(t => h >= IPUCU[t].h);
+  for (;;) {
+    const p = sec1(r, dizilis(n)), yer = tam(r, n); let I = [];
+    for (let i = 0; i < 12 && tekKisi(I, n, yer) < 0; i++) {
+      const [a, b] = karistir(r, p.map((_, i) => i)), t = sec1(r, tip), q = IPUCU[t].m.length > 1 ? { t, a, b } : { t, a };
+      if (uyar(q, p) && !I.some(o => o.t === t && o.a === a || o.a === b && o.b === a && o.t === t) && !(n === 3 && t === 'ara')) I.push(q);
+    }
+    if (tekKisi(I, n, yer) < 0) continue;
+    for (const q of I.slice()) { const K = I.filter(o => o !== q); if (tekKisi(K, n, yer) >= 0) I = K; }
+    if (I.length < Math.min(4, n - 1) || I.length > 5) continue;
+    return { tur: 'sira', n, yer, I: karistir(r, I), suclu: tekKisi(I, n, yer), adim: I.length, kisi: karistir(r, HAYVAN).slice(0, n).map(ad => ({ ad, esya: [] })) };
+  }
+}
+
+// HESAP: yiyeceklerin değerleri satırlardan tek biçimde bulunur
+const hesapla = (s, w) => { // [0,'+',1,'x',2]; çarpma önce
+  const t = [w[s[0]]]; for (let i = 1; i < s.length; i += 2) { const v = w[s[i + 1]]; s[i] === 'x' ? t.push(t.pop() * v) : t.push(s[i] === '-' ? -v : v); } return t.reduce((a, b) => a + b, 0);
+};
+const tekSonuc = d => { const s = new Set(dunyalar(d.m, 12).filter(w => d.satir.every(q => hesapla(q.s, w) === q.e)).map(w => hesapla(d.soru, w))); return s.size === 1 ? [...s][0] : null; };
+function hesapYaz(r, h) {
+  for (;;) {
+    const m = h < 1 ? 2 : 3, w = karistir(r, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, m);
+    const S = m === 2 ? [[0, '+', 0], sec1(r, [[0, '+', 1], [1, '+', 0], [1, '+', 1, '+', 0]])]
+      : h < 2.2 ? [sec1(r, [[0, '+', 0], [0, '+', 0, '+', 0]]), sec1(r, [[0, '+', 1], [1, '-', 0]]), sec1(r, [[1, '+', 2], [2, '-', 1], [2, '+', 2, '+', 1]])]
+      : [sec1(r, [[0, '+', 1], [0, 'x', 1]]), [0, '-', 1], sec1(r, [[2, '-', 0], [1, '+', 2], [2, 'x', 1], [2, '+', 2, '+', 0]])];
+    const soru = m === 2 ? sec1(r, [[1, '+', 1, '+', 0], [1, '+', 1, '+', 1], [1, 'x', 0]]) : h < 1.6 ? sec1(r, [[0, '+', 1, '+', 2], [2, '+', 2, '+', 0], [2, '+', 0]]) : sec1(r, [[0, '+', 1, 'x', 2], [2, '+', 0, 'x', 1], [1, '+', 2, 'x', 0], [0, 'x', 1, '-', 2]]);
+    const satir = S.map(s => ({ s, e: hesapla(s, w) })), e = hesapla(soru, w), d = { tur: 'hesap', n: 4, m, satir, soru, w };
+    if (e < 1 || satir.some(q => q.e < 1) || tekSonuc(d) !== e) continue;
+    const tuzak = soru[3] === 'x' ? (w[soru[0]] + w[soru[2]]) * w[soru[4]] : null; // soldan sağa yapanın bulacağı
+    const alt = tam(r, 4); if (e <= alt) continue;
+    const L = [e], ekle = (v, k) => { while (L.filter(x => (x - e) * k > 0).length < v) { const x = e + k * (1 + tam(r, Math.max(4, Math.min(9, e * .4 | 0)))); if (x > 0 && !L.includes(x)) L.push(x); } };
+    if (e - 4 < alt) { if (e - 1 < alt) continue; }
+    ekle(alt, -1); if (alt < 3 && tuzak > e) L.push(tuzak); ekle(3 - alt, 1);
+    L.sort((a, b) => a - b); return { ...d, sik: L, suclu: L.indexOf(e), tuzak, adim: S.length + (soru.includes('x') ? 1 : 0), yiyecek: karistir(r, YIYECEK).slice(0, m) };
+  }
+}
+
+// UYMAYAN: bir kişi dışında herkes aynı kurala uyar; başka hiçbir kural başka birini ayırmaz
+const OZELLIK = [
+  ...ESYALAR.map(e => ({ h: -9, e, f: k => k.esya.includes(e), m: v => `Yalnız onda ${esyaAdi[e].toLocaleLowerCase('tr')} ${v ? 'yok' : 'var'}.` })),
+  ...[0, 1, 2, 3].map(a => ({ h: a % 3 ? .5 : -9, adet: 1, f: k => k.esya.length === a, m: v => v ? (a ? `Herkeste ${a} eşya var, yalnız onda farklı.` : 'Yalnız onda eşya var.') : (a ? `Yalnız onda ${a} eşya var.` : 'Yalnız onda hiç eşya yok.') })),
+  ...[[0, 1], [0, 2], [1, 2]].flatMap(([a, b]) => { const [A, B] = [ESYALAR[a], ESYALAR[b]], n = esyaAdi[A] + ' ile ' + esyaAdi[B].toLocaleLowerCase('tr');
+    return [{ h: 1.6, f: k => k.esya.includes(A) === k.esya.includes(B), m: v => v ? `${n} hep birlikte; yalnız onda ayrı.` : `Herkeste ${n} çiftinden tam biri var; yalnız onda öyle değil.` }]; }),
+];
+const ayiran = K => OZELLIK.flatMap(o => { const v = K.map(o.f), t = v.filter(x => x).length; return t === 1 ? [{ i: v.indexOf(true), v: false, o }] : t === K.length - 1 ? [{ i: v.indexOf(false), v: true, o }] : []; });
+function uymayanYaz(r, h) {
+  const n = h < 1 ? 5 : 6;
+  for (;;) {
+    const adlar = karistir(r, HAYVAN).slice(0, 2), K = Array.from({ length: n }, (_, i) => ({ ad: adlar[i % 2], esya: ESYALAR.filter(() => zar(r) < .5) }));
+    const A = ayiran(K); if (!A.length || new Set(A.map(a => a.i)).size > 1) continue;
+    const zor = Math.min(...A.map(a => a.o.h)); if (h >= 1.6 ? zor < .5 || h >= 2.6 && zor < 1.6 && zar(r) < .6 : zor > h) continue;
+    const kisi = karistir(r, K); return { tur: 'uymayan', n, kisi, suclu: kisi.indexOf(K[A[0].i]), adim: zor < 0 ? 1 : zor < 1 ? 2 : 4 };
+  }
+}
+
+// Paket planı: dört farklı tür, sonda büyük dosya ("kim yedi")
+const YAZAR = { oruntu: oruntuYaz, terazi: teraziYaz, sira: siraYaz, hesap: hesapYaz, uymayan: uymayanYaz };
+function dosyaYaz(r, k, onceki) {
+  const y = k % CONFIG.paket; let plan = y && onceki?.plan;
+  if (!plan) { do plan = k < CONFIG.paket ? CONFIG.ilkPaket : karistir(r, Object.keys(YAZAR)).slice(0, CONFIG.paket - 1).concat('kim'); while (k >= CONFIG.paket && plan[0] === onceki?.tur); }
+  const t = plan[y], d = t === 'kim' ? kimYaz(r, k, onceki) : YAZAR[t](r, zorluk(k));
+  if (t === 'kim') { d.tur = 'kim'; d.n = d.adim = d.kisi.length; }
+  d.k = k; d.plan = plan; return d;
+}
+// Dosyayı baştan çözer; bot her dosyada cevabı bununla sınar
+function cevap(d) {
+  if (d.tur === 'kim') return coz(d);
+  if (d.tur === 'terazi') return tekUc(suz(d.T, d.n), d.n, d.yon);
+  if (d.tur === 'sira') return tekKisi(d.I, d.n, d.yer);
+  if (d.tur === 'hesap') return d.sik.indexOf(tekSonuc(d));
+  if (d.tur === 'uymayan') { const s = new Set(ayiran(d.kisi).map(a => a.i)); return s.size === 1 ? [...s][0] : -1; }
+  const g = f => (x, y) => f(d.hucre[y * 3 + x]), adlar = [...new Set(d.hucre.map(c => c.ad))], ad = tekDesen(g(c => c.ad), adlar);
+  const es = ESYALAR.filter(e => d.hucre.some(c => c.esya.includes(e)) && tekDesen(g(c => c.esya.includes(e)), [true, false]));
+  const L = d.sik.flatMap((c, i) => c.ad === ad && c.esya.join() === es.join() ? [i] : []); return L.length === 1 ? L[0] : -1;
 }
 /* ===== KURAL SONU ===== */
 
@@ -224,6 +412,64 @@ function yuz(k, hal = 'normal') {
   return `<svg viewBox="-2 -12 104 124" aria-hidden="true">${s}</svg>`;
 }
 
+/* ===== YİYECEKLER VE SORU SAHNELERİ ===== */
+const YEM = { // 60x60 içine çizilir
+  Simit: `<circle cx="30" cy="31" r="17" fill="none" stroke="${K1}" stroke-width="17"/><circle cx="30" cy="31" r="17" fill="none" stroke="#c9752d" stroke-width="11"/><g fill="#ffe9b8"><circle cx="17" cy="21" r="2"/><circle cx="28" cy="13" r="2"/><circle cx="42" cy="19" r="2"/><circle cx="47" cy="32" r="2"/><circle cx="39" cy="45" r="2"/><circle cx="25" cy="48" r="2"/><circle cx="13" cy="35" r="2"/></g>`,
+  Karpuz: `<path d="M4 20h52q-2 32-26 32T4 20z" fill="#3e9a4a" ${kalem}/><path d="M10 21h40q-2 23-20 23T10 21z" fill="#f0455a"/><g fill="${K1}"><circle cx="21" cy="28" r="2.2"/><circle cx="31" cy="27" r="2.2"/><circle cx="40" cy="29" r="2.2"/><circle cx="26" cy="36" r="2.2"/><circle cx="35" cy="36" r="2.2"/></g>`,
+  Baklava: `<path d="M30 8L57 28L30 48L3 28z" fill="#f2b03c" ${kalem}/><path d="M3 28v8l27 19 27-19v-8L30 48z" fill="#c4762c" ${kalem}/><path d="M30 19l12 9-12 9-12-9z" fill="#6fae3f"/>`,
+  'Çay': `<ellipse cx="30" cy="53" rx="23" ry="5" fill="#fff" ${kalem}/><path d="M17 8h26q1 11-5 19 6 9 2 23H20q-4-14 2-23-6-8-5-19z" fill="#c2391f" ${kalem}/><path d="M19 9h22l-1 6H20z" fill="#fff"/><path d="M26 33q-3 7-1 13" stroke="#ff9a78" stroke-width="3" stroke-linecap="round" fill="none"/>`,
+  Lokum: `<path d="M8 22L30 10l22 12v22L30 56 8 44z" fill="#ff8fb0" ${kalem}/><path d="M8 22l22 12 22-12M30 34v22" fill="none" ${kalem}/><g fill="#fff"><circle cx="24" cy="21" r="2.4"/><circle cx="34" cy="19" r="2.4"/><circle cx="33" cy="27" r="2.4"/></g>`,
+  Kiraz: `<path d="M18 40Q22 16 42 7Q42 24 43 38" fill="none" ${kalem}/><path d="M42 7q14-3 15 9q-12 3-15-9z" fill="#3e9a4a" ${kalem}/><circle cx="18" cy="43" r="12" fill="#d81e46" ${kalem}/><circle cx="43" cy="43" r="12" fill="#d81e46" ${kalem}/><g fill="#fff"><circle cx="14" cy="39" r="2.6"/><circle cx="39" cy="39" r="2.6"/></g>`,
+};
+const yem = ad => `<svg viewBox="0 0 60 60" aria-hidden="true">${YEM[ad]}</svg>`;
+function teraziCiz(t, d) {
+  const e = t.yon * 11, ad = L => L.map(i => d.yiyecek[i]).join(' ve '), kefe = (L, x, y) => `<path d="M${x} ${y - 8}L${x - 31} ${y + 46}M${x} ${y - 8}L${x + 31} ${y + 46}" ${kalem} stroke-width="2.5"/>` +
+    L.map((q, i) => `<g transform="translate(${x - (L.length > 1 ? 34 - i * 31 : 20)} ${y + (L.length > 1 ? 10 : 4)}) scale(${L.length > 1 ? .6 : .7})">${YEM[d.yiyecek[q]]}</g>`).join('') + `<path d="M${x - 37} ${y + 46}h74q-4 13-37 13t-37-13z" fill="#d81e46" ${kalem}/>`;
+  return `<svg viewBox="0 0 200 128" role="img" aria-label="Sol: ${ad(t.sol)}. Sağ: ${ad(t.sag)}. ${t.yon ? (t.yon > 0 ? 'Sağ' : 'Sol') + ' ağır' : 'Eşit'}"><path d="M100 28v86M74 120h52" ${kalem} stroke-width="7"/><path d="M45 ${30 - e}L155 ${30 + e}" ${kalem} stroke-width="7"/><circle cx="100" cy="30" r="7" fill="#ffd23f" ${kalem}/>${kefe(t.sol, 45, 38 - e)}${kefe(t.sag, 155, 38 + e)}</svg>`;
+}
+const islem = (s, d) => s.map(x => typeof x === 'number' ? yem(d.yiyecek[x]) : `<b>${{ '+': '+', '-': '−', x: '×' }[x]}</b>`).join('');
+const kisiSik = (d, i) => yuz(d.kisi[i]) + `<span>${d.kisi[i].ad}</span>`;
+const TUR = { // baslik, kart, sahne, şık çizimi ve "neden" açıklaması
+  kim: { ad: (d, i) => d.kisi[i].ad, baslik: d => d.yemek[0].toLocaleUpperCase('tr') + d.yemek.slice(1) + ' kim yedi?', kart: d => KURAL[d.kural].m },
+  oruntu: {
+    ad: (d, i) => d.sik[i].ad + d.sik[i].esya.map(e => ', ' + ESYA[e][0]).join(''), degil: 'O kareye uymuyor.',
+    baslik: () => 'Boş kareye kim gelir?', kart: () => 'Satır ve sütunlarda düzen var',
+    ipucu: 'Hayvana ve her eşyaya ayrı ayrı bak.', emin: 'Hem satırına hem sütununa uyuyor mu?',
+    sahne: d => `<div id="tablo">${d.hucre.map(c => `<div>${yuz(c)}</div>`).join('')}<div class="bos">?</div></div>`, sik: (d, i) => yuz(d.sik[i]),
+    dene: (d, i) => { const b = document.querySelector('#tablo .bos'); b.classList.toggle('dolu', i >= 0); b.innerHTML = i < 0 ? '?' : yuz(d.sik[i]); },
+    neden: (d, i, iyi) => { const D = d.sik[d.suclu], S = d.sik[i];
+      if (iyi) { const Z = Object.keys(DESENADI), [e, k] = Object.entries(d.kurallar).sort((a, b) => Z.indexOf(b[1]) - Z.indexOf(a[1]))[0]; return `Püf noktası: ${e === 'ad' ? 'hayvanlar' : esyaAdi[e].toLocaleLowerCase('tr')} ${DESENADI[k]}.`; }
+      return S.ad !== D.ad ? 'Hayvanların düzenine yeniden bak.' : `${esyaAdi[ESYALAR.find(e => S.esya.includes(e) !== D.esya.includes(e))]} düzenine yeniden bak.`; },
+  },
+  terazi: {
+    ad: (d, i) => d.yiyecek[i], baslik: d => d.yon > 0 ? 'En ağırı hangisi?' : 'En hafifi hangisi?', kart: () => 'Ağır olan taraf aşağı iner',
+    ipucu: 'Terazileri birbirine bağla.', sahne: d => `<div id="teraziler" class="${d.T.length < 3 ? 'iki' : ''}">${d.T.map(t => `<div>${teraziCiz(t, d)}</div>`).join('')}</div>`,
+    sik: (d, i) => yem(d.yiyecek[i]) + `<span>${d.yiyecek[i]}</span>`,
+    neden: (d, i, iyi) => { const W = suz(d.T, d.n), us = (a, b) => W.every(w => (w[a] - w[b]) * d.yon > 0), s = d.yon > 0 ? 'ağır' : 'hafif';
+      if (iyi) { const L = d.yiyecek.map((_, j) => j).sort((a, b) => us(a, b) ? -1 : us(b, a) ? 1 : 0), tam = L.every((x, j) => !j || us(L[j - 1], x)); return tam ? `Sıralama: ${L.map(j => d.yiyecek[j]).join(', ')}.` : `${d.yiyecek[i]} hepsinden ${s} çıkmak zorunda.`; }
+      return `Terazilere göre ondan daha ${s} biri var.`; },
+  },
+  sira: {
+    ad: (d, i) => d.kisi[i].ad, baslik: d => d.yer === 0 ? 'En önde kim var?' : d.yer === d.n - 1 ? 'En arkada kim var?' : d.yer * 2 === d.n - 1 ? 'Tam ortada kim var?' : `Baştan ${d.yer + 1}. kim?`,
+    kart: () => 'İpuçlarının hepsi doğru', ipucu: 'En kesin ipucundan başla.', sik: kisiSik,
+    ip: (d, q) => IPUCU[q.t].m(d.kisi[q.a].ad, d.kisi[q.b]?.ad),
+    sahne: d => `<div id="kuyruk"><span>Ön</span>${d.kisi.map((_, i) => `<i class="${i === d.yer ? 'hedef' : ''}">${i === d.yer ? '?' : i + 1}</i>`).join('')}<span>Arka</span></div>` + d.I.map(q => `<div class="ipucu">${TUR.sira.ip(d, q)}</div>`).join(''),
+    neden: (d, i, iyi) => { const P = dizilis(d.n);
+      if (iyi) { const L = P.filter(p => d.I.every(q => uyar(q, p))); return L.length === 1 ? `Önden arkaya: ${L[0].map((_, y) => d.kisi[L[0].indexOf(y)].ad).join(', ')}.` : `Oraya ${d.kisi[i].ad} dışında kimse sığmıyor.`; }
+      const b = P.filter(p => p[i] === d.yer).map(p => d.I.filter(q => !uyar(q, p))).sort((a, b) => a.length - b.length)[0][0]; return `Orada olsaydı bir ipucu bozulurdu, mesela: “${TUR.sira.ip(d, b)}”`; },
+  },
+  hesap: {
+    ad: (d, i) => String(d.sik[i]), baslik: () => 'Soru işareti kaç?', kart: () => 'Aynı yiyecek hep aynı sayı', ipucu: 'Hangi satırdan başlarsan kolay açılır?', sik: (d, i) => String(d.sik[i]),
+    sahne: d => d.satir.map(q => `<div class="islem">${islem(q.s, d)}<b>= ${q.e}</b></div>`).join('') + `<div class="islem soru">${islem(d.soru, d)}<b>= ?</b></div>`,
+    neden: (d, i, iyi) => iyi ? d.yiyecek.map((y, j) => `${y} ${d.w[j]}`).join(', ') + (d.soru[3] === 'x' ? '. Çarpma önce yapılır.' : '.') : d.sik[i] === d.tuzak ? 'Az kaldı! Çarpma toplamadan önce yapılır.' : 'Önce her yiyeceğin sayısını tek tek bul.',
+  },
+  uymayan: {
+    ad: (d, i) => `${i + 1}. ${d.kisi[i].ad}` + d.kisi[i].esya.map(e => ', ' + ESYA[e][0]).join(''), degil: 'O değil.', baslik: () => 'Hangisi uymuyor?', kart: () => 'Biri hariç hepsi aynı kuralda',
+    ipucu: 'Eşyalara, sayılarına ve birlikteliklerine bak.', emin: 'Ötekilerin ortak kuralı ne?', sahne: () => '', sik: (d, i) => yuz(d.kisi[i]),
+    neden: (d, i, iyi) => iyi ? (A => A.o.m(A.v))(ayiran(d.kisi).sort((a, b) => a.o.h - b.o.h)[0]) : 'Onu ayıran bir kural yok, ötekilere bak.',
+  },
+};
+
 /* ===== SES ===== */
 let ac, ana;
 function sesAc() {
@@ -253,7 +499,7 @@ let kayit = { rekor: 0, enSans: 1, bildi: 0, sessiz: false, el: null };
 try { kayit = { ...kayit, ...JSON.parse(localStorage.getItem(CONFIG.kayit) || '{}') }; } catch {}
 const yaz = () => { try { localStorage.setItem(CONFIG.kayit, JSON.stringify(kayit)); } catch {} };
 let el, secili, notlar, evre, basladi, sonraki; // evre: 'dusun' | 'bekle' | 'sonuc'
-const ad = i => el.d.kisi[i].ad;
+const ad = i => TUR[el.d.tur].ad(el.d, i), kimMi = () => el.d.tur === 'kim';
 const rutbe = k => CONFIG.rutbe[Math.min(CONFIG.rutbe.length - 1, Math.floor(k / CONFIG.paket))];
 
 function yeniEl() { el = { r: { tohum: (Math.random() * 2 ** 31) | 0 }, k: 0, hak: CONFIG.hak, sans: 1, seri: 0, enSans: 1, elenen: [] }; yeniDosya(); }
@@ -261,13 +507,22 @@ function yeniDosya() { el.d = dosyaYaz(el.r, el.k, el.d); el.elenen = []; dosyaA
 function dosyaAc() { // dosyayı ekrana serer
   secili = -1; notlar = {}; evre = 'dusun'; basladi = Date.now(); const d = el.d;
   document.body.style.setProperty('--zemin', ZEMIN[Math.floor(el.k / CONFIG.paket) % ZEMIN.length]);
-  $('soru').textContent = d.yemek[0].toLocaleUpperCase('tr') + d.yemek.slice(1) + ' kim yedi?';
-  $('kural').innerHTML = KURAL[d.kural].m.replace('yalan', '<em class="y">yalan</em>').replace('doğru', '<em class="d">doğru</em>');
-  $('liste').innerHTML = d.kisi.map((k, i) => `<li class="gel" style="animation-delay:${i * 60}ms"><button class="yuz" data-i="${i}" aria-label="${k.ad}${k.esya.map(e => ', ' + ESYA[e][0]).join('')}">${yuz(k)}<span>${k.ad}</span></button><button class="balon" data-i="${i}">${IFADE[k.soz.t].m(k.soz, ad)}<i>${IY}${ID}</i></button></li>`).join('');
+  const t = TUR[d.tur], kim = kimMi();
+  $('soru').textContent = t.baslik(d); $('tabak').style.display = kim ? '' : 'none';
+  $('kural').innerHTML = t.kart(d).replace('yalan', '<em class="y">yalan</em>').replace('doğru', '<em class="d">doğru</em>');
+  $('liste').hidden = !kim; $('govde').hidden = kim;
+  if (kim) {
+    $('liste').innerHTML = d.kisi.map((k, i) => `<li class="gel" style="animation-delay:${i * 60}ms"><button class="yuz" data-i="${i}" aria-label="${k.ad}${k.esya.map(e => ', ' + ESYA[e][0]).join('')}">${yuz(k)}<span>${k.ad}</span></button><button class="balon" data-i="${i}">${IFADE[k.soz.t].m(k.soz, ad)}<i>${IY}${ID}</i></button></li>`).join('');
+    $('sahne').innerHTML = $('siklar').innerHTML = '';
+  } else {
+    $('liste').innerHTML = ''; $('sahne').innerHTML = t.sahne(d);
+    $('siklar').style.setProperty('--s', d.n > 4 && d.tur !== 'sira' ? 3 : d.n); $('siklar').className = d.tur === 'sira' && d.n > 4 ? 'dar' : '';
+    $('siklar').innerHTML = Array.from({ length: d.n }, (_, i) => `<button class="sik gel${d.tur === 'hesap' ? ' sayi' : ''}" data-i="${i}" style="animation-delay:${i * 60}ms" aria-label="${ad(i)}">${t.sik(d, i)}</button>`).join('');
+  }
   ustYaz(); sec(-1);
 }
 function ustYaz() {
-  $('no').textContent = 'Dosya ' + (el.k + 1); $('rekor').textContent = 'Rekor ' + Math.max(kayit.rekor, el.k);
+  $('no').textContent = 'Soru ' + (el.k + 1); $('rekor').textContent = 'Rekor ' + Math.max(kayit.rekor, el.k);
   $('adim').innerHTML = CONFIG.dalga.map((_, i) => `<i class="${i < el.k % CONFIG.paket ? 'tam' : i === el.k % CONFIG.paket ? 'simdi' : ''}"></i>`).join('');
   $('hak').innerHTML = Array.from({ length: CONFIG.hak }, (_, i) => `<svg class="${i < el.hak ? '' : 'yok'}" viewBox="0 0 24 24" fill="#ffffff88" stroke="${K1}" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L21 21"/></svg>`).join('');
   $('hak').setAttribute('aria-label', el.hak + ' hak kaldı');
@@ -280,23 +535,31 @@ function balonYaz(T) { // T varsa kesin sonuç, yoksa oyuncunun kendi işaretler
 }
 function sec(i) {
   secili = i; evre = 'dusun';
+  if (!kimMi()) {
+    [...$('siklar').children].forEach((b, j) => { b.classList.toggle('sec', j === i); b.classList.toggle('elendi', el.elenen.includes(j)); });
+    TUR[el.d.tur].dene?.(el.d, i);
+    soz('', i < 0 ? TUR[el.d.tur].ipucu : TUR[el.d.tur].emin || 'Emin misin? Bir kez daha bak.'); tus(i < 0 ? 'Birini seç' : 'Cevabım bu', i < 0 ? null : sucla); return;
+  }
   [...$('liste').children].forEach((li, j) => {
     const e = el.elenen.includes(j); li.classList.toggle('sec', j === i); li.classList.toggle('elendi', e);
     li.querySelector('svg').outerHTML = yuz(el.d.kisi[j], e ? 'yanlis' : j === i ? 'korku' : 'normal');
   });
   balonYaz();
-  if (i < 0) { soz('', el.k || el.elenen.length ? (el.k % 5 === 4 ? 'Büyük dosya! Çözersen bir hak geri gelir.' : 'Sence kim yedi?') : 'Kurala uyan tek bir suçlu var. Birini seç, sözleri onun üstünden dene.'); tus('Birini seç', null); }
+  if (i < 0) { soz('', el.k || el.elenen.length ? (el.k % 5 === 4 ? 'Büyük soru! Çözersen bir hak geri gelir.' : 'Sence kim yedi?') : 'Birini seç. O yemiş olsa kural tutar mıydı?'); tus('Birini seç', null); }
   else { soz('', `${ad(i)} yediyse kim yalan söylüyor? Sözlere dokunup işaretle.`); tus(ad(i) + ' yedi!', sucla); }
 }
 function acikla(c, T, kip) {
+  if (!kimMi()) return TUR[el.d.tur].neden(el.d, c, kip);
   const doDiz = ['birDogru', 'sucluDogru'].includes(el.d.kural), L = T.map((x, i) => x === doDiz ? ad(i) : 0).filter(Boolean), ne = doDiz ? 'doğru' : 'yalan';
   const kim = !L.length ? `kimse ${ne} söylemiyor${kip ? '' : ' olurdu'}` : L.length === T.length ? `herkes ${ne} söylüyor${kip ? '' : ' olurdu'}` : `${ne} söyleyen${L.length > 1 ? 'ler' : ''}: ${L.join(', ')}`;
   return kip ? `${ad(c)} yedi, ${kim}. Kural tutuyor.` : `${ad(c)} yeseydi ${kim}. Kural tutmuyor.`;
 }
 const bekle = ms => new Promise(r => setTimeout(r, ms));
 async function sucla() { // suçlanan üzerinden sözler tek tek damgalanır; hüküm en son gelir
-  const c = secili, d = el.d, T = varsay(d, c)[0], sn = Math.round((Date.now() - basladi) / 1000), benim = el;
-  evre = 'bekle'; tus('…', null); soz('', `${ad(c)} yediyse…`); balonYaz([]); document.querySelectorAll('.balon').forEach(b => delete b.dataset.n);
+  const c = secili, d = el.d, T = kimMi() ? varsay(d, c)[0] : null, sn = Math.round((Date.now() - basladi) / 1000), benim = el;
+  evre = 'bekle'; tus('…', null);
+  if (!T) { soz('', 'Bakalım…'); for (let i = 0; i < 3; i++) { SES.damga(i); await bekle(CONFIG.damga); } if (benim !== el) return; evre = 'sonuc'; return c === d.suclu ? bildi(c, T, sn) : yanildi(c, T); }
+  soz('', `${ad(c)} yediyse…`); balonYaz([]); document.querySelectorAll('.balon').forEach(b => delete b.dataset.n);
   for (let i = 0; i < T.length; i++) { await bekle(CONFIG.damga); const b = satir(i).lastChild; b.dataset.n = T[i] ? 'd' : 'y'; b.classList.add('vur'); SES.damga(i); }
   await bekle(CONFIG.damga * 1.6); if (benim !== el) return;
   document.querySelectorAll('.vur').forEach(b => b.classList.remove('vur'));
@@ -304,28 +567,30 @@ async function sucla() { // suçlanan üzerinden sözler tek tek damgalanır; h�
 }
 function yuzYaz(i, hal) { satir(i).querySelector('svg').outerHTML = yuz(el.d.kisi[i], hal); }
 function bildi(c, T, sn) {
-  const temiz = !el.elenen.length; if (temiz) { el.sans *= T.length; el.seri++; } el.enSans = Math.max(el.enSans, el.sans);
+  const temiz = !el.elenen.length; if (temiz) { el.sans *= el.d.n; el.seri++; } el.enSans = Math.max(el.enSans, el.sans);
   el.k++; kayit.bildi++; kayit.rekor = Math.max(kayit.rekor, el.k); kayit.enSans = Math.max(kayit.enSans, el.enSans);
   const paket = el.k % CONFIG.paket === 0; if (paket) el.hak = Math.min(CONFIG.hak, el.hak + 1);
-  yuzYaz(c, 'suclu'); satir(c).classList.add('buldu'); kirinti(satir(c).firstChild, paket ? 46 : 14 + Math.min(20, el.seri * 2));
+  const yer = kimMi() ? satir(c) : $('siklar').children[c]; if (kimMi()) yuzYaz(c, 'suclu'); else yer.classList.add('dogru');
+  yer.classList.add('buldu'); kirinti(kimMi() ? yer.firstChild : yer, paket ? 46 : 14 + Math.min(20, el.seri * 2));
   paket ? SES.buyuk() : SES.bildi(el.seri); titre(paket ? [30, 40, 60] : 25);
   const bas = paket ? `Rütben: ${rutbe(el.k)}!` : temiz && sn <= CONFIG.hizli ? `${Math.max(1, sn)} saniyede çözdün!` : temiz ? ['Bildin!', 'Kaçamadı!', 'Suçüstü!', 'Tam isabet!'][el.k % 4] : 'Sonunda yakaladın!';
-  soz(bas, el.seri > 1 && temiz ? `${el.seri} dosya üst üste. Şansla bilme ihtimali: ${say(el.sans)} içinde 1.` : acikla(c, T, 1));
-  tus('Sıradaki dosya', yeniDosya); ustYaz(); $('no').textContent = 'Dosya ' + el.k;
+  soz(bas, kimMi() && el.seri > 1 && temiz ? `${el.seri} soru üst üste. Şansla bilme ihtimali: ${say(el.sans)} içinde 1.` : acikla(c, T, 1));
+  tus('Sıradaki soru', yeniDosya); ustYaz(); $('no').textContent = 'Soru ' + el.k;
   // Bu dosya kapandı: yenilenirse sıradakiyle açılsın
   kayit.el = { ...el, bitti: 1 }; yaz();
 }
 function yanildi(c, T) {
   el.hak--; el.elenen.push(c); el.sans = 1; el.seri = 0; SES.yanlis(); titre([40, 50, 40]);
-  yuzYaz(c, 'yanlis'); $('liste').classList.add('titre'); setTimeout(() => $('liste').classList.remove('titre'), 450);
-  ustYaz(); soz(ad(c) + ' değil.', acikla(c, T, 0));
-  if (el.hak) { tus('Yeniden düşün', () => sec(-1)); kayit.el = el; } else { tus('Kim yemiş?', son); kayit.el = null; }
+  const kap = kimMi() ? $('liste') : $('siklar'); if (kimMi()) yuzYaz(c, 'yanlis'); else kap.children[c].classList.add('elendi');
+  kap.classList.add('titre'); setTimeout(() => kap.classList.remove('titre'), 450);
+  ustYaz(); soz(TUR[el.d.tur].degil || ad(c) + ' değil.', acikla(c, T, 0));
+  if (el.hak) { tus('Yeniden düşün', () => sec(-1)); kayit.el = el; } else { tus(kimMi() ? 'Kim yemiş?' : 'Cevabı gör', son); kayit.el = null; }
   yaz();
 }
 function son() {
-  const c = el.d.suclu, T = varsay(el.d, c)[0], yeni = el.k > 0 && el.k >= kayit.rekor;
-  $('son').innerHTML = `${yuz(el.d.kisi[c], 'suclu')}<h2></h2><p id="sonA"></p><strong>${el.k}</strong><h2>dosya çözdün</h2><p>${yeni ? 'Bu senin rekorun!' : 'Rekorun ' + kayit.rekor + '.'} Rütben: ${rutbe(el.k)}.</p>${el.enSans > 9 ? `<p>En iyi serini şansla tutturma ihtimali: ${say(el.enSans)} içinde 1.</p>` : ''}<button id="tus2">Yeniden oyna</button>`;
-  $('son').querySelector('h2').textContent = `${ad(c)} yemişti`; $('sonA').textContent = acikla(c, T, 1);
+  const c = el.d.suclu, T = kimMi() ? varsay(el.d, c)[0] : null, yeni = el.k > 0 && el.k >= kayit.rekor;
+  $('son').innerHTML = `${kimMi() ? yuz(el.d.kisi[c], 'suclu') : `<div id="sonSik">${TUR[el.d.tur].sik(el.d, c)}</div>`}<h2></h2><p id="sonA"></p><strong>${el.k}</strong><h2>soru çözdün</h2><p>${yeni ? 'Bu senin rekorun!' : 'Rekorun ' + kayit.rekor + '.'} Rütben: ${rutbe(el.k)}.</p>${el.enSans > 9 ? `<p>En iyi serini şansla tutturma ihtimali: ${say(el.enSans)} içinde 1.</p>` : ''}<button id="tus2">Yeniden oyna</button>`;
+  $('son').querySelector('h2').textContent = kimMi() ? `${ad(c)} yemişti` : 'Doğru cevap buydu'; $('sonA').textContent = acikla(c, T, 1);
   $('tus2').style.cssText = 'height:58px;border-radius:16px;background:#d81e46;font-weight:800;font-size:22px;padding-top:4px';
   $('son').hidden = false; $('tus2').onclick = () => { $('son').hidden = true; yeniEl(); };
 }
@@ -350,7 +615,11 @@ $('liste').onclick = e => {
 $('tus').onclick = () => { sesAc(); sonraki?.(); };
 const sesYaz = () => { $('ses').setAttribute('aria-pressed', !!kayit.sessiz); };
 $('ses').onclick = () => { kayit.sessiz = !kayit.sessiz; yaz(); sesYaz(); sesAc(); }; sesYaz();
-if (kayit.el?.d) { el = kayit.el; if (el.bitti) { delete el.bitti; yeniDosya(); } else dosyaAc(); } else yeniEl();
+$('siklar').onclick = e => {
+  const b = e.target.closest('.sik'); if (!b || evre === 'bekle' || evre === 'sonuc' && (sonraki === yeniDosya || !el.hak)) return;
+  const i = +b.dataset.i; if (el.elenen.includes(i)) return; sesAc(); SES.sec(); sec(i === secili && evre === 'dusun' ? -1 : i);
+};
+if (kayit.el?.d) { el = kayit.el; if (!el.d.tur) { el.d.tur = 'kim'; el.d.n = el.d.kisi.length; } if (el.bitti) { delete el.bitti; yeniDosya(); } else dosyaAc(); } else yeniEl();
 </script>
 </body>
 </html>
