@@ -16,14 +16,14 @@ const Ses={ac:null,kapali:false,k:1,
  motor(kazi,ucus,guc,kat){if(!this.ac)return;const t=this.ac.currentTime,k=this.TOP[kat]||this.TOP[0];this.mg.gain.setTargetAtTime(kazi?k[3]*.55:ucus?.06:0,t,.05);this.mf.Q.setTargetAtTime(kazi?k[1]:.8,t,.05);this.mf.frequency.setTargetAtTime(kazi?k[0]*(1+guc*.03):220,t,.06);this.mo.frequency.setTargetAtTime(kazi?k[2]*(1+guc*.075):ucus?96:44,t,.08)},
  // kazarken ucun altından çıkan kısa çıtırtı
  citir(kat,guc){const g=.8+guc*.03,r=Math.random();[()=>this.hisir(.03,.1,700+r*500),()=>this.nota(150+r*60,.05,.07,'sine',0,.6),()=>this.hisir(.02,.13,2600+r*1600,0,0,'bandpass'),()=>this.nota(1500+r*1500,.05,.025,'sine'),()=>this.nota(520+r*260,.025,.06,'triangle',0,.7),()=>this.hisir(.07,.07,4200,0,1500,'highpass'),()=>this.nota(85+r*30,.05,.12,'sine',0,.7),()=>this.nota(240+r*200,.05,.06,'sine',0,1.9),()=>this.hisir(.02,.09,6000+r*2000,0,0,'highpass'),()=>this.hisir(.06,.07,420,0,200),()=>this.nota(300+r*120,.12,.035,'sine',0,.8),()=>this.nota(60+r*12,.09,.16,'sine',0,.6)][kat]?.(g)},
- // müzik: her katın kendi gamı ve kalıbı var; seri uzadıkça davul ve üst ses eklenir
+ // müzik: her katın kendi gamı ve kalıbı var; ambar doldukça davul ve üst ses eklenir
  muzikYok:false,
- muzik(kat,acik,seri){const A=this.ac;if(!A||this.kapali||this.muzikYok||!acik){this.mzT=0;return}const t=A.currentTime;if(!this.mzT||this.mzT<t-.3){this.mzT=t+.05;this.mzN=0}
-  const G=[[0,2,4,7,9],[0,3,5,7,10],[0,2,5,7,9],[0,4,6,7,11],[0,2,3,7,8],[0,1,5,7,8],[0,3,5,6,10],[0,1,4,6,9],[0,2,3,7,11],[0,2,4,6,9],[0,4,7,9,11],[0,1,3,7,8]][kat]||[0,2,4,7,9],kok=[110,98,87.3,103.8,82.4,73.4,65.4,92.5,61.7,87.3,116.5,55][kat]||110,ad=60/(86+kat*2+Math.min(20,seri*1.5))/2;
-  this.k=.62;while(this.mzT<t+.12){const n=this.mzN++,b=this.mzT-t,h=n%16,o=n>>4,bol=o>>3,/* sekiz ölçülük bölümler: her bölümde ezgi değişir, üç bölümde bir ezgi susar */sus=bol%3==2&&seri<4,z=(a,k)=>{const q=Math.sin((kat+1)*12.9+a*78.2+k*37.7+bol*11.3)*43758.5;return q-Math.floor(q)},ses=(i,ok)=>kok*ok*2**((G[i%5]+12*(i/5|0))/12),kok_=[0,3,1,2][o%4];
+ muzik(kat,acik,dolu){const A=this.ac;if(!A||this.kapali||this.muzikYok||!acik){this.mzT=0;return}const t=A.currentTime;if(!this.mzT||this.mzT<t-.3){this.mzT=t+.05;this.mzN=0}
+  const G=[[0,2,4,7,9],[0,3,5,7,10],[0,2,5,7,9],[0,4,6,7,11],[0,2,3,7,8],[0,1,5,7,8],[0,3,5,6,10],[0,1,4,6,9],[0,2,3,7,11],[0,2,4,6,9],[0,4,7,9,11],[0,1,3,7,8]][kat]||[0,2,4,7,9],kok=[110,98,87.3,103.8,82.4,73.4,65.4,92.5,61.7,87.3,116.5,55][kat]||110,ad=60/(86+kat*2+dolu)/2;
+  this.k=.62;while(this.mzT<t+.12){const n=this.mzN++,b=this.mzT-t,h=n%16,o=n>>4,bol=o>>3,/* sekiz ölçülük bölümler: her bölümde ezgi değişir, üç bölümde bir ezgi susar */sus=bol%3==2&&dolu<4,z=(a,k)=>{const q=Math.sin((kat+1)*12.9+a*78.2+k*37.7+bol*11.3)*43758.5;return q-Math.floor(q)},ses=(i,ok)=>kok*ok*2**((G[i%5]+12*(i/5|0))/12),kok_=[0,3,1,2][o%4];
    if(sus?h==0&&o%2==0:h%8==0||h==11)this.nota(ses(kok_,1),ad*2.6,.12,'triangle',b);
    if(!sus&&z(h,o%2)<(bol%3?.42:.5)&&(o%8)<7)this.nota(ses(Math.floor(z(h+20,o%2)*7)+kok_%2,4),ad*2.2,.045,'sine',b);
-   if(seri>2&&h%4==2)this.hisir(.03,.07,6500,b,0,'highpass');if(seri>5&&h%8==0)this.nota(92,.12,.26,'sine',b,.45);if(seri>8&&h%2==0)this.nota(ses(Math.floor(z(h+50,o%4)*8),8),ad*.9,.026,'triangle',b);
+   if(dolu>3&&h%4==2)this.hisir(.03,.07,6500,b,0,'highpass');if(dolu>6&&h%8==0)this.nota(92,.12,.26,'sine',b,.45);if(dolu>8&&h%2==0)this.nota(ses(Math.floor(z(h+50,o%4)*8),8),ad*.9,.026,'triangle',b);
    this.mzT+=ad}this.k=1},
  ortam(kat,acik,isi){if(!this.ac)return;const k=[110,98,87.3,103.8,82.4,73.4,65.4,92.5,61.7,87.3,116.5,55][kat]||110,t=this.ac.currentTime;this.d1.frequency.setTargetAtTime(k,t,.8);this.d2.frequency.setTargetAtTime(k*1.498+isi*.03,t,.8);this.dg.gain.setTargetAtTime(acik?.05:0,t,.6);
   if(acik&&t>(this.sn||0)){this.sn=t+1.3+Math.random()*2.6;const s=[1,1.2,1.5,1.78,2,2.4,3][Math.random()*7|0];this.nota(k*2*s,1.8,.035,'sine');this.nota(k*4*s,1.1,.012,'sine',.25)}},
@@ -54,7 +54,7 @@ const Ses={ac:null,kapali:false,k:1,
  buhar(){this.hisir(1.2,.2,3500,0,6500,'highpass');this.nota(260,.6,.08,'sine',0,2)},
  isik(){[0,4,7,11,14,19].forEach((n,i)=>this.nota(880*2**(n/12),.9,.06,'sine',i*.05))},
  nabiz(){this.nota(56,.2,.42,'sine',0,.7);this.nota(50,.24,.34,'sine',.24,.7)},
- // uzayan seri ve büyük buluntu: b 0..4, kutlama gittikçe zenginleşir
+ // büyük buluntu: b 0..4, kutlama gittikçe zenginleşir
  kutla(b){const m=[0,4,7,12,16,19,24].slice(0,3+b);m.forEach((n,i)=>{this.nota(523*2**(n/12),.3,.12,'square',i*.06);this.nota(1047*2**(n/12),.35,.05,'sine',i*.06)});if(b>1)this.hisir(.6,.1,2500,.1,8000,'highpass');if(b>2)this.alkis();if(b>0)this.nota(98,.4,.3,'sine',0,.5)},
  maden(i,n){const f=392*2**([0,2,4,7,9,12,14,16,19,21,24,26,28,31,33][i]/12);this.nota(f,.22,.2);this.nota(f*2,.35,.09,'sine',.05)},
  kayna(n,guc){const m=[0,3,7,10,12,15,19,22,24],r=262*2**(m[Math.min(8,n-1)]/12);this.nota(r,.45,.22,'triangle');this.nota(r*1.5,.45,.14,'sine',.04);this.nota(r*2,.6,.1,'sine',.08);this.hisir(.3,.12,2600,0,600,'bandpass');if(guc)this.nota(r/2,.5,.2,'sawtooth',0,.98)},
@@ -76,7 +76,6 @@ const Ses={ac:null,kapali:false,k:1,
  dusur(){[700,560,640].forEach((f,i)=>this.nota(f,.05,.12,'square',i*.09,.8));this.nota(210,.16,.25,'sine',.3,.7);this.nota(660,.25,.13,'triangle',.4)},
  kapak(){this.hisir(.16,.2,500,0,1700,'bandpass');this.nota(120,.1,.14,'square',.02,1.4)},
  muhur(){this.nota(70,.22,.6,'sine',.16,.5);this.hisir(.09,.5,900,.16,200);this.nota(988,.3,.09,'triangle',.34);this.nota(1319,.4,.09,'triangle',.42)},
- seri(n){const m=[0,2,4,7,9],f=440*2**((m[n%5]+12*Math.min(2,n/5|0))/12);this.nota(f,.16,.1,'triangle',.07);this.nota(f*2,.2,.04,'sine',.1)},
  ping(q){this.nota(900+q*700,.16,.05+q*.05,'sine')},
  yolla(){this.nota(110,1,.16,'sawtooth',0,2.4);for(let i=0;i<6;i++)this.hisir(.03,.14,2400,i*.12,0,'bandpass')},
  alkis(){for(let i=0;i<14;i++)this.hisir(.05,.12+Math.random()*.08,1800+Math.random()*1500,i*.055+Math.random()*.03,0,'bandpass')},
