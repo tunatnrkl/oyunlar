@@ -88,14 +88,40 @@ h1{white-space:nowrap;font-size:clamp(23px,7vw,32px);line-height:1.02;font-weigh
 .titre{animation:titre .4s}@keyframes titre{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
 .gel{animation:gel .35s both}@keyframes gel{from{transform:translateX(60px);opacity:0}}
 .kirinti{position:fixed;width:12px;height:9px;border-radius:3px;pointer-events:none;left:0;top:0}
-#son{position:fixed;inset:0;background:var(--murekkep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;border:0}
+#son{position:fixed;inset:0;background:var(--murekkep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;gap:12px;padding:24px;text-align:center;border:0}
 #son[hidden]{display:none}
 #son p{margin:0;max-width:330px}#son svg{width:150px;overflow:visible}#sonSik{background:#fff;color:var(--murekkep);border-radius:20px;padding:14px 22px 10px;font-weight:800;font-size:30px}#sonSik svg{display:block;height:110px}#sonSik span{font-size:18px}
 #son strong{font-size:84px;line-height:.95;font-weight:800;color:#ffd23f}
 #son h2{margin:0;font-size:28px;font-weight:800;line-height:1.1}
 #son button{margin-top:16px;width:min(320px,100%)}
-@media(max-height:690px){#oyun{padding-top:0}#ust{height:40px}#bas{margin:0 0 4px}#bas svg{display:none}h1{font-size:22px}#kural{padding:7px 10px 4px;font-size:17px}#liste{margin:3px 0;gap:3px}.balon{min-height:44px}.yuz span{font-size:12.5px;line-height:14px;margin-top:0;padding-top:0}#alt{height:124px;padding-block:5px 7px;gap:4px;border-top-width:7px}#tus{height:46px}#soz{font-size:14.5px;line-height:1.18}#soz b{font-size:18px}#govde{gap:7px;padding:7px 0}#sahne{gap:5px}.sik{height:74px;padding:6px 4px 2px;font-size:13px}.sik.sayi{height:54px;font-size:26px;padding-top:8px}.ipucu{padding:7px 12px 4px;font-size:15.5px}#kuyruk i{width:34px;height:34px;font-size:16px}#kuyruk i.hedef{width:42px;height:42px;font-size:21px}}
+@media(max-height:760px){#oyun{padding-top:0}#ust{height:40px}#bas{margin:0 0 4px}#bas svg{display:none}h1{font-size:22px}#kural{padding:7px 10px 4px;font-size:17px}#liste{margin:3px 0;gap:3px}.balon{min-height:44px}.yuz span{font-size:12.5px;line-height:14px;margin-top:0;padding-top:0}#alt{height:124px;padding-block:5px 7px;gap:4px;border-top-width:7px}#tus{height:46px}#soz{font-size:14.5px;line-height:1.18}#soz b{font-size:18px}#govde{gap:7px;padding:7px 0}#sahne{gap:5px}.sik{height:74px;padding:6px 4px 2px;font-size:13px}.sik.sayi{height:54px;font-size:26px;padding-top:8px}.ipucu{padding:7px 12px 4px;font-size:15.5px}#kuyruk i{width:34px;height:34px;font-size:16px}#kuyruk i.hedef{width:42px;height:42px;font-size:21px}}
 @media(max-width:340px){#adim{visibility:hidden;width:0}#soz,#soz b{font-size:13px}#soz{min-height:0}#alt{height:130px}.islem{font-size:20px;gap:4px;padding-inline:4px}.sik{font-size:11.5px}#siklar.dar .sik{font-size:11px}#soz b{line-height:1.05}}
+/* Kısa dik pencere: oyun bütün olarak küçülür (sigdir) */
+body.kucuk #oyun{margin:0;transform-origin:0 0}
+body.kucuk #alt{margin:0 -14px;padding-inline:14px}
+/* Yatay ve kısa pencere: solda soru, sağda açıklama ve düğme */
+body.yatay #oyun{max-width:920px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"ust ust" "bas alt" "kural alt" "icerik alt";column-gap:12px;padding-bottom:10px}
+body.yatay #ust{grid-area:ust}body.yatay #bas{grid-area:bas;margin:0 0 4px}body.yatay #bas svg{display:none}body.yatay h1{font-size:21px}
+body.yatay #kural{grid-area:kural;font-size:16px;padding:6px 10px 3px}
+body.yatay #liste,body.yatay #govde{grid-area:icerik}
+body.yatay #alt{grid-area:alt;margin:0;height:auto;padding:12px;border:0;border-radius:18px;justify-content:center}
+body.yatay #soz{flex:1;font-size:16px}
+body.yatay #liste{margin:6px 0 0;gap:4px}
+body.yatay .yuz{flex-direction:row;width:150px;gap:4px;justify-content:flex-start}
+body.yatay .yuz svg{width:60px;flex:none;height:100%}
+body.yatay .yuz span{margin:0;font-size:14px;line-height:19px}
+body.yatay .balon{min-height:0;height:100%;font-size:16px}
+body.yatay #govde{flex-direction:row;gap:10px;padding:8px 0 0}
+body.yatay #sahne{flex:1 1 0;min-width:0;gap:4px}
+body.yatay #siklar{flex:0 0 200px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:7px}
+body.yatay #siklar .sik{height:82px;font-size:13px;padding:5px 3px 2px}
+body.yatay #siklar .sik.sayi{height:70px;font-size:28px;padding-top:8px}
+body.yatay #sahne:empty+#siklar{flex:1 1 0;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+body.yatay #sahne:empty+#siklar .sik{height:120px}
+body.yatay #teraziler{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+body.yatay .ipucu{font-size:14.5px;padding:5px 10px 2px}
+body.yatay #kuyruk i{width:30px;height:30px;font-size:14px}body.yatay #kuyruk i.hedef{width:36px;height:36px;font-size:18px}
+body.yatay .islem{font-size:22px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -611,12 +637,22 @@ function kirinti(kaynak, n) {
   }
 }
 
+/* ===== EKRANA SIĞDIRMA ===== */
+function sigdir() {
+  const W = innerWidth, H = innerHeight, yatay = W > H * 1.15 && H < 700, taban = yatay ? 400 : 620, k = Math.min(1, H / taban), o = $('oyun');
+  document.body.classList.toggle('yatay', yatay); document.body.classList.toggle('kucuk', k < 1);
+  const en = Math.min(yatay ? 920 : 480, W / k);
+  o.style.cssText = k < 1 ? `width:${en}px;max-width:none;height:${taban}px;transform:translateX(${(W - en * k) / 2}px) scale(${k})` : '';
+}
+addEventListener('resize', sigdir); sigdir();
+
 /* ===== GİRDİ ===== */
 $('liste').onclick = e => {
   const b = e.target.closest('button'); if (!b || evre === 'bekle') return; sesAc();
   if (evre === 'sonuc') { if (el.elenen.length && el.hak && b.className === 'yuz' && sonraki !== yeniDosya) sec(-1); else return; }
   const i = +b.dataset.i;
   if (b.className === 'yuz') { if (el.elenen.includes(i)) return; SES.sec(); sec(i === secili ? -1 : i); }
+  else if (secili < 0) { if (!el.elenen.includes(i)) { SES.sec(); sec(i); } }
   else { const n = notlar[secili] ||= {}; n[i] = { undefined: 'y', y: 'd', d: undefined }[n[i]]; SES.isaret(); balonYaz(); }
 };
 $('tus').onclick = () => { sesAc(); sonraki?.(); };
