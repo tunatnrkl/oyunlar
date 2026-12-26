@@ -165,3 +165,5 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Bulunan kusur: dev mantar, makine biraz sola kayık düşünce zıplatmıyordu (300 düşüşte 77). Düzeldi.
 - Denge: seri kalkınca 7,93 / 12,10 saate çıkmıştı; 5. seviyeden sonraki fiyatlar inince usta 7,80 (7,3–8,5), rahat 11,38 (10,9–12,1), 8'er bot.
 - Bitti: 18:44
+- Sınama düzeltmesi: "eser bulundu" ve "kaza raporu" ara sıra düşüyordu. Neden oyun değil sınamaydı: yük altında oyun saati geri kalıyor, tuş kısa basılmış oluyordu. Beklemeler oyun saatine bağlandı; yük altında 3/3 temiz.
+- Bitti: 18:52
