@@ -2,10 +2,10 @@
 // usta: durmadan ve iyi oynar. orta: daha çok oyalanır, ambarı dolmadan döner, fırını yarı yarıya kullanır
 // ILK=dakika: yalnızca ilk dakikaların olay çizgisi. IZ=1: ara durum. CIZGI=1: bütün yenilikler zamanıyla
 const K=require('../kaynak/kural.js');const N=+process.argv[2]||1,TIP=process.argv[3]||'usta',ILK=+process.env.ILK||0,SAAT=ILK?ILK/60:+process.argv[4]||16,TOH=process.argv[5],{EN,BOY,MADEN,isMaden,PARCA}=K,ORTA=TIP!='usta',ACEMI=TIP=='acemi';
-const YAVAS=ACEMI?2:ORTA?1.4:1.15,MOLA=ORTA?40:24,YERINDE=[...'RYNIBKQVW'];
+const YAVAS=ACEMI?2:ORTA?1.4:1.15,MOLA=ORTA?40:24,YERINDE=[...'RYNIBKDVCW'];
 function hedef(o,mak){const s=o.s,X=o.cx,Y=o.cy;let en=null,ep=0;for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){const x=X+a,y=Y+b;if(y<1||y>mak||!o.gor(x,y)||b<0&&a==0)continue;const c=o.c(x,y);let v=isMaden(c)?MADEN[c].d:K.HAZINE[c]?K.HAZINE[c].d*3:c=='S'?1e6:YERINDE.includes(c)?1e7:0;if(isMaden(c)&&o.ist&&o.ist==c)v=Math.max(v*6,o.enAz);if(!v||o.yasak.has(y*EN+x))continue;if(isMaden(c)&&v<o.enAz)continue;v/=(Math.abs(a)+Math.abs(b)*1.2+.6);if(v>ep){ep=v;en=[x,y]}}return en}
 // kayda değer olay: oyuncunun durup baktığı şeyler
-const DEGER=new Set('hazine eser sandik madenci kurtuldu telsiz hedef yapi evBuyudu depoAc deprem devGeldi kapi yer not ivir iskelet vagon bayram ayrildi ALDI kat seviye rekor'.split(' '));
+const DEGER=new Set('hazine eser sandik madenci kurtuldu telsiz hedef yapi evBuyudu depoAc deprem devGeldi kapi yer not ivir iskelet vagon bayram cam isik baca ayrildi ALDI kat seviye rekor'.split(' '));
 function oyna(no){const o=new K.Oyun(K.yeniKayit(TOH?+TOH+no:undefined)),s=o.s;o.sorma=1;let t=0,inis=0,sure=[],ned={},kayit=JSON.stringify(s),kaz=[],sevT={},cz=[],ilkler={},sonKat=0;o.yasak=new Set();const dt=1/22;
  const yaz=(ad,e='')=>{cz.push([t,ad,e]);if(ILK)console.log((t/60).toFixed(1).padStart(5),ad,e,'y'+s.derin,'para '+Math.round(s.para))};
  const topla=()=>{for(let i=0;i<4;i++)o.firinAl(i)};

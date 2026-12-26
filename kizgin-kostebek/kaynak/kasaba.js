@@ -133,4 +133,4 @@ function lambaCiz(g){kapsul(g,-.06,-1.75,.12,1.75,.03,'#3b4452');kapsul(g,-.16,-
 // kurulmayı bekleyen yapının iskelesi
 function iskeleCiz(g){for(const x of[-.95,.8])kapsul(g,x,-1.7,.15,1.7,.03,'#a8713f');for(const y of[-1.6,-.85])kapsul(g,-1.1,y,2.2,.14,.03,'#c08a50');g.beginPath();g.moveTo(-.85,-.1);g.lineTo(.85,-.75);g.stroke();for(const[x,y]of[[-.5,0],[.05,0],[-.22,-.28]])kapsul(g,x,y-.28,.52,.27,.04,'#b5422e');tabela(g,'Meydan',0,-2.05,.4,'#ffe59a')}
 function koyArka(g,o,X,yb,B,t,w){const n=o.s.koy,koyd=(x,f,z=1)=>{const sx=X(x)+B/2;if(sx<-B*5||sx>w+B*5)return;g.save();g.translate(sx,yb);g.scale(B*z,B*z);g.lineJoin='round';g.lineWidth=.05;g.strokeStyle='#1b0d14';f(g,t);g.restore()};
- for(let i=1;i<n;i++)if(i!=7&&i!=1)koyd(YAPI_X[i],yapiCiz[i]);if(n>1)koyd(YAPI_X[1],yapiCiz[1]);if(n>0)for(const x of LAMBA)koyd(x,lambaCiz);koyd(KOY_X,n>7?yapiCiz[7]:iskeleCiz)}
+ for(let i=1;i<n;i++)if(i!=7&&i!=1)koyd(YAPI_X[i],yapiCiz[i]);if(o.s.kem.length>7)koyd(36.6,iskeletCiz,1.25);if(n>1)koyd(YAPI_X[1],yapiCiz[1]);if(n>0)for(const x of LAMBA)koyd(x,lambaCiz);koyd(KOY_X,n>7?yapiCiz[7]:iskeleCiz)}
