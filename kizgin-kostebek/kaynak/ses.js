@@ -12,6 +12,15 @@ const Ses={ac:null,kapali:false,
  nota(f,s=.2,v=.2,tip='triangle',bek=0,kay=0){const A=this.ac;if(!A||this.kapali)return;const t=A.currentTime+bek,o=A.createOscillator(),g=A.createGain();o.type=tip;o.frequency.setValueAtTime(f,t);if(kay)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*kay),t+s);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0006,t+s);o.connect(g);g.connect(this.ana);o.start(t);o.stop(t+s+.03)},
  hisir(s=.15,v=.2,f=900,bek=0,son=0,tip='lowpass'){const A=this.ac;if(!A||this.kapali)return;const t=A.currentTime+bek,b=A.createBufferSource(),q=A.createBiquadFilter(),g=A.createGain();b.buffer=this.gur;q.type=tip;q.frequency.setValueAtTime(f,t);if(son)q.frequency.exponentialRampToValueAtTime(son,t+s);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+s);b.connect(q);q.connect(g);g.connect(this.ana);b.start(t,Math.random());b.stop(t+s+.02)},
  motor(kazi,ucus,isi,kat){if(!this.ac)return;const t=this.ac.currentTime;this.mg.gain.setTargetAtTime(kazi?.2:ucus?.1:.0,t,.05);this.mf.frequency.setTargetAtTime(kazi?420+kat*110+isi*4:220,t,.08);this.mo.frequency.setTargetAtTime((kazi?58:ucus?96:44)+isi*.3,t,.08)},
+ // müzik: her katın kendi gamı ve kalıbı var; seri uzadıkça davul ve üst ses eklenir
+ muzikYok:false,
+ muzik(kat,acik,seri){const A=this.ac;if(!A||this.kapali||this.muzikYok||!acik){this.mzT=0;return}const t=A.currentTime;if(!this.mzT||this.mzT<t-.3){this.mzT=t+.05;this.mzN=0}
+  const G=[[0,2,4,7,9],[0,3,5,7,10],[0,2,5,7,9],[0,4,6,7,11],[0,2,3,7,8],[0,1,5,7,8],[0,3,5,6,10],[0,1,4,6,9],[0,2,3,7,11],[0,2,4,6,9],[0,4,7,9,11],[0,1,3,7,8]][kat]||[0,2,4,7,9],kok=[110,98,87.3,103.8,82.4,73.4,65.4,92.5,61.7,87.3,116.5,55][kat]||110,ad=60/(86+kat*2+Math.min(20,seri*1.5))/2;
+  while(this.mzT<t+.12){const n=this.mzN++,b=this.mzT-t,h=n%16,o=n>>4,z=(a,k)=>{const q=Math.sin((kat+1)*12.9+a*78.2+k*37.7)*43758.5;return q-Math.floor(q)},ses=(i,ok)=>kok*ok*2**((G[i%5]+12*(i/5|0))/12),kok_=[0,3,1,2][o%4];
+   if(h%8==0||h==11)this.nota(ses(kok_,1),ad*2.6,.12,'triangle',b);
+   if(z(h,o%2)<.5&&(o%8)<7)this.nota(ses(Math.floor(z(h+20,o%2)*7)+kok_%2,4),ad*2.2,.045,'sine',b);
+   if(seri>2&&h%4==2)this.hisir(.03,.07,6500,b,0,'highpass');if(seri>5&&h%8==0)this.nota(92,.12,.26,'sine',b,.45);if(seri>8&&h%2==0)this.nota(ses(Math.floor(z(h+50,o%4)*8),8),ad*.9,.026,'triangle',b);
+   this.mzT+=ad}},
  ortam(kat,acik,isi){if(!this.ac)return;const k=[110,98,87.3,103.8,82.4,73.4,65.4,92.5,61.7,87.3,116.5,55][kat]||110,t=this.ac.currentTime;this.d1.frequency.setTargetAtTime(k,t,.8);this.d2.frequency.setTargetAtTime(k*1.498+isi*.03,t,.8);this.dg.gain.setTargetAtTime(acik?.05:0,t,.6);
   if(acik&&t>(this.sn||0)){this.sn=t+1.3+Math.random()*2.6;const s=[1,1.2,1.5,1.78,2,2.4,3][Math.random()*7|0];this.nota(k*2*s,1.8,.035,'sine');this.nota(k*4*s,1.1,.012,'sine',.25)}},
  kir(kat){this.hisir(.12,.26,900-kat*50,0,140);this.nota(110-kat*6,.09,.16,'square',0,.5)},
@@ -35,6 +44,10 @@ const Ses={ac:null,kapali:false,
  dusur(){[700,560,640].forEach((f,i)=>this.nota(f,.05,.12,'square',i*.09,.8));this.nota(210,.16,.25,'sine',.3,.7);this.nota(660,.25,.13,'triangle',.4)},
  kapak(){this.hisir(.16,.2,500,0,1700,'bandpass');this.nota(120,.1,.14,'square',.02,1.4)},
  muhur(){this.nota(70,.22,.6,'sine',.16,.5);this.hisir(.09,.5,900,.16,200);this.nota(988,.3,.09,'triangle',.34);this.nota(1319,.4,.09,'triangle',.42)},
+ seri(n){const m=[0,2,4,7,9],f=440*2**((m[n%5]+12*Math.min(2,n/5|0))/12);this.nota(f,.16,.1,'triangle',.07);this.nota(f*2,.2,.04,'sine',.1)},
+ ping(q){this.nota(900+q*700,.16,.05+q*.05,'sine')},
+ yolla(){this.nota(110,1,.16,'sawtooth',0,2.4);for(let i=0;i<6;i++)this.hisir(.03,.14,2400,i*.12,0,'bandpass')},
+ alkis(){for(let i=0;i<14;i++)this.hisir(.05,.12+Math.random()*.08,1800+Math.random()*1500,i*.055+Math.random()*.03,0,'bandpass')},
  pisti(){[988,1319].forEach((f,i)=>{this.nota(f,.7,.14,'sine',i*.16);this.nota(f*2.01,.4,.05,'sine',i*.16)})},
  tepsi(){this.hisir(.18,.25,1800,0,3200,'bandpass');this.nota(300,.12,.2,'square',.16,.6);this.hisir(.7,.12,700,.2,1900,'bandpass')},
  seviye(){[0,4,7,12].forEach((n,i)=>this.nota(523*2**(n/12),.28,.13,'square',i*.07));this.nota(1047,.7,.12,'triangle',.3)},

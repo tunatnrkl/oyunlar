@@ -19,7 +19,7 @@ function matkapCiz(g,l,faz,isi){ // vida gibi dönen koni: kenar dişleri ve olu
  g.restore();g.strokeStyle=CZ;g.lineWidth=.027;yol(g,p);g.stroke();
  if(l>4){const z=kesir(faz*.21);g.fillStyle='#fff';g.globalAlpha=Math.sin(z*3.14);yild(g,x0+L*(.25+z*.5),-.09+z*.07,.06);g.globalAlpha=1}}
 function makine(g,m){
- const{t,sv,isi=0,can=1,kazi=0,ucus=0,palet=0,yakit=1,yuk=[],bak=0,ez=0,korku=0,yanip=1}=m,A=SAC[sv.govde],k=x=>isi>.02?kar(x,'#ff3a12',isi*.42):x,[ana,ko,ac,sus]=[k(A[0]),k(A[1]),A[2],A[3]],nef=C.az?0:Math.sin(t*(ucus?21:9))*.006;
+ const{t,sv,isi=0,can=1,kazi=0,ucus=0,palet=0,yakit=1,yuk=[],bak=0,ez=0,korku=0,yanip=1}=m,A=m.altin?['#f2bb2a','#94620c','#fff6bf','#d13a5a']:SAC[sv.govde],k=x=>isi>.02?kar(x,'#ff3a12',isi*.42):x,[ana,ko,ac,sus]=[k(A[0]),k(A[1]),A[2],A[3]],nef=C.az?0:Math.sin(t*(ucus?21:9))*.006;
  g.save();g.translate(0,.47);g.scale(1+ez*.16,1-ez*.22);g.translate(0,-.47);if(kazi&&!C.az)g.translate(Math.sin(t*71)*.012,Math.cos(t*63)*.012);
  g.lineJoin='round';g.lineCap='round';g.strokeStyle=CZ;
  // --- itici alevleri: motor büyüdükçe uzar, sonda maviye döner

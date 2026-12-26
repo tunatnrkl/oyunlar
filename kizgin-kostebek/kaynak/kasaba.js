@@ -49,14 +49,10 @@ const BCIZ={
    g.strokeStyle='#ffcb3d';g.lineWidth=.045;g.beginPath();g.moveTo(x-r*.6,-1.18+r+.13);g.lineTo(x+r*.6,-1.18+r+.13);g.stroke();g.strokeStyle='#1b0d14';g.lineWidth=.05}
   if(haz){const y=-3.05+(C.az?0:Math.abs(Math.sin(t*4))*-.12);g.fillStyle='#ffcb3d';daire(g,-1.05,y,.26);g.beginPath();g.arc(-1.05,y,.26,0,7);g.stroke();tabela(g,'!',-1.05,y+.02,.36,'#1b0d14',0,0)}
   tabela(g,'Fırın',-.1,-2.5,.42,'#ffd98a')},
- // tüplü televizyon: isteyene reklam
- reklam(g,t,o){const y=o.yayin;kapsul(g,-1.2,-1.02,2.4,1.02,.06,dik(g,-1.02,0,'#c08a50','#8a5a34'));g.lineWidth=.03;g.beginPath();g.moveTo(-1.2,-.68);g.lineTo(1.2,-.68);g.moveTo(-1.2,-.34);g.lineTo(1.2,-.34);g.stroke();g.lineWidth=.05;
-  g.lineCap='round';for(const d of[-1,1]){g.strokeStyle='#1b0d14';g.lineWidth=.1;g.beginPath();g.moveTo(0,-2.98);g.lineTo(d*.62,-3.72);g.stroke();g.strokeStyle='#cfd8e0';g.lineWidth=.045;g.stroke();g.strokeStyle='#1b0d14';g.fillStyle='#cfd8e0';daire(g,d*.62,-3.74,.08)}g.lineCap='butt';g.lineWidth=.05;
-  kapsul(g,-1.45,-2.98,2.9,1.94,.24,dik(g,-2.98,-1.04,'#ff9a5c','#e2602e','#a83a18'));g.fillStyle='#ffffff38';kutu(g,-1.3,-2.9,2.6,.1,.05);g.fill();kapsul(g,-1.24,-2.72,1.94,1.42,.26,'#1b1420');g.save();kutu(g,-1.16,-2.64,1.78,1.26,.22);g.clip();
-  if(y){g.fillStyle='#2bbdab';g.fillRect(-1.2,-2.7,2,1.4);g.fillStyle='#ffcb3d';for(let i=0;i<8;i++){const a=i*.785+t*.4;yol(g,[[-.27,-1.9],[-.27+Math.cos(a)*2,-1.9+Math.sin(a)*2],[-.27+Math.cos(a+.32)*2,-1.9+Math.sin(a+.32)*2]]);g.globalAlpha=.5;g.fill()}g.globalAlpha=1;g.save();g.translate(-.77,-2.42+(C.az?0:Math.abs(Math.sin(t*3))*-.05));dayi(g);g.restore()}
-  else{const k=C.az?0:t*16|0;for(let j=0;j<9;j++)for(let i=0;i<13;i++){const v=cs(i,j,k)*120+60|0;g.fillStyle=`rgb(${v},${v},${v+12})`;g.fillRect(-1.17+i*.14,-2.65+j*.142,.145,.147)}}
-  g.fillStyle='#ffffff2e';yol(g,[[-1.1,-2.64],[-.5,-2.64],[-.95,-1.4],[-1.2,-1.4]]);g.fill();g.restore();
-  for(const[a,c]of[[-2.42,.17],[-1.98,.13]]){g.fillStyle='#fff0d6';daire(g,1.06,a,c);g.lineWidth=.04;g.beginPath();g.arc(1.06,a,c,0,7);g.moveTo(1.06,a);g.lineTo(1.06+c*.7,a-c*.5);g.stroke()}g.fillStyle=y&&t%1.4<.7?'#8dffb0':'#5a2a14';daire(g,1.06,-1.6,.07);g.lineWidth=.05;tabela(g,'Reklam',0,-1.02,.36,'#fff')},
+ // ilan panosu: üç iş asılıdır
+ pano(g,t,o){const q=o.s.sip;for(const x of[-1.35,1.13])kapsul(g,x,-3.1,.22,3.1,.05,'#8a5a34');kapsul(g,-1.62,-3.05,3.24,1.95,.08,dik(g,-3.05,-1.1,'#d39a5c','#b0743c'));g.fillStyle='#8f5a2c';kutu(g,-1.48,-2.92,2.96,1.68,.05);g.fill();
+  for(let i=0;i<3;i++){const x=-.96+i*.96,a=[-.07,.05,-.03][i],L=q&&q.L[i],k=q&&q.sec==i;g.save();g.translate(x,-2.1+(k?-.04:0));g.rotate(a+(C.az?0:Math.sin(t*1.3+i*2)*.015));g.fillStyle=k?'#fff':'#f6e3bf';g.fillRect(-.4,-.55,.8,1.05);g.lineWidth=.035;g.strokeRect(-.4,-.55,.8,1.05);if(L){tane(g,L.c,0,-.12,.24,1);g.strokeStyle='#8a7060';g.lineWidth=.04;g.beginPath();g.moveTo(-.26,.24);g.lineTo(.26,.24);g.moveTo(-.26,.36);g.lineTo(.1,.36);g.stroke();g.strokeStyle='#1b0d14'}g.fillStyle=k?'#2fae72':'#d8302f';daire(g,0,-.5,.08);g.lineWidth=.03;g.beginPath();g.arc(0,-.5,.08,0,7);g.stroke();g.lineWidth=.05;g.restore()}
+  g.fillStyle='#d8432b';yol(g,[[-1.85,-3.02],[0,-3.72],[1.85,-3.02]]);g.fill();g.stroke();tabela(g,'İlan',0,-3.2,.42,'#fff')},
  // alet çantası: garaj
  garaj(g,t,o){const ac=o.bina=='garaj';
   const alet=(x,a,f)=>{g.save();g.translate(x,-1.7);g.rotate(a);f();g.restore()};
@@ -109,7 +105,7 @@ function urun(g,t,id){g.lineJoin='round';g.lineCap='round';g.lineWidth=.045;g.st
 // ---- mahzen: garajın ve marketin yer altındaki odası, toprağın içinde kesit olarak görünür
 function mahzenCiz(cv,w,h,tip){const d=C.d;cv.width=w*d;cv.height=h*d;cv.style.width=w+'px';cv.style.height=h+'px';const g=cv.getContext('2d');g.scale(d,d);
  const yolu=(p,s)=>{const n=26,L=[];for(let i=0;i<=n;i++)L.push([p+(w-2*p)*i/n,p*.5+cs(i,s)*5]);for(let i=1;i<=n;i++)L.push([w-p-cs(i,s+1)*6,p+(h-p)*i/n]);for(let i=1;i<=n;i++)L.push([w-p-(w-2*p)*i/n,h+4]);for(let i=1;i<n;i++)L.push([p+cs(i,s+2)*6,h-(h-p)*i/n]);yol(g,L)};
- const G=tip=='garaj',D=G?['#2e6a66','#255652','#3d807a']:tip=='isle'?['#7a3526','#5f281d','#964632']:['#6b4391','#553276','#8257ab'];
+ const G=tip=='garaj',D=G?['#2e6a66','#255652','#3d807a']:tip=='pano'?['#3f6b45','#315536','#548a5a']:tip=='isle'?['#7a3526','#5f281d','#964632']:['#6b4391','#553276','#8257ab'];
  g.fillStyle='#1b0d14';yolu(1,3);g.fill();g.fillStyle='#7a4429';yolu(4,3);g.fill();g.save();yolu(11,7);g.clip();g.fillStyle=D[0];g.fillRect(0,0,w,h);
  if(G){g.fillStyle=D[1];for(let y=22;y<h;y+=18)for(let x=20+(y/18&1)*0;x<w;x+=18)daire(g,x,y,2)}
  else for(let j=0,y=8;y<h;y+=24,j++)for(let x=-(j%2)*28;x<w;x+=56){g.fillStyle=cs(x,j)>.7?D[2]:cs(x,j)<.2?D[1]:D[0];g.fillRect(x+1.5,y+1.5,53,21)}
