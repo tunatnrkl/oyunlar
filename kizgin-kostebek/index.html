@@ -107,13 +107,13 @@ const MADEN={
  k:{ad:'Safir',d:9500,kg:90,p:120000,m:600},l:{ad:'Kehribar',d:15500,kg:100,p:190000,m:735},m:{ad:'Obsidyen',d:26500,kg:115,p:290000,m:880},n:{ad:'Ay taşı',d:45000,kg:130,p:440000,m:1025},o:{ad:'Kor taşı',d:72000,kg:150,p:650000,m:1165}};
 const HAM='abcdefghijklmno',isMaden=c=>c>='a'&&c<='o',HAZ_P=100000,ODUL=28500000,KAYA_Y=66,LAV_Y=240,GAZ_Y=380;
 // işleme: tek madenden külçe (KUL kat), iki madenden takı (TAK kat). y: bir parça için gerekenler
-const KUL=1.5,TAK=2.1;
+const KUL=1.35,TAK=1.8;
 const TARIF=[{ad:'Çan',y:{a:2,b:1}},{ad:'Ayna',y:{b:2,c:1}},{ad:'Kolye',y:{c:2,d:1}},{ad:'Saat',y:{d:2,e:1}},{ad:'Zümrüt yüzük',y:{e:2,g:1}},{ad:'Pusula',y:{f:2,h:1}},{ad:'Elmas taç',y:{g:2,i:1}},{ad:'Yıldız asa',y:{h:2,j:1}},{ad:'Safir küpe',y:{i:1,k:1}},{ad:'Kehribar vazo',y:{j:1,l:1}},{ad:'Kara maske',y:{k:1,m:1}},{ad:'Ay feneri',y:{l:1,n:1}},{ad:'Kor kalp',y:{m:1,o:1}}];
 const FIRIN={goz:[1,2,2,3,3,4],kap:[12,20,35,55,85,130],f:[0,3000,25000,250000,1500000,6000000],l:['Küçük kuzine','Çift gözlü kuzine','Derin tepsili','Üç gözlü','Harlı ocak','Dev fırın']};
 const HAZINE={1:{ad:'Dinozor kemiği',d:1000},2:{ad:'Hazine sandığı',d:5000},3:{ad:'Yaratık iskeleti',d:25000},4:{ad:'Kayıp tılsım',d:250000}};
 const FY=[0,750,2000,5000,20000,100000,500000,1000000,1800000,3000000,4500000,6000000];
 // 7. seviyeden sonra parçaların fiyatı ayrışır: hepsi birden değil, sırayla alınır
-const ZAM=[,,,,,1.35,1.2,2.1,2.25,3.7,5,6.2],FARK={depo:.7,motor:.9,matkap:1.1,ambar:1.2,govde:1.3,sogutucu:.7};
+const ZAM=[,,,,,1.1,1,1.7,1.8,3,4,5],FARK={depo:.7,motor:.9,matkap:1.1,ambar:1.2,govde:1.3,sogutucu:.7};
 const PARCA={
  matkap:{ad:'Matkap',ne:'Daha hızlı kazar',v:[20,28,40,50,70,95,120,150,185,225,270,320],l:['Paslı uç','Çelik uç','Altın uç','Zümrüt uç','Yakut uç','Elmas uç','Yıldız uç','Safir uç','Kehribar uç','Obsidyen uç','Ay uç','Kor uç']},
  govde:{ad:'Gövde',ne:'Daha çok hasar kaldırır',v:[10,17,30,50,80,120,180,260,360,480,640,850],l:['Teneke','Demir','Tunç','Çelik','Platin','Titan','Kalkanlı','Safir','Kehribar','Obsidyen','Ay taşı','Kor']},
@@ -1487,7 +1487,7 @@ function dukkanBak(dt){const s=oy.s;if(bin=='isle'&&(firT-=dt)<=0){firT=.25;firS
 // ---- yazılar
 // Aynı anda tek yazı görünür. Kısa tepkiler (3 saniyeden az) hemen çıkar, ötekiler sıraya girer; sıra en çok üç yazıdır
 let ipT=0,telT=0,sira=[];const ipYaz=(m,sn)=>{$('ipucu').textContent=m;$('ipucu').hidden=false;ipT=sn};
-function ipucu(m,sn=4,ders_,acil){if((!kapis()||acil)&&telT<=0&&baT<=0&&(ipT<=0||sn<3||ipT>50||ipT<.7)){ipYaz(m,sn);return}if(sn<3||sira.some(q=>q.m==m))return;sira.push({m,sn,ders_});while(sira.length>3){const i=sira.findIndex(q=>!q.ders_&&!q.tel);sira.splice(i<0?0:i,1)}}
+function ipucu(m,sn=4,ders_,acil){if((!kapis()||acil)&&telT<=0&&baT<=0&&(ipT<=0||sn<3||ipT>50||ipT<.7)){ipYaz(m,sn);return}if(sn<3||sira.some(q=>q.m==m))return;sira.push({m,sn,ders_});while(sira.filter(q=>!q.tel).length>3){let i=sira.findIndex(q=>!q.ders_&&!q.tel);if(i<0)i=sira.findIndex(q=>!q.tel);sira.splice(i,1)}}
 const kapis=()=>oy.s.dev&&oy.py>odaU(oy.s)-6;function siraBak(){if(kapis()||telT>0||baT>0||ipT>0||!sira.length)return;const q=sira.shift();q.tel?telsiz(q.tel):ipYaz(q.m,q.sn)}
 function ders(k,m,sn){const d=oy.s.ders;if(d[k])return;d[k]=1;ipucu(m,sn,1)}
 const titre=p=>{try{navigator.vibrate?.(p)}catch(e){}};
@@ -1495,7 +1495,7 @@ const titre=p=>{try{navigator.vibrate?.(p)}catch(e){}};
 let baT=0,roT=0;function bant(b,a){const E=$('bant');E.innerHTML=`<b>${b}</b><span>${a}</span>`;E.hidden=false;baT=3.4;$('ipucu').hidden=true;ipT=0;E.style.animation='none';E.offsetWidth;E.style.animation=''}
 function rozet(im,b,a){const E=$('rozet');E.innerHTML=`<img src="${im}" alt=""><span><b>${b}</b>${a}</span>`;E.hidden=false;roT=2.6;E.style.animation='none';E.offsetWidth;E.style.animation=''}
 function notAc(k,n){const[w,m]=NOT[k];telsiz({yaz:w,s:`${m}`,kisi:KURT[w].ad});if(n==12)setTimeout(()=>ipucu('Ninninin bütün sözleri tamam. Yerin kalbi seni daha sakin karşılayacak.',6),200)}
-function telsiz(e){if(kapis()&&e.kim!='d'||telT>0||baT>0||ipT>0&&ipT<50){sira.push({tel:e});return}$('ipucu').hidden=true;ipT=0;const K=$('telsiz'),q=K.firstElementChild.getContext('2d');q.setTransform(108,0,0,108,0,0);q.clearRect(0,0,1,1);if(e.yaz!=null){q.save();q.translate(.5,1.02);q.scale(1.1,1.1);koylu(q,e.yaz,0,0);q.restore()}else(e.kim=='d'?dayi:madenci)(q);K.classList.toggle('not',e.yaz!=null);K.lastElementChild.textContent=e.s;if(e.kisi){const b=document.createElement('b');b.textContent='Not: '+e.kisi;K.lastElementChild.append(b)}if(e.p){const b=document.createElement('b');b.textContent='+'+tl(e.p)+' para';K.lastElementChild.append(b)}K.hidden=false;telT=6.5;Ses.telsiz()}
+function telsiz(e){if(kapis()&&e.kim!='d'||telT>0||baT>0||ipT>0&&ipT<50){const i=sira.findIndex(q=>!q.tel);sira.splice(i<0?sira.length:i,0,{tel:e});return}$('ipucu').hidden=true;ipT=0;const K=$('telsiz'),q=K.firstElementChild.getContext('2d');q.setTransform(108,0,0,108,0,0);q.clearRect(0,0,1,1);if(e.yaz!=null){q.save();q.translate(.5,1.02);q.scale(1.1,1.1);koylu(q,e.yaz,0,0);q.restore()}else(e.kim=='d'?dayi:madenci)(q);K.classList.toggle('not',e.yaz!=null);K.lastElementChild.textContent=e.s;if(e.kisi){const b=document.createElement('b');b.textContent='Not: '+e.kisi;K.lastElementChild.append(b)}if(e.p){const b=document.createElement('b');b.textContent='+'+tl(e.p)+' para';K.lastElementChild.append(b)}K.hidden=false;telT=6.5;Ses.telsiz()}
 function olaylar(){const L=oy.ol;oy.ol=[];for(const e of L){const s=oy.s,k=katOf(Math.max(1,oy.py)),R=RENK[k];
  if(e.ad=='kir'){const gu=s.sv.matkap;kirinti(e.x+.5,e.y+.5,k,(isMaden(e.c)?6:8)+(gu*.8|0),1+gu*.05);Ses.kir(k);C.sars=Math.max(C.sars,.2+gu*.012);if(!isMaden(e.c))titre(KIR[k][4]);
   // yeni uç takıldıysa farkı ilk kazıda söylenir

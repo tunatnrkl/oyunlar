@@ -141,3 +141,11 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Seri sayarken maden adı, "Çift!" ve hasar sayısı sayacın üstüne binmiyor, yanında çıkıyor. "Az kaldı" hangi katın dibi olduğunu söylüyor. "Onar" çantada varsa gazın yarısı kadar pay bırakıyor.
 - Dört usta botu son hâlle: 8,04 / 8,17 / 7,76 / 8,10 saat; en uzun yeniliksiz süre 26 dakika.
 - Bitti: 08:58
+
+## Süre kalırsa 8: Rahat oyuncunun süresi
+- Başladı: 08:59
+- Ölçüm yenilendi: önceki ayar 8'er botla usta 7,96, rahat oyuncu 12,26 saatmiş (önceki üç botluk ölçüm iyimsermiş).
+- Külçe 1,5 yerine 1,35 kat, takı 2,1 yerine 1,8 kat; 5. seviyeden sonraki fiyatlar yaklaşık %20 indi. Yeni ölçüm: usta 7,56 (6,9–8,5), rahat oyuncu 11,13 (10,4–12,9). 10 saat hedefinin hâlâ üstünde.
+- Bulunan kusur: Dayı'nın telsizi ipuçlarının arkasında bekliyor, sıra taşınca silinebiliyordu (12 denemede 3). Artık sıranın başına geçer, silinmez: 16'da 16.
+- Ölçüm botu kaya ardındaki tek hedefe takılıp 48 dakika bekleyebiliyordu; hedef başına 45 saniye sınırı kondu.
+- Bitti: 09:23

@@ -13,7 +13,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | 6 parça, 12'şer seviye; 5. seviyeden sonrası süreye göre pahalılanır (`ZAM`), bazı seviyeler para yanında maden de ister (`MALZ`) | `PARCA`, `FY`, `fiyat` |
 | 8 eşya | `ESYA` |
 | Yüzeyde 6 bina: kayıt, yakıt, alım, fırın, garaj, market | `BINA`, `binaBak`, `bas` |
-| Fırın: tek maden külçe olur (1,5 kat), iki çeşit maden takı olur (2,1 kat); kazarken ve oyun kapalıyken de pişer; 6 fırın seviyesi | `TARIF`, `FIRIN`, `secenek`, `firinKoy`, `donusSure` |
+| Fırın: tek maden külçe olur (1,35 kat), iki çeşit maden takı olur (1,8 kat); kazarken ve oyun kapalıyken de pişer; 6 fırın seviyesi | `TARIF`, `FIRIN`, `secenek`, `firinKoy`, `donusSure` |
 | Madenci seviyesi 1–50, beşin katlarında kalıcı ustalık | `sevXp`, `USTALIK` |
 | Her katta 3 hedef; üçü bitince satışlar kalıcı %1 artar. Hedef, katına inilmeden tamamlanmaz | `HEDEF`, `HODUL`, `hedBak`, `pay` |
 | Seri: 4,5 saniye ara vermeden bulunan maden, üçüncüden sonra artan ek para verir (en çok %15, kristalde 2, dipte 3 katı) | `seri` |
@@ -59,7 +59,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | `araclar/deprem.js` | Depremden sonra depolardan yüzeye yol kalıyor mu: `node araclar/deprem.js KAYIT_KLASÖRÜ` |
 | `GUNLUK.md` | Geliştirme günlüğü: her turda sıkan şeyler, yapılanlar, ölçümler |
 
-**Son ölçüm (26 Aralık 2026):** durmadan oynayan 12 bot ortalama 7,9 saatte bitirdi (7,5–8,6). Rahat oynayan 3 bot 11,3–11,9 saatte bitirdi, bu hedeflenen 10 saatin üstünde. Hiçbir usta botta yeni bir şey görmeden 26 dakikadan uzun süre geçmedi. Bunlar bot ölçümüdür; gerçek oyuncu ve gerçek telefon denemesi yok, sesler kulakla dinlenmedi.
+**Son ölçüm (26 Aralık 2026):** durmadan oynayan 8 bot ortalama 7,6 saatte bitirdi (6,9–8,5). Rahat oynayan 8 bot ortalama 11,1 saatte bitirdi (10,4–12,9), bu hedeflenen 10 saatin üstünde. Hiçbir usta botta yeni bir şey görmeden 30 dakikadan uzun süre geçmedi. Bunlar bot ölçümüdür; gerçek oyuncu ve gerçek telefon denemesi yok, sesler kulakla dinlenmedi.
 
 Tarayıcı isteyen denetimlerden önce bu klasörde `python3 -m http.server 8765` çalıştırılır.
 

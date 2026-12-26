@@ -12,13 +12,13 @@ const MADEN={
  k:{ad:'Safir',d:9500,kg:90,p:120000,m:600},l:{ad:'Kehribar',d:15500,kg:100,p:190000,m:735},m:{ad:'Obsidyen',d:26500,kg:115,p:290000,m:880},n:{ad:'Ay taşı',d:45000,kg:130,p:440000,m:1025},o:{ad:'Kor taşı',d:72000,kg:150,p:650000,m:1165}};
 const HAM='abcdefghijklmno',isMaden=c=>c>='a'&&c<='o',HAZ_P=100000,ODUL=28500000,KAYA_Y=66,LAV_Y=240,GAZ_Y=380;
 // işleme: tek madenden külçe (KUL kat), iki madenden takı (TAK kat). y: bir parça için gerekenler
-const KUL=1.5,TAK=2.1;
+const KUL=1.35,TAK=1.8;
 const TARIF=[{ad:'Çan',y:{a:2,b:1}},{ad:'Ayna',y:{b:2,c:1}},{ad:'Kolye',y:{c:2,d:1}},{ad:'Saat',y:{d:2,e:1}},{ad:'Zümrüt yüzük',y:{e:2,g:1}},{ad:'Pusula',y:{f:2,h:1}},{ad:'Elmas taç',y:{g:2,i:1}},{ad:'Yıldız asa',y:{h:2,j:1}},{ad:'Safir küpe',y:{i:1,k:1}},{ad:'Kehribar vazo',y:{j:1,l:1}},{ad:'Kara maske',y:{k:1,m:1}},{ad:'Ay feneri',y:{l:1,n:1}},{ad:'Kor kalp',y:{m:1,o:1}}];
 const FIRIN={goz:[1,2,2,3,3,4],kap:[12,20,35,55,85,130],f:[0,3000,25000,250000,1500000,6000000],l:['Küçük kuzine','Çift gözlü kuzine','Derin tepsili','Üç gözlü','Harlı ocak','Dev fırın']};
 const HAZINE={1:{ad:'Dinozor kemiği',d:1000},2:{ad:'Hazine sandığı',d:5000},3:{ad:'Yaratık iskeleti',d:25000},4:{ad:'Kayıp tılsım',d:250000}};
 const FY=[0,750,2000,5000,20000,100000,500000,1000000,1800000,3000000,4500000,6000000];
 // 7. seviyeden sonra parçaların fiyatı ayrışır: hepsi birden değil, sırayla alınır
-const ZAM=[,,,,,1.35,1.2,2.1,2.25,3.7,5,6.2],FARK={depo:.7,motor:.9,matkap:1.1,ambar:1.2,govde:1.3,sogutucu:.7};
+const ZAM=[,,,,,1.1,1,1.7,1.8,3,4,5],FARK={depo:.7,motor:.9,matkap:1.1,ambar:1.2,govde:1.3,sogutucu:.7};
 const PARCA={
  matkap:{ad:'Matkap',ne:'Daha hızlı kazar',v:[20,28,40,50,70,95,120,150,185,225,270,320],l:['Paslı uç','Çelik uç','Altın uç','Zümrüt uç','Yakut uç','Elmas uç','Yıldız uç','Safir uç','Kehribar uç','Obsidyen uç','Ay uç','Kor uç']},
  govde:{ad:'Gövde',ne:'Daha çok hasar kaldırır',v:[10,17,30,50,80,120,180,260,360,480,640,850],l:['Teneke','Demir','Tunç','Çelik','Platin','Titan','Kalkanlı','Safir','Kehribar','Obsidyen','Ay taşı','Kor']},
