@@ -34,6 +34,9 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
 .barr{height:18px;border:4px solid var(--ink);border-radius:10px;background:var(--white);overflow:hidden}.barr i{display:block;height:100%;background:var(--red);transform-origin:0 0}
 #fz{position:absolute;bottom:14px;left:50%;width:min(300px,64vw);transform:translateX(-50%);text-align:center;font-size:17px;line-height:1.2}#fz .barr i{background:linear-gradient(90deg,#ffb81f,#ff4f2a)}
 #combo{position:absolute;right:14px;top:74px;text-align:right;font-size:44px;line-height:.9;color:var(--red);-webkit-text-stroke:7px var(--white);paint-order:stroke fill;transform-origin:100% 0}
+#low{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 70px 22px rgba(230,20,60,.75);animation:hb .9s infinite}
+@keyframes hb{0%,30%,100%{opacity:.35}12%,45%{opacity:1}}
+#fz.ready{animation:rd .35s infinite alternate}@keyframes rd{to{transform:translateX(-50%) scale(1.14)}}
 #combo small{display:block;font-size:18px;line-height:1.2;-webkit-text-stroke:5px var(--white)}
 .ov{position:fixed;inset:0;overflow-y:auto;display:flex;padding:18px 16px;background:rgba(59,20,40,.78);animation:fd .16s}
 @keyframes fd{from{opacity:0}}
@@ -91,7 +94,8 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
   <button id="pz" aria-label="Pause"><svg width="24" height="26" fill="#3b1428"><rect x="3" y="2" width="7" height="22" rx="2"/><rect x="14" y="2" width="7" height="22" rx="2"/></svg></button>
   <div id="bossb" class="f" hidden><span></span><div class="barr"><i></i></div></div>
   <div id="combo" class="f"></div>
-  <div id="fz" class="f"><span>Frenzy</span><div class="barr"><i></i></div></div>
+  <div id="low" hidden></div>
+<div id="fz" class="f"><span>Frenzy</span><div class="barr"><i></i></div></div>
 </div>
 <section id="title" class="ov"><div class="in">
   <header><h1>Pulp!</h1><p>Swing the ball. Smash the fruit.</p></header>
@@ -211,7 +215,7 @@ function kill(S, e) {
   S.kills++; S.combo++; S.comboT = 2.2; S.best = Math.max(S.best, S.combo);
   const mult = Math.min(20, 1 + Math.floor(S.combo / 10)); const pts = (e.slot ? e.slot.pt : F.pt) * mult; S.score += pts;
   S.ev.push({ e: 'kill', k: e.k, x: e.x, y: e.y, r: e.r, c: F.c, pts, combo: S.combo, boss: F.boss });
-  if (S.fzT <= 0 && ++S.fz >= S.fzNeed) { S.fz = 0; S.fzN++; S.fzNeed = 45 + S.fzN * 25; S.fzT = 6; S.ev.push({ e: 'frenzy' }); }
+  if (S.fzT <= 0 && ++S.fz >= S.fzNeed) { S.fz = 0; S.fzN++; S.fzNeed = 45 + S.fzN * 25; S.fzT = 6; S.ev.push({ e: 'frenzy' }); for (const o of S.en) { const d = hyp(o.x - S.hx, o.y - S.hy) || 1; if (o !== e && !o.dead && d < 2000) { o.kx += (o.x - S.hx) / d * 400; o.ky += (o.y - S.hy) / d * 400; S.q.push({ t: .08 + d / 2500, x: o.x, y: o.y, r: 30, d: 2 + S.t / 40 }); } } }
   let xp = e.slot ? e.slot.xp : F.xp, n = F.boss ? 14 : Math.min(4, xp); const each = xp / n;
   for (let i = 0; i < n; i++) { const a = R() * TAU, v = 60 + R() * (F.boss ? 300 : 110); S.seeds.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, v: each, t: 0 }); }
   if (S.seeds.length > 220) { const s = S.seeds.shift(); S.seeds[0].v += s.v; }
@@ -238,14 +242,14 @@ function zap(S, x, y, n, d, not) {
 }
 function ouch(S, by) {
   if (S.inv > 0 || S.fzT > 0 || S.over) return;
-  S.hp--; S.by = by; S.inv = 1.0; S.combo >>= 1; if (S.combo) S.comboT = 2.2; S.ev.push({ e: 'ouch' });
+  S.hp--; S.by = by; S.inv = 1.0; S.combo >>= 1; if (S.combo) S.comboT = 2.2; S.ev.push({ e: 'ouch' }); if (S.hp === 1 && S.fzT <= 0) S.fz = Math.max(S.fz, Math.round(S.fzNeed * .7)); if (S.hp === 1 && S.fzT <= 0) S.fz = Math.max(S.fz, Math.round(S.fzNeed * .7));
   for (const e of S.en) { const d = hyp(e.x - S.hx, e.y - S.hy); if (d < 210 && !FRUIT[e.k].boss) { e.kx += (e.x - S.hx) / (d || 1) * 460; e.ky += (e.y - S.hy) / (d || 1) * 460; } }
   if (S.hp <= 0) { S.over = 'dead'; S.ev.push({ e: 'dead' }); }
 }
 function step(S, dt) {
   if (S.over) return;
   if (!S.tut) S.t += dt; S.inv = Math.max(0, S.inv - dt);
-  if (S.comboT > 0 && (S.comboT -= dt) <= 0) { if (S.combo >= 10) S.ev.push({ e: 'comboend', n: S.combo }); S.combo = 0; }
+  if (S.comboT > 0 && S.fzT <= 0 && (S.comboT -= dt) <= 0) { if (S.combo >= 10) S.ev.push({ e: 'comboend', n: S.combo }); S.combo = 0; }
   if (S.fzT > 0 && (S.fzT -= dt) <= 0) { S.inv = Math.max(S.inv, .8); S.ev.push({ e: 'fzend' }); }
   // hero follows the target
   const dx = S.tx - S.hx, dy = S.ty - S.hy, dd = hyp(dx, dy), ms = 430 * (1 + .15 * lv(S, 'feet')), sp = Math.min(ms, dd * 14), k = 1 - Math.exp(-dt * 22);
@@ -442,7 +446,12 @@ function band() { // look-ahead scheduler, called every frame
 }
 window.Snd = { init, band, get on() { return on; }, set(v) { on = v; if (out) out.gain.value = v ? .75 : 0; }, play(v) { playing = v; }, heat(v) { heat = v; },
   hit(d) { hiss({ f: 500, dur: .06, v: .16 }); tone(170, { to: 90, dur: .07, v: .14 }); },
-  kill(combo, big) { const n = performance.now(); if (n - last > 35) { last = n; cnt = 0; } if (++cnt > 3) return; const i = Math.min(combo - 1, 24), m = 60 + SC[i % 5] + 12 * Math.floor(i / 5) - (i > 14 ? 12 : 0); hiss({ f: 1500, to: 280, dur: big ? .3 : .13, v: big ? .6 : .32 }); tone(hz(m), { v: .15, dur: .2 }); tone(hz(m) * 2, { v: .05, dur: .12, type: 'sine' }); },
+  kill(combo, big) { const n = performance.now(); if (n - last > 35) { last = n; cnt = 0; } if (++cnt > 3) return; const i = Math.max(0, combo - 1), tier = Math.min(19, Math.floor(combo / 10)), m = 60 + tier + SC[(i % 10) % 5] + (i % 10 > 4 ? 12 : 0); /* runs up the scale, each multiplier step starts a semitone higher */ hiss({ f: 1500, to: 280, dur: big ? .3 : .13, v: big ? .6 : .32 }); tone(hz(m), { v: .15, dur: .2 }); tone(hz(m) * 2, { v: .05, dur: .12, type: 'sine' }); },
+  tier(x) { const m = 72 + Math.min(19, x); [0, 7, 12].forEach((d, i) => tone(hz(m + d), { at: i * .045, v: .14, dur: .18, type: 'square' })); },
+  lost() { [67, 62, 55].forEach((m, i) => tone(hz(m), { at: i * .09, v: .17, dur: .22, type: 'sawtooth' })); },
+  thump() { tone(75, { to: 42, dur: .12, v: .5, type: 'sine' }); tone(70, { to: 40, at: .16, dur: .12, v: .35, type: 'sine' }); },
+  ready(k) { tone(660 + k * 660, { dur: .07, v: .1, type: 'square' }); },
+  calm() { hiss({ f: 5000, to: 250, dur: .45, v: .28 }); tone(520, { to: 130, dur: .45, v: .14 }); },
   seed() { tone(1500 + Math.random() * 500, { dur: .05, v: .05, type: 'sine' }); }, boom() { hiss({ f: 700, to: 90, dur: .35, v: .55, ft: 'lowpass' }); tone(110, { to: 38, dur: .3, v: .35, type: 'sine' }); }, zap() { tone(1400, { to: 300, dur: .09, v: .05, type: 'sawtooth' }); },
   level() { [60, 64, 67, 72, 76].forEach((m, i) => tone(hz(m), { at: i * .055, v: .16, dur: .25 })); }, pick() { [67, 72, 79].forEach((m, i) => tone(hz(m), { at: i * .05, v: .15, dur: .22 })); }, tap() { tone(520, { v: .1, dur: .07 }); },
   ouch() { tone(300, { to: 90, dur: .3, v: .3, type: 'sawtooth' }); hiss({ f: 400, dur: .2, v: .3 }); }, boss() { [40, 40, 41, 40].forEach((m, i) => tone(hz(m), { at: i * .2, v: .3, dur: .3, type: 'sawtooth' })); }, frenzy() { for (let i = 0; i < 10; i++) tone(hz(60 + i * 2), { at: i * .035, v: .13, dur: .2, type: 'square' }); hiss({ f: 300, to: 6000, dur: .5, v: .3 }); },
@@ -460,7 +469,17 @@ window.Snd = { init, band, get on() { return on; }, set(v) { on = v; if (out) ou
    - Shop powers raise the win rate, but reward gaps are unchanged and every run still ends: not a flow failure.
    2026-12-25, player report "far too hard to die" (new evidence, overrides the flow pass above)
    - Flow/tension: a better-dodging bot won 69% fresh, 100% with all shop powers -> now 18% and 72%.
-     Cause: slow fruit, 4 hearts, long mercy time, frequent hearts. First 30 s keep the old speed. */
+     Cause: slow fruit, 4 hearts, long mercy time, frequent hearts. First 30 s keep the old speed.
+   2026-12-26, game-feel pass. Paired A/B, same 400 seeds; guard: median run within 10%, wins within 25% of old
+   (median 118 s, 73 wins). Single 100-run samples swing 99-149 s on their own: do not trust them.
+   Weakest three: clutch, combo escalation, tension-release.
+   - Clutch (last heart -> healed or Frenzy before death, 37%): c1 bar fills 2x at 1 heart 47% but weaker than c3 on
+     guard (+9% time); c2 knockback 48%, REJECTED (+13% time); c3 bar jumps to 70% 45%, +2% time, KEPT.
+   - Frenzy release (share of screen cleared in 0.5 s, 19%): d1 small shock 34%; d2 push only 7%, REJECTED;
+     d3 screen-wide shock 64% but timed combo breaks +37%; d4 longer combo timer, no effect; d5 d3 + combo
+     frozen during Frenzy, KEPT (64%, combo breaks below old; final median 129 s, +9.5%, 71 wins).
+   - Sound/visual (bots cannot judge these, only that they fire): pitch no longer stops at combo 25, chime per
+     multiplier step, combo-lost sting, last-heart pulse and heartbeat, Frenzy-ready throb, Frenzy-end sweep. */
 (function () {
 'use strict';
 const G = window.Pulp, A = window.Art, Snd = window.Snd, $ = i => document.getElementById(i), TAU = Math.PI * 2, hyp = Math.hypot, INK = A.INK, R = Math.random;
@@ -494,7 +513,7 @@ function sharpen() { dpr = Math.max(1, Math.min(2, devicePixelRatio || 1) * qual
 let spent = 0, frames = 0;
 function watch(ms) { if (ms > 250) return; spent += ms; if (++frames < 90) return; if (spent / frames > 19 && quality > .5 && dpr > 1) { quality -= .25; sharpen(); } spent = 0; frames = 0; }
 const icons = (el, f, w, d) => A.icon(el, f, w, d);
-const show = id => { for (const x of ['title', 'level', 'gift', 'pause', 'over', 'shop']) $(x).hidden = x !== id; if (id) $(id).scrollTop = 0; cv.classList.toggle('play', !id); };
+const show = id => { if (id) { $('low').hidden = true; delete last.low; } for (const x of ['title', 'level', 'gift', 'pause', 'over', 'shop']) $(x).hidden = x !== id; if (id) $(id).scrollTop = 0; cv.classList.toggle('play', !id); };
 const fmt = n => Math.round(n).toLocaleString('en-US'), clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 
 function fresh(o) { S = G.newGame(Object.assign({ W: vw / sc, H: vh / sc, ball: sv.ball, perm: sv.perm }, o)); parts = []; nums = []; rays = []; trail = []; words = []; acc = 0; hold = 0; ts = 1; shake = 0; shownScore = 0; flash = 0; ending = 0; last = {}; A.cloth(sx2, S.W, S.H); }
@@ -517,13 +536,15 @@ function events() {
     case 'hit': if (e.by === 'ball') { burst(e.x, e.y, 3, '#fff', 160); if (sfx) sfx.hit(); sh = Math.max(sh, e.crit ? 4 : 1.2); if (e.big && !calm) hold = Math.max(hold, .025); }
       if (!q && e.crit && nums.length < 12) nums.push({ x: e.x + (R() - .5) * 26, y: e.y - 24, t: 'BONK ' + Math.round(e.d * 10), s: 34, col: '#ffd21f', a: 0 }); break;
     case 'kill': { A.splat(sx2, e.x, e.y, e.r * (e.boss ? 2 : 1.15), e.c, R() < .4); if (e.boss) for (let i = 0; i < 7; i++) A.splat(sx2, e.x + (R() - .5) * 330, e.y + (R() - .5) * 330, 45 + R() * 40, e.c, 1); burst(e.x, e.y, e.boss ? 70 : 8, e.c, e.boss ? 560 : 250); if (sfx) sfx.kill(e.combo, e.r > 26); sh = Math.max(sh, e.boss ? 20 : e.r / 11); comboPop = 1; if (e.r > 24 && !calm) hold = Math.max(hold, .03);
-      if (q) break; for (const [n, w] of PRAISE) if (e.combo === n) word(w, 66, '#ffd21f'); if (e.k === 'gold') { nums.push({ x: e.x, y: e.y - 30, t: '+15 sugar', s: 38, col: '#ffd21f', a: 0 }); Snd.gold(); burst(e.x, e.y, 40, '#ffd21f', 400); }
+      if (q) break; for (const [n, w] of PRAISE) if (e.combo === n) word(w, 66, '#ffd21f'); if (e.combo % 10 === 0 && e.combo <= 190 && T - (last.tierT || -1) > .35) { last.tierT = T; const x = 1 + e.combo / 10; Snd.tier(x); comboPop = 3; nums.push({ x: e.x, y: e.y - 36, t: 'x' + x + '!', s: 34 + x, col: '#ff5b2a', a: 0 }); } if (e.k === 'gold') { nums.push({ x: e.x, y: e.y - 30, t: '+15 sugar', s: 38, col: '#ffd21f', a: 0 }); Snd.gold(); burst(e.x, e.y, 40, '#ffd21f', 400); }
       if (e.boss) { word(e.boss + ' pulped!', 54, '#fff'); if (!calm) ts = .15; } break; }
     case 'zap': rays.push({ x: e.x, y: e.y, x1: e.x1, y1: e.y1, a: 0 }); if (sfx) sfx.zap(); break;
     case 'boom': parts.push({ x: e.x, y: e.y, vx: 0, vy: 0, r: e.r, a: 0, l: .28, col: e.by === 'stomp' ? '#fff' : '#ff8a1f', ring: 1 }); sh = Math.max(sh, 4); if (sfx) sfx.boom(); break;
     case 'block': burst(e.x, e.y, 4, '#fff', 180); break;
     case 'seed': if (sfx) sfx.seed(); break;
-    case 'ouch': if (sfx) sfx.ouch(); sh = 16; flash = 1; if (!calm) ts = .25; break;
+    case 'ouch': if (sfx) sfx.ouch(); sh = 16; flash = 1; if (!calm) ts = .25; if (!q && S.hp === 1) { word('LAST HEART!', 70, '#ff3b5c'); if (!calm) ts = .12; } break;
+    case 'comboend': if (q) break; Snd.lost(); word('x' + Math.min(20, 1 + Math.floor(e.n / 10)) + ' combo lost', 40, '#fff'); break;
+    case 'fzend': if (q) break; Snd.calm(); break;
     case 'dead': if (q) break; ending = .001; Snd.dead(); Snd.play(false); burst(S.hx, S.hy, 30, '#d8452f', 330); break;
     case 'level': if (sfx) sfx.level(); burst(S.hx, S.hy, 24, '#5fe0c4', 340); break;
     case 'frenzy': if (q) break; word('FRENZY!', 100, '#ff5b2a'); Snd.frenzy(); sh = 12; break;
@@ -617,6 +638,9 @@ function hud() {
   shownScore += (S.score - shownScore) * .2; if (S.score - shownScore < 1) shownScore = S.score; put('sc', fmt(shownScore), v => $('score').textContent = v);
   put('cb', S.combo > 4 ? S.combo : 0, v => $('combo').innerHTML = v ? `${v}<small>combo x${Math.min(20, 1 + Math.floor(v / 10))}</small>` : ''); put('cs', (1 + comboPop * .18).toFixed(2), v => $('combo').style.transform = `scale(${v})`);
   put('fz', S.fzT > 0 ? (S.fzT / 6).toFixed(2) : (S.fz / S.fzNeed).toFixed(2), v => $('fz').querySelector('i').style.transform = `scaleX(${v})`);
+  // one heart left: red pulse and heartbeat. Frenzy nearly full: the bar throbs and ticks higher
+  put('low', S.hp === 1 && !S.over, v => $('low').hidden = !v); if (S.hp === 1 && !S.over && S.t - (last.beat || 0) > .9) { last.beat = S.t; Snd.thump(); }
+  const near = S.fzT > 0 ? 0 : S.fz / S.fzNeed; put('rdy', near >= .7, v => $('fz').classList.toggle('ready', v)); if (near >= .7) put('tick', S.fz, () => { if (S.fz % 3 === 0) Snd.ready((near - .7) / .3); });
   const b = S.boss && S.en.find(e => e.id === S.boss); put('bv', !!b, v => $('bossb').hidden = !v); if (b) { put('bn', b.k, k => $('bossb').firstChild.textContent = G.FRUIT[k].boss); put('bh', Math.max(0, b.hp / b.max).toFixed(3), v => $('bossb').querySelector('i').style.transform = `scaleX(${v})`); }
 }
 

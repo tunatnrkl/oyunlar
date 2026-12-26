@@ -102,7 +102,7 @@ function kill(S, e) {
   S.kills++; S.combo++; S.comboT = 2.2; S.best = Math.max(S.best, S.combo);
   const mult = Math.min(20, 1 + Math.floor(S.combo / 10)); const pts = (e.slot ? e.slot.pt : F.pt) * mult; S.score += pts;
   S.ev.push({ e: 'kill', k: e.k, x: e.x, y: e.y, r: e.r, c: F.c, pts, combo: S.combo, boss: F.boss });
-  if (S.fzT <= 0 && ++S.fz >= S.fzNeed) { S.fz = 0; S.fzN++; S.fzNeed = 45 + S.fzN * 25; S.fzT = 6; S.ev.push({ e: 'frenzy' }); }
+  if (S.fzT <= 0 && ++S.fz >= S.fzNeed) { S.fz = 0; S.fzN++; S.fzNeed = 45 + S.fzN * 25; S.fzT = 6; S.ev.push({ e: 'frenzy' }); for (const o of S.en) { const d = hyp(o.x - S.hx, o.y - S.hy) || 1; if (o !== e && !o.dead && d < 2000) { o.kx += (o.x - S.hx) / d * 400; o.ky += (o.y - S.hy) / d * 400; S.q.push({ t: .08 + d / 2500, x: o.x, y: o.y, r: 30, d: 2 + S.t / 40 }); } } }
   let xp = e.slot ? e.slot.xp : F.xp, n = F.boss ? 14 : Math.min(4, xp); const each = xp / n;
   for (let i = 0; i < n; i++) { const a = R() * TAU, v = 60 + R() * (F.boss ? 300 : 110); S.seeds.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, v: each, t: 0 }); }
   if (S.seeds.length > 220) { const s = S.seeds.shift(); S.seeds[0].v += s.v; }
@@ -129,14 +129,14 @@ function zap(S, x, y, n, d, not) {
 }
 function ouch(S, by) {
   if (S.inv > 0 || S.fzT > 0 || S.over) return;
-  S.hp--; S.by = by; S.inv = 1.0; S.combo >>= 1; if (S.combo) S.comboT = 2.2; S.ev.push({ e: 'ouch' });
+  S.hp--; S.by = by; S.inv = 1.0; S.combo >>= 1; if (S.combo) S.comboT = 2.2; S.ev.push({ e: 'ouch' }); if (S.hp === 1 && S.fzT <= 0) S.fz = Math.max(S.fz, Math.round(S.fzNeed * .7)); if (S.hp === 1 && S.fzT <= 0) S.fz = Math.max(S.fz, Math.round(S.fzNeed * .7));
   for (const e of S.en) { const d = hyp(e.x - S.hx, e.y - S.hy); if (d < 210 && !FRUIT[e.k].boss) { e.kx += (e.x - S.hx) / (d || 1) * 460; e.ky += (e.y - S.hy) / (d || 1) * 460; } }
   if (S.hp <= 0) { S.over = 'dead'; S.ev.push({ e: 'dead' }); }
 }
 function step(S, dt) {
   if (S.over) return;
   if (!S.tut) S.t += dt; S.inv = Math.max(0, S.inv - dt);
-  if (S.comboT > 0 && (S.comboT -= dt) <= 0) { if (S.combo >= 10) S.ev.push({ e: 'comboend', n: S.combo }); S.combo = 0; }
+  if (S.comboT > 0 && S.fzT <= 0 && (S.comboT -= dt) <= 0) { if (S.combo >= 10) S.ev.push({ e: 'comboend', n: S.combo }); S.combo = 0; }
   if (S.fzT > 0 && (S.fzT -= dt) <= 0) { S.inv = Math.max(S.inv, .8); S.ev.push({ e: 'fzend' }); }
   // hero follows the target
   const dx = S.tx - S.hx, dy = S.ty - S.hy, dd = hyp(dx, dy), ms = 430 * (1 + .15 * lv(S, 'feet')), sp = Math.min(ms, dd * 14), k = 1 - Math.exp(-dt * 22);

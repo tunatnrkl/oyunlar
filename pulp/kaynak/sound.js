@@ -25,7 +25,12 @@ function band() { // look-ahead scheduler, called every frame
 }
 window.Snd = { init, band, get on() { return on; }, set(v) { on = v; if (out) out.gain.value = v ? .75 : 0; }, play(v) { playing = v; }, heat(v) { heat = v; },
   hit(d) { hiss({ f: 500, dur: .06, v: .16 }); tone(170, { to: 90, dur: .07, v: .14 }); },
-  kill(combo, big) { const n = performance.now(); if (n - last > 35) { last = n; cnt = 0; } if (++cnt > 3) return; const i = Math.min(combo - 1, 24), m = 60 + SC[i % 5] + 12 * Math.floor(i / 5) - (i > 14 ? 12 : 0); hiss({ f: 1500, to: 280, dur: big ? .3 : .13, v: big ? .6 : .32 }); tone(hz(m), { v: .15, dur: .2 }); tone(hz(m) * 2, { v: .05, dur: .12, type: 'sine' }); },
+  kill(combo, big) { const n = performance.now(); if (n - last > 35) { last = n; cnt = 0; } if (++cnt > 3) return; const i = Math.max(0, combo - 1), tier = Math.min(19, Math.floor(combo / 10)), m = 60 + tier + SC[(i % 10) % 5] + (i % 10 > 4 ? 12 : 0); /* runs up the scale, each multiplier step starts a semitone higher */ hiss({ f: 1500, to: 280, dur: big ? .3 : .13, v: big ? .6 : .32 }); tone(hz(m), { v: .15, dur: .2 }); tone(hz(m) * 2, { v: .05, dur: .12, type: 'sine' }); },
+  tier(x) { const m = 72 + Math.min(19, x); [0, 7, 12].forEach((d, i) => tone(hz(m + d), { at: i * .045, v: .14, dur: .18, type: 'square' })); },
+  lost() { [67, 62, 55].forEach((m, i) => tone(hz(m), { at: i * .09, v: .17, dur: .22, type: 'sawtooth' })); },
+  thump() { tone(75, { to: 42, dur: .12, v: .5, type: 'sine' }); tone(70, { to: 40, at: .16, dur: .12, v: .35, type: 'sine' }); },
+  ready(k) { tone(660 + k * 660, { dur: .07, v: .1, type: 'square' }); },
+  calm() { hiss({ f: 5000, to: 250, dur: .45, v: .28 }); tone(520, { to: 130, dur: .45, v: .14 }); },
   seed() { tone(1500 + Math.random() * 500, { dur: .05, v: .05, type: 'sine' }); }, boom() { hiss({ f: 700, to: 90, dur: .35, v: .55, ft: 'lowpass' }); tone(110, { to: 38, dur: .3, v: .35, type: 'sine' }); }, zap() { tone(1400, { to: 300, dur: .09, v: .05, type: 'sawtooth' }); },
   level() { [60, 64, 67, 72, 76].forEach((m, i) => tone(hz(m), { at: i * .055, v: .16, dur: .25 })); }, pick() { [67, 72, 79].forEach((m, i) => tone(hz(m), { at: i * .05, v: .15, dur: .22 })); }, tap() { tone(520, { v: .1, dur: .07 }); },
   ouch() { tone(300, { to: 90, dur: .3, v: .3, type: 'sawtooth' }); hiss({ f: 400, dur: .2, v: .3 }); }, boss() { [40, 40, 41, 40].forEach((m, i) => tone(hz(m), { at: i * .2, v: .3, dur: .3, type: 'sawtooth' })); }, frenzy() { for (let i = 0; i < 10; i++) tone(hz(60 + i * 2), { at: i * .035, v: .13, dur: .2, type: 'square' }); hiss({ f: 300, to: 6000, dur: .5, v: .3 }); },

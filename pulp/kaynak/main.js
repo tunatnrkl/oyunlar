@@ -8,7 +8,17 @@
    - Shop powers raise the win rate, but reward gaps are unchanged and every run still ends: not a flow failure.
    2026-12-25, player report "far too hard to die" (new evidence, overrides the flow pass above)
    - Flow/tension: a better-dodging bot won 69% fresh, 100% with all shop powers -> now 18% and 72%.
-     Cause: slow fruit, 4 hearts, long mercy time, frequent hearts. First 30 s keep the old speed. */
+     Cause: slow fruit, 4 hearts, long mercy time, frequent hearts. First 30 s keep the old speed.
+   2026-12-26, game-feel pass. Paired A/B, same 400 seeds; guard: median run within 10%, wins within 25% of old
+   (median 118 s, 73 wins). Single 100-run samples swing 99-149 s on their own: do not trust them.
+   Weakest three: clutch, combo escalation, tension-release.
+   - Clutch (last heart -> healed or Frenzy before death, 37%): c1 bar fills 2x at 1 heart 47% but weaker than c3 on
+     guard (+9% time); c2 knockback 48%, REJECTED (+13% time); c3 bar jumps to 70% 45%, +2% time, KEPT.
+   - Frenzy release (share of screen cleared in 0.5 s, 19%): d1 small shock 34%; d2 push only 7%, REJECTED;
+     d3 screen-wide shock 64% but timed combo breaks +37%; d4 longer combo timer, no effect; d5 d3 + combo
+     frozen during Frenzy, KEPT (64%, combo breaks below old; final median 129 s, +9.5%, 71 wins).
+   - Sound/visual (bots cannot judge these, only that they fire): pitch no longer stops at combo 25, chime per
+     multiplier step, combo-lost sting, last-heart pulse and heartbeat, Frenzy-ready throb, Frenzy-end sweep. */
 (function () {
 'use strict';
 const G = window.Pulp, A = window.Art, Snd = window.Snd, $ = i => document.getElementById(i), TAU = Math.PI * 2, hyp = Math.hypot, INK = A.INK, R = Math.random;
@@ -42,7 +52,7 @@ function sharpen() { dpr = Math.max(1, Math.min(2, devicePixelRatio || 1) * qual
 let spent = 0, frames = 0;
 function watch(ms) { if (ms > 250) return; spent += ms; if (++frames < 90) return; if (spent / frames > 19 && quality > .5 && dpr > 1) { quality -= .25; sharpen(); } spent = 0; frames = 0; }
 const icons = (el, f, w, d) => A.icon(el, f, w, d);
-const show = id => { for (const x of ['title', 'level', 'gift', 'pause', 'over', 'shop']) $(x).hidden = x !== id; if (id) $(id).scrollTop = 0; cv.classList.toggle('play', !id); };
+const show = id => { if (id) { $('low').hidden = true; delete last.low; } for (const x of ['title', 'level', 'gift', 'pause', 'over', 'shop']) $(x).hidden = x !== id; if (id) $(id).scrollTop = 0; cv.classList.toggle('play', !id); };
 const fmt = n => Math.round(n).toLocaleString('en-US'), clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 
 function fresh(o) { S = G.newGame(Object.assign({ W: vw / sc, H: vh / sc, ball: sv.ball, perm: sv.perm }, o)); parts = []; nums = []; rays = []; trail = []; words = []; acc = 0; hold = 0; ts = 1; shake = 0; shownScore = 0; flash = 0; ending = 0; last = {}; A.cloth(sx2, S.W, S.H); }
@@ -65,13 +75,15 @@ function events() {
     case 'hit': if (e.by === 'ball') { burst(e.x, e.y, 3, '#fff', 160); if (sfx) sfx.hit(); sh = Math.max(sh, e.crit ? 4 : 1.2); if (e.big && !calm) hold = Math.max(hold, .025); }
       if (!q && e.crit && nums.length < 12) nums.push({ x: e.x + (R() - .5) * 26, y: e.y - 24, t: 'BONK ' + Math.round(e.d * 10), s: 34, col: '#ffd21f', a: 0 }); break;
     case 'kill': { A.splat(sx2, e.x, e.y, e.r * (e.boss ? 2 : 1.15), e.c, R() < .4); if (e.boss) for (let i = 0; i < 7; i++) A.splat(sx2, e.x + (R() - .5) * 330, e.y + (R() - .5) * 330, 45 + R() * 40, e.c, 1); burst(e.x, e.y, e.boss ? 70 : 8, e.c, e.boss ? 560 : 250); if (sfx) sfx.kill(e.combo, e.r > 26); sh = Math.max(sh, e.boss ? 20 : e.r / 11); comboPop = 1; if (e.r > 24 && !calm) hold = Math.max(hold, .03);
-      if (q) break; for (const [n, w] of PRAISE) if (e.combo === n) word(w, 66, '#ffd21f'); if (e.k === 'gold') { nums.push({ x: e.x, y: e.y - 30, t: '+15 sugar', s: 38, col: '#ffd21f', a: 0 }); Snd.gold(); burst(e.x, e.y, 40, '#ffd21f', 400); }
+      if (q) break; for (const [n, w] of PRAISE) if (e.combo === n) word(w, 66, '#ffd21f'); if (e.combo % 10 === 0 && e.combo <= 190 && T - (last.tierT || -1) > .35) { last.tierT = T; const x = 1 + e.combo / 10; Snd.tier(x); comboPop = 3; nums.push({ x: e.x, y: e.y - 36, t: 'x' + x + '!', s: 34 + x, col: '#ff5b2a', a: 0 }); } if (e.k === 'gold') { nums.push({ x: e.x, y: e.y - 30, t: '+15 sugar', s: 38, col: '#ffd21f', a: 0 }); Snd.gold(); burst(e.x, e.y, 40, '#ffd21f', 400); }
       if (e.boss) { word(e.boss + ' pulped!', 54, '#fff'); if (!calm) ts = .15; } break; }
     case 'zap': rays.push({ x: e.x, y: e.y, x1: e.x1, y1: e.y1, a: 0 }); if (sfx) sfx.zap(); break;
     case 'boom': parts.push({ x: e.x, y: e.y, vx: 0, vy: 0, r: e.r, a: 0, l: .28, col: e.by === 'stomp' ? '#fff' : '#ff8a1f', ring: 1 }); sh = Math.max(sh, 4); if (sfx) sfx.boom(); break;
     case 'block': burst(e.x, e.y, 4, '#fff', 180); break;
     case 'seed': if (sfx) sfx.seed(); break;
-    case 'ouch': if (sfx) sfx.ouch(); sh = 16; flash = 1; if (!calm) ts = .25; break;
+    case 'ouch': if (sfx) sfx.ouch(); sh = 16; flash = 1; if (!calm) ts = .25; if (!q && S.hp === 1) { word('LAST HEART!', 70, '#ff3b5c'); if (!calm) ts = .12; } break;
+    case 'comboend': if (q) break; Snd.lost(); word('x' + Math.min(20, 1 + Math.floor(e.n / 10)) + ' combo lost', 40, '#fff'); break;
+    case 'fzend': if (q) break; Snd.calm(); break;
     case 'dead': if (q) break; ending = .001; Snd.dead(); Snd.play(false); burst(S.hx, S.hy, 30, '#d8452f', 330); break;
     case 'level': if (sfx) sfx.level(); burst(S.hx, S.hy, 24, '#5fe0c4', 340); break;
     case 'frenzy': if (q) break; word('FRENZY!', 100, '#ff5b2a'); Snd.frenzy(); sh = 12; break;
@@ -165,6 +177,9 @@ function hud() {
   shownScore += (S.score - shownScore) * .2; if (S.score - shownScore < 1) shownScore = S.score; put('sc', fmt(shownScore), v => $('score').textContent = v);
   put('cb', S.combo > 4 ? S.combo : 0, v => $('combo').innerHTML = v ? `${v}<small>combo x${Math.min(20, 1 + Math.floor(v / 10))}</small>` : ''); put('cs', (1 + comboPop * .18).toFixed(2), v => $('combo').style.transform = `scale(${v})`);
   put('fz', S.fzT > 0 ? (S.fzT / 6).toFixed(2) : (S.fz / S.fzNeed).toFixed(2), v => $('fz').querySelector('i').style.transform = `scaleX(${v})`);
+  // one heart left: red pulse and heartbeat. Frenzy nearly full: the bar throbs and ticks higher
+  put('low', S.hp === 1 && !S.over, v => $('low').hidden = !v); if (S.hp === 1 && !S.over && S.t - (last.beat || 0) > .9) { last.beat = S.t; Snd.thump(); }
+  const near = S.fzT > 0 ? 0 : S.fz / S.fzNeed; put('rdy', near >= .7, v => $('fz').classList.toggle('ready', v)); if (near >= .7) put('tick', S.fz, () => { if (S.fz % 3 === 0) Snd.ready((near - .7) / .3); });
   const b = S.boss && S.en.find(e => e.id === S.boss); put('bv', !!b, v => $('bossb').hidden = !v); if (b) { put('bn', b.k, k => $('bossb').firstChild.textContent = G.FRUIT[k].boss); put('bh', Math.max(0, b.hp / b.max).toFixed(3), v => $('bossb').querySelector('i').style.transform = `scaleX(${v})`); }
 }
 
