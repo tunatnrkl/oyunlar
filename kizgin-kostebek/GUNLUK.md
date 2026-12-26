@@ -66,3 +66,11 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Uzun oyun: botun 7,55 saatlik oyunundan 62 kayıt ve 56 türde 321 olay gerçek arayüzde üç ekran boyunda oynatıldı. Kod hatası çıkmadı, ekrandan taşan yazı yok.
 - Kare süresi tek başına 16,7 ms.
 - Bitti: 06:50
+
+## Süre kalırsa 1: Boş yolculuk
+- Başladı: 06:50
+- En çok sıkan üç şey: (1) ikinci saatten sonra sürenin üçte biri boş kuyuda gidip gelmekti; (2) ileri saatlerde katlar baştan sona oyulmuş oluyor, oyuncu maden değil boş tünel geziyordu; (3) depremde gizli bir yer, var olan tünelin üstüne denk gelip dönüş yolunu kapatabiliyordu (yukarı kazılamadığı için bu sıkışmak demekti).
+- Yapılanlar: açılan her depoya yüzeyden "İn" düğmesiyle bedava asansör. Deprem eski yan galerilerin çoğunu çökertip yeni madenle dolduruyor; kuyular, odalar, depolar ve dönüş yolu duruyor. Yol kapanması giderildi, `araclar/deprem.js` ile 52 kayıtta denendi: 0 kapanma.
+- Ekonomi asansöre göre yeniden kuruldu: 5. ve 6. seviye %30, 7 ve sonrası %70 pahalı.
+- Botlar (8 oyun): 7,81 7,57 7,78 8,62 7,46 8,27 8,27 7,47; ortalama 7,9 saat. Yarım saati aşan yeniliksiz boşluk 5 oyunda var, birinde 66 dakika.
+- Bitti: 07:21

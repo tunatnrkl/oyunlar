@@ -25,7 +25,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | Radyatör belli bir derinliğe kadar dayanır; altında gövde yavaş yavaş erir, sınır önceden yazılır | `ISI_Y`, `isiSinir` |
 | Düşme hasarı, yük ağırlığı, aşağı itince dalış | `fizik`, `agir`, `hiz` |
 | Kaya yalnızca patlatılır; lav ve gaz yakar, radyatör azaltır | `KAYA_Y`, `LAV_Y`, `GAZ_Y`, `lavH`, `gazH` |
-| Deprem: en az 25 dakika arayla; tüneller kalır, aralarına yeni maden gelir | `dukkandanCik`, `tazele` |
+| Deprem: en az 22 dakika arayla; kuyular ve dönüş yolu kalır, eski yan galeriler çöküp yeni madenle dolar | `dukkandanCik`, `tazele`, `gocuk` |
 | 7. katın dibinde Dayı (2000 ve 3500 can), yenilince kapı açılır; en dipte yerin kalbi (üç aşama, 4000'er can) | `dovus`, `devVur`, `kapiAc` |
 | Bitince aynı ocakta devam edilir ya da yeni tura geçilir | `yeniTur` |
 | Yakıt ya da can biterse patlar, son kayda dönülür; yükün yarısı enkazda kalır | `ol2`, `enkazBirak` |
