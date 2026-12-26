@@ -133,3 +133,7 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Yapılanlar: "Kapat" hep görünür yerde; yatayda defter iki sütun, gaz kartı geniş, ipuçları makinenin üstünü örtmüyor; klavye yazısı yalnız bilgisayarda.
 - Rahat oynayan üç bot yeni fiyatlarla: 11,3 / 11,9 / 11,7 saat. Hedef olan 10'un biraz üstünde.
 - Bitti: 08:44
+- 6 dakika kesintisiz son oyun: kare süresi baştan sona 16,5 ms, sayfa öğesi sayısı sabit.
+- Yerin kalbi uyanıkken oyuncu odanın dışında kalırsa neyin saldırdığı görünmüyordu; savaş sırasında ok artık düşmanı gösterir, damar oku gizlenir.
+- README ve CLAUDE.md güncel; bütün denetimler `araclar/` içinde.
+- Bitti: 08:53

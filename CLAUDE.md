@@ -75,7 +75,8 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Oyun: https://claude.ai/artifact/H48Sv9UdkMqea4BBHqbZrr
 
 ### Durum
-- Son güncelleme (Paket 3 ve 4): seri, 12 eser ve boyalar, 8 kayıp madenci ve büyüyen kasaba, 4 yeraltı deposu, kat kuralları, sandıklar, zengin damarlar, müzik; reklam küçük düğme oldu. Televizyon ve sipariş panosu kaldırıldı.
+- Son güncelleme (4 saatlik geliştirme, ayrıntısı `kizgin-kostebek/GUNLUK.md`): katların kendi ses, ışık ve kuralları; gizli yerler, notlar ve ninni; 6 bekçi; 12 kasaba yapısı ve yaşayan madenciler; yüzeyden depoya "İn" asansörü; madeni yenileyen deprem ve zengin damar; kolay sürüş (yukarı basılı tut, eve dön); kayıt hatırlatması; her tutuşta sığan ekranlar.
+- Bot ölçümü: durmadan oynayan 7,5–8,6 saat (ortalama 7,8), rahat oynayan 11,3–11,9 saat (hedef 10, biraz üstünde).
 - Gerçek reklam bağlı değil: `window.KizginReklam` kancası hazır, şimdilik deneme yayını çıkar.
 - Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz; yakıtı oyuncu taşır, madenler yüzeyde satılır.
 - Ad, çizim, söz ve hikâye bize ait kalır; Motherload'dan kopyalanmaz.

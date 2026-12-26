@@ -29,11 +29,13 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | Düşme hasarı, yük ağırlığı, aşağı itince dalış | `fizik`, `agir`, `hiz` |
 | Kaya yalnızca patlatılır; lav ve gaz yakar, radyatör azaltır | `KAYA_Y`, `LAV_Y`, `GAZ_Y`, `lavH`, `gazH` |
 | Deprem: çalışılan katın yarısı boşalınca (en az 7 dakika arayla) ya da 22 dakikadan sonra şansla, dükkândan çıkarken olur. Kuyular ve dönüş yolu kalır, eski yan galeriler çöküp yeni madenle dolar, haritada parlayan zengin bir damar açılır | `dukkandanCik`, `bitik`, `tazele`, `gocuk`, `damarKoy` |
-| Kolay sürüş: yukarı itilince tavana dayanan makine en yakın açıklığa kayar; yüzeyde yana sürerken çukurun üstünden geçer; ilk hızlı düşüş önceden uyarılır; yüzeye iniş zarar vermez | `acikYan`, `fizik` |
+| Kolay sürüş: yukarı basılı tutunca tavana dayanan makine en yakın açıklığa kayar, çıkış görünmüyorsa kazılmış tünellerden yüzeye giden yolu izler (7. seviye motordan sonra yukarı kazar); aşağı basılı tutunca çukura ortalanır, dökme zeminden kazılabilir yere kayar; düşerken yana itince tünel ağzına tutunur; çapraz itişte takılmaz | `acikYan`, `eveTut`, `asagiYan`, `fizik` |
+| Yüzeyde yana sürerken çukurun üstünden geçer; ilk hızlı düşüş önceden uyarılır; yüzeye iniş zarar vermez; düz yukarı uçtukça hız birikir | `fizik`, `ruzBak` |
+| Kayıt yalnızca basınca. Yeni parça ya da 8 dakikalık oyun birikince defterin yanında ünlem çıkar | `emek` |
 | 7. katın dibinde Dayı (2000 ve 3500 can), yenilince kapı açılır; en dipte yerin kalbi (üç aşama, 4000'er can) | `dovus`, `devVur`, `kapiAc` |
 | Bitince aynı ocakta devam edilir ya da yeni tura geçilir | `yeniTur` |
 | Yakıt ya da can biterse patlar, son kayda dönülür; yükün yarısı enkazda kalır | `ol2`, `enkazBirak` |
-| Gaz bölgesine girerken oyun durur, gazın götüreceği can yazılır | `gazTehlike`, `gazSor` |
+| Gaz bölgesine girerken oyun durur, gazın götüreceği can yazılır; çantadaki tamir robotu yetiyorsa "Onar" önerilir | `gazTehlike`, `gazSor` |
 | Yakıt çubuğundaki çizgi, yüzeye dönmeye yetecek yakıttır | `donus` |
 
 **Reklam:** kendiliğinden hiç açılmaz. Yakıt, alım ve fırının yanında küçük bir düğmedir; basınca önce sorulur. Armağanları: yakıt 5 dakika 1,5 kat gider, o satış %25 fazla olur, fırındakiler hemen pişer. Kullanılınca düğme 15 dakika görünmez. İlerlemek için gerekmez. Bu dosyada reklam ağı yoktur, 10 saniyelik "Deneme yayını" gösterilir. Mobil sürümde gerçek reklamı bağlamak için sayfaya `window.KizginReklam={goster(){return Promise}}` eklenir; reklam sonuna kadar izlendiyse `true` dönmelidir.
@@ -50,10 +52,16 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | `kaynak/` | Kurallar, ses, çizim, yeraltı yerleri, makine, kasaba, arayüz, yazı tipleri. `python3 kaynak/yap.py` ile `index.html` üretilir |
 | `araclar/denge.js` | Botla denge ölçümü: `node araclar/denge.js 1 usta` ya da `orta` |
 | `araclar/sina.js` | Fizik ve yol bulma sınaması: `node araclar/sina.js 30` |
+| `araclar/tavan.js`, `asagi.js`, `yandan.js` | Sürüş takılması var mı: tavan köşesi, çukur kenarı, tünel ağzı |
+| `araclar/dugme.js` | Her ekrandaki her düğmeye parmak ulaşıyor mu, üç ekran boyutunda |
+| `araclar/dokunma.js`, `arayuz.js`, `kare.js` | Dokunma ve arayüz sınamaları (eski kayıtlar dahil), kare süresi |
+| `araclar/yetenek.js`, `bekci.js` | Yetenek kuralları ve bekçilerin yenilebilirliği |
 | `araclar/deprem.js` | Depremden sonra depolardan yüzeye yol kalıyor mu: `node araclar/deprem.js KAYIT_KLASÖRÜ` |
 | `GUNLUK.md` | Geliştirme günlüğü: her turda sıkan şeyler, yapılanlar, ölçümler |
 
-SONOLCUM
+**Son ölçüm (26 Aralık 2026):** durmadan oynayan 8 bot ortalama 7,8 saatte bitirdi (7,5–8,6). Rahat oynayan 3 bot 11,3–11,9 saatte bitirdi, bu hedeflenen 10 saatin üstünde. Hiçbir botta yeni bir şey görmeden 25 dakikadan uzun süre geçmedi. Bunlar bot ölçümüdür; gerçek oyuncu ve gerçek telefon denemesi yok, sesler kulakla dinlenmedi.
+
+Tarayıcı isteyen denetimlerden önce bu klasörde `python3 -m http.server 8765` çalıştırılır.
 
 İlerleme yalnızca cihazda (`localStorage`, `kizgin-kostebek-2`) durur. Eski kayıtlar (`v:3`, `v:4`, `v:5`) olduğu gibi taşınır, altına yeni katlar eklenir (`genislet`); depolar, eserler ve madenciler kazılmamış yerlere konur (`sur6`); `v:2`'den para, parçalar ve eşyalar gelir. Dış istek ve satın alma yoktur.
 
