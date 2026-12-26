@@ -126,3 +126,6 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Köşe hatasının ikizleri: (1) altı boşken kenara yarım basan makine aşağı itince inmiyordu (225 denemede 83); şimdi çukura ortalanıyor: 0. (2) Kuyuda düşerken yana itince bir karelik tünele girilemiyordu (120 denemede 9'u girdi); artık tünel ağzına tutunuyor: hepsi giriyor.
 - Yeni denetimler: `araclar/asagi.js`, `araclar/yandan.js`.
 - Bitti: 08:31
+- Kazılamayan kayanın üstünde aşağı basılı tutulunca, yanı zaten açıksa makine kayadan kayıp iner; kazarak dolanmaz, lava ya da gaza sokmaz.
+- "Sat" düğmesi 20 ayrı bekleme ve basış süresinde gerçek dokunuşla denendi: 80 / 80.
+- Bitti: 08:37
