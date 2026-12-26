@@ -14,6 +14,7 @@ Tek dosyalık, internetsiz bir zincirleme patlatma oyunu.
 **Eleme kuralları**
 
 - Baraj ilk turda 4.500 puandır, her turda yaklaşık 1,7 katına çıkar (`ARTIS_A`, `ARTIS_B`). Tur uzadıkça hava daha hızlı kaçar (`sizinti`).
+- Bir zincir tüpe en çok 8 birim hava geri verir (`ZINCIR_HAVA`); tam basınç, altın ve kabarcık bunun dışındadır.
 - İlk iki oyunda hava daha yavaş kaçar. 3. tura ulaşmış oyuncuya kestaneler ve olaylar ilk turdan gelir.
 - Hava bittiğinde barajın en az %70'i tamamsa bir kez "son balon" verilir: zaman yavaşlar, tek balon beş kat puan yazar.
 - Her beş turda bir baraj yerine canavar vardır: 5. turda ahtapot, 10. turda köpek balığı, sonra sırayla.

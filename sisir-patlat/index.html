@@ -260,6 +260,20 @@ button:focus-visible,input:focus-visible+i{outline:4px solid var(--beyaz);outlin
    2026-12-25 kilit sırasında basış yutuluyordu → bekletilir, kilit bitince parmak hâlâ basılıysa balon şişer
    2026-12-25 Stabilite, setTimeout → oyun saati: tek atışta son can gidince duraklatılırsa oyun 0 canla sürüyordu
    2026-12-25 Stabilite, biten görev hemen yazılır → ödülüyle birlikte oyun sonunda yazılır: yarıda kapanınca ödül kayboluyordu
+
+   TÜR: arcade zincirleme patlatma + tur barajı (roguelite kart). Hamle: nereye basılacağı ve ne zaman bırakılacağı.
+   Tur: baraj geçilene dek süren bölüm. Baskı: azalan hava. Patlama: bırakış ve zincir. Kayıp: hava bitmeden baraj geçilememesi.
+
+   2026-12-26 game feel turu 1, ölçüm: tohumlu bot, 100'er el, 360×640. En zayıflar: Self-made tension, Relief-problem loop, Flow.
+   TUTULDU  Self-made tension: zincirden dönen hava sınırsız → zincir başına en çok 8 (tam basınç ve altın ayrı).
+            Orta bot tur sonu havası %96 → %79, 4. turda en az hava %38 → %23, acemi ilk turda ölüm 14 → 12 / 100.
+            Bedeli: orta bot ortanca tur 6 → 5, puan 260 bin → 186 bin. Usta bot az etkilenir (%100 → %98).
+   GERİ     Self-made tension: hava dönüş katsayıları düşürülsün: acemi ilk turda ölüm 9 → 19 / 60.
+   GERİ     8 sınırı + tam basınç havası 5 → 2: acemi ilk turda ölüm 14 → 20 / 100 (yalnızca 2. turdan sonra: 17).
+   GERİ     Relief-problem: havuz yavaş dolsun (4+eksik*.45 ve 7+eksik*1.1): ilki oyunu çökertti, ikincisinde orta zincir 36 → 27.
+   GERİ     Relief-problem: zincirde dolum katsayısı .24 → .04 ve .15: zincir 36 → 25, usta puanı %44 düştü.
+   GERİ     Flow: SIZ_B .4 → 1.1 ve .7, T1 ile birlikte: orta botta 5. tura ulaşan 84 → 57 ve 59 / 100.
+   GERİ     Flow: ARTIS_B 1.66 → 1.95: acemi botta 4. tur ve üstüne çıkan 27 → 0 / 100.
 */
 {
 /* ───────── Küçük yardımcılar ───────── */
@@ -675,7 +689,7 @@ function tekAdim(dt,suren){
   else if(o.durum==='ara'){o.durumSure+=dt;if(o.durumSure>1.15)asamaKur()}
   else if(o.durum==='son'){o.durumSure+=dt;if(o.durumSure>.9)bitir()}
 }
-const ARTIS_A=4500,ARTIS_B=1.66,SIZ_A=4.6,SIZ_B=.4,SIZ_C=12;
+const ZINCIR_HAVA=8,ARTIS_A=4500,ARTIS_B=1.66,SIZ_A=4.6,SIZ_B=.4,SIZ_C=12;
 // hava kaçağı: tur uzadıkça hızlanır; ilk iki oyun daha yumuşaktır
 const sizinti=()=>(SIZ_A+SIZ_B*(o.seviye-1)+o.turSure*.06+max(0,o.turSure-SIZ_C)*.25)*(o.acemi?.7:1);
 const topSayisi=()=>!o?52:o.tur==='tek'||o.temizlik?0:min(96,46+min(12,o.tur==='altmis'?8:o.seviye)+9*P('kalabalik'))+(olayda('minik')||kural('minik')?34:0)-(kural('dev')?16:0)-(o.patron?8:0);
@@ -752,7 +766,8 @@ function topPatla(t){
   if(oyunda){
     o.zincir++;o.turZincir=max(o.turZincir,o.zincir);o.top++;o.zincirSure=pencere();zincirVur=1;o.enZincir=max(o.enZincir,o.zincir);
     const puan=10*carpan()*(t.tur==='altin'?5:1)*(t.dev?25:1)*(olayda('renk')&&!t.tur&&t.ren===o.olay.ren?3:1);o.asamaTop++;o.puan+=puan;o.zincirPuan+=puan;o.son={x:t.x,y:t.y};
-    havaVer((o.zincir<=4?.25:o.zincir<=14?.75:o.zincir<=40?.3:.08)+(t.tur==='kabarcik'?6:0)+(t.tur==='altin'?olayda('altin')?3:9:0));
+    const kademe=o.zincir<=4?.25:o.zincir<=14?.75:o.zincir<=40?.3:.08;if(o.zincir===1)o.zincirHava=0;const donen=max(0,min(kademe,ZINCIR_HAVA-o.zincirHava));o.zincirHava+=donen; // bir zincir tüpü en çok bu kadar doldurur
+    havaVer(donen+(t.tur==='kabarcik'?6:0)+(t.tur==='altin'?olayda('altin')?3:9:0));
     if(t.tur==='altin'){o.altin++;o.para++;if(o.tur!=='sonsuz')yazi.push({x:t.x,y:t.y,m:'5 kat',s:17,t:0,sure:.9});else{let q=o.altinYazi;if(!q||q.t>.6||!yazi.includes(q)){q=o.altinYazi={n:0,s:19,sure:1};yazi.push(q)}q.n++;Object.assign(q,{x:t.x,y:t.y,t:0,m:'+'+q.n+' altın'})}}
     if(t.tur==='kabarcik')yazi.push({x:t.x,y:t.y,m:'+hava',s:19,t:0,sure:.9});
     if(P('havai')&&o.zincir%10===0)for(let i=0;i<4;i++){const a=t.a+i*PI/2;mermi.push({x:t.x,y:t.y,vx:cos(a)*460,vy:sin(a)*460,t:0,sure:.85,ren:'#5b2bd0'})}
