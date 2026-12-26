@@ -58,18 +58,23 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - "Bir el daha" dedirtsin; hile, baskı ya da para tuzağı olmasın.
 - Temel Motherload'dan (2004) gelir. Kullanıcı sonra onun ötesine geçme izni verdi; yeni özellikler birlikte elenir, paket paket eklenir.
 - Ölüm sürpriz olmasın: gaz gibi tehlikeler sayılarla önceden söylensin.
+- Yakıt, kayıt ve alım geçerken değil, basınca çalışsın.
+- Madenler işlenip de satılabilsin (fırın).
+- Oyun yaklaşık 10 saat sürsün, durmadan gelişen 8 saatte bitirsin; para çok hızlı gelmesin.
+- Mobil oyun olacak. Reklam kendiliğinden hiç açılmasın, yalnızca oyuncu isterse izlensin.
 - Dükkânlar oyunu durdurmasın, "Çık" düğmesi olmasın; makine yürüyünce kapansın. Ekranlar sıradan liste gibi durmasın, kendine özgü olsun.
 - Makine özenle çizilsin; matkap ucu ve parçalar seviyeye göre değişsin.
 - Matkap huyu, yavru köstebek ve günün madeni eklenmeyecek.
 - Telefonda makineyi hareket ettirmek kolay olsun. Yönlendirme joystick ile olsun: dokunulan yerde çıksın, sürükleyince yeri kaymasın, saydam olsun.
-- Seviye fiyatları bile Motherload ile aynı olsun.
+- Seviye fiyatları Motherload'dan geldi; kullanıcı sonra ekonominin süreye göre yeniden ayarlanmasını istedi.
 
 ### Sayfa (yalnızca sahibi görür)
 - Oyun: https://claude.ai/artifact/H48Sv9UdkMqea4BBHqbZrr
 
 ### Durum
-- Son güncelleme (Paket 1): gaz uyarısı ve dumanı, kaza raporu, enkaz, harita ve bayraklar, yakıt dönüş çizgisi, 48 kare genişlik; baştan çizilen makine, dev eşya biçiminde binalar, mahzen dükkânlar.
-- Sırada, kullanıcı onayladıkça: Paket 2 (12 kat, yaklaşık 5.000 m, 12 seviye, yeni madenler, madenci seviyesi, kat hedefleri), Paket 3 (1000 metrede bir yeraltı deposu, kat kuralları, gizli odalar), Paket 4 (kazı hissi, kayıp madenciler, siparişler).
+- Son güncelleme (Paket 2): 12 kat ve 5.000 m, 12 seviye, 5 yeni maden, fırın, basınca çalışan yeni istasyonlar, defter (seviye ve hedefler), yerin kalbi, izinli reklam yeri, yeni ekonomi.
+- Gerçek reklam bağlı değil: `window.KizginReklam` kancası hazır, şimdilik deneme yayını çıkar.
+- Sırada, kullanıcı onayladıkça: Paket 3 (1000 metrede bir yeraltı deposu, kat kuralları, gizli odalar), Paket 4 (kazı hissi, kayıp madenciler, siparişler).
 - Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz; yakıtı oyuncu taşır, madenler yüzeyde satılır.
 - Ad, çizim, söz ve hikâye bize ait kalır; Motherload'dan kopyalanmaz.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
