@@ -27,3 +27,12 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Sınama: katların 8 yeni sınaması ve eski takım geçti (bir eski sınamanın bekleme süresi uzatıldı: yazım yavaş kazıyı beklemiyordu). Usta bot 8,37 / 8,59 / 11,06 / 7,42 saat, ortalama 8,86. Uzun kalan ölçüm Tur 5'te yeniden ayarlanacak.
 - Görüntüler: 390x844, 360x640, 844x390 bakıldı. Kusur: yatayda alttaki üç düğme kazılan yeri kapatıyor, Tur 7'de kenara alınacak.
 - Bitti: 06:01
+
+## Tur 4: Keşif ve sürpriz
+- Başladı: 06:01
+- En çok sıkan üç şey: (1) bütün gizli odalar aynı görünüyordu; (2) kayıp madencilerin neden kaybolduğu hiç anlatılmıyordu; (3) arka arkaya beş dakika yalnızca maden topladığın inişler vardı.
+- Yapılanlar: 24 gizli yer, dört türde: terk edilmiş kamp (ateş, sandık), çökük maden (dinamiti al, kayaların ardındaki damarı aç), eski makine (30 saniye süper matkap, kayayı bile deler), yeraltı gölü (suda gövde onarılır, yakıt azalmaz). Sekiz madencinin 12 kısa notu tek bir hikâye anlatır; hepsi bulununca yerin kalbinin canı dörtte bir az başlar. 24 çeşit ıvır zıvır kazarken çıkar; hepsi bulununca çift maden şansı iki katına çıkar.
+- Bot ölçümü: ortalama her 0,8-1,0 dakikada bir kayda değer olay (hedef 3 dakikaydı). Olaysız en uzun boşluk 35-40 dk ve hep 6. saatten sonra: Tur 6'nın işi.
+- Süre: 8,76 / 8,01 / 10,41 / 10,20 saat, ortalama 9,35. Hedefin üstünde; Tur 5'te gelecek yetenekler hız katacağı için ayar orada yapılacak.
+- Düzeltilen: buhar bacası göle denk gelebiliyordu; yer adı ile ipucu üst üste biniyordu; eski kayıtta görülmüş kareler hiç değişmiyor (altı kayıtta sınandı).
+- Bitti: 06:08

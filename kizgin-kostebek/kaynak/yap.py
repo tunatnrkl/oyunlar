@@ -8,5 +8,5 @@ for ad,w,d in [('Paytone One',400,'pay'),('Nunito',800,'nun')]:
     for u,r in [('l',L),('x',X)]:
         b=base64.b64encode((s/'font'/f'{d}-{u}.woff2').read_bytes()).decode()
         f+=f"@font-face{{font-family:'{ad}';font-weight:{w};src:url(data:font/woff2;base64,{b}) format('woff2');unicode-range:{r}}}\n"
-kod='\n'.join((s/n).read_text() for n in ['kural.js','ses.js','cizim.js','makine.js','kasaba.js','arayuz.js'])
+kod='\n'.join((s/n).read_text() for n in ['kural.js','ses.js','cizim.js','yerler.js','makine.js','kasaba.js','arayuz.js'])
 (s.parent/'index.html').write_text((s/'sayfa.html').read_text().replace('/*FONT*/',f).replace('/*KOD*/',kod))
