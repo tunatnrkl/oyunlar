@@ -2,10 +2,12 @@
 // usta: durmadan ve iyi oynar. orta: daha çok oyalanır, ambarı dolmadan döner, fırını yarı yarıya kullanır
 // ILK=dakika: yalnızca ilk dakikaların olay çizgisi. IZ=1: ara durum. CIZGI=1: bütün yenilikler zamanıyla
 const K=require('../kaynak/kural.js');const N=+process.argv[2]||1,TIP=process.argv[3]||'usta',ILK=+process.env.ILK||0,SAAT=ILK?ILK/60:+process.argv[4]||16,TOH=process.argv[5],{EN,BOY,MADEN,isMaden,PARCA}=K,ORTA=TIP!='usta',ACEMI=TIP=='acemi';
+// tohum verilince ölçüm tekrarlanabilir olur
+if(TOH){let a=+TOH>>>0;Math.random=()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
 const YAVAS=ACEMI?2:ORTA?1.4:1.15,MOLA=ORTA?40:24,YERINDE=[...'RYNIBKDVCW'];
 function hedef(o,mak){const s=o.s,X=o.cx,Y=o.cy;let en=null,ep=0;for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){const x=X+a,y=Y+b;if(y<1||y>mak||!o.gor(x,y)||b<0&&a==0)continue;const c=o.c(x,y);let v=isMaden(c)?MADEN[c].d:K.HAZINE[c]?K.HAZINE[c].d*3:c=='S'?1e6:YERINDE.includes(c)?1e7:0;if(isMaden(c)&&o.ist&&o.ist==c)v=Math.max(v*6,o.enAz);if(!v||o.yasak.has(y*EN+x))continue;if(isMaden(c)&&v<o.enAz)continue;v/=(Math.abs(a)+Math.abs(b)*1.2+.6);if(v>ep){ep=v;en=[x,y]}}return en}
 // kayda değer olay: oyuncunun durup baktığı şeyler
-const DEGER=new Set('hazine eser sandik madenci kurtuldu telsiz hedef yapi evBuyudu depoAc deprem devGeldi kapi yer not ivir iskelet vagon bayram cam isik baca ayrildi ALDI kat seviye rekor'.split(' '));
+const DEGER=new Set('hazine eser sandik madenci kurtuldu telsiz hedef yapi evBuyudu depoAc deprem devGeldi kapi yer not ivir dize iskelet vagon bayram cam isik baca ayrildi ALDI kat seviye rekor'.split(' '));
 function oyna(no){const o=new K.Oyun(K.yeniKayit(TOH?+TOH+no:undefined)),s=o.s;o.sorma=1;let t=0,inis=0,sure=[],ned={},kayit=JSON.stringify(s),kaz=[],sevT={},cz=[],ilkler={},sonKat=0;o.yasak=new Set();const dt=1/22;
  const yaz=(ad,e='')=>{cz.push([t,ad,e]);if(ILK)console.log((t/60).toFixed(1).padStart(5),ad,e,'y'+s.derin,'para '+Math.round(s.para))};
  const topla=()=>{for(let i=0;i<4;i++)o.firinAl(i)};
@@ -15,34 +17,42 @@ function oyna(no){const o=new K.Oyun(K.yeniKayit(TOH?+TOH+no:undefined)),s=o.s;o
   const hz=s.sv.govde>=(s.yendi?10:6)&&s.sv.sogutucu>=(s.yendi?10:4)&&s.sv.motor>4;let sav=0;o.ist=null;
   if(!s.yendi&&hz&&(s.para>330000||s.esya.buyuk>19)){sav=1;while(s.esya.tamir<10&&o.esyaAl('tamir'));while(s.esya.buyuk<32&&o.esyaAl('buyuk'));}
   if(s.yendi&&hz&&(s.para>5e6||s.esya.yildiz>19)&&s.sv.govde>10){sav=2;while(s.esya.tamir<30&&o.esyaAl('tamir'));while(s.esya.yildiz<24&&o.esyaAl('yildiz'));}
-  if(!sav)for(;;){const L=Object.keys(PARCA).filter(k=>s.sv[k]+1<PARCA[k].v.length&&!(k=='sogutucu'&&s.derin<140)).map(k=>[o.fiyat(k),k,()=>o.al(k)]);if(K.FIRIN.f[s.firin.l+1])L.push([K.FIRIN.f[s.firin.l+1],'firin',()=>o.firinBuyut()]);if(K.YAPI[s.koy])L.push([K.YAPI[s.koy].f*1.01,'yapi',()=>o.yapiKur()]);for(const n of s.kurt)if(o.evF(n))L.push([o.evF(n)*1.01,'ev',()=>o.evBuyut(n)]);L.sort((a,b)=>a[0]-b[0]);
+  if(!sav)for(;;){const L=Object.keys(PARCA).filter(k=>s.sv[k]+1<PARCA[k].v.length&&!(k=='sogutucu'&&s.derin<140)).map(k=>[o.fiyat(k),k,()=>o.al(k)]);if(K.FIRIN.f[s.firin.l+1])L.push([K.FIRIN.f[s.firin.l+1],'firin',()=>o.firinBuyut()]);if(K.YAPI[s.koy]&&(s.koy<8||s.para>K.YAPI[s.koy].f*1.5))L.push([K.YAPI[s.koy].f*1.01,'yapi',()=>o.yapiKur()]);for(const n of s.kurt)if(o.evF(n))L.push([o.evF(n)*1.01,'ev',()=>o.evBuyut(n)]);L.sort((a,b)=>a[0]-b[0]);
    // madeni eksik olanı atlar, eksik madeni arar
    const eks=u=>{const m=PARCA[u[1]]&&o.malz(u[1]);return m&&m.v<m.n?m.c:null};const u=L.find(u=>!eks(u)),e0=L.find(u=>eks(u)&&s.para>=u[0]*.6);if(e0)o.ist=eks(e0);
    if(!u||s.para-u[0]<30+o.v('depo')||e0&&e0[0]*3<u[0])break;u[2]();yaz('ALDI',u[1]+(PARCA[u[1]]?s.sv[u[1]]:''));const l=u[1]=='firin'?'f'+s.firin.l:PARCA[u[1]]?s.sv[u[1]]:u[1]+'';if(!sevT[l])sevT[l]=(t/3600).toFixed(1)}
   if(s.derin>400)while(s.esya.tamir<4&&s.para>60000&&o.esyaAl('tamir'));
-  o.yakitAl();o.tamirAl();if(o.dukkandanCik())ned.deprem=(ned.deprem||0)+1;t+=MOLA;for(const f of s.firin.y)if(f)f.kal=Math.max(0,f.kal-MOLA);const ele=()=>{for(const e of o.ol){if(e.ad=='patladi'){ned[e.ned]=(ned[e.ned]||0)+1;if(e.ned=='gaz')o.kork=Math.min(o.v('govde')*.4,(o.kork||0)+o.v('govde')*.08);if(e.ned=='yakit')o.pay=Math.min(3,(o.pay||1.35)+.25)}
+  o.yakitAl();o.tamirAl();if(o.dukkandanCik())ned.deprem=(ned.deprem||0)+1;t+=MOLA;for(const f of s.firin.y)if(f)f.kal=Math.max(0,f.kal-MOLA);const ele=()=>{for(const e of o.ol){if(e.ad=='patladi'){ned[e.ned]=(ned[e.ned]||0)+1;if(e.ned=='gaz')o.kork=Math.min(o.v('govde')*.4,(o.kork||0)+o.v('govde')*.08);if(e.ned=='yakit')o.yPay=Math.min(3,(o.yPay||1.35)+.25)}
     if(ILK&&e.ad=='maden'&&!ilkler.maden){ilkler.maden=1;yaz('ilk maden',e.c)}
     if(DEGER.has(e.ad))yaz(e.ad,e.ad=='yer'?e.t:e.ad=='kat'?e.k:e.i??e.n??'')}o.ol=[];const kt=K.katOf(Math.max(1,s.derin));if(kt!=sonKat){sonKat=kt;yaz('kat',kt+1)}};ele();if(!o.caresiz)kayit=JSON.stringify(s);
-  inis++;const b0=t;s.px=K.BAS_X;s.py=0;o.rota=null;o.kaz=null;let kx=0,ky=0,tk=0,don=false,ip=0,eski='';
+  inis++;const b0=t;s.px=K.BAS_X;s.py=0;o.rota=null;o.kaz=null;let kx=0,ky=0,tk=0,don=false,dene={},sonA=0,sonT=t;
   let mak=Math.min(K.ISI_Y[s.sv.sogutucu]+8,BOY-4);while(mak>380&&o.gazH(mak)>o.v('govde')*.8-(o.kork||0))mak-=10;if(!s.yendi&&!sav)mak=Math.min(mak,K.ODA_Y-3);else if(!s.kalp&&!sav)mak=Math.min(mak,K.KALP_Y-3);if(o.ist&&!sav)mak=Math.min(mak,Math.max(60,MADEN[o.ist].m+190));if(sav)mak=BOY-4;if(ACEMI)mak=Math.min(mak,s.derin+45);
+  // bekçi: dayanacak hâldeyse haritadaki notaya gider, yorulunca matkapla vurur
+  const BQ=!sav&&s.yer.filter(q=>q.t=='bekci'&&!s.nin[q.b]&&q.y+4<mak&&K.KSIN[q.k]<=s.derin&&o.v('matkap')>=K.BEKCI[q.b].ref*.75&&s.can>=K.BEKCI[q.b].z*4.5&&(s.sv.sogutucu>10||s.can>=o.gazH(q.y)*1.4+K.BEKCI[q.b].z*2)&&(o.bkB?.[q.b]||0)<t).sort((a,b)=>a.b-b.b)[0];
   // en iyi iki üç madeni kovalar
   const ys=K.HAM.split('').filter(k=>MADEN[k].m+30<=mak),iyi=MADEN[ys[ys.length-1]||'a'].d;let yon=1;
   while(s.mod=='oyun'){o.enAz=s.py>mak*.8?iyi*.18:iyi*.4;if(s.derin<60)o.enAz=0;if(s.sandik)o.sandikAl(0);
    const eve=()=>o.git(o.adet?20:15,0);
-   if(!don&&(o.adet>=o.v('ambar')*(ORTA?.8:1)||s.yakit<o.donus*(o.pay||1.35)+.4||s.can<o.v('govde')*.35&&s.py>90&&!s.dev)){don=true;eve()}
+   // çevre boşaldıysa oyalanmaz: yükü varsa döner, yoksa biraz yukarıda arar
+   if((t-b0>960&&!s.dev||t-b0>1500&&s.dev?.tip!=2)&&!don&&!sav){don=true;eve()}
+   if(o.adet!=sonA){sonA=o.adet;sonT=t}else if(t-sonT>75&&!don&&!sav&&!s.dev&&s.py>mak-30){sonT=t;if(o.adet>o.v('ambar')*.35&&!o.ist||o.adet>o.v('ambar')*.7){don=true;eve()}else mak=Math.max(40,mak-14)}
+   if(!don&&(o.adet>=o.v('ambar')*(ORTA?.8:1)||s.yakit<o.donus*(o.yPay||1.35)+.4||s.can<o.v('govde')*.35&&s.py>90&&!s.dev)){don=true;eve()}
    if(don&&!o.rota&&!o.kaz&&s.py>0)eve();if(don&&s.py<=0&&!o.rota)break;
    if(!s.dev&&s.py>370&&s.can<Math.min(o.v('govde')*.8,o.gazH(mak)*1.15))o.kullan('tamir');
-   if(s.dev&&!don){const d=s.dev,B=d.tip==2?'yildiz':'buyuk',u=Math.hypot(d.x-s.px,d.y-s.py);if(s.can<o.v('govde')*.55)o.kullan('tamir');if(!s.esya[B]||s.can<o.v('govde')*.25&&!s.esya.tamir){don=true;eve()}else if(u<4&&t>(o.bb||0)){o.bb=t+.8;o.kullan(B)}else if(u>4&&!o.rota)o.git(Math.round(d.x+(s.px>d.x?3:-3)),Math.round(d.y))}
+   if((s.dev?.tip==3||s.dev&&s.dev.tip!=2&&!s.esya.buyuk&&s.py>500)&&!don){const d=s.dev,OX=d.ox??d.x,dx=d.x-s.px,h=d.haz,g={x:0,y:0};if(!don)o.rota=null;if(!don&&s.can<(K.BEKCI[d.b]?.z||45)*1.3&&!o.kullan('tamir')){(o.bkB??={})[d.b]=t+2400;don=true;g.x=s.px<OX?-1:1;eve();t+=2}else if(d.yor>.15){g.x=Math.sign(dx);if(d.y<s.py-1)g.y=-1}else if(h&&h.ad=='dalga'&&h.t<.35||h&&h.ad=='lazer'&&h.t<.4||o.ates.some(f=>f.yer?Math.abs(f.x-s.px)<2.5:!f.tas&&Math.hypot(f.x-s.px,f.y-s.py)<2.4))g.y=Math.random()<.85?-1:0;else if(h&&h.ad=='tas'&&h.x.some(x=>Math.abs(x-s.px)<1.2))g.x=s.px>OX?-1:1;else if(Math.abs(dx)<4&&Math.abs(s.px-OX)<6)g.x=-Math.sign(dx);o.adim(dt,g);t+=dt*YAVAS;ele();if(d.b!=null&&s.nin[d.b])yaz('bekci',d.b);continue}
+   if(BQ&&!don&&!o.rota&&!o.kaz&&!s.nin[BQ.b]&&(o.bkB?.[BQ.b]||0)<t){if(Math.abs(s.px-BQ.x)<8&&Math.abs(s.py-BQ.y)<3.5)o.git(BQ.x+(s.px<BQ.x?-3:3),BQ.y+2);else o.git(BQ.x-7,BQ.y+2);o.bkD=(o.bkD||0)+1;if(o.bkD>400){o.bkD=0;(o.bkB??={})[BQ.b]=t+1200}if(!o.rota)o.git(o.cx+(Math.random()<.5?-2:2),Math.min(mak,o.cy+3))}
+   if(s.dev&&s.dev.tip!=3&&!don&&s.py>500&&s.dev.yor>.15&&Math.hypot(s.dev.x-s.px,s.dev.y-s.py)<7&&s.can>o.v('govde')*.3){o.rota=null;o.adim(dt,{x:Math.sign(s.dev.x-s.px),y:s.dev.y<s.py-1?-1:0});t+=dt*YAVAS;ele();continue}
+   if(s.dev&&!don&&s.py>500){const d=s.dev,B=d.tip==2?'yildiz':'buyuk',u=Math.hypot(d.x-s.px,d.y-s.py);if(s.can<o.v('govde')*.55)o.kullan('tamir');if(!s.esya[B]||s.can<o.v('govde')*.25&&!s.esya.tamir){don=true;eve()}else if(u<4&&t>(o.bb||0)){o.bb=t+.8;o.kullan(B)}else if(u>4&&!o.rota)o.git(Math.round(d.x+(s.px>d.x?3:-3)),Math.round(d.y))}
    else if(!don&&!o.rota&&!o.kaz&&(o.cx==kx&&o.cy==ky?++tk:(kx=o.cx,ky=o.cy,tk=0))>3){ // sıkıştı: birkaç kare öteden dolanır
      if(tk>30){don=true;eve()}else{o.git(o.cx+Math.floor(Math.random()*13)-6,Math.min(mak,o.cy+Math.floor(Math.random()*7)-4));o.adim(dt);t+=.4}}
-   else if(!don&&!o.rota&&!o.kaz){const h=sav?null:hedef(o,mak);if(h){o.git(...h);const i=h[1]*EN+h[0];ip=(eski==i?ip+1:0);eski=i;if(ip>1)o.yasak.add(i)}
+   else if(!don&&!o.rota&&!o.kaz){const h=sav?null:hedef(o,mak);if(h){o.git(...h);const i=h[1]*EN+h[0];dene[i]=(dene[i]||0)+1;if(dene[i]>2)o.yasak.add(i)}
      else if(o.cy<mak-3){const b=o.sert(o.cx,o.cy+1);
        // açık tünelden hızla iner
        let y=o.cy;while(y<mak-4&&o.gor(o.cx,y+1)&&o.c(o.cx,y+1)=='.')y++;if(sav&&!s.yendi&&o.cy>=K.ODA_Y-2)o.git(o.cx,o.cy+2);else if(sav==2&&o.cy<K.ODA_Y&&o.cy>K.ODA_Y-9)o.git(24,K.ODA_A+1);else {if(o.cx<5)yon=1;if(o.cx>EN-6)yon=-1;o.git(o.cx+(b?yon:0),b?o.cy:Math.max(y,o.cy+3))}}
      else{if(o.cx<5)yon=1;if(o.cx>EN-6)yon=-1;if(o.sert(o.cx+yon,o.cy))o.git(o.cx+yon*2,o.cy+(Math.random()<.5?-2:1));else o.git(o.cx+yon*3,o.cy+(Math.random()<.2?-1:0))}}
    o.adim(dt);t+=dt*YAVAS;ele();
    if(t-b0>2400){ned.takildi=(ned.takildi||0)+1;don=true;s.px=K.BAS_X;s.py=0;o.kaz=o.rota=null;break}}
-  if(s.mod=='oyun'&&o.pay)o.pay=Math.max(1.35,o.pay*.93);sure.push(t-b0);if(s.mod=='son'){topla();break}
+  if(s.mod=='oyun'&&o.yPay)o.yPay=Math.max(1.35,o.yPay*.93);sure.push(t-b0);if(s.mod=='son'){topla();break}
   if(s.mod=='bitti'){const y=JSON.parse(kayit);for(const k in s)delete s[k];Object.assign(s,y);s.mod='oyun';o.kaz=o.rota=null;o.sonAc=-1;t+=15}
   if(inis%8==0&&process.env.IZ)console.log(no,(t/3600).toFixed(1),'y'+s.derin,'m'+mak,Math.round(s.para/1000)+'k',Object.values(s.sv).join(),'f'+s.firin.l,'sev'+s.sev,'ist'+o.ist,'koy'+s.koy,JSON.stringify(ned));if(inis%8==0)kaz.push((t/3600).toFixed(1)+'sa y'+s.derin+' m'+mak)}
  // kayda değer olay sıklığı ve en uzun boşluk; "yeni": ilk kez olan şeyler

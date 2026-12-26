@@ -46,3 +46,14 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Kare süresi: ekran kartı olmayan bu makinede ağır yeraltı sahnesinde 24-33 ms, oyun kodunun payı 2 ms. Gerçek telefonda ölçülmedi.
 - Süre: yetenekler oyunu kısalttı: 5,71 / 6,35 / 6,25 / 6,10 saat, ortalama 6,10. Hedefin altında, Tur 6'da son katlara iş eklenerek düzeltilecek.
 - Bitti: 06:15
+
+## Tur 6: Orta ve son oyun
+- Başladı: 06:15
+- En çok sıkan üç şey: (1) 3. saatten sonra yeni olan tek şey daha büyük sayılardı; (2) Dayı ve yerin kalbi nereden vurduğunu belli etmiyordu, kaybeden nedenini anlamıyordu; (3) oyunu bitirince yeni tura başlamak için hiçbir neden yoktu.
+- Yapılanlar: 5.-11. katlarda altı uyuyan bekçi; her birini yenince ninninin bir dizesi gelir, altı dize kalbin kapısını açar. Her saldırı önce kırmızı alanla, adıyla ve can kaybıyla gösterilir; yorulan bekçiye matkapla dalınır. Kaza raporu hangi saldırının vurduğunu ve nasıl kaçılacağını yazar. Kasabaya dört yapı daha (dönme dolap, gözlemevi, deniz feneri, bulut sarayı), evlere konak seviyesi. Bitince üç ocaktan biri seçilir (altı farklı kural), koleksiyon taşınır, makineye taç takılır.
+- Bot ölçümü (12 bot, 11'i ilk denemede; biri takıldı, bot düzeltilip yeniden koştu): ortalama 8,3 saat, en kısa 6,76, en uzun 10,10.
+- En uzun yeniliksiz boşluk: 12 botun 7'sinde 30 dakikanın altında, ötekilerde 32-36 dakika. Yani hedef çoğu botta tuttu, hepsinde değil.
+- Bekçiler: aynı kattaki makineyle 72 dövüşün 71'i kazanılabiliyor.
+- Düzeltilen: özel bir kareyi kazarken dinamit atınca makine karenin içinde kalıyordu; dövüşte derinlik yerine rastgele sayı yazıyordu.
+- Sınama: kural, dokunma, eski kayıt (6 kayıt) ve bekçi sınamaları geçti. Kare süresi tek başına ölçümde 16,7 ms.
+- Bitti: 06:44
