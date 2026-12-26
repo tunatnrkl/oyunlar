@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path');
 const h=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const kod=h.slice(h.indexOf('/*==CONFIG==*/'),h.indexOf('/*==SON==*/'));
-const {CONFIG,yeniEl,oyna,kopya}=new Function(kod+';return{CONFIG,yeniEl,oyna,kopya}')();
+const {CONFIG,yeniEl,oyna,kopya,kapasite}=new Function(kod+';return{CONFIG,yeniEl,oyna,kopya,kapasite}')();
 const EL=+process.argv[2]||100,SINIR=3000;
 let z=12345;const R=()=>{z=(Math.imul(z,1103515245)+12345)&0x7fffffff;return z/0x7fffffff};
 const bosluk=s=>Math.max(1,s.r.length);
@@ -10,11 +10,11 @@ const bosluk=s=>Math.max(1,s.r.length);
 const rastgele=s=>Math.floor(R()*bosluk(s));
 // Acemi: üçleyebiliyorsa üçler, yoksa aynısının yanına koyar; ileriyi görmez
 function acemi(s){const c=s.q[0],n=s.r.length;let e=[],m=-1;
-  for(let p=0;p<bosluk(s);p++){const t=kopya(s);t.mis=[];const k=oyna(t,p).some(o=>o.t==='cos');
+  for(let p=0;p<bosluk(s);p++){const t=kopya(s);const k=oyna(t,p).some(o=>o.t==='cos');
     const v=k?2:n&&(s.r[p%n].c===c||s.r[(p-1+n)%n].c===c)?1:0;if(v>m){m=v;e=[]}if(v===m)e.push(p)}
   return e[Math.floor(R()*e.length)]}
 // Usta: görünen üç dansçıyı ve misafirleri hesaplar, iç içe dizilişe değer verir
-function deger(s){if(s.bitti)return-1e7;const r=s.r,n=r.length;let v=s.puan-Math.pow(n/CONFIG.KAPASITE,4)*2500+s.seri*25;
+function deger(s){if(s.bitti)return-1e7;const r=s.r,n=r.length;let v=s.puan-Math.pow(n/kapasite(s.hamle+1),4)*2500+s.seri*25;
   for(let i=0;i<n;i++){if(n>3&&r[i].c===r[(i+1)%n].c){v+=40;let a=i-1,b=i+2,k=1;
     while(k*2+2<=n&&r[(a+n)%n].c===r[b%n].c){k++;v+=30*k;a--;b++}}}
   return v}

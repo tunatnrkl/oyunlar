@@ -55,6 +55,7 @@ Kurallar ve ölçümler `halay/README.md` içindedir. `index.html` doğrudan dü
 ### Kullanıcının istekleri
 - Dikey ekran, tek parmak, sonsuz, tek mekanik. Blok, ızgara ve Tetris mantığı yasak.
 - Menüsüz açılır, tek dokunuşla yeni el başlar. Dark pattern yok.
+- Misafir yok: halkaya yalnızca oyuncu ekler, kendiliğinden gelen hayvan olmaz. Alttaki sıradaki dansçılar kalır.
 - Ayar değişince `node halay/araclar/test.js` çalıştırılır: ilk 30 saniyede büyük zincir olmalı, iyi bot rastgeleyi açık farkla geçmeli.
 
 ### Sayfa (yalnızca sahibi görür)
@@ -63,4 +64,5 @@ Kurallar ve ölçümler `halay/README.md` içindedir. `index.html` doğrudan dü
 ### Durum
 - 2. tur: erken baskı, kurtuluş ödülü ve görünür seri. Kararlar `index.html` başındaki AUDIT LOG'da.
 - 3. tur: uzun zincir ödülü, kapıda bekleyen misafir, yakın hedef basamakları. Sıradaki zayıf halka: akış dalgası.
+- Misafirler kullanıcı isteğiyle kaldırıldı; baskı artık daralan meydandan geliyor.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
