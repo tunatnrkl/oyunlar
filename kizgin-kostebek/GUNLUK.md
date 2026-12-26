@@ -129,3 +129,7 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Kazılamayan kayanın üstünde aşağı basılı tutulunca, yanı zaten açıksa makine kayadan kayıp iner; kazarak dolanmaz, lava ya da gaza sokmaz.
 - "Sat" düğmesi 20 ayrı bekleme ve basış süresinde gerçek dokunuşla denendi: 80 / 80.
 - Bitti: 08:37
+- En çok sıkan üç şey: (1) defteri kapatmak için küçük ekranda her seferinde aşağı kaydırmak gerekiyordu; (2) yatayda defterin hedefleri ve gaz kartının yazısı ekranın altında kalıyordu; (3) telefonda mola ekranı klavye tuşlarını anlatıyordu.
+- Yapılanlar: "Kapat" hep görünür yerde; yatayda defter iki sütun, gaz kartı geniş, ipuçları makinenin üstünü örtmüyor; klavye yazısı yalnız bilgisayarda.
+- Rahat oynayan üç bot yeni fiyatlarla: 11,3 / 11,9 / 11,7 saat. Hedef olan 10'un biraz üstünde.
+- Bitti: 08:44
