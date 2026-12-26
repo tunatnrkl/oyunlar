@@ -108,3 +108,29 @@ function mahzenCiz(cv,w,h,tip){const d=C.d;cv.width=w*d;cv.height=h*d;cv.style.w
  const q=g.createRadialGradient(w/2,30,8,w/2,60,Math.max(w,h)*.72);q.addColorStop(0,'#ffe9a8aa');q.addColorStop(.35,'#ffd98a33');q.addColorStop(1,'#12081490');g.fillStyle=q;g.fillRect(0,0,w,h);
  g.strokeStyle='#1b0d14';g.lineWidth=3;g.beginPath();g.moveTo(w/2,0);g.lineTo(w/2,18);g.stroke();g.fillStyle='#5a5566';kutu(g,w/2-6,14,12,9,2);g.fill();g.fillStyle='#fff6cf';daire(g,w/2,30,9);g.restore();
  g.strokeStyle='#1b0d14';g.lineWidth=3;yolu(11,7);g.stroke()}
+// ---- kasaba yapıları: KOY sırasıyla kurulur. x: ortası, ön: binaların önünde mi durur
+const YAPI_X=[0,24.4,4.6,18.9,1.4,41.2,28,45];
+const yapiCiz=[
+ (g,t)=>{},
+ // çeşme
+ (g,t)=>{kapsul(g,-1,-.34,2,.34,.08,'#8d98a5');kapsul(g,-.13,-1.25,.26,.95,.05,'#a9b4c0');g.fillStyle='#a9b4c0';g.beginPath();g.ellipse(0,-1.22,.5,.14,0,0,3.14);g.closePath();g.fill();g.stroke();g.fillStyle='#5cc8f0';g.fillRect(-.9,-.36,1.8,.1);if(!C.az)for(let i=0;i<8;i++){const u=kesir(t*.8+i/8),d=i%2?1:-1;g.globalAlpha=1-u*.5;daire(g,d*u*(.45+i*.04),-1.45-Math.sin(u*2.4)*.35+u*u*1.35,.055)}g.globalAlpha=1;g.fillStyle='#d8302f';daire(g,0,-1.42,.12)},
+ // değirmen
+ (g,t)=>{g.fillStyle=dik(g,-4.2,0,'#fff0d6','#d9b98a');g.beginPath();g.moveTo(-1.15,0);g.lineTo(-.7,-3.3);g.lineTo(.7,-3.3);g.lineTo(1.15,0);g.closePath();g.fill();g.stroke();g.fillStyle='#b5422e';g.beginPath();g.moveTo(-.88,-3.25);g.quadraticCurveTo(0,-4.9,.88,-3.25);g.closePath();g.fill();g.stroke();kapsul(g,-.3,-.95,.6,.95,.28,'#7a4526');g.fillStyle='#5cb8d8';daire(g,0,-2,.24);g.beginPath();g.arc(0,-2,.24,0,7);g.stroke();
+  g.save();g.translate(0,-3.35);g.rotate(C.az?.4:t*.7);for(let i=0;i<4;i++){g.rotate(1.571);kapsul(g,-.05,-2.25,.1,2.25,.02,'#7a4526');g.fillStyle='#fff6df';kutu(g,.05,-2.2,.5,1.6,.04);g.fill();g.stroke();g.beginPath();for(let j=1;j<4;j++){g.moveTo(.05,-2.2+j*.4);g.lineTo(.55,-2.2+j*.4)}g.lineWidth=.03;g.stroke();g.lineWidth=.05}g.fillStyle='#ffcb3d';daire(g,0,0,.17);g.beginPath();g.arc(0,0,.17,0,7);g.stroke();g.restore()},
+ // saat kulesi
+ (g,t)=>{kapsul(g,-.72,-5.2,1.44,5.2,.05,dik(g,-5.2,0,'#e8896a','#a8493a'));g.fillStyle='#ffffff22';for(let i=0;i<9;i++)g.fillRect(-.6+(i%2)*.55,-.5-i*.5,.45,.14);kapsul(g,-.86,-5.35,1.72,.24,.05,'#fff0d6');g.fillStyle='#3b6a8f';yol(g,[[-.9,-5.35],[0,-6.9],[.9,-5.35]]);g.fill();g.stroke();g.fillStyle='#fff6df';daire(g,0,-4.45,.56);g.beginPath();g.arc(0,-4.45,.56,0,7);g.stroke();const u=t*.1;g.beginPath();g.moveTo(0,-4.45);g.lineTo(Math.cos(u*12)*.42,-4.45+Math.sin(u*12)*.42);g.moveTo(0,-4.45);g.lineTo(Math.cos(u)*.28,-4.45+Math.sin(u)*.28);g.stroke()},
+ // tren garı
+ (g,t)=>{kapsul(g,-1.7,-.18,5.2,.18,.02,'#6d7480');kapsul(g,-1.5,-1.7,2.4,1.55,.05,'#e0b860');g.fillStyle='#8a3a2a';yol(g,[[-1.8,-1.65],[-1.3,-2.4],[.7,-2.4],[1.2,-1.65]]);g.fill();g.stroke();for(const x of[-1.15,-.35]){g.fillStyle='#5cb8d8';kutu(g,x,-1.35,.5,.55,.04);g.fill();g.stroke()}
+  const z=C.az?1.2:1.35+Math.sin(t*.5)*.25;kapsul(g,z,-.95,1,.65,.1,'#2fae72');kapsul(g,z+.62,-1.4,.5,1.05,.05,'#d8302f');kapsul(g,z+.1,-1.3,.2,.4,.03,'#3b2430');g.fillStyle='#3b2430';for(const x of[.2,.55,.9]){daire(g,z+x,-.26,.16)}if(!C.az)for(let i=0;i<3;i++){const u=kesir(t*.5+i/3);g.globalAlpha=.7*(1-u);g.fillStyle='#fff';daire(g,z+.2-u*.5,-1.45-u*1.1,.1+u*.17)}g.globalAlpha=1},
+ // hastane
+ (g,t)=>{kapsul(g,-1.25,-3.1,2.5,3.1,.06,dik(g,-3.1,0,'#ffffff','#cfdbe2'));kapsul(g,-1.4,-3.3,2.8,.26,.05,'#5cb8d8');for(const y of[-1.75,-.95])for(const x of[-1,.55]){g.fillStyle='#ffe9a0';kutu(g,x,y,.45,.5,.04);g.fill();g.stroke()}g.fillStyle='#d8302f';g.fillRect(-.14,-2.95,.28,.95);g.fillRect(-.47,-2.62,.94,.28);kapsul(g,-.32,-.95,.64,.95,.04,'#5cb8d8')},
+ // sıcak hava balonu: havada asılı süzülür
+ (g,t)=>{g.translate(C.az?0:Math.sin(t*.17)*3,-6.4+(C.az?0:Math.sin(t*.6)*.25));g.beginPath();g.moveTo(-.5,.75);g.lineTo(-.3,1.5);g.moveTo(.5,.75);g.lineTo(.3,1.5);g.stroke();g.fillStyle='#ff5a4a';g.beginPath();g.arc(0,-.2,1.15,2.5,.64);g.quadraticCurveTo(.5,.7,.4,.95);g.lineTo(-.4,.95);g.quadraticCurveTo(-.5,.7,-.92,.49);g.closePath();g.fill();g.stroke();g.fillStyle='#ffcb3d';g.beginPath();g.ellipse(0,-.2,.45,1.13,0,0,7);g.fill();g.stroke();kapsul(g,-.33,1.48,.66,.46,.08,'#a8713f')},
+ // altın köstebek heykeli
+ (g,t)=>{kapsul(g,-.95,-.42,1.9,.42,.05,'#8d98a5');kapsul(g,-.7,-.95,1.4,.55,.05,'#a9b4c0');g.save();g.translate(0,-2.05);g.scale(2.1,2.1);makine(g,{sv:{matkap:11,govde:4,motor:6,depo:6,sogutucu:6,ambar:8},can:1,yakit:1,yuk:[],boya:12,t:1,faz:.3,yanip:0});g.restore();if(!C.az){const u=kesir(t*.4);g.fillStyle='#fff';if(u<.4)yild(g,.5,-2.6,Math.sin(u/.4*3.14)*.25)}}];
+const LAMBA=[6.2,13.9,19.1,24.95,27.9,33,38.1,43.7];
+function lambaCiz(g){kapsul(g,-.06,-1.75,.12,1.75,.03,'#3b4452');kapsul(g,-.16,-.12,.32,.12,.03,'#3b4452');g.fillStyle='#fff3b8';g.beginPath();g.moveTo(-.16,-2.1);g.lineTo(.16,-2.1);g.lineTo(.11,-1.75);g.lineTo(-.11,-1.75);g.closePath();g.fill();g.stroke();kapsul(g,-.2,-2.2,.4,.12,.04,'#3b4452')}
+// kurulmayı bekleyen yapının iskelesi
+function iskeleCiz(g){for(const x of[-.95,.8])kapsul(g,x,-1.7,.15,1.7,.03,'#a8713f');for(const y of[-1.6,-.85])kapsul(g,-1.1,y,2.2,.14,.03,'#c08a50');g.beginPath();g.moveTo(-.85,-.1);g.lineTo(.85,-.75);g.stroke();for(const[x,y]of[[-.5,0],[.05,0],[-.22,-.28]])kapsul(g,x,y-.28,.52,.27,.04,'#b5422e');tabela(g,'Meydan',0,-2.05,.4,'#ffe59a')}
+function koyArka(g,o,X,yb,B,t,w){const n=o.s.koy,koyd=(x,f,z=1)=>{const sx=X(x)+B/2;if(sx<-B*5||sx>w+B*5)return;g.save();g.translate(sx,yb);g.scale(B*z,B*z);g.lineJoin='round';g.lineWidth=.05;g.strokeStyle='#1b0d14';f(g,t);g.restore()};
+ for(let i=1;i<n;i++)if(i!=7&&i!=1)koyd(YAPI_X[i],yapiCiz[i]);if(n>1)koyd(YAPI_X[1],yapiCiz[1]);if(n>0)for(const x of LAMBA)koyd(x,lambaCiz);koyd(KOY_X,n>7?yapiCiz[7]:iskeleCiz)}

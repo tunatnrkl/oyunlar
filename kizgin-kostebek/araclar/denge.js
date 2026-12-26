@@ -1,24 +1,33 @@
-// Botla denge ölçümü: node araclar/denge.js [oyun sayısı] [usta|orta] [en çok saat]
+// Botla denge ölçümü: node araclar/denge.js [oyun sayısı] [usta|orta] [en çok saat] [tohum]
 // usta: durmadan ve iyi oynar. orta: daha çok oyalanır, ambarı dolmadan döner, fırını yarı yarıya kullanır
-const K=require('../kaynak/kural.js');const N=+process.argv[2]||1,TIP=process.argv[3]||'usta',SAAT=+process.argv[4]||14,{EN,BOY,MADEN,isMaden,PARCA}=K,ORTA=TIP=='orta';
-const YAVAS=ORTA?1.4:1.15,MOLA=ORTA?40:24;
-function hedef(o,mak){const s=o.s,X=o.cx,Y=o.cy;let en=null,ep=0;for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){const x=X+a,y=Y+b;if(y<1||y>mak||!o.gor(x,y)||b<0&&a==0)continue;const c=o.c(x,y);let v=isMaden(c)?MADEN[c].d:K.HAZINE[c]?K.HAZINE[c].d*3:c=='R'||c=='Y'?1e7:0;if(!v||o.yasak.has(y*EN+x))continue;if(!K.HAZINE[c]&&v<o.enAz)continue;v/=(Math.abs(a)+Math.abs(b)*1.2+.6);if(v>ep){ep=v;en=[x,y]}}return en}
-function oyna(no){const o=new K.Oyun(K.yeniKayit()),s=o.s;o.sorma=1;let t=0,al=[],inis=0,sure=[],ned={},kayit=JSON.stringify(s),olay=[],kaz=[],sevT={};o.yasak=new Set();const dt=1/22;
+// ILK=dakika: yalnızca ilk dakikaların olay çizgisi. IZ=1: ara durum. CIZGI=1: bütün yenilikler zamanıyla
+const K=require('../kaynak/kural.js');const N=+process.argv[2]||1,TIP=process.argv[3]||'usta',ILK=+process.env.ILK||0,SAAT=ILK?ILK/60:+process.argv[4]||16,TOH=process.argv[5],{EN,BOY,MADEN,isMaden,PARCA}=K,ORTA=TIP!='usta',ACEMI=TIP=='acemi';
+const YAVAS=ACEMI?2:ORTA?1.4:1.15,MOLA=ORTA?40:24,YERINDE=[...'RYNIBKQVW'];
+function hedef(o,mak){const s=o.s,X=o.cx,Y=o.cy;let en=null,ep=0;for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){const x=X+a,y=Y+b;if(y<1||y>mak||!o.gor(x,y)||b<0&&a==0)continue;const c=o.c(x,y);let v=isMaden(c)?MADEN[c].d:K.HAZINE[c]?K.HAZINE[c].d*3:c=='S'?1e6:YERINDE.includes(c)?1e7:0;if(isMaden(c)&&o.ist&&o.ist==c)v=Math.max(v*6,o.enAz);if(!v||o.yasak.has(y*EN+x))continue;if(isMaden(c)&&v<o.enAz)continue;v/=(Math.abs(a)+Math.abs(b)*1.2+.6);if(v>ep){ep=v;en=[x,y]}}return en}
+// kayda değer olay: oyuncunun durup baktığı şeyler
+const DEGER=new Set('hazine eser sandik madenci kurtuldu telsiz hedef yapi evBuyudu depoAc deprem devGeldi kapi yer not ivir iskelet vagon bayram ayrildi ALDI kat seviye rekor'.split(' '));
+function oyna(no){const o=new K.Oyun(K.yeniKayit(TOH?+TOH+no:undefined)),s=o.s;o.sorma=1;let t=0,inis=0,sure=[],ned={},kayit=JSON.stringify(s),kaz=[],sevT={},cz=[],ilkler={},sonKat=0;o.yasak=new Set();const dt=1/22;
+ const yaz=(ad,e='')=>{cz.push([t,ad,e]);if(ILK)console.log((t/60).toFixed(1).padStart(5),ad,e,'y'+s.derin,'para '+Math.round(s.para))};
  const topla=()=>{for(let i=0;i<4;i++)o.firinAl(i)};
- while(t<SAAT*3600){topla();while(o.adet&&s.firin.y.filter(Boolean).length<o.firGoz){const q=o.secenek().filter(q=>q.deger-q.ham>o.yukDeger*.03)[0];if(!q||ORTA&&Math.random()<.5||!o.firinKoy(q.t,q.id))break}
+ while(t<SAAT*3600){topla();if(o.ayir)o.ayir();while(o.adet&&s.firin.y.filter(Boolean).length<o.firGoz){const q=o.secenek().filter(q=>q.deger-q.ham>o.yukDeger*.03)[0];if(!q||ORTA&&Math.random()<.5||!o.firinKoy(q.t,q.id))break}
   if(s.sandik)o.sandikAl(0);
-  if(o.adet)o.sat();if(!s.yakit&&!s.para)s.para=5;o.yakitAl();
-  const hz=s.sv.govde>=(s.yendi?10:6)&&s.sv.sogutucu>=(s.yendi?10:4)&&s.sv.motor>4;let sav=0;
+  if(o.adet||o.satDeger)o.sat();if(!s.yakit&&!s.para)s.para=5;o.yakitAl();
+  const hz=s.sv.govde>=(s.yendi?10:6)&&s.sv.sogutucu>=(s.yendi?10:4)&&s.sv.motor>4;let sav=0;o.ist=null;
   if(!s.yendi&&hz&&(s.para>330000||s.esya.buyuk>19)){sav=1;while(s.esya.tamir<10&&o.esyaAl('tamir'));while(s.esya.buyuk<32&&o.esyaAl('buyuk'));}
-  if(s.yendi&&hz&&(s.para>5e6||s.esya.yildiz>19)){sav=2;while(s.esya.tamir<30&&o.esyaAl('tamir'));while(s.esya.yildiz<24&&o.esyaAl('yildiz'));}
-  if(!sav)for(;;){const L=Object.keys(PARCA).filter(k=>s.sv[k]+1<PARCA[k].v.length&&!(k=='sogutucu'&&s.derin<140)).map(k=>[o.fiyat(k),k]);if(K.FIRIN.f[s.firin.l+1])L.push([K.FIRIN.f[s.firin.l+1],'firin']);L.sort((a,b)=>a[0]-b[0]);const u=L[0];if(!u||s.para-u[0]<30+o.v('depo'))break;u[1]=='firin'?o.firinBuyut():o.al(u[1]);const l=u[1]=='firin'?'f'+s.firin.l:s.sv[u[1]];if(!sevT[l])sevT[l]=0;sevT[l]=(t/3600).toFixed(1)}
+  if(s.yendi&&hz&&(s.para>5e6||s.esya.yildiz>19)&&s.sv.govde>10){sav=2;while(s.esya.tamir<30&&o.esyaAl('tamir'));while(s.esya.yildiz<24&&o.esyaAl('yildiz'));}
+  if(!sav)for(;;){const L=Object.keys(PARCA).filter(k=>s.sv[k]+1<PARCA[k].v.length&&!(k=='sogutucu'&&s.derin<140)).map(k=>[o.fiyat(k),k,()=>o.al(k)]);if(K.FIRIN.f[s.firin.l+1])L.push([K.FIRIN.f[s.firin.l+1],'firin',()=>o.firinBuyut()]);if(K.YAPI[s.koy])L.push([K.YAPI[s.koy].f*1.01,'yapi',()=>o.yapiKur()]);for(const n of s.kurt)if(o.evF(n))L.push([o.evF(n)*1.01,'ev',()=>o.evBuyut(n)]);L.sort((a,b)=>a[0]-b[0]);
+   // madeni eksik olanı atlar, eksik madeni arar
+   const eks=u=>{const m=PARCA[u[1]]&&o.malz(u[1]);return m&&m.v<m.n?m.c:null};const u=L.find(u=>!eks(u)),e0=L.find(u=>eks(u)&&s.para>=u[0]*.6);if(e0)o.ist=eks(e0);
+   if(!u||s.para-u[0]<30+o.v('depo')||e0&&e0[0]*3<u[0])break;u[2]();yaz('ALDI',u[1]+(PARCA[u[1]]?s.sv[u[1]]:''));const l=u[1]=='firin'?'f'+s.firin.l:PARCA[u[1]]?s.sv[u[1]]:u[1]+'';if(!sevT[l])sevT[l]=(t/3600).toFixed(1)}
   if(s.derin>400)while(s.esya.tamir<4&&s.para>60000&&o.esyaAl('tamir'));
-  o.yakitAl();o.tamirAl();if(o.dukkandanCik())ned.deprem=(ned.deprem||0)+1;t+=MOLA;for(const f of s.firin.y)if(f)f.kal=Math.max(0,f.kal-MOLA);o.ol=[];if(!o.caresiz)kayit=JSON.stringify(s);
-  inis++;const b0=t,p0=s.para;s.px=K.BAS_X;s.py=0;o.rota=null;o.kaz=null;let kx=0,ky=0,tk=0,don=false,ip=0,eski='',sonY=0;
-  let mak=Math.min(K.ISI_Y[s.sv.sogutucu]+8,BOY-4);while(mak>380&&o.gazH(mak)>o.v('govde')*.8-(o.kork||0))mak-=10;if(!s.yendi&&!sav)mak=Math.min(mak,K.ODA_Y-3);else if(!s.kalp&&!sav)mak=Math.min(mak,K.KALP_Y-3);if(sav)mak=BOY-4;
+  o.yakitAl();o.tamirAl();if(o.dukkandanCik())ned.deprem=(ned.deprem||0)+1;t+=MOLA;for(const f of s.firin.y)if(f)f.kal=Math.max(0,f.kal-MOLA);const ele=()=>{for(const e of o.ol){if(e.ad=='patladi'){ned[e.ned]=(ned[e.ned]||0)+1;if(e.ned=='gaz')o.kork=Math.min(o.v('govde')*.4,(o.kork||0)+o.v('govde')*.08);if(e.ned=='yakit')o.pay=Math.min(3,(o.pay||1.35)+.25)}
+    if(ILK&&e.ad=='maden'&&!ilkler.maden){ilkler.maden=1;yaz('ilk maden',e.c)}
+    if(DEGER.has(e.ad))yaz(e.ad,e.ad=='yer'?e.t:e.ad=='kat'?e.k:e.i??e.n??'')}o.ol=[];const kt=K.katOf(Math.max(1,s.derin));if(kt!=sonKat){sonKat=kt;yaz('kat',kt+1)}};ele();if(!o.caresiz)kayit=JSON.stringify(s);
+  inis++;const b0=t;s.px=K.BAS_X;s.py=0;o.rota=null;o.kaz=null;let kx=0,ky=0,tk=0,don=false,ip=0,eski='';
+  let mak=Math.min(K.ISI_Y[s.sv.sogutucu]+8,BOY-4);while(mak>380&&o.gazH(mak)>o.v('govde')*.8-(o.kork||0))mak-=10;if(!s.yendi&&!sav)mak=Math.min(mak,K.ODA_Y-3);else if(!s.kalp&&!sav)mak=Math.min(mak,K.KALP_Y-3);if(o.ist&&!sav)mak=Math.min(mak,Math.max(60,MADEN[o.ist].m+190));if(sav)mak=BOY-4;if(ACEMI)mak=Math.min(mak,s.derin+45);
   // en iyi iki üç madeni kovalar
   const ys=K.HAM.split('').filter(k=>MADEN[k].m+30<=mak),iyi=MADEN[ys[ys.length-1]||'a'].d;let yon=1;
-  while(s.mod=='oyun'){o.enAz=s.py>mak*.8?iyi*.18:iyi*.4;
+  while(s.mod=='oyun'){o.enAz=s.py>mak*.8?iyi*.18:iyi*.4;if(s.derin<60)o.enAz=0;if(s.sandik)o.sandikAl(0);
    const eve=()=>o.git(o.adet?20:15,0);
    if(!don&&(o.adet>=o.v('ambar')*(ORTA?.8:1)||s.yakit<o.donus*(o.pay||1.35)+.4||s.can<o.v('govde')*.35&&s.py>90&&!s.dev)){don=true;eve()}
    if(don&&!o.rota&&!o.kaz&&s.py>0)eve();if(don&&s.py<=0&&!o.rota)break;
@@ -31,10 +40,13 @@ function oyna(no){const o=new K.Oyun(K.yeniKayit()),s=o.s;o.sorma=1;let t=0,al=[
        // açık tünelden hızla iner
        let y=o.cy;while(y<mak-4&&o.gor(o.cx,y+1)&&o.c(o.cx,y+1)=='.')y++;if(sav&&!s.yendi&&o.cy>=K.ODA_Y-2)o.git(o.cx,o.cy+2);else if(sav==2&&o.cy<K.ODA_Y&&o.cy>K.ODA_Y-9)o.git(24,K.ODA_A+1);else {if(o.cx<5)yon=1;if(o.cx>EN-6)yon=-1;o.git(o.cx+(b?yon:0),b?o.cy:Math.max(y,o.cy+3))}}
      else{if(o.cx<5)yon=1;if(o.cx>EN-6)yon=-1;if(o.sert(o.cx+yon,o.cy))o.git(o.cx+yon*2,o.cy+(Math.random()<.5?-2:1));else o.git(o.cx+yon*3,o.cy+(Math.random()<.2?-1:0))}}
-   o.adim(dt);t+=dt*YAVAS;for(const e of o.ol){if(e.ad=='patladi'){ned[e.ned]=(ned[e.ned]||0)+1;if(e.ned=='gaz')o.kork=Math.min(o.v('govde')*.4,(o.kork||0)+o.v('govde')*.08);if(e.ned=='yakit')o.pay=Math.min(3,(o.pay||1.35)+.25)}if(e.ad=='kapi')olay.push('DAYI '+(t/3600).toFixed(1)+'sa');if(e.ad=='hedef')olay.push('h'+e.i+'@'+(t/60|0));if(e.ad=='seviye'&&e.n%10==0)olay.push('SEV'+e.n+'@'+(t/60|0))}o.ol=[];
+   o.adim(dt);t+=dt*YAVAS;ele();
    if(t-b0>2400){ned.takildi=(ned.takildi||0)+1;don=true;s.px=K.BAS_X;s.py=0;o.kaz=o.rota=null;break}}
   if(s.mod=='oyun'&&o.pay)o.pay=Math.max(1.35,o.pay*.93);sure.push(t-b0);if(s.mod=='son'){topla();break}
   if(s.mod=='bitti'){const y=JSON.parse(kayit);for(const k in s)delete s[k];Object.assign(s,y);s.mod='oyun';o.kaz=o.rota=null;o.sonAc=-1;t+=15}
-  if(inis%8==0&&process.env.IZ)console.log(no,(t/3600).toFixed(1),'y'+s.derin,'m'+mak,Math.round(s.para/1000)+'k',Object.values(s.sv).join(),'f'+s.firin.l,'sev'+s.sev,JSON.stringify(ned));if(inis%8==0)kaz.push((t/3600).toFixed(1)+'sa y'+s.derin+' m'+mak+' +'+Math.round(o.yukDeger/1000)+'k')}
- const q=[...sure].sort((a,b)=>a-b);return`#${no} ${TIP} ${s.mod=='son'?'BİTTİ':'kaldı'} ${(t/3600).toFixed(1)} saat, iniş ${inis}, ölüm ${JSON.stringify(ned)}, iniş süresi orta/uzun ${q[q.length>>1]|0}/${q[q.length*.9|0]|0} sn, madenci ${s.sev}, kalan para ${Math.round(s.para/1e6)}M, hedef ${Object.keys(s.hed).length}/36, eser ${Object.keys(s.eser).length}, madenci ${s.kurt.length}, seri ${s.rk.seri}, parça ${s.say.parca}, taki ${s.say.taki}\n  seviye saatleri ${JSON.stringify(sevT)}\n  ${olay.join(' ')}\n  ${kaz.join(' | ')}\n  ${JSON.stringify(s.sv)}`}
-for(let i=0;i<N;i++)console.log(oyna(i+1));
+  if(inis%8==0&&process.env.IZ)console.log(no,(t/3600).toFixed(1),'y'+s.derin,'m'+mak,Math.round(s.para/1000)+'k',Object.values(s.sv).join(),'f'+s.firin.l,'sev'+s.sev,'ist'+o.ist,'koy'+s.koy,JSON.stringify(ned));if(inis%8==0)kaz.push((t/3600).toFixed(1)+'sa y'+s.derin+' m'+mak)}
+ // kayda değer olay sıklığı ve en uzun boşluk; "yeni": ilk kez olan şeyler
+ let son=0,uz=0,uzT=0;for(const[z]of cz){if(z-son>uz){uz=z-son;uzT=z}son=z}const gor=new Set,yeni=cz.filter(([z,a,e])=>{if('seviye hedef deprem telsiz ayrildi ivir'.includes(a)&&a!='hedef')return false;const k=a=='hazine'||a=='sandik'||a=='yer'&&!e?a:a+e;if(gor.has(k))return false;gor.add(k);return true});let ys=0,yb=0,yT=0;const L=[];for(const[z,a,e]of yeni){if(z-ys>1200)L.push((ys/3600).toFixed(1)+'-'+(z/3600).toFixed(1));if(z-ys>yb){yb=z-ys;yT=z}ys=z}
+ if(process.env.CIZGI)console.log(yeni.map(([z,a,e])=>(z/60|0)+' '+a+' '+e).join(' | '));
+ const sy={};for(const[,a]of cz)sy[a]=(sy[a]||0)+1;const q=[...sure].sort((a,b)=>a-b);return`#${no} ${TIP} ${s.mod=='son'?'BİTTİ':'kaldı'} ${(t/3600).toFixed(2)} saat, iniş ${inis}, iniş orta/uzun ${(q[q.length>>1]/60).toFixed(1)}/${(q[q.length*.9|0]/60).toFixed(1)} dk, ${JSON.stringify(ned)}, sev ${s.sev}, para ${Math.round(s.para/1e6)}M, hedef ${Object.keys(s.hed).length}/36, eser ${Object.keys(s.eser).length}, kurt ${s.kurt.length}, koy ${s.koy}, ev ${s.ev}, seri ${s.rk.seri}, parça ${s.say.parca}\n  olay ${cz.length}, ortalama ${(t/60/cz.length).toFixed(2)} dk, en uzun olaysız ${(uz/60).toFixed(1)} dk (${(uzT/3600).toFixed(1)}sa), yenilik ${yeni.length}, en uzun yeniliksiz ${(yb/60).toFixed(0)} dk (${(yT/3600).toFixed(1)}sa) 20dk üstü: ${L.join(', ')}\n  ${JSON.stringify(sevT)}\n  ${JSON.stringify(sy)}\n  ${kaz.join(' | ')}`}
+if(require.main===module)for(let i=0;i<N;i++)console.log(oyna(i+1));
