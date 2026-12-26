@@ -169,7 +169,7 @@ class Oyun{
   else this.fizik(dt,g);
   if(s.mod!='oyun')return;
   this.yak((this.kaz||this.ucus?YAK:s.py<=0?0:.05)*dt*(1+.5*(1-this.agir))*this.yakKat);if(s.rek.y>0&&(s.rek.y-=dt)<=0){s.rek.y=0;this.olay('gucBitti')}
-  if(this.seriT>0&&(this.seriT-=dt)<=0){if(this.seri>4)this.olay('seriBitti',{n:this.seri});this.seri=0}
+  if(this.seriT>0&&(this.seriT-=dt)<=0){if(this.seri>4)this.olay('seriBitti',{n:this.seri,p:this.seriP});this.seri=this.seriP=0}
   this.inisBak(dt);
   this.ac();
   // sıcak: radyatörün sınırını aşınca yarım saniyede bir can gider
@@ -201,7 +201,7 @@ class Oyun{
  kir(x,y){const s=this.s,c=this.c(x,y);this.koy(x,y,'.');this.olay('kir',{x,y,c});
   if(isMaden(c)){if(this.adet<this.v('ambar')){const lavli=this.kat==5&&[1,2,3,4].some(k=>this.c(x+DX[k],y+DY[k])=='L'),n=(lavli||this.r()<.05)&&this.adet+1<this.v('ambar')?2:1;s.yuk[c]=(s.yuk[c]||0)+n;s.puan+=MADEN[c].p*s.tur*n;this.sayac('m_'+c,n);this.sayac('parca',n);this.xpAl((1+HAM.indexOf(c))*n);
    // seri: ara vermeden bulunan her maden, üçüncüden sonra artan küçük bir ek para verir
-   this.seri++;this.seriT=this.seriS;const m=Math.min(.15,.015*Math.max(0,this.seri-2))*(this.kat==3?2:this.kat==11?3:1),ek=Math.floor(this.deger(c)*m);s.para+=ek;if(this.seri>(s.rk.seri||0))s.rk.seri=this.seri;if(this.inis){this.inis.n+=n;this.inis.d+=this.deger(c)*n+ek}this.olay('maden',{x,y,c,n,seri:this.seri,ek})}else this.olay('dolu',{x,y,c})}
+   this.seri++;this.seriT=this.seriS;const m=Math.min(.15,.015*Math.max(0,this.seri-2))*(this.kat==3?2:this.kat==11?3:1),ek=Math.floor(this.deger(c)*m);s.para+=ek;this.seriP=(this.seriP||0)+ek;if(this.seri>(s.rk.seri||0))s.rk.seri=this.seri;if(this.inis){this.inis.n+=n;this.inis.d+=this.deger(c)*n+ek}this.olay('maden',{x,y,c,n,seri:this.seri,ek})}else this.olay('dolu',{x,y,c})}
   else if(HAZINE[c]){const h=HAZINE[c];s.para+=h.d;this.sayac('hazine');this.xpAl(20+y/20);s.puan+=HAZ_P*s.tur;this.olay('hazine',{x,y,c})}
   else if(c=='R'){const k=katOf(y);s.eser[k]=1;s.para+=HODUL[k];this.xpAl(30+y/10);this.olay('eser',{k,p:HODUL[k],x,y,hep:ESER.every((_,i)=>s.eser[i])})}
   else if(c=='S'){const k=katOf(y),A=Object.keys(ESYA).filter(e=>e!='varil'&&(e!='yildiz'||k>7)),a=A[Math.floor(this.r()*A.length)];s.sandik=[{t:'para',n:s.say.sandik?Math.round(HODUL[k]*.45/10)*10:400},{t:'esya',k:a,n:a=='yildiz'||a=='aktar'?1:2},{t:'xp',n:Math.round(sevXp(s.sev)*.6)}];this.sayac('sandik');this.olay('sandik',{x,y})}
