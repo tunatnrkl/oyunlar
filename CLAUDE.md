@@ -61,4 +61,5 @@ Kurallar ve ölçümler `halay/README.md` içindedir. `index.html` doğrudan dü
 - Oyun: https://claude.ai/artifact/3VD7d63osxmdi3VWcgsxou
 
 ### Durum
-- İlk sürüm. Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+- 2. tur: erken baskı, kurtuluş ödülü ve görünür seri. Kararlar `index.html` başındaki AUDIT LOG'da.
+- Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
