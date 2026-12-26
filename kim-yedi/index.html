@@ -17,7 +17,7 @@
 :root{color-scheme:light;--zemin:#ffd23f;--murekkep:#351431;--al:#d81e46;--yalan:#ffb0bd;--dogru:#a9ecca}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
-body{background:var(--zemin);color:var(--murekkep);font:600 17px/1.25 Grand,"Trebuchet MS",sans-serif;transition:background .6s;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{background:var(--zemin) radial-gradient(#ffffff55 2.5px,transparent 3px) 0 0/28px 28px;color:var(--murekkep);font:600 17px/1.25 Grand,"Trebuchet MS",sans-serif;transition:background .6s;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 button:focus-visible{outline:3px solid var(--al);outline-offset:3px}
 #oyun{height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;padding:10px 14px 0}
@@ -40,10 +40,10 @@ h1{white-space:nowrap;font-size:clamp(23px,7vw,32px);line-height:1.02;font-weigh
 #liste li{display:flex;align-items:center;gap:12px;flex:0 1 142px;min-height:0;transition:opacity .3s}
 .yuz{position:relative;height:100%;width:96px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .yuz svg{flex:1 1 0;height:0;min-height:0;width:100%;overflow:visible;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
-.yuz span{font-weight:800;font-size:15px;line-height:20px;padding:1px 9px 0;border-radius:9px;margin-top:-5px;z-index:1}
+.yuz span{font-weight:800;font-size:15px;line-height:20px;padding:1px 9px 0;border-radius:9px;margin-top:0;z-index:1}
 .sec .yuz svg{transform:scale(1.1) rotate(-4deg)}.sec .yuz span{background:var(--al);color:#fff}
 .elendi{opacity:.42}
-.balon{position:relative;flex:1;min-height:min(58px,90%);display:flex;align-items:center;text-align:left;background:#fff;border-radius:18px;padding:8px 44px 6px 15px;font-size:clamp(16px,4.7vw,19px);line-height:1.15;transition:background .15s}
+.balon{box-shadow:0 4px 0 #35143126;position:relative;flex:1;min-height:min(58px,90%);display:flex;align-items:center;text-align:left;background:#fff;border-radius:18px;padding:8px 44px 6px 15px;font-size:clamp(16px,4.7vw,19px);line-height:1.15;transition:background .15s}
 .balon::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-9px;border:9px solid transparent;border-right:12px solid #fff;border-left:0;transition:border-color .15s}
 .balon[data-n=y]{background:var(--yalan)}.balon[data-n=y]::before{border-right-color:var(--yalan)}
 .balon[data-n=d]{background:var(--dogru)}.balon[data-n=d]::before{border-right-color:var(--dogru)}
@@ -64,13 +64,14 @@ h1{white-space:nowrap;font-size:clamp(23px,7vw,32px);line-height:1.02;font-weigh
 .sik.elendi{opacity:.4}.sik.dogru{background:var(--dogru);box-shadow:0 0 0 4px var(--murekkep)}
 .sik.buldu svg,.sik.buldu.sayi{animation:zip .55s 3}
 #tablo{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:6px;height:100%;max-height:390px;aspect-ratio:1.08;max-width:100%;margin:auto}
-#tablo div{background:#ffffffb8;border-radius:14px;padding:7px 4px 3px;min-height:0}
+#tablo div{box-shadow:0 3px 0 #35143120;background:#ffffffd8;border-radius:14px;padding:7px 4px 3px;min-height:0}
 #tablo .bos{background:none;border:3px dashed var(--murekkep);display:grid;place-items:center;font-weight:800;font-size:38px;line-height:1}
 #tablo .bos.dolu{display:block;background:#fff;border-style:solid}
 #sahne:empty{display:none}#sahne:empty+#siklar{margin:auto 0;gap:12px}#sahne:empty+#siklar .sik{height:clamp(96px,21vh,176px)}
 #siklar.dar{gap:6px}#siklar.dar .sik{font-size:13px;padding-inline:2px}
-#teraziler{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:100%;max-height:400px;margin:auto 0;width:100%}
-#teraziler div{background:#ffffffb8;border-radius:16px;padding:8px;min-height:0}#teraziler div:nth-child(3):last-child,#teraziler.iki div{grid-column:1/-1}
+#teraziler{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:8px;height:100%;max-height:420px;margin:auto 0;width:100%}
+#teraziler.dort{grid-template-columns:repeat(2,minmax(0,1fr));max-height:320px}
+#teraziler div{background:#ffffffb8;border-radius:16px;padding:6px;min-height:0}
 #kuyruk{display:flex;gap:7px;justify-content:center;align-items:center;font-size:14px;font-weight:800}
 #kuyruk i{width:46px;height:46px;border-radius:50%;background:#ffffff90;display:grid;place-items:center;font-style:normal;font-size:19px;padding-top:4px}
 #kuyruk i.hedef{background:var(--al);color:#fff;font-size:26px;width:56px;height:56px}
@@ -93,7 +94,7 @@ h1{white-space:nowrap;font-size:clamp(23px,7vw,32px);line-height:1.02;font-weigh
 #son strong{font-size:84px;line-height:.95;font-weight:800;color:#ffd23f}
 #son h2{margin:0;font-size:28px;font-weight:800;line-height:1.1}
 #son button{margin-top:16px;width:min(320px,100%)}
-@media(max-height:690px){#oyun{padding-top:0}#ust{height:40px}#bas{margin:0 0 4px}#bas svg{display:none}h1{font-size:22px}#kural{padding:7px 10px 4px;font-size:17px}#liste{margin:3px 0;gap:3px}.balon{min-height:44px}.yuz span{font-size:13px;line-height:15px;margin-top:-5px}#alt{height:124px;padding-block:5px 7px;gap:4px;border-top-width:7px}#tus{height:46px}#soz{font-size:14.5px;line-height:1.18}#soz b{font-size:18px}#govde{gap:7px;padding:7px 0}#sahne{gap:5px}.sik{height:74px;padding:6px 4px 2px;font-size:13px}.sik.sayi{height:54px;font-size:26px;padding-top:8px}.ipucu{padding:7px 12px 4px;font-size:15.5px}#kuyruk i{width:34px;height:34px;font-size:16px}#kuyruk i.hedef{width:42px;height:42px;font-size:21px}}
+@media(max-height:690px){#oyun{padding-top:0}#ust{height:40px}#bas{margin:0 0 4px}#bas svg{display:none}h1{font-size:22px}#kural{padding:7px 10px 4px;font-size:17px}#liste{margin:3px 0;gap:3px}.balon{min-height:44px}.yuz span{font-size:12.5px;line-height:14px;margin-top:0;padding-top:0}#alt{height:124px;padding-block:5px 7px;gap:4px;border-top-width:7px}#tus{height:46px}#soz{font-size:14.5px;line-height:1.18}#soz b{font-size:18px}#govde{gap:7px;padding:7px 0}#sahne{gap:5px}.sik{height:74px;padding:6px 4px 2px;font-size:13px}.sik.sayi{height:54px;font-size:26px;padding-top:8px}.ipucu{padding:7px 12px 4px;font-size:15.5px}#kuyruk i{width:34px;height:34px;font-size:16px}#kuyruk i.hedef{width:42px;height:42px;font-size:21px}}
 @media(max-width:340px){#adim{visibility:hidden;width:0}#soz,#soz b{font-size:13px}#soz{min-height:0}#alt{height:130px}.islem{font-size:20px;gap:4px;padding-inline:4px}.sik{font-size:11.5px}#siklar.dar .sik{font-size:11px}#soz b{line-height:1.05}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -389,26 +390,30 @@ const CIZ = {
   Tilki: { a: kulak('#f27a2c', K1) + kafa('#f27a2c') + '<path d="M14 60Q32 56 50 66Q68 56 86 60Q78 87 50 87Q22 87 14 60z" fill="#fff"/>' + `<ellipse cx="50" cy="55" rx="38" ry="34" fill="none" ${kalem}/>`, b: burun(62) },
   'Ayı': { a: yuvarlak('#a4643a', '#e0a97c') + kafa('#a4643a') + '<ellipse cx="50" cy="69" rx="19" ry="14" fill="#f0cfae"/>', b: burun(60) },
   Kedi: { a: kulak('#8d93ad', '#f5a9bd') + kafa('#8d93ad') + `<path d="M50 23v10M40 25l2 8M60 25l-2 8" ${kalem} fill="none"/>`, b: burun(60, '#d81e46') + `<path d="M20 62L4 58M20 68L5 71M80 62L96 58M80 68L95 71" stroke="${K1}" stroke-width="3" stroke-linecap="round"/>` },
-  'Tavşan': { a: `<g fill="#fff" ${kalem}><ellipse cx="35" cy="16" rx="10" ry="25" transform="rotate(-9 35 16)"/><ellipse cx="65" cy="16" rx="10" ry="25" transform="rotate(9 65 16)"/></g><g fill="#f5a9bd"><ellipse cx="35" cy="16" rx="4" ry="16" transform="rotate(-9 35 16)"/><ellipse cx="65" cy="16" rx="4" ry="16" transform="rotate(9 65 16)"/></g>` + kafa('#fff', 34, 32), b: burun(60, '#e8688a') },
+  'Tavşan': { a: `<g fill="#fff" ${kalem}><ellipse cx="35" cy="16" rx="10" ry="25" transform="rotate(-9 35 16)"/><ellipse cx="65" cy="16" rx="10" ry="25" transform="rotate(9 65 16)"/></g><g fill="#f5a9bd"><ellipse cx="35" cy="16" rx="4" ry="16" transform="rotate(-9 35 16)"/><ellipse cx="65" cy="16" rx="4" ry="16" transform="rotate(9 65 16)"/></g>` + kafa('#fff', 34, 32), kafa: [34, 32], b: burun(60, '#e8688a') },
   'Baykuş': { a: `<path d="M16 50L12 14L38 26zM84 50L88 14L62 26z" fill="#7a5a45" ${kalem}/>` + kafa('#7a5a45') + '<circle cx="33" cy="50" r="19" fill="#f4dfc0"/><circle cx="67" cy="50" r="19" fill="#f4dfc0"/>', b: `<path d="M43 58h14l-7 13z" fill="#ff9d1e" ${kalem}/>` },
-  'Kurbağa': { a: `<g fill="#55b04c" ${kalem}><circle cx="30" cy="30" r="17"/><circle cx="70" cy="30" r="17"/></g>` + kafa('#55b04c', 42, 31) + '<g fill="#55b04c"><circle cx="30" cy="36" r="13"/><circle cx="70" cy="36" r="13"/></g>', goz: [30, 32], b: `<circle cx="45" cy="56" r="2" fill="${K1}"/><circle cx="55" cy="56" r="2" fill="${K1}"/>` },
+  'Kurbağa': { a: `<g fill="#55b04c" ${kalem}><circle cx="30" cy="30" r="17"/><circle cx="70" cy="30" r="17"/></g>` + kafa('#55b04c', 42, 31) + '<g fill="#55b04c"><circle cx="30" cy="36" r="13"/><circle cx="70" cy="36" r="13"/></g><ellipse cx="50" cy="72" rx="27" ry="12" fill="#a5dc7c"/>', goz: [30, 32], kafa: [42, 31], sapka: 14, b: `<circle cx="45" cy="56" r="2" fill="${K1}"/><circle cx="55" cy="56" r="2" fill="${K1}"/>` },
   Panda: { a: yuvarlak(K1, K1) + kafa('#fff') + `<ellipse cx="33" cy="51" rx="12" ry="15" transform="rotate(25 33 51)" fill="${K1}"/><ellipse cx="67" cy="51" rx="12" ry="15" transform="rotate(-25 67 51)" fill="${K1}"/>`, b: burun(62) },
-  'Ördek': { a: `<path d="M42 24Q38 6 50 8Q52 2 60 8Q60 14 56 24z" fill="#fff3a8" ${kalem}/>` + kafa('#fff3a8', 34, 33), b: '', gaga: 1 },
+  'Ördek': { a: `<path d="M42 24Q38 6 50 8Q52 2 60 8Q60 14 56 24z" fill="#fff3a8" ${kalem}/>` + kafa('#fff3a8', 34, 33), kafa: [34, 33], b: '', gaga: 1 },
 };
 function yuz(k, hal = 'normal') {
-  const h = CIZ[k.ad], [gx, gy] = h.goz || [34, 49], e = k.esya, G = hal === 'suclu' || hal === 'korku';
-  let s = h.a;
-  for (const x of [gx, 100 - gx]) s += hal === 'yanlis' ? `<path d="M${x - 7} ${gy - 1}h14" ${kalem} fill="none"${k.ad === 'Panda' ? ' style="stroke:#fff"' : ''}/>`
-    : `<circle cx="${x}" cy="${gy}" r="9" fill="#fff" stroke="${K1}" stroke-width="3"/><circle cx="${x + (G ? (x < 50 ? 3 : -3) : 1)}" cy="${gy + (G ? -3 : 1)}" r="${G ? 3 : 4.6}" fill="${K1}"/>`;
+  const h = CIZ[k.ad], [gx, gy] = h.goz || [34, 49], e = k.esya, G = hal === 'suclu' || hal === 'korku', [rx, ry] = h.kafa || [38, 34];
+  // Alt gölge ve sol üstte ışık: hacim verir
+  let s = h.a + `<path d="M${50 - rx + 5} 66A${rx - 3} ${ry - 3} 0 0 0 ${45 + rx} 66Q50 ${55 + ry + 3} ${50 - rx + 5} 66z" fill="${K1}" opacity=".13"/><ellipse cx="${62 - rx}" cy="${66 - ry}" rx="8" ry="4.5" transform="rotate(-38 ${62 - rx} ${66 - ry})" fill="#fff" opacity=".45"/>`;
+  for (const x of [gx, 100 - gx]) s += hal === 'yanlis' ? `<path d="M${x - 7} ${gy + 1}q7-7 14 0" ${kalem} fill="none"${k.ad === 'Panda' ? ' style="stroke:#fff"' : ''}/>`
+    : `<circle cx="${x}" cy="${gy}" r="9.5" fill="#fff" stroke="${K1}" stroke-width="2.6"/><circle cx="${x + (G ? (x < 50 ? 3 : -3) : x < 50 ? 1.2 : -1.2)}" cy="${gy + (G ? -3 : 1)}" r="${G ? 3.4 : 5.8}" fill="${K1}"/><circle cx="${x + (G ? (x < 50 ? 4 : -2) : x < 50 ? 3.2 : .8)}" cy="${gy - (G ? 4 : 1.5)}" r="${G ? 1.1 : 2}" fill="#fff"/>`;
   s += h.b;
   const ay = h.gaga ? 66 : 73;
-  if (h.gaga) s += `<path d="M30 62Q50 52 70 62Q66 78 50 78Q34 78 30 62z" fill="#ff9d1e" ${kalem}/>`;
+  if (h.gaga) s += `<path d="M31 63Q50 53 69 63Q65 78 50 78Q35 78 31 63z" fill="#ff9d1e" ${kalem}/><path d="M40 60q10-4 20 0" stroke="#ffd08a" stroke-width="3" stroke-linecap="round" fill="none"/>`;
   if (hal === 'suclu') s += `<ellipse cx="22" cy="68" rx="11" ry="9" fill="#ff7d92"/><ellipse cx="78" cy="68" rx="11" ry="9" fill="#ff7d92"/><path d="M38 ${ay}q6 7 12 0q6 7 12 0" ${kalem} fill="none"/><g fill="#c4762c"><rect x="34" y="78" width="6" height="5" rx="1"/><rect x="60" y="80" width="5" height="4" rx="1"/><rect x="47" y="83" width="6" height="5" rx="1"/></g>`;
   else if (hal === 'korku') s += `<ellipse cx="50" cy="${ay + 3}" rx="5" ry="6" fill="${K1}"/><path d="M88 26q9 12 0 14q-9-2 0-14z" fill="#5cc4ea" ${kalem} stroke-width="3"/>`;
-  else s += `<path d="M42 ${ay}q8 7 16 0" ${kalem} fill="none"/>`;
-  if (e.includes('gozluk')) s += `<g fill="#ffffff55" stroke="#d81e46" stroke-width="5"><circle cx="${gx}" cy="${gy}" r="14"/><circle cx="${100 - gx}" cy="${gy}" r="14"/><path d="M${gx + 14} ${gy}H${86 - gx}"/></g>`;
-  if (e.includes('sapka')) s += `<g ${kalem}><path d="M31 21Q31-9 50-9Q69-9 69 21z" fill="#2f6fde"/><path d="M31 13h38v8H31z" fill="#fff"/><path d="M18 22h64" stroke-width="10"/><path d="M20 22h60" stroke="#2f6fde" stroke-width="4"/></g>`;
-  if (e.includes('atki')) s += `<g ${kalem}><path d="M62 88l14 17-13 5-10-18z" fill="#17967f"/><path d="M20 80Q50 97 80 80L83 91Q50 109 17 91z" fill="#1fb59a"/></g><path d="M36 89l-2 9M50 92v9M64 89l2 9" stroke="#fff" stroke-width="4"/>`;
+  else s += `<path d="M42 ${ay}q8 7 16 0" ${kalem} fill="none"/>` + (k.ad === 'Tavşan' ? `<path d="M45 ${ay + 4}h10v7h-10zM50 ${ay + 4}v7" fill="#fff" stroke="${K1}" stroke-width="2"/>` : '') + `<g fill="#ff6d8a" opacity=".38"><ellipse cx="21" cy="66" rx="6" ry="4"/><ellipse cx="79" cy="66" rx="6" ry="4"/></g>`;
+  if (e.includes('gozluk')) { // ince çerçeve: gözler görünür kalır
+    const R = 13, cam = x => `<circle cx="${x}" cy="${gy}" r="${R}" fill="#bfe8ff" fill-opacity=".18"/><path d="M${x - 8} ${gy - 4}q2-5 7-6" stroke="#fff" stroke-width="2.4"/>`;
+    s += `<g fill="none" stroke-linecap="round">${cam(gx)}${cam(100 - gx)}<path d="M${gx - R} ${gy}L11 ${gy - 4}M${100 - gx + R} ${gy}L89 ${gy - 4}M${gx + R} ${gy - 2}Q50 ${gy - 8} ${100 - gx - R} ${gy - 2}" stroke="#d81e46" stroke-width="3.6"/><circle cx="${gx}" cy="${gy}" r="${R}" stroke="#d81e46" stroke-width="3.8"/><circle cx="${100 - gx}" cy="${gy}" r="${R}" stroke="#d81e46" stroke-width="3.8"/></g>`;
+  }
+  if (e.includes('sapka')) s += `<g transform="translate(50 ${h.sapka || 23}) rotate(-7)" ${kalem} stroke-width="3.2"><ellipse cy="0" rx="25" ry="5.5" fill="#2456b8"/><path d="M-16-1C-17-30 17-30 16-1Q0 4-16-1z" fill="#2f6fde"/><path d="M-15.6-9Q0-5 15.6-9L16-2Q0 3-16-2z" fill="#ffd23f"/><path d="M-9-19q3-4 8-4" stroke="#9cc0ff" fill="none"/></g>`;
+  if (e.includes('atki')) s += `<g ${kalem}><path d="M63 89l13 16-13 5-9-19z" fill="#17967f"/><path d="M20 80Q50 97 80 80L83 91Q50 109 17 91z" fill="#1fb59a"/></g><path d="M34 89l-2 9M48 92v9M62 91l2 9M78 86l1 8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M24 85Q50 99 76 85" stroke="#7fe0cd" stroke-width="2.5" stroke-linecap="round" fill="none"/>`;
   return `<svg viewBox="-2 -12 104 124" aria-hidden="true">${s}</svg>`;
 }
 
@@ -423,9 +428,11 @@ const YEM = { // 60x60 içine çizilir
 };
 const yem = ad => `<svg viewBox="0 0 60 60" aria-hidden="true">${YEM[ad]}</svg>`;
 function teraziCiz(t, d) {
-  const e = t.yon * 11, ad = L => L.map(i => d.yiyecek[i]).join(' ve '), kefe = (L, x, y) => `<path d="M${x} ${y - 8}L${x - 31} ${y + 46}M${x} ${y - 8}L${x + 31} ${y + 46}" ${kalem} stroke-width="2.5"/>` +
-    L.map((q, i) => `<g transform="translate(${x - (L.length > 1 ? 34 - i * 31 : 20)} ${y + (L.length > 1 ? 10 : 4)}) scale(${L.length > 1 ? .6 : .7})">${YEM[d.yiyecek[q]]}</g>`).join('') + `<path d="M${x - 37} ${y + 46}h74q-4 13-37 13t-37-13z" fill="#d81e46" ${kalem}/>`;
-  return `<svg viewBox="0 0 200 128" role="img" aria-label="Sol: ${ad(t.sol)}. Sağ: ${ad(t.sag)}. ${t.yon ? (t.yon > 0 ? 'Sağ' : 'Sol') + ' ağır' : 'Eşit'}"><path d="M100 28v86M74 120h52" ${kalem} stroke-width="7"/><path d="M45 ${30 - e}L155 ${30 + e}" ${kalem} stroke-width="7"/><circle cx="100" cy="30" r="7" fill="#ffd23f" ${kalem}/>${kefe(t.sol, 45, 38 - e)}${kefe(t.sag, 155, 38 + e)}</svg>`;
+  const e = t.yon * 13, ad = L => L.map(i => d.yiyecek[i]).join(' ve ');
+  const kefe = (L, x, y) => { const p = y - 13; return `<path d="M${x} ${y}V${p}" ${kalem} stroke-width="6"/>` +
+    L.map((q, i) => `<g transform="translate(${L.length > 1 ? x - 39 + i * 39 : x - 23} ${p - (L.length > 1 ? 37 : 43)}) scale(${L.length > 1 ? .65 : .76})">${YEM[d.yiyecek[q]]}</g>`).join('') +
+    `<path d="M${x - 40} ${p - 2}h80q-3 11-18 11h-44q-15 0-18-11z" fill="#d81e46" ${kalem} stroke-width="3.2"/><path d="M${x - 30} ${p + 2}h30" stroke="#ff8aa2" stroke-width="2.6" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="4.5" fill="#fff" ${kalem} stroke-width="3"/>`; };
+  return `<svg viewBox="0 8 200 120" role="img" aria-label="Sol: ${ad(t.sol)}. Sağ: ${ad(t.sag)}. ${t.yon ? (t.yon > 0 ? 'Sağ' : 'Sol') + ' ağır' : 'Eşit'}"><ellipse cx="100" cy="122" rx="62" ry="5" fill="${K1}" opacity=".12"/><path d="M100 86L78 120h44z" fill="#c4762c" ${kalem}/><path d="M45 ${88 - e}L155 ${88 + e}" ${kalem} stroke-width="11"/><path d="M45 ${88 - e}L155 ${88 + e}" stroke="#f2b03c" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="88" r="7.5" fill="#ffd23f" ${kalem}/>${kefe(t.sol, 45, 88 - e)}${kefe(t.sag, 155, 88 + e)}</svg>`;
 }
 const islem = (s, d) => s.map(x => typeof x === 'number' ? yem(d.yiyecek[x]) : `<b>${{ '+': '+', '-': '−', x: '×' }[x]}</b>`).join('');
 const kisiSik = (d, i) => yuz(d.kisi[i]) + `<span>${d.kisi[i].ad}</span>`;
@@ -443,7 +450,7 @@ const TUR = { // baslik, kart, sahne, şık çizimi ve "neden" açıklaması
   },
   terazi: {
     ad: (d, i) => d.yiyecek[i], baslik: d => d.yon > 0 ? 'En ağırı hangisi?' : 'En hafifi hangisi?', kart: () => 'Ağır olan taraf aşağı iner',
-    ipucu: 'Terazileri birbirine bağla.', sahne: d => `<div id="teraziler" class="${d.T.length < 3 ? 'iki' : ''}">${d.T.map(t => `<div>${teraziCiz(t, d)}</div>`).join('')}</div>`,
+    ipucu: 'Terazileri birbirine bağla.', sahne: d => `<div id="teraziler" class="${d.T.length > 3 ? 'dort' : ''}">${d.T.map(t => `<div>${teraziCiz(t, d)}</div>`).join('')}</div>`,
     sik: (d, i) => yem(d.yiyecek[i]) + `<span>${d.yiyecek[i]}</span>`,
     neden: (d, i, iyi) => { const W = suz(d.T, d.n), us = (a, b) => W.every(w => (w[a] - w[b]) * d.yon > 0), s = d.yon > 0 ? 'ağır' : 'hafif';
       if (iyi) { const L = d.yiyecek.map((_, j) => j).sort((a, b) => us(a, b) ? -1 : us(b, a) ? 1 : 0), tam = L.every((x, j) => !j || us(L[j - 1], x)); return tam ? `Sıralama: ${L.map(j => d.yiyecek[j]).join(', ')}.` : `${d.yiyecek[i]} hepsinden ${s} çıkmak zorunda.`; }
