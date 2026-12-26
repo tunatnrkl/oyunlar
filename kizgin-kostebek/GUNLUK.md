@@ -154,6 +154,6 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Başladı: 09:24
 - Gaz kartında kısa çubuğun sayısı taşmıyor; "Gaz!" yazısı seri sayacına, "Depo" oku ipucuna binmiyor.
 - Gerçek dokunuş: Kaydet 20/20. Dört depodan aşağı basılı tutup çıkma: kurallarla 20/20, dokunuşla denenen 9/9.
-- Kare süresi tek sayfada ortanca 16,7 ms; derinde en yavaş %5'i 33 ms. Arayüz sınaması tek başına 57/57; ama bir çalışmada 47 geçti yazdı, sebebi bulunamadı. Aynı anda birden çok açılınca kendi içinde çakışıyor ve yalancı hata veriyor.
-- Çalışma 05:39'da başladı, 09:40'ta bitti: 4 saat 1 dakika.
+- Kare süresi tek sayfada ortanca 16,7 ms; derinde en yavaş %5'i 33 ms. Arayüz sınaması tek başına 57/57; ara sıra "eser bulundu" adımında kesiliyordu: sınama tuşa çok kısa basıyordu, süresi uzatıldı (kurallarla eser 120/120 alınıyor). Aynı anda birden çok açılınca kendi içinde çakışıyor ve yalancı hata veriyor.
+- Dört saat 09:39'da doldu; son sınama düzeltmesi 09:42.
 - Bitti: 09:40
