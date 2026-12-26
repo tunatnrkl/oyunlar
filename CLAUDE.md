@@ -62,6 +62,8 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Madenler işlenip de satılabilsin (fırın).
 - Oyun yaklaşık 10 saat sürsün, durmadan gelişen 8 saatte bitirsin; para çok hızlı gelmesin.
 - Mobil oyun olacak. Reklam kendiliğinden hiç açılmasın, yalnızca oyuncu isterse izlensin.
+- Reklam için ayrı bina olmasın; başka, izinli bir yolla sunulsun.
+- Oyun bağımlılık yapacak kadar sürükleyici olsun (yukarıdaki sınırlar içinde).
 - Dükkânlar oyunu durdurmasın, "Çık" düğmesi olmasın; makine yürüyünce kapansın. Ekranlar sıradan liste gibi durmasın, kendine özgü olsun.
 - Makine özenle çizilsin; matkap ucu ve parçalar seviyeye göre değişsin.
 - Matkap huyu, yavru köstebek ve günün madeni eklenmeyecek.
@@ -72,9 +74,8 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Oyun: https://claude.ai/artifact/H48Sv9UdkMqea4BBHqbZrr
 
 ### Durum
-- Son güncelleme (Paket 2): 12 kat ve 5.000 m, 12 seviye, 5 yeni maden, fırın, basınca çalışan yeni istasyonlar, defter (seviye ve hedefler), yerin kalbi, izinli reklam yeri, yeni ekonomi.
+- Son güncelleme (Paket 3 ve 4): ilan panosu ve siparişler, seri, 12 eser ve boyalar, 8 kayıp madenci ve büyüyen kasaba, 4 yeraltı deposu, kat kuralları, sandıklar, zengin damarlar, müzik; televizyon kalktı, reklam küçük düğme oldu.
 - Gerçek reklam bağlı değil: `window.KizginReklam` kancası hazır, şimdilik deneme yayını çıkar.
-- Sırada, kullanıcı onayladıkça: Paket 3 (1000 metrede bir yeraltı deposu, kat kuralları, gizli odalar), Paket 4 (kazı hissi, kayıp madenciler, siparişler).
 - Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz; yakıtı oyuncu taşır, madenler yüzeyde satılır.
 - Ad, çizim, söz ve hikâye bize ait kalır; Motherload'dan kopyalanmaz.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.

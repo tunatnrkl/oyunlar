@@ -1,6 +1,8 @@
 // Kazı makinesi. Bütün parçalar seviyeye göre değişir; garajdaki büyük resim de aynı koddur.
 // Birim kare: merkez (0,0), burun sağda, yer y=.47
 const UC=[['#b06c40','#6b3a22','#dca377'],['#a9b8c6','#5f6c7a','#f2f8fd'],['#f5b827','#a4660b','#fff2a8'],['#1fc06a','#0a6a3c','#b4ffd6'],['#ee2a54','#8a0c2c','#ffb9c8'],['#5bd3f4','#1f7ba6','#f2feff'],['#a655ff','#571da6','#f1d6ff'],['#2f6bff','#12318f','#bdd3ff'],['#f59b1b','#8a4a05','#ffe9a8'],['#574a78','#211a36','#c8b6f5'],['#dfe4ff','#7e86bd','#ffffff'],['#ff5a1f','#8f1605','#ffe889']];
+// eserlerle açılan boyalar; on üçüncüsü bütün eserlerin ödülü olan altın
+const BOYA=[['#d9743f','#7d3718','#ffd2a8','#2f7f86'],['#7cc4e8','#2a6488','#e8f8ff','#ee8a35'],['#9aa86a','#4d5a2c','#e4edbe','#a8713f'],['#a07ae8','#4d2f8c','#e6d8ff','#ffcb3d'],['#f2e6cc','#97805a','#ffffff','#c9473a'],['#f0632a','#842508','#ffc98f','#2a1a24'],['#d23a4a','#741524','#ffb3b3','#ffcb3d'],['#b8cc34','#5d6a0f','#f4fbac','#33404a'],['#3d5688','#16233f','#a9c6f2','#e8eefc'],['#35c99e','#0f6650','#c6fbe8','#ff7ab0'],['#8f93d4','#3d3f7a','#e0e2ff','#ffe27a'],['#ff5a90','#8c1740','#ffd0e0','#ffcb3d'],['#f2bb2a','#94620c','#fff6bf','#d13a5a']];
 const SAC=[['#33b3a1','#1c6d66','#8be6d4','#b86f3c'],['#4c8cc4','#28527b','#a3d1f5','#dcd6cf'],['#cf8637','#80491a','#f6c281','#5b3820'],['#b9c5d1','#717e8d','#f6fbff','#e2482f'],['#efe4cb','#a8987a','#ffffff','#e3a51f'],['#61668d','#33375a','#a5abd6','#ff7a2e'],['#333a6b','#171a38','#7f8ad4','#45e6ff'],['#2456c9','#10296b','#9dbdff','#ffd23d'],['#d98a1e','#7a4308','#ffd98a','#2c1520'],['#39304f','#171126','#9a88d6','#ff5ac0'],['#cfd3f2','#7a80b0','#ffffff','#8f6bff'],['#b3261c','#4d0a10','#ff9a5c','#ffe27a']];
 const CZ='#1b0d14',MK={}; // MK: garaj etiketlerinin bağlandığı yerler
 Object.assign(MK,{matkap:[.42,.02],govde:[.0,-.31],motor:[-.44,-.34],depo:[-.45,.08],sogutucu:[-.215,.03],ambar:[-.25,-.42]});
@@ -19,7 +21,7 @@ function matkapCiz(g,l,faz,isi){ // vida gibi dönen koni: kenar dişleri ve olu
  g.restore();g.strokeStyle=CZ;g.lineWidth=.027;yol(g,p);g.stroke();
  if(l>4){const z=kesir(faz*.21);g.fillStyle='#fff';g.globalAlpha=Math.sin(z*3.14);yild(g,x0+L*(.25+z*.5),-.09+z*.07,.06);g.globalAlpha=1}}
 function makine(g,m){
- const{t,sv,isi=0,can=1,kazi=0,ucus=0,palet=0,yakit=1,yuk=[],bak=0,ez=0,korku=0,yanip=1}=m,A=m.altin?['#f2bb2a','#94620c','#fff6bf','#d13a5a']:SAC[sv.govde],k=x=>isi>.02?kar(x,'#ff3a12',isi*.42):x,[ana,ko,ac,sus]=[k(A[0]),k(A[1]),A[2],A[3]],nef=C.az?0:Math.sin(t*(ucus?21:9))*.006;
+ const{t,sv,isi=0,can=1,kazi=0,ucus=0,palet=0,yakit=1,yuk=[],bak=0,ez=0,korku=0,yanip=1}=m,A=m.boya!=null?BOYA[m.boya]:SAC[sv.govde],k=x=>isi>.02?kar(x,'#ff3a12',isi*.42):x,[ana,ko,ac,sus]=[k(A[0]),k(A[1]),A[2],A[3]],nef=C.az?0:Math.sin(t*(ucus?21:9))*.006;
  g.save();g.translate(0,.47);g.scale(1+ez*.16,1-ez*.22);g.translate(0,-.47);if(kazi&&!C.az)g.translate(Math.sin(t*71)*.012,Math.cos(t*63)*.012);
  g.lineJoin='round';g.lineCap='round';g.strokeStyle=CZ;
  // --- itici alevleri: motor büyüdükçe uzar, sonda maviye döner
