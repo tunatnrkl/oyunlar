@@ -99,3 +99,10 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Yapılanlar: radyatör %30 ucuzladı, fark matkap, motor, ambar ve gövdeye dağıldı. 6. seviye ucuzladı, 9 ve sonrası pahalandı. Uyarı yalnızca yeraltında.
 - Botlar (8 oyun): 7,52 8,56 7,69 7,49 7,87 7,90 7,82 7,62; ortalama 7,8 saat. En uzun yeniliksiz boşluk 16-25 dakika; yani hiçbir oyunda yarım saat yeniliksiz geçmiyor. Ortalama her 32 saniyede kayda değer bir olay var.
 - Bitti: 08:01
+
+## Süre kalırsa 5: Eve dönüş ve kayıt
+- Başladı: 08:01
+- En çok sıkan üç şey: (1) gerçek arayüzde oynayan betik beşinci dakikada dolambaçlı tünelde çıkışı bulamadı, yakıtı bitti; (2) hiç kaydetmediği için iki parçası dahil her şeyini kaybetti, oyun ona kaydı hiç hatırlatmamıştı; (3) uyarılar "uç" diyor ama nasıl olduğunu söylemiyordu.
+- Yapılanlar: yukarı basılı tutunca makine, kazılmış tünellerden yüzeye giden en kısa yolu izler; bırakınca durur, kazı yapmaz. Yakıt ve ambar uyarıları bunu söyler. (7. seviye motordan sonra yukarı kazılabildiği için orada devreye girmez.)
+- Kayıt yine yalnızca basınca. İlk parçadan sonra Dayı telsizle hatırlatır, kaydedilmemiş emek varken defterin yanında ünlem durur, 10 dakikayı geçince iniş özetine eklenir.
+- Bitti: 08:07

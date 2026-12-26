@@ -4,7 +4,7 @@ const bnX=k=>BINA.find(b=>b.k==k).x; // binaların anlık hareketleri
 const tabela=(g,s,x,y,b,renk,aci=0,dis='#1b0d14')=>{g.save();g.translate(x,y);g.rotate(aci);g.font=`${b}px 'Paytone One','Arial Black',sans-serif`;g.textAlign='center';g.textBaseline='middle';if(dis){g.strokeStyle=dis;g.lineWidth=b*.26;g.lineJoin='round';g.strokeText(s,0,0)}g.fillStyle=renk;g.fillText(s,0,0);g.restore();g.textBaseline='alphabetic'};
 const BCIZ={
  // defter ve mühür: basınca mühür iner, sayfana damga vurur
- kayit(g,t,o){const m=KS.muhur,vur=m>.62?(1-m)/.38:m>.4?1:m/.4,y0=-3.62+(C.az?0:Math.sin(t*1.8)*.04),yM=y0+(-2.02-y0)*(m>0?Math.min(1,vur*vur):0);
+ kayit(g,t,o){if(o&&o.emek&&!KS.kayitli){const u=C.az?0:Math.abs(Math.sin(t*2.6));g.save();g.translate(1.5,-3.0-u*.12);g.fillStyle='#ffcb3d';g.strokeStyle='#1b0d14';g.lineWidth=.07;g.beginPath();g.arc(0,0,.36+u*.03,0,7);g.fill();g.stroke();g.fillStyle='#1b0d14';g.fillRect(-.055,-.22,.11,.25);g.beginPath();g.arc(0,.16,.07,0,7);g.fill();g.restore()}const m=KS.muhur,vur=m>.62?(1-m)/.38:m>.4?1:m/.4,y0=-3.62+(C.az?0:Math.sin(t*1.8)*.04),yM=y0+(-2.02-y0)*(m>0?Math.min(1,vur*vur):0);
   kapsul(g,-1.3,-1.02,.24,1.02,.05,'#8a5a34');kapsul(g,1.06,-1.02,.24,1.02,.05,'#8a5a34');kapsul(g,-1.55,-1.22,3.1,.26,.07,dik(g,-1.22,-.96,'#d39a5c','#a8713f'));
   g.fillStyle='#1f4f8a';yol(g,[[-1.42,-2.78],[1.42,-2.78],[1.55,-1.2],[-1.55,-1.2]]);g.fill();g.stroke();
   for(const d of[-1,1]){g.fillStyle=d<0?'#fff6df':'#fffaf0';g.beginPath();g.moveTo(0,-2.66);g.quadraticCurveTo(d*.6,-2.92,d*1.3,-2.72);g.lineTo(d*1.42,-1.32);g.quadraticCurveTo(d*.6,-1.5,0,-1.26);g.closePath();g.fill();g.stroke()}

@@ -239,7 +239,7 @@ class Oyun{
  // ---- hareket: g={x:-1..1,y:-1 uç / 1 kaz}
  adim(dt,g={x:0,y:0}){const s=this.s;this.t+=dt;if(s.mod!='oyun')return;s.sure+=dt;this.ucus=0;
   if(s.derin>=150&&s.py>90&&s.sure>(this.bosB||0)){this.bosB=s.sure+9;if(this.bosD!=(s.dep||0)&&!s.dev&&s.py>s.derin-130&&s.sure-(s.dep||0)>=420&&this.bitik>.5){this.bosD=s.dep||0;this.olay('bosaldi')}}
-  if(g.x||g.y)this.rota=null;
+  if(this.rota&&this.rota.tut){if(!(g.y<-.5&&Math.abs(g.x)<.6)){this.rota=null;this.ucus=0}}else if(g.x||g.y)this.rota=null;
   if(this.guc>0&&(this.guc-=dt)<=0){this.guc=0;this.olay('gucSon')}
   // gizli yere ilk giriş ve göl: suda can dolar, yakıt gitmez, sıcak işlemez
   this.suda=false;for(const q of s.yer)if(YER_AD[q.t]&&Math.abs(q.y-s.py)<4&&Math.abs(q.x-s.px)<6.5){const dx=Math.abs(q.x-s.px),dy=s.py-q.y;if(!q.g&&dx<5.5&&dy>-2.6&&dy<2.6&&this.c(this.cx,this.cy)=='.'&&!this.kaz){q.g=1;this.xpAl(25+q.k*6);this.sayac('yer');this.olay('yer',{t:q.t,x:q.x,y:q.y,k:q.k});for(let b=-3;b<=3;b++)for(let a=-7;a<=7;a++){const X=q.x+a,Y_=q.y+b;if(X>0&&X<EN-1&&Y_>0&&Y_<BOY)s.G[Y_*EN+X]=1}}
@@ -268,10 +268,13 @@ class Oyun{
  // yukarı itilirken tavana dayanınca aynı sıradaki en yakın açıklığa kendiliğinden kayar (en çok beş kare)
  acikYan(){const x=this.cx,y=this.cy;if(!this.dolu(x,y-1))return this.asX!=null&&Math.abs(this.asX-this.s.px)>.1&&Math.abs(this.asX-this.s.px)<.9?this.asX:null;if(this.s.py-y>.2)return null;const ilk=this.yon==4?-1:1,ac=[1,1];
   for(let n=1;n<6;n++)for(const i of[0,1]){const X=x+n*(i?-ilk:ilk);if(!ac[i])continue;if(X<1||X>EN-2||this.dolu(X,y)){ac[i]=0;continue}if(!this.dolu(X,y-1))return X}return null}
+ // yukarı basılı tutulurken çıkış görünmüyorsa, kazılmış ve görülmüş tünellerden yüzeye giden en kısa yol; kazma yok, bırakınca durur
+ eveTut(){const s=this.s,X=this.cx,Y=this.cy;if(Y<1||s.dev)return false;const il=new Map([[Y*EN+X,-1]]),L=[Y*EN+X];let son=-1;for(let n=0;n<L.length;n++){const i=L[n];if(i<EN){son=i;break}for(const j of[i-EN,i-1,i+1,i+EN]){const x=j%EN;if(x<1||x>EN-2||j<0||j>=EN*(BOY-2)||il.has(j)||j>=EN&&(s.H[j]!='.'||!s.G[j]))continue;il.set(j,i);L.push(j)}}
+  if(son<0)return false;const yol=[];for(let i=son;i>=0;i=il.get(i))yol.unshift([i%EN,i/EN|0]);this.rota={x:yol[yol.length-1][0],y:0,yol,i:0,h:0,tut:1};return true}
  // rüzgâr: duvara değmeden düz yukarı uçtukça hız birikir (en çok bir buçuk katı); yana dönünce ya da tavana değince söner
  ruzBak(dt,duz){const e=this.ruz||0;this.ruz=duz&&!this.s.dev&&this.s.py>10?Math.min(1,e+dt/2.4):Math.max(0,e-dt*(this.s.py<11?6:2.5));if(this.ruz>=1&&e<1)this.olay('ruzgar')}
  fizik(dt,g){const s=this.s,V=this.hiz,yer0=this.yer;
-  if(g.y<-.5&&Math.abs(g.x)<.35){const X=this.acikYan();this.asX=X;if(X!=null&&Math.abs(X-s.px)>.05)g={x:Math.max(-.9,Math.min(.9,(X-s.px)*3)),y:g.y}}else this.asX=null;
+  if(g.y<-.5&&Math.abs(g.x)<.35){const X=this.acikYan();this.asX=X;if(X==null&&s.py>.9&&s.yakit>0&&s.sv.motor<7&&this.dolu(this.cx,this.cy-1)&&Math.abs(this.vy)<3){if((this.tutT=(this.tutT||0)+dt)>.3){this.tutT=0;if(this.eveTut())return}}else this.tutT=0;if(X!=null&&Math.abs(X-s.px)>.05)g={x:Math.max(-.9,Math.min(.9,(X-s.px)*3)),y:g.y}}else this.asX=null;
   if(g.x)this.yon=g.x>0?2:4;
   const kopru=yer0&&s.py<.03&&s.py>-.03&&Math.abs(g.x)>.4&&g.y<.4; // yüzeyde yana sürerken çukurun üstünden geçer
   const uc=g.y<0&&s.yakit>0;const hx=g.x*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:7));
@@ -345,6 +348,7 @@ class Oyun{
   if(!r.yol||r.i>=r.yol.length){const uz=r.y<=0;const y=this.yolBul(r.x,r.y,uz);if(r.son&&y&&y.length>=r.son&&!r.kaz){this.rotaBit();return}if(!y){if(r.ilk)this.olay('yolYok',{x:r.x,y:r.y});this.rotaBit();return}
    r.yol=[[this.cx,this.cy],...y];r.i=0;r.ilk=false;r.son=r.kaz?0:0}
   const[x,y]=r.yol[r.i];
+  if(r.tut&&this.dolu(x,y)){this.rotaBit();return}
   if(this.dolu(x,y)){const X=this.cx,Y=this.cy;if(this.sert(x,y)||y<Y){if(r.hata){this.rotaBit();return}r.hata=1;r.yol=null;return}
    if(y==Y&&!this.dolu(X,Y+1)){r.hata=(r.hata||0)+1;r.yol=null;if(r.hata>2)this.rotaBit();return}
    s.px=X;s.py=Y;this.yer=true;r.h=0;r.kaz=1;if(!this.kazBas(x,y,y>Y?3:x>X?2:4))this.rotaBit();return}
@@ -428,7 +432,9 @@ class Oyun{
  tamirF(){return Math.ceil((this.v('govde')-this.s.can)*this.tamirB-1e-6)}
  tamirAl(l=1e9){const s=this.s,n=Math.min(this.tamirF(),l,s.para);if(n<1)return false;s.can=Math.min(this.v('govde'),s.can+n/this.tamirB);if(!this.tamirF())s.can=this.v('govde');s.para-=n;return true}
  fiyat(k,l=this.s.sv[k]+1){const f=(PARCA[k].f||FY)[l];return l>4&&f?Math.round(f*(FARK[k]||1)*ZAM[l]/50000)*50000:f}
- al(k,l=this.s.sv[k]+1){const s=this.s,f=this.fiyat(k,l),m=this.malz(k,l);if(l>=PARCA[k].v.length||l<=s.sv[k]||s.para<f||m&&m.v<m.n)return false;if(m)s.mz[k]=0;s.para-=f;s.sv[k]=l;if(k=='depo')s.yakit=this.v('depo');if(k=='govde')s.can=this.v('govde');this.olay('aldi',{k});return true}
+ // son kayıttan beri birikmiş emek: alınan parça ya da sekiz dakikadan uzun oyun
+ get emek(){const s=this.s;return(s.kzA||0)>0||s.sure-(s.kzT||0)>480}
+ al(k,l=this.s.sv[k]+1){const s=this.s,f=this.fiyat(k,l),m=this.malz(k,l);if(l>=PARCA[k].v.length||l<=s.sv[k]||s.para<f||m&&m.v<m.n)return false;if(m)s.mz[k]=0;s.para-=f;s.sv[k]=l;s.kzA=(s.kzA||0)+1;if(k=='depo')s.yakit=this.v('depo');if(k=='govde')s.can=this.v('govde');this.olay('aldi',{k});return true}
  esyaF(k){return this.s.sev>=45&&['dinamit','buyuk','yildiz'].includes(k)?ESYA[k].f/2:ESYA[k].f}
  esyaAl(k){const s=this.s,f=this.esyaF(k);if(s.para<f||s.esya[k]>=99)return false;s.para-=f;s.esya[k]++;this.olay('aldi',{k});return true}
  kullan(k){const s=this.s;if(s.mod!='oyun'||!s.esya[k])return false;
