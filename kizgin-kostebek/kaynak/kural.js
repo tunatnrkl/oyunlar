@@ -18,7 +18,7 @@ const FIRIN={goz:[1,2,2,3,3,4],kap:[12,20,35,55,85,130],f:[0,3000,25000,250000,1
 const HAZINE={1:{ad:'Dinozor kemiği',d:1000},2:{ad:'Hazine sandığı',d:5000},3:{ad:'Yaratık iskeleti',d:25000},4:{ad:'Kayıp tılsım',d:250000}};
 const FY=[0,750,2000,5000,20000,100000,500000,1000000,1800000,3000000,4500000,6000000];
 // 7. seviyeden sonra parçaların fiyatı ayrışır: hepsi birden değil, sırayla alınır
-const ZAM=[,,,,,1.1,1,1.7,1.8,3,4,5],FARK={depo:.7,motor:.9,matkap:1.1,ambar:1.2,govde:1.3,sogutucu:.7};
+const ZAM=[,,,,,1.05,.95,1.6,1.7,2.8,3.7,4.6],FARK={depo:.7,motor:.9,matkap:1.1,ambar:1.2,govde:1.3,sogutucu:.7};
 const PARCA={
  matkap:{ad:'Matkap',ne:'Daha hızlı kazar',v:[20,28,40,50,70,95,120,150,185,225,270,320],l:['Paslı uç','Çelik uç','Altın uç','Zümrüt uç','Yakut uç','Elmas uç','Yıldız uç','Safir uç','Kehribar uç','Obsidyen uç','Ay uç','Kor uç']},
  govde:{ad:'Gövde',ne:'Daha çok hasar kaldırır',v:[10,17,30,50,80,120,180,260,360,480,640,850],l:['Teneke','Demir','Tunç','Çelik','Platin','Titan','Kalkanlı','Safir','Kehribar','Obsidyen','Ay taşı','Kor']},
@@ -299,7 +299,7 @@ class Oyun{
   if(d){const kx=Math.round(nx+d*.38);if(kx!=Math.round(s.px))for(let y=y0;y<=y1;y++)if(this.dolu(kx,y)){nx=kx-d*.88;this.vx=0;duv=d;break}}s.px=nx;
   // dikey
   let ny=s.py+this.vy*dt;const x0=Math.round(s.px-.34),x1=Math.round(s.px+.34);this.yer=false;
-  if(this.vy>=0){const ky=Math.floor(ny+1);if(ky>Math.floor(s.py+.93))for(let x=x0;x<=x1;x++)if(this.dolu(x,ky)||ky==1&&kopru){ny=ky-1;const v=this.vs;const ma=this.c(x,ky)=='M'&&g.y<=0&&(v>2.2||this.vy>2.2);this.vy=this.vs=0;if(ma){this.vy=-Math.min(19,V*.55+7);ny=ky-1.02;this.firla=0;this.olay('zipla',{x,y:ky});break}this.yer=true;if((this.firla||v>7.5)&&s.sev<20&&!tuy&&ky>1){this.hasar(this.firla?5+Math.floor(this.r()*5):this.t-(this.ilkD??-9)<3?1:/* ilk düşüş yalnız uyarır */Math.min(8,3+Math.floor((v-7.5)/5.2)),'dusme');this.firla=0;if(s.mod!='oyun')return}else if(v>4)this.olay('kon');break}}
+  if(this.vy>=0){const ky=Math.floor(ny+1);if(ky>Math.floor(s.py+.93))for(let x=x0;x<=x1;x++)if(this.dolu(x,ky)||ky==1&&kopru){ny=ky-1;const v=this.vs;/* paletin değdiği karelerden biri mantarsa zıplatır */const mx=this.c(x0,ky)=='M'?x0:this.c(x1,ky)=='M'?x1:-1,ma=mx>=0&&g.y<=0&&(v>2.2||this.vy>2.2);this.vy=this.vs=0;if(ma){this.vy=-Math.min(19,V*.55+7);ny=ky-1.02;this.firla=0;this.olay('zipla',{x:mx,y:ky});break}this.yer=true;if((this.firla||v>7.5)&&s.sev<20&&!tuy&&ky>1){this.hasar(this.firla?5+Math.floor(this.r()*5):this.t-(this.ilkD??-9)<3?1:/* ilk düşüş yalnız uyarır */Math.min(8,3+Math.floor((v-7.5)/5.2)),'dusme');this.firla=0;if(s.mod!='oyun')return}else if(v>4)this.olay('kon');break}}
   else{const ky=Math.round(ny-.38);if(ky!=Math.round(s.py))for(let x=x0;x<=x1;x++)if(this.dolu(x,ky)){ny=ky+.88;this.vy=0;break}if(ny<TAVAN){ny=TAVAN;this.vy=0}}
   s.py=ny;
   // kazmaya başla; motor güçlenince havada yana, sonra yukarı da kazar
@@ -321,7 +321,7 @@ class Oyun{
   if(isMaden(c)&&s.sv.ambar>2&&this.adet>=this.v('ambar')){const u=Object.keys(s.yuk).filter(k=>s.yuk[k]>0).sort()[0];if(u&&u<c){if(!--s.yuk[u])delete s.yuk[u];this.olay('elendi',{x,y,u,c})}}
   if(isMaden(c)&&s.sv.depo>2)s.yakit=Math.min(this.v('depo'),s.yakit+this.v('depo')*.004);
   if(isMaden(c)){if(this.adet<this.v('ambar')){const lavli=this.kat==5&&[1,2,3,4].some(k=>this.c(x+DX[k],y+DY[k])=='L'),n=(lavli||this.bay>0||this.r()<(s.ivTam?.1:.05))&&this.adet+1<this.v('ambar')?2:1;s.yuk[c]=(s.yuk[c]||0)+n;s.puan+=MADEN[c].p*s.tur*n;this.sayac('m_'+c,n);this.sayac('parca',n);this.xpAl((1+HAM.indexOf(c))*n);
-   if(this.inis){this.inis.n+=n;this.inis.d+=this.deger(c)*n}this.olay('maden',{x,y,c,n});this.dmrBak(x,y)}else this.olay('dolu',{x,y,c})}
+   if(this.inis){this.inis.n+=n;this.inis.d+=this.deger(c)*n}this.olay('maden',{x,y,c,n});if(!this.yetti&&this.yeter){this.yetti=1;this.olay('yetti',{})}this.dmrBak(x,y)}else this.olay('dolu',{x,y,c})}
   else if(HAZINE[c]){const h=HAZINE[c];const p=h.d*(s.kur===3?3:1);s.para+=p;this.sayac('hazine');this.xpAl(20+y/20);s.puan+=HAZ_P*s.tur;this.olay('hazine',{x,y,c,p})}
   else if(c=='R'){const k=katOf(y);s.eser[k]=1;s.para+=HODUL[k];this.xpAl(30+y/10);this.olay('eser',{k,p:HODUL[k],x,y,hep:ESER.every((_,i)=>s.eser[i])})}
   else if(c=='S'){const k=katOf(y),A=Object.keys(ESYA).filter(e=>e!='varil'&&(e!='yildiz'||k>7)),a=A[Math.floor(this.r()*A.length)];s.sandik=[{t:'para',n:s.say.sandik?Math.round(HODUL[k]*.45/10)*10*(s.koy>8?2:1):400},{t:'esya',k:a,n:a=='yildiz'||a=='aktar'?1:2},{t:'xp',n:Math.round(sevXp(s.sev)*.6)}];this.sayac('sandik');this.olay('sandik',{x,y})}
@@ -407,9 +407,12 @@ class Oyun{
   if(k=='yakit'){if(this.akan){this.akan=false;return true}if(s.para<=0||s.yakit>=this.v('depo')-.01)return false;this.hizmet=1;this.akan=true;return true}
   return false}
  get satilik(){const T={...this.s.yuk};for(const c in this.s.ust)T[c]=(T[c]||0)+this.s.ust[c];return T}
+ // garaja ayrılacaklar düşülünce yükün satışta edeceği; yeter: bu yük sıradaki parçayı aldırıyor mu
+ get yukSat(){const T=this.satilik;let t=0;for(const c in T)t+=Math.max(0,T[c]-this.gerek(c))*this.deger(c);return t}
+ get yeter(){const s=this.s,q=this.sirada;return!!q&&s.para<q.f&&s.para+this.yukSat>=q.f&&(!q.m||q.m.v+(this.satilik[q.m.c]||0)>=q.m.n)}
  get satDeger(){return Object.entries(this.satilik).reduce((t,[k,n])=>t+this.deger(k)*n,0)}
  // tek=maden harfi: yalnız o maden satılır. Reklam payı yalnızca hepsi birden satılınca kullanılır
- sat(tek){const s=this.s;this.ayir();const L=Object.entries(this.satilik).filter(q=>q[1]&&(!tek||q[0]==tek)).sort((a,b)=>a[0]<b[0]?-1:1).map(([c,n])=>({c,n,p:this.deger(c)*n})),ek=s.rek.x&&!tek?1.25:1,top=Math.floor(L.reduce((t,l)=>t+l.p,0)*ek);if(!top)return{L,top};if(!tek)s.rek.x=0;s.para+=top;for(const{c}of L){delete s.yuk[c];delete s.ust[c]}this.hizmet=1;if(top>(s.rk.sat||0))s.rk.sat=top;this.olay('satis',{L,top,ek:ek>1});return{L,top}}
+ sat(tek){const s=this.s;this.ayir();const L=Object.entries(this.satilik).filter(q=>q[1]&&(!tek||q[0]==tek)).sort((a,b)=>a[0]<b[0]?-1:1).map(([c,n])=>({c,n,p:this.deger(c)*n})),ek=s.rek.x&&!tek?1.25:1,top=Math.floor(L.reduce((t,l)=>t+l.p,0)*ek);if(!top)return{L,top};if(!tek)s.rek.x=0;s.para+=top;for(const{c}of L){delete s.yuk[c];delete s.ust[c]}this.hizmet=1;this.yetti=0;if(top>(s.rk.sat||0))s.rk.sat=top;this.olay('satis',{L,top,ek:ek>1});return{L,top}}
  // ---- isteğe bağlı reklam armağanı: yakıt 5 dakika 1,5 kat gider, bir satış %25 fazla olur, fırındakiler hemen pişer.
  // İstasyonun yanındaki küçük düğmedir; kullanılınca 15 dakika görünmez. Hiçbiri ilerlemek için gerekmez
  armaganVar(k){const s=this.s;if(s.sure<(s.rek.t||0)||s.derin<60)return false;return k=='yakit'?!(s.rek.y>0):k=='firin'?s.firin.y.some(f=>f&&f.kal>20):!s.rek.x&&this.satDeger>0}

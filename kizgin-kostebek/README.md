@@ -2,7 +2,7 @@
 
 Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler; ad, çizim, ses, söz ve hikâye bize aittir.
 
-**Açmak için:** `index.html` dosyasını tarayıcıda aç. Parmağını koyduğun yerde joystick çıkar, sen bırakana kadar yeri değişmez: yukarı uçar, aşağı ve yana kazar. Kayıt, yakıt, alım ve yeraltı depoları, önünde çıkan düğmeye ya da binanın kendisine basınca çalışır; fırın, garaj ve market önünde durunca açılır. Klavye: oklar ya da WASD, E istasyon düğmesi, F yedek yakıt, R tamir, X dinamit, C büyük patlayıcı, V yıldız bombası, Q ışınlayıcı, M güvenli ışınlayıcı, H harita, J defter.
+**Açmak için:** `index.html` dosyasını tarayıcıda aç. Parmağını koyduğun yerde joystick çıkar, sen bırakana kadar yeri değişmez: yukarı uçar, aşağı ve yana kazar. Kayıt, yakıt ve yeraltı depoları, önünde çıkan düğmeye ya da binanın kendisine basınca çalışır; alım, fırın, garaj ve market önünde durunca açılır. Klavye: oklar ya da WASD, E istasyon düğmesi, F yedek yakıt, R tamir, X dinamit, C büyük patlayıcı, V yıldız bombası, Q ışınlayıcı, M güvenli ışınlayıcı, H harita, J defter.
 
 **Döngü:** kaz, yakıt bitmeden yüzeye uç, madeni pişir ya da sat, makineyi büyüt, daha derine in.
 
@@ -16,7 +16,8 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | Fırın: tek maden külçe olur (1,35 kat), iki çeşit maden takı olur (1,8 kat); kazarken ve oyun kapalıyken de pişer; 6 fırın seviyesi | `TARIF`, `FIRIN`, `secenek`, `firinKoy`, `donusSure` |
 | Madenci seviyesi 1–50, beşin katlarında kalıcı ustalık | `sevXp`, `USTALIK` |
 | Her katta 3 hedef; üçü bitince satışlar kalıcı %1 artar. Hedef, katına inilmeden tamamlanmaz | `HEDEF`, `HODUL`, `hedBak`, `pay` |
-| Seri: 4,5 saniye ara vermeden bulunan maden, üçüncüden sonra artan ek para verir (en çok %15, kristalde 2, dipte 3 katı) | `seri` |
+| Kazarken para gelmez, seri yoktur. İlk bulunan madenin adı ve tane fiyatı yazar; ambar düğmesi yükün değerini, üstteki halkanın yeşili yükle birlikte sıradaki parçaya ne kadar kaldığını gösterir. Yük parçaya yettiği anda bir kez kutlanır | `yukSat`, `yeter` |
+| Alım tezgâhı: önünde durunca açılır, her madenin adedi, tane fiyatı ve toplamı yazar. Satış yalnızca basınca: sandığa basınca o maden, büyük düğmeyle hepsi. Ambar boşken fiyat tahtası durur | `sat`, `satilik` |
 | Her katın bir kuralı vardır | `KATK` |
 | Her katta gizli odada bir eser; yaklaşınca halka ve bip hızlanır. Eser makineye boya açar, on ikisi altın yapar. Ölünce kaybolmaz | `ESER`, `sinyal`, `BOYA` |
 | 8 kayıp madenci: yüzeye çıkarılınca kasabaya yerleşir, kalıcı bir iyilik yapar; evleri 4 kez büyür | `KURT`, `dost`, `iyi` |
@@ -56,10 +57,11 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | `araclar/dugme.js` | Her ekrandaki her düğmeye parmak ulaşıyor mu, üç ekran boyutunda |
 | `araclar/dokunma.js`, `arayuz.js`, `kare.js` | Dokunma ve arayüz sınamaları (eski kayıtlar dahil), kare süresi |
 | `araclar/yetenek.js`, `bekci.js` | Yetenek kuralları ve bekçilerin yenilebilirliği |
+| `araclar/alim.js`, `mantar.js` | Satış kuralları ve fiyatlar; dev mantarın her düşüşte zıplatması |
 | `araclar/deprem.js` | Depremden sonra depolardan yüzeye yol kalıyor mu: `node araclar/deprem.js KAYIT_KLASÖRÜ` |
 | `GUNLUK.md` | Geliştirme günlüğü: her turda sıkan şeyler, yapılanlar, ölçümler |
 
-**Son ölçüm (26 Aralık 2026):** durmadan oynayan 8 bot ortalama 7,6 saatte bitirdi (6,9–8,5). Rahat oynayan 8 bot ortalama 11,1 saatte bitirdi (10,4–12,9), bu hedeflenen 10 saatin üstünde. Hiçbir usta botta yeni bir şey görmeden 30 dakikadan uzun süre geçmedi. Bunlar bot ölçümüdür; gerçek oyuncu ve gerçek telefon denemesi yok, sesler kulakla dinlenmedi.
+**Son ölçüm (26 Aralık 2026):** durmadan oynayan 8 bot ortalama 7,8 saatte bitirdi (7,3–8,5). Rahat oynayan 8 bot ortalama 11,4 saatte bitirdi (10,9–12,1), bu hedeflenen 10 saatin üstünde. Hiçbir usta botta yeni bir şey görmeden 30 dakikadan uzun süre geçmedi. Bunlar bot ölçümüdür; gerçek oyuncu ve gerçek telefon denemesi yok, sesler kulakla dinlenmedi.
 
 Tarayıcı isteyen denetimlerden önce bu klasörde `python3 -m http.server 8765` çalıştırılır.
 

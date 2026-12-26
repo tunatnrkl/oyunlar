@@ -4,7 +4,7 @@ const T=(ad,f)=>PARCALAR.push([ad,f]);
 T('tur1',async(p,w)=>{
  await p.e("Object.assign(__o().s,{px:44.8,para:5000,derin:90,msj:3})");await w(600);await p.dok('#ist [data-e]');ol('yapı kuruldu',await p.e("__o().s.koy==1&&__o().s.para==1000"));
  await p.e("Object.assign(__o().s,{px:7.5,para:5000,kurt:[0]})");await w(500);await p.dok('#ist [data-e]');ol('ev büyüdü',await p.e("__o().s.ev[0]==2&&__o().s.para==1000&&__o().iyi(0)==.86"));await w(200);ol('ev düğmesi güncel',/60\.000/.test(await p.e("document.getElementById('ist').textContent")));
- await p.e("Object.assign(__o().s,{px:20,yuk:{e:9,a:3}});for(const k in __o().s.sv)__o().s.sv[k]=2");await w(500);await p.dok('#ist .alim');ol('satarken garaja ayrıldı',await p.e("__o().s.mz.matkap==5&&__o().s.mz.motor==4&&!__o().adet"));
+ await p.e("Object.assign(__o().s,{px:20,yuk:{e:9,a:3}});for(const k in __o().s.sv)__o().s.sv[k]=2");await w(500);await p.dok('[data-h]');ol('satarken garaja ayrıldı',await p.e("__o().s.mz.matkap==5&&__o().s.mz.motor==4&&!__o().adet"));
  await p.e("Object.assign(__o().s,{px:34,para:9000})");await w(700);await p.dok('[data-t=govde]');await p.dok('.tak');ol('madensiz takılmıyor',await p.e("__o().s.sv.govde==2"));await p.dok('[data-t=motor]');await p.dok('.tak');ol('maden tamsa takıldı',await p.e("__o().s.sv.motor==3&&!__o().s.mz.motor&&__o().s.para==4000"));
  const y=await p.e("[...document.querySelectorAll('#ipucu,#telsiz')].filter(e=>!e.hidden).length");ol('tek yazı var',y<2,y)});
 const EK=require('fs').existsSync(__dirname+'/dokunma-ek.js')?require('./dokunma-ek.js'):()=>{};EK(T,ol);

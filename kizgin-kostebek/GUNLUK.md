@@ -157,3 +157,11 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Kare süresi tek sayfada ortanca 16,7 ms; derinde en yavaş %5'i 33 ms. Arayüz sınaması tek başına 57/57; ara sıra "eser bulundu" adımında kesiliyordu: sınama tuşa çok kısa basıyordu, süresi uzatıldı (kurallarla eser 120/120 alınıyor). Aynı anda birden çok açılınca kendi içinde çakışıyor ve yalancı hata veriyor.
 - Dört saat 09:39'da doldu; son sınama düzeltmesi 09:42.
 - Bitti: 09:40
+
+## Kullanıcı isteği: seri kalksın, satarken fiyat görünsün
+- Seri; parası, yazıları, sesi, çizimi ve kaydıyla kaldırıldı. Saat kulesi artık her inişin ilk dakikasında yakıtı yarıya indirir.
+- Alım tezgâhı: adet × tane fiyatı = toplam; sandığa basınca o maden, büyük düğmeyle hepsi satılır. Altında sıradaki parçaya ne kalacağı. Ambar boşken fiyat tahtası.
+- Yük sıradaki parçaya yettiği anda haber; ambar düğmesinde yükün değeri; üst halkada yükün payı.
+- Bulunan kusur: dev mantar, makine biraz sola kayık düşünce zıplatmıyordu (300 düşüşte 77). Düzeldi.
+- Denge: seri kalkınca 7,93 / 12,10 saate çıkmıştı; 5. seviyeden sonraki fiyatlar inince usta 7,80 (7,3–8,5), rahat 11,38 (10,9–12,1), 8'er bot.
+- Bitti: 18:44
