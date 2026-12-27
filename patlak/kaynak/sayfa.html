@@ -28,16 +28,17 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 #gorevler,#dur-g{width:100%;max-width:640px}.gor{grid-template-columns:minmax(0,1fr);gap:6px}.gor li{background:#0b5554;color:var(--k);position:relative;overflow:hidden;padding:7px 14px 11px;justify-content:space-between;text-align:start}.gor li b{font-size:16px;flex:none}.gor i{position:absolute;left:0;bottom:0;height:5px;background:var(--s)}.gor .ok{background:var(--k);color:var(--ko)}
 @media(max-width:620px){#tavalar{gap:8px}.tava{padding:6px 8px;font-size:14px}.tava img{width:54px}.kart{flex:1 1 100%;max-width:none;grid-template-columns:76px minmax(0,1fr);justify-items:start;text-align:start;column-gap:10px;padding:8px 12px 10px 8px}.kart img{width:76px;grid-row:1/5}#kartlar{gap:12px}.ek>div{gap:13px}}
 @media(max-height:520px){h1{font-size:84px}}
+#gun b{display:block;font-size:20px;color:var(--s)}#gun span{font-size:15px}
 .kart:active{transform:translateY(5px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="t" aria-label="Patlak oyun alanı"></canvas><div id="ger"></div><div id="olc"></div>
 <div id="ust" hidden><button id="b-dur" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="b-ses" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path id="ses-y" d=""/></svg></button></div>
-<section class="ek" id="menu"><div><h1 aria-label="Patlak"><span>P</span><span>A</span><span>T</span><span>L</span><span>A</span><span>K</span></h1><p id="rekor"></p><button class="ana" id="baslat" data-ilk>Ocağı yak</button><div id="tavalar"></div><div id="gorevler"></div><button class="yan" id="b-album">Mısır albümü</button></div></section>
+<section class="ek" id="menu"><div><h1 aria-label="Patlak"><span>P</span><span>A</span><span>T</span><span>L</span><span>A</span><span>K</span></h1><p id="rekor"></p><button class="ana" id="baslat" data-ilk>Ocağı yak</button><button class="yan" id="gun" hidden><b>Günün tavası</b><span id="gun-a"></span></button><div id="tavalar"></div><div id="gorevler"></div><button class="yan" id="b-album">Albüm</button></div></section>
 <section class="ek" id="secim" hidden><div><h2 id="sec-bas"></h2><p id="sec-alt"></p><div id="kartlar"></div></div></section>
 <section class="ek" id="son" hidden><div><h2 id="son-bas"></h2><p id="son-alt"></p><div id="son-puan"></div><dl id="son-st"></dl><div class="sira"><button class="ana" id="tekrar" data-ilk>Bir tava daha</button><button class="ana" id="son-devam" hidden>Gece seansına kal</button><button class="yan" id="son-bitir">Ana ekran</button></div><div id="son-ek"></div></div></section>
-<section class="ek" id="dur" hidden><div><h2>Ocak kısıldı</h2><div class="sira"><button class="ana" id="dur-devam" data-ilk>Devam et</button><button class="yan" id="dur-album">Mısır albümü</button><button class="yan" id="dur-bitir">Dükkânı kapat</button></div><div id="dur-g"></div><p>Sosların ve mısırların</p><ul id="dur-l"></ul></div></section>
-<section class="ek" id="album" hidden><div><h2>Mısır albümü</h2><button class="yan" id="album-geri" data-ilk>Geri dön</button><ul id="album-l"></ul></div></section>
+<section class="ek" id="dur" hidden><div><h2>Ocak kısıldı</h2><div class="sira"><button class="ana" id="dur-devam" data-ilk>Devam et</button><button class="yan" id="dur-album">Albüm</button><button class="yan" id="dur-bitir">Dükkânı kapat</button></div><div id="dur-g"></div><p>Sosların ve mısırların</p><ul id="dur-l"></ul></div></section>
+<section class="ek" id="album" hidden><div><h2>Albüm</h2><button class="yan" id="album-geri" data-ilk>Geri dön</button><ul id="album-l"></ul></div></section>
 <script>
 {
 /*KOD*/

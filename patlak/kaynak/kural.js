@@ -16,29 +16,34 @@
 2026-12-26 Hedef: kovada "X kaldı", dolan kısım canlı, boş kısım soluk (değişen piksel 0→%35: 13 → 17); hedefe varmayan zincirde kalan puan yazar, son kıvılcımda "Müthiş" yerine "Yetmedi!"; neden: kova %0 ile %33'te neredeyse aynıydı
 2026-12-26 Denendi, işe yaramadı: kenar karartmasını her karede tuvale boyamak (4x yavaş işlemcide çizim +%25; ayrı CSS katmanı yapıldı), kırmızı kenar (turuncu ateş zemininde görünmüyor), ×N'i %92 opak yapmak (mısırları bastırıyor), boş kısmı soldurmadan yalnız dolguyu koyulaştırmak (fark az)
 2026-12-26 ÖLÇÜLEMEDİ: oyuncunun gerçekten daha çok oynayıp oynamayacağı; bot hissi ölçmez, telefonda dinlenmedi
+2026-12-27 Tek seçim ekranı: müşteri başına ekran 2,20 → 1,25 (sos ve mısır sırayla, fazla sos yerine +1 kıvılcım), mısır kartı 2 kat, HEDEF 3. müşteriden sonra yumuşadı; iyi bot medyan 8 → 7-8, ilk kez oynayan iyi bot 8 → 9, rastgele 3 → 3; ödül aralığı p90 (dar) 2,78 → 2,68. Bedeli: iyi/rastgele puan oranı 12 → 5-7 (ilk kez oynayanda 10,6 → 9,3)
+2026-12-27 Denendi, işe yaramadı: ekranı azaltıp hedefi değiştirmemek (iyi bot 8 → 4), yalnız mısır kartını 2 kat yapmak (5), iki ekranı koruyup yalnız fazla sosu kaldırmak (6), sosları 200 patlamadan başlayarak açmak (ilk elde 5 yenilik, çok hızlı)
+2026-12-27 HÂLÂ KALDI Kaçınılmaz kayıp: 120 kayıpta 5, ilk 12 müşteride 2; 12. müşterinin hedefini 8500 → 7200 yapmak düzeltmedi (2 → 2)
+2026-12-27 Ateş dokunuşu: ateş modu bir bedava kıvılcım verir, zincir sönmeden kullanılmazsa yanar; neden: 30+ zincirde oyuncunun yapacak işi yoktu
+2026-12-27 Soslar 800-19000 patlamada açılır (başta 8), günün tavası, el içinde rekor anı eklendi. Seri, kaçırma cezası, geri sayım bilerek YOK
 */
 // ===== KURALLAR: ekrandan bağımsız simülasyon =====
 const TAU=Math.PI*2,R=300,KR=17;
 const kis=(v,a,b)=>v<a?a:v>b?b:v,uz=(a,b,c,d)=>Math.hypot(a-c,b-d);
 // at: patlayınca fırlayan tanelerin açıları (tur cinsinden), n: karttan kaç tane gelir, r: 0 sık 1 seyrek 2 nadir
 const TUR={
- sari:{ad:'Sarı Mısır',a:'Üç yöne fırlatır.',p:1,at:[0,1/3,2/3],c:'#ffc629',n:4,r:0},
- cin:{ad:'Cin Mısırı',a:'İki yöne, çok uzağa.',p:2,at:[0,.5],c:'#ff8a1f',men:2.1,n:3,r:0},
- aci:{ad:'Acı Mısır',a:'Yakınındakileri patlatır.',p:1,at:[],c:'#e5352b',n:2,r:0},
- yassi:{ad:'Yelpaze Mısır',a:'Beş taneyi tek yöne saçar.',p:2,at:[-.1,-.05,0,.05,.1],c:'#ffa6b8',n:3,r:0},
- inci:{ad:'Sedef Mısır',a:'İki darbe ister, 9 değer.',p:9,hp:2,at:[0,.25,.5,.75],c:'#e9f1ff',n:2,r:0},
- seker:{ad:'Şekerli Mısır',a:'Zincire +3.',p:1,at:[0,.5],c:'#ff5fa2',n:2,r:0},
- ikiz:{ad:'Çift Mısır',a:'Yerine iki sarı bırakır.',p:1,at:[.25,.75],c:'#a7d129',n:2,r:1},
- topac:{ad:'Topaç Mısır',a:'Dönerek sekiz tane saçar.',p:2,at:[],c:'#7a5cff',n:2,r:1},
- ayna:{ad:'Boynuz Mısır',a:'Dört tane delip geçer.',p:3,at:[],c:'#19b8b0',n:2,r:1},
- yildirim:{ad:'Şimşek Mısır',a:'Uzaktaki üç mısırı çarpar.',p:2,at:[],c:'#38a8ff',n:1,r:1},
- tohum:{ad:'Tohumluk',a:'Her patlayışta +2 değerlenir.',p:2,at:[0,1/3,2/3],c:'#b07a3a',n:1,r:1},
- miknatis:{ad:'Mıknatıs Mısır',a:'Önce çeker, sonra patlar.',p:3,at:[0,.2,.4,.6,.8],c:'#5b6478',n:1,r:1},
- dev:{ad:'Dev Koçan',a:'On yöne fırlatır, 6 değer.',p:6,at:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9],c:'#ffb000',b:1.55,n:1,r:2},
- altin:{ad:'Altın Mısır',a:'Zincirle iki kez çarpılır.',p:1,at:[0,.5],c:'#ffe36b',n:1,r:2},
+ sari:{ad:'Sarı Mısır',a:'Üç yöne fırlatır.',p:1,at:[0,1/3,2/3],c:'#ffc629',n:8,r:0},
+ cin:{ad:'Cin Mısırı',a:'İki yöne, çok uzağa.',p:2,at:[0,.5],c:'#ff8a1f',men:2.1,n:6,r:0},
+ aci:{ad:'Acı Mısır',a:'Yakınındakileri patlatır.',p:1,at:[],c:'#e5352b',n:4,r:0},
+ yassi:{ad:'Yelpaze Mısır',a:'Beş taneyi tek yöne saçar.',p:2,at:[-.1,-.05,0,.05,.1],c:'#ffa6b8',n:6,r:0},
+ inci:{ad:'Sedef Mısır',a:'İki darbe ister, 9 değer.',p:9,hp:2,at:[0,.25,.5,.75],c:'#e9f1ff',n:4,r:0},
+ seker:{ad:'Şekerli Mısır',a:'Zincire +3.',p:1,at:[0,.5],c:'#ff5fa2',n:4,r:0},
+ ikiz:{ad:'Çift Mısır',a:'Yerine iki sarı bırakır.',p:1,at:[.25,.75],c:'#a7d129',n:4,r:1},
+ topac:{ad:'Topaç Mısır',a:'Dönerek sekiz tane saçar.',p:2,at:[],c:'#7a5cff',n:4,r:1},
+ ayna:{ad:'Boynuz Mısır',a:'Dört tane delip geçer.',p:3,at:[],c:'#19b8b0',n:4,r:1},
+ yildirim:{ad:'Şimşek Mısır',a:'Uzaktaki üç mısırı çarpar.',p:2,at:[],c:'#38a8ff',n:2,r:1},
+ tohum:{ad:'Tohumluk',a:'Her patlayışta +2 değerlenir.',p:2,at:[0,1/3,2/3],c:'#b07a3a',n:2,r:1},
+ miknatis:{ad:'Mıknatıs Mısır',a:'Önce çeker, sonra patlar.',p:3,at:[0,.2,.4,.6,.8],c:'#5b6478',n:2,r:1},
+ dev:{ad:'Dev Koçan',a:'On yöne fırlatır, 6 değer.',p:6,at:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9],c:'#ffb000',b:1.55,n:2,r:2},
+ altin:{ad:'Altın Mısır',a:'Zincirle iki kez çarpılır.',p:1,at:[0,.5],c:'#ffe36b',n:2,r:2},
  yanik:{ad:'Yanık Mısır',a:'Yolu tıkar, puan vermez.',p:0,hp:2,at:[],c:'#3d3437',n:0,r:9},
  gizem:{ad:'Gizemli Mısır',a:'Hep iyi bir sürpriz.',p:3,at:[0,.25,.5,.75],c:'#d94fff',n:0,r:9},
- anka:{ad:'Anka Mısır',a:'Doğar, bir daha patlar.',p:4,at:[0,.25,.5,.75],c:'#ff5a1f',n:1,r:2}};
+ anka:{ad:'Anka Mısır',a:'Doğar, bir daha patlar.',p:4,at:[0,.25,.5,.75],c:'#ff5a1f',n:2,r:2}};
 const SOS={
  tereyag:{ad:'Tereyağı',a:'Taneler %30 uzağa gider.'},
  lastik:{ad:'Lastik Kenar',a:'Taneler bir kez daha seker.'},
@@ -73,16 +78,16 @@ const MUS=[
  {ad:'Acelesi Olan Bey',s:'Film başladı bile!',z:'acele',q:'Bir kıvılcım eksik.'},
  {ad:'Opera Sanatçısı',s:'Kreşendo duymak isterim!'},{ad:'Profesör Vural',s:'Harika bir zincir tepkimesi.'},
  {ad:'Film Yıldızı',s:'Beni şaşırt.',z:'yildiz',q:'Zincirin ilk 6 patlaması yarım puan.'}];
-const HEDEF=[40,260,480,850,1300,2000,3000,4500,5300,12000,20000,34000];
-const hedef=n=>n<=12?HEDEF[n-1]:Math.round(42000*Math.pow(1.6,n-12)/50)*50;
+const HEDEF=[40,260,400,520,700,950,1300,1800,2200,3600,5400,7200];
+const hedef=n=>n<=12?HEDEF[n-1]:Math.round(7200*Math.pow(1.55,n-12)/50)*50;
 const musteri=n=>MUS[(n-1)%12];
 
 function yeniKosu(tava='bakir',rng=Math.random){return{tava,rng,n:0,cuval:Array.from({length:26},()=>({t:'sari',e:0})).concat([{t:'cin',e:0},{t:'cin',e:0},{t:'aci',e:0},{t:'aci',e:0}]),sos:[],puan:0,enZ:0,enP:0,pat:0,ces:{}}}
 const var_=(K,s)=>K.sos.includes(s);
 // sipariş: bazı müşterilerden önce oyuncu riski kendi seçer. kiv: eksilen kıvılcım, kat: kova puanı çarpanı
-const SIP={rahat:{ad:'Rahat sipariş',a:'Her zamanki gibi.',kiv:0,kat:1},cesur:{ad:'Cesur sipariş',a:'Bir kıvılcım eksik, puan 1,5 kat.',kiv:1,kat:1.5},risk:{ad:'Riskli sipariş',a:'Tek kıvılcım: 2 kat puan, bedava sos.',kiv:99,kat:2,sos:1}};
+const SIP={rahat:{ad:'Rahat sipariş',a:'Her zamanki gibi.',kiv:0,kat:1},cesur:{ad:'Cesur sipariş',a:'Bir kıvılcım eksik, puan 1,5 kat.',kiv:1,kat:1.5},risk:{ad:'Riskli sipariş',a:'Tek kıvılcım: 2 kat puan, sonra +1 kıvılcım.',kiv:99,kat:2,ek:1}};
 const sipVar=n=>n%4===3;
-function musteriBasla(K){K.n++;const m=musteri(K.n);K.z=m.z;K.hedef=hedef(K.n);K.mp=0;K.kiv=3+(var_(K,'kibrit')?1:0)+(0)-(K.z==='acele'?1:0);if(K.sip)K.kiv=Math.max(1,K.kiv-SIP[K.sip].kiv);
+function musteriBasla(K){K.n++;const m=musteri(K.n);K.z=m.z;K.hedef=hedef(K.n);K.mp=0;K.kiv=3+(var_(K,'kibrit')?1:0)+(0)-(K.z==='acele'?1:0);if(K.sip)K.kiv=Math.max(1,K.kiv-SIP[K.sip].kiv);K.kiv+=K.ek||0;K.ek=0;K.bed=0;
  K.sal=K.z==='salla'?0:3+(var_(K,'bilek')?3:0)-(K.tava==='vok'?1:0);K.kap=(K.n===1?30:20)+(var_(K,'kepce')?6:0);K.geri=0;K.t=0;
  K.des=[...K.cuval];for(let i=K.des.length-1;i>0;i--){const j=Math.floor(K.rng()*(i+1));[K.des[i],K.des[j]]=[K.des[j],K.des[i]]}
  K.k=[];K.s=[];K.ol=[];K.zin=0;K.canli=false;K.sonuk=0;doldur(K)}
@@ -103,7 +108,9 @@ function atis(K,k){const v=TUR[k.t].at.map(u=>k.a+u*TAU);if(k.t==='ayna'){const 
 function firlat(K,k,a,del){K.s.push({x:k.x,y:k.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,m:menzil(K,k),sek:sekme(K),del,src:k,c:TUR[k.t].c,g:[]})}
 
 function vur(K,k,yon,guc){if(k.st)return;k.hp--;if(yon!==undefined)k.yon=yon;if(k.hp>0){if(yon!==undefined){k.vx+=Math.cos(yon)*90;k.vy+=Math.sin(yon)*90}K.ol.push({e:'catla',k});return}k.st=1;k.tm=k.t==='miknatis'?.34:.055;k.ilk=guc}
-function kivilcim(K,k){if(K.kiv<=0||k.st||k.t==='yanik'||k.y0>0)return false;K.kiv--;if(!K.canli){K.zin=var_(K,'surup')?3:0;K.zp=0;K.zn=0;K.zc={};K.kor=false;K.ates=false;K.yagN=12;K.yagA=16;K.canli=true}K.sonuk=0;k.hp=1;vur(K,k,undefined,1);K.ol.push({e:'kiv',k});return true}
+// ateş dokunuşu: ateş modu bir bedava kıvılcım verir; zincir sönmeden kullanılmazsa yanar
+const hak=K=>K.kiv+(K.canli&&K.bed?1:0);
+function kivilcim(K,k){if(hak(K)<=0||k.st||k.t==='yanik'||k.y0>0)return false;if(K.canli&&K.bed)K.bed=0;else K.kiv--;if(!K.canli){K.zin=var_(K,'surup')?3:0;K.zp=0;K.zn=0;K.zc={};K.kor=false;K.ates=false;K.yagN=12;K.yagA=16;K.canli=true}K.sonuk=0;k.hp=1;vur(K,k,undefined,1);K.ol.push({e:'kiv',k});return true}
 function salla(K,dx,dy){if(K.sal<=0)return false;K.sal--;const u=Math.hypot(dx,dy)||1;for(const k of K.k)if(!k.st){const g=520*(.75+.5*K.rng());k.vx+=dx/u*g+(K.rng()-.5)*160;k.vy+=dy/u*g+(K.rng()-.5)*160}if(K.canli){K.sonuk=0;if(var_(K,'kulp'))K.zin+=5}K.ol.push({e:'salla'});return true}
 function yakin(K,k,r){for(const q of K.k)if(q!==k&&!q.st&&uz(q.x,q.y,k.x,k.y)<r+q.r)vur(K,q,Math.atan2(q.y-k.y,q.x-k.x))}
 // ceza: zayıf biten zincir, tavada kalan 2 mısırı (ileride 3) kömüre çevirir. ödül: ateş modu kömürleri temizler
@@ -112,7 +119,7 @@ const YIL3=4; // üçüncü yıldız için kova kaç kat dolmalı
 function yak(K){const A=K.k.filter(k=>!k.st&&k.y0<=0&&k.t!=='yanik');let n=0;while(n<yakSay(K)&&A.length>3){const k=A.splice(Math.floor(K.rng()*A.length),1)[0];k.t='yanik';k.o={t:'yanik',e:0};k.hp=2;k.r=KR;n++;K.ol.push({e:'yandi',k})}return n}
 const canliMi=K=>K.k.some(k=>k.t!=='yanik');
 function patla(K,k){k.st=2;if(k.t==='yanik'){K.ol.push({e:'kul',x:k.x,y:k.y});return}K.zn++;K.zin++;const T=TUR[k.t];if(k.t==='seker')K.zin+=2;if(!K.zc[k.t]){K.zc[k.t]=1;if(var_(K,'karisik'))K.zin+=2}
- let p=deger(K,k)*K.zin;if(k.t==='altin')p*=K.zin;if(var_(K,'tuz')&&K.zn%10===0)p*=5;if(K.z==='sari'&&k.t==='sari')p=Math.ceil(p/2);if(K.zn>=ATES&&!K.ates){K.ates=true;K.atesS=(K.atesS||0)+1;const y=K.k.filter(q=>q.t==='yanik'&&!q.st);y.forEach(q=>{q.st=2;K.ol.push({e:'kul',x:q.x,y:q.y})});K.ol.push({e:'ates',n:y.length})}if(K.ates)p*=2;
+ let p=deger(K,k)*K.zin;if(k.t==='altin')p*=K.zin;if(var_(K,'tuz')&&K.zn%10===0)p*=5;if(K.z==='sari'&&k.t==='sari')p=Math.ceil(p/2);if(K.zn>=ATES&&!K.ates){K.ates=true;K.bed=1;K.atesS=(K.atesS||0)+1;const y=K.k.filter(q=>q.t==='yanik'&&!q.st);y.forEach(q=>{q.st=2;K.ol.push({e:'kul',x:q.x,y:q.y})});K.ol.push({e:'ates',n:y.length})}if(K.ates)p*=2;
  let giz=null;if(k.t==='gizem'){K.gizS=(K.gizS||0)+1;giz=['yag','zin','cak','kiv','para'][Math.floor(K.rng()*5)];if(giz==='zin')K.zin+=8;if(giz==='para')p+=20*K.zin;if(giz==='kiv')K.kiv++;if(giz==='yag')yagdir(K,yagSay(K));K.ol.push({e:'giz',g:giz,x:k.x,y:k.y})}
  p=Math.round(p*seriKat(K));if(K.z==='yildiz'&&K.zn<=6)p=Math.ceil(p/2);
  K.mp+=p;K.puan+=p;K.zp+=p;K.pat++;K.ces[k.t]=(K.ces[k.t]||0)+1;K.enZ=Math.max(K.enZ,K.zin);K.enP=Math.max(K.enP,K.zp);
@@ -148,7 +155,7 @@ function adimla(K){const dt=ADIM;K.t+=dt;
  K.s=K.s.filter(s=>{if(!tasi(K,s,dt))return false;if(s.cin){s.cin=0;K.ol.push({e:'cin',x:s.x,y:s.y});if(var_(K,'kenar'))K.zin++}
   for(const k of C)if(!k.st&&k.y0<=0&&k!==s.src&&!s.g.includes(k)&&uz(s.x,s.y,k.x,k.y)<k.r+5){vur(K,k,Math.atan2(s.vy,s.vx));s.g.push(k);if(s.del--<=0)return false}return true});
  K.k=K.k.filter(k=>k.st<2||(k.don!==undefined&&k.don<8));
- if(K.canli){const mesgul=K.s.length||K.k.some(k=>k.st||k.y0>0);if(mesgul)K.sonuk=0;else{K.sonuk+=dt;if(K.sonuk>=(K.kiv<=0||!canliMi(K)?.3:var_(K,'sabir')?2.6:1.3)){K.canli=false;K.ol.push({e:'sondu',z:K.zin,p:K.zp});if(K.mp>=K.hedef){const e=K.seri||0;K.seri=K.mp>=K.hedef*2?e+1:0;const b=K.kiv*Math.round(K.hedef*.15);const sb=K.sip?Math.round(K.mp*(SIP[K.sip].kat-1)):0;K.puan+=b+sb;K.ol.push({e:'doydu',b,sb,eski:e})}else if(K.kiv<=0){if(!K.sans&&K.mp>=K.hedef*.65){K.sans=1;K.kiv=1;if(!K.des.length)K.des=[...K.cuval].slice(0,14);doldur(K);K.ol.push({e:'sans'})}else K.ol.push({e:'gitti'})}else{if(K.zn<ESIK&&K.n>1)yak(K);doldur(K);if(!canliMi(K))K.ol.push({e:'gitti'})}}}}}
+ if(K.canli){const mesgul=K.s.length||K.k.some(k=>k.st||k.y0>0);if(mesgul)K.sonuk=0;else{K.sonuk+=dt;if(K.sonuk>=(hak(K)<=0||!canliMi(K)?.3:var_(K,'sabir')?2.6:1.3)){K.canli=false;K.bed=0;K.ol.push({e:'sondu',z:K.zin,p:K.zp});if(K.mp>=K.hedef){const e=K.seri||0;K.seri=K.mp>=K.hedef*2?e+1:0;const b=K.kiv*Math.round(K.hedef*.15);const sb=K.sip?Math.round(K.mp*(SIP[K.sip].kat-1)):0;K.puan+=b+sb;K.ol.push({e:'doydu',b,sb,eski:e})}else if(K.kiv<=0){if(!K.sans&&K.mp>=K.hedef*.65){K.sans=1;K.kiv=1;if(!K.des.length)K.des=[...K.cuval].slice(0,14);doldur(K);K.ol.push({e:'sans'})}else K.ol.push({e:'gitti'})}else{if(K.zn<ESIK&&K.n>1)yak(K);doldur(K);if(!canliMi(K))K.ol.push({e:'gitti'})}}}}}
 // kıvılcım önizlemesi: tanelerin yolları ve ilk vuracakları
 // iki kuşak: y/h kıvılcımın kendisi, y2/h2 onun patlatacaklarının etkisi
 function onizle(K,k){const A=izle(K,k,true),y2=[],h2=[];for(const q of new Set(A.h)){if(q.hp>1||q.t==='yanik')continue;const B=izle(K,q,false);y2.push(...B.y);for(const z of B.h)if(z!==k&&!A.h.includes(z)&&!h2.includes(z))h2.push(z)}const f=z=>z.t!=='yanik';return{y:A.y,h:A.h.filter(f),y2,h2:h2.filter(f)}}
@@ -156,6 +163,10 @@ function izle(K,k,ilk){const y=[],h=[];for(const a of atis(K,k)){const s={x:k.x,
  if(k.t==='aci')for(const q of K.k)if(q!==k&&!q.st&&uz(q.x,q.y,k.x,k.y)<112+q.r)h.push(q);return{y,h}}
 const OZEL=['sari','gizem','yanik'];
 function secenekM(K,n,acik){const r=[],A=acik||Object.keys(TUR);while(r.length<n){const z=K.rng(),s=z<.08+.01*K.n?2:z<.42?1:0;let a=A.filter(t=>TUR[t].r===s&&!r.includes(t)&&!OZEL.includes(t));if(!a.length)a=A.filter(t=>!r.includes(t)&&!OZEL.includes(t));r.push(a[Math.floor(K.rng()*a.length)])}return r}
-function secenekS(K){const a=Object.keys(SOS).filter(s=>!K.sos.includes(s)),r=[];while(r.length<3&&a.length)r.push(a.splice(Math.floor(K.rng()*a.length),1)[0]);return r}
+function secenekS(K,acik){const a=(acik||Object.keys(SOS)).filter(s=>!K.sos.includes(s)),r=[];while(r.length<3&&a.length)r.push(a.splice(Math.floor(K.rng()*a.length),1)[0]);return r}
+// günün tavası: tarihten üretilir, internetsiz. Kaçırılan gün için ceza, seri ya da hatırlatma bilerek yok
+const bugun=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function tohumla(s){let a=2166136261;for(const c of s)a=Math.imul(a^c.charCodeAt(0),16777619);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gunKur(t=bugun()){const g=tohumla(t),al=a=>a.splice(Math.floor(g()*a.length),1)[0],S=Object.keys(SOS);return{t,tava:al(Object.keys(TAVA)),sos:[al(S),al(S)],m:al(Object.keys(TUR).filter(x=>!OZEL.includes(x))),rng:tohumla(t+' oyun')}}
+function gunKosu(g){const K=yeniKosu(g.tava,g.rng);K.gun=g.t;K.sos=[...g.sos];ekle(K,g.m);return K}
 function ekle(K,t){for(let i=0;i<TUR[t].n;i++)K.cuval.push({t,e:0})}
-function cikar(K){let n=0;for(let i=K.cuval.length-1;i>=0&&n<5;i--)if(K.cuval[i].t==='sari'){K.cuval.splice(i,1);n++}}

@@ -9,16 +9,20 @@ Tek dosyalık, internetsiz bir mısır patlatma oyunu. Bir mısıra kıvılcım 
 | Durum | Sonuç | Sabit (`kaynak/kural.js`) |
 |---|---|---|
 | Zincir 10'dan kısa (ilk müşteri hariç) | 2 mısır (7. müşteriden sonra 3) kömür olur, yolu tıkar | `ESIK`, `yakSay` |
-| Zincir 20'ye ulaşır | Ateş modu: puan 2 kat, kömürler temizlenir | `ATES` |
-| Kova 1 / 2 / 4 kat dolar | 1 / 2 / 3 yıldız; 3 yıldız bedava sos | `YIL3` |
-| 3., 7., 11. müşteriden önce sipariş seçilir (ilk oyun hariç) | Rahat: normal. Cesur: bir kıvılcım eksik, puan 1,5 kat. Riskli: tek kıvılcım, puan 2 kat, bedava sos | `SIP`, `sipVar` |
+| Zincir 20'ye ulaşır | Ateş modu: puan 2 kat, kömürler temizlenir, zincir sönmeden kullanılacak bir bedava kıvılcım | `ATES` |
+| Kova 1 / 2 / 4 kat dolar | 1 / 2 / 3 yıldız; 3 yıldız sonraki müşteride +1 kıvılcım | `YIL3` |
+| 3., 7., 11. müşteriden önce sipariş seçilir (ilk oyun hariç) | Rahat: normal. Cesur: bir kıvılcım eksik, puan 1,5 kat. Riskli: tek kıvılcım, puan 2 kat, sonraki müşteride +1 kıvılcım | `SIP`, `sipVar` |
 | Üst üste 2+ yıldız | Seri: adım başına +%10 puan, en çok +%50. Tek yıldız sıfırlar | `seriKat` |
 | Kovanın %65'i dolmuşken kıvılcım biter | Gecede bir kez son kıvılcım | `sans` |
 | Kıvılcım artar | Puana dönüşür | |
 
-Yeni el tek dokunuşla başlar: ilk müşteride tava 30 mısırla doludur, açılış sosu 2. müşteriden sonra seçilir. Yakacak mısır ya da kıvılcım kalmayınca zincir beklemeden söner.
+Yeni el tek dokunuşla başlar: ilk müşteride tava 30 mısırla doludur. Müşteriler arasında tek kart ekranı vardır: tek sayılı müşteriden sonra sos, çift sayılıdan sonra mısır. Yakacak mısır ya da kıvılcım kalmayınca zincir beklemeden söner.
 
 Zincir 10, 20, 35, 55 ve 80'de ses ve görüntü bir kademe atlar (`KAD`, `kaynak/ses.js`). Hedefe yaklaşırken ve son kıvılcımda davul hızlanır.
+
+Mısırlar ve soslar toplam patlamayla açılır (`ACIL`, `SACIL`, `kaynak/arayuz.js`).
+
+Günün tavası tarihten üretilir (`gunKur`): herkese aynı tava, iki sos, ek mısır. İnternet gerekmez; seri, kaçırma cezası ve hatırlatma bilerek yoktur.
 
 Müşteri hedefleri `HEDEF`, tanelerin gittiği yol `menzil` içindedir.
 
