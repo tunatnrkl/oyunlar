@@ -44,6 +44,22 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 - Sonraya bırakılan fikir: günün tavası.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 
+## Kumbara (`kumbara/`)
+
+Kurallar ve dosya düzeni `kumbara/README.md` içindedir. `index.html` elle düzenlenmez, `kaynak/` değiştirilip `yap.py` çalıştırılır.
+
+### Kullanıcının istekleri
+- Renkli kum torbaları teker teker düşsün, yerini oynayan seçsin; aynı renk soldan sağa birleşince silinsin.
+- Dikey ekran, tek parmak, sonsuz, "bir tane daha" dedirten. Tek mekanik; dark pattern yasak.
+- Tek HTML, bütün ayarlar tek `CONFIG` bloğunda, kodda AUDIT LOG yorumu; test kodu oyunda kalmaz.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/UK6ApBp1XRg7hHThwkLZwA
+
+### Durum
+- İlk sürüm. Fizik değişirse `araclar/denge.js` ile ezber kalıpları (`orta`, `iki`, `uc`) da ölçülür: kum kayganken hep ortaya basmak ustayı geçiyordu.
+- Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU

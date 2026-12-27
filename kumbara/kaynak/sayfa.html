@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kumbara</title>
+<meta name="claude:search" content="Kumbara, tek parmakla oynanan sonsuz bir kum torbası oyunu. Torbayı sürükleyip bırakırsın, renkli kumu dökülür. Aynı renk soldan sağa birleşince patlar, üstteki kum çöker. Dikey ekran, koyu taş ocağı, parlak renkli kumlar; düşen kum bulmacası.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a30">
+<style>
+/*FONT*/
+:root{color-scheme:dark;--ink:#fff4e2;--soluk:#9fc0bf;--altin:#ffcb3a;--alarm:#ff6a4d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#0f2a30;color:var(--ink);font:700 15px/1.25 'Saira Semi Condensed',system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#sahne{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ust{position:fixed;left:50%;transform:translateX(-50%);height:102px;display:flex;justify-content:space-between;padding:6px 10px 0 12px;pointer-events:none}
+#puan{font:400 40px/1 'Saira Stencil One',sans-serif;font-variant-numeric:tabular-nums;transform-origin:left center}
+#rekor{color:var(--soluk);margin-top:2px;font-variant-numeric:tabular-nums}
+#hedef{margin-top:5px;position:relative;white-space:nowrap;padding-bottom:6px}
+#hedef i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#ffffff24;border-radius:2px;overflow:hidden}
+#hedef b{display:block;height:100%;width:0;background:var(--altin);transition:width .3s}
+#sag{display:flex;gap:4px;align-items:flex-start}
+#sirada{width:92px;height:76px;display:block}
+#ses{pointer-events:auto;width:44px;height:44px;border:0;background:none;color:var(--soluk);padding:10px;cursor:pointer}
+#ses svg{display:block;width:24px;height:24px}
+#ses[aria-pressed=false] .dalga{display:none}#ses[aria-pressed=true] .carpi{display:none}
+#ses:focus-visible{outline:2px solid var(--altin);border-radius:8px}
+#son{position:fixed;left:50%;transform:translateX(-50%);text-align:center;padding:20px 18px;background:#0b2025f2;border-radius:6px;pointer-events:none;display:none}
+#son.acik{display:block;animation:in .28s cubic-bezier(.2,1.5,.5,1)}
+#neden{font-size:17px;text-wrap:balance}
+#sonPuan{font:400 60px/1 'Saira Stencil One',sans-serif;margin:10px 0 4px}
+#fark{color:var(--altin);font-size:18px}
+#tekrar{margin-top:16px;font:400 24px/1 'Saira Stencil One',sans-serif;background:var(--ink);color:#0f2a30;padding:14px 10px;border-radius:4px}
+@keyframes in{from{opacity:0;transform:translate(-50%,30px)}}
+@media(prefers-reduced-motion:reduce){#son.acik{animation:none}#hedef b{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sahne" role="img" aria-label="Kumbara oyun alanı. Sürükle ve bırak; klavyede ok tuşları ve boşluk."></canvas>
+<div id="ust">
+  <div><div id="puan">0</div><div id="rekor"></div><div id="hedef"><span id="hedefYazi"></span><i><b id="hedefBar"></b></i></div></div>
+  <div id="sag"><canvas id="sirada" aria-label="Sıradaki torba"></canvas>
+  <button id="ses" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18.5v-13l-4.500 4z" fill="currentColor" stroke-linejoin="round"/><path class="dalga" d="M15.500 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8.500 8.500 0 0 1 0 11"/><path class="carpi" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
+</div>
+<div id="son" role="status"><div id="neden"></div><div id="sonPuan"></div><div id="fark"></div><div id="tekrar">DOKUN, YENİDEN</div></div>
+<script>
+/* AUDIT LOG
+   Hamle  : Bir torbayı yatayda nişanlayıp bırakmak; torba değdiği yerde patlar ve kumu dökülür.
+   Tur    : Bitmesine bir torba kalmış köprüyle başlar, kum çizginin üstünde kalıp son şans torbaları da tükenince biter.
+   Baskı  : Oyuncunun kendi yığdığı kum yükselir, her patlama da tehlike çizgisini biraz indirir.
+   Patlama: Bir renk soldan sağa birleşince o öbeğin tamamı yanar; büyük öbek karesel puan verir, deprem boyu çizgiyi geri iter.
+   Kayıp  : Çizgiyi aşan kumu üç torbada indirememektir; bitiş ekranı en yakın köprüyü ve eksik kalan boşluğu gösterir. */
+{
+'use strict';
+/*KOD*/
+}
+</script>
+</body>
+</html>
