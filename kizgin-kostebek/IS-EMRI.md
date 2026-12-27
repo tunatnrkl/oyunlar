@@ -13,8 +13,8 @@ Bugün oyuncunun önüne ilk 1 saatte en az 13 ayrı şey çıkıyor: sandık, h
 ## 1. Kalkacaklar
 - **Altın sandık:** yeraltındaki sandık, üç seçenekli kartı, onu gösteren oklu taşlar, kamptaki sandık ve "Hazine sandığı" adı. Sandığa bağlı ödüller başka bir işe bağlanır.
 - **Seri:** sayaç 26 Aralık'ta kaldırıldı. Seriyi andıran izler de gitsin: "Çift!" ve "İki kat!" yazıları, aynı yöne kazdıkça hızlanma.
-- **Külçe:** tek madeni pişirme kalkar. Birleştirme tek ve anlaşılır bir iş olur.
-- **Parçaların istediği ham maden:** yerini köyden gelen vida, dişli ve çekirdek alır.
+- **Fırın:** yerini kaynakçı alır. Külçe, takı ve benzeri her şey orada yapılır.
+- **Parçaların istediği ham maden:** yerini köyden takasla alınan kalas, çivi ve vida alır.
 
 ## 2. Açılış sırası
 Süreler rahat oyuncuya göredir. Kapıyı saat değil, oyuncunun yaptığı iş açar.
@@ -27,11 +27,11 @@ Süreler rahat oyuncuya göredir. Kapıyı saat değil, oyuncunun yaptığı iş
 | 45. dakika | Market, paralı. Önce yalnızca dinamit ve yedek yakıt | İlk kayaya çarpmak |
 | 75. dakika | 1.000 metredeki yeraltı deposu | Oraya inmek |
 | **2. saat** | **Kaynakçı, paralı** | Parçaların çoğu 6. seviyede, para tek başına yetmiyor |
-| 2,5. saat | Köy yolu, paralı. İlk köylü | Kaynakçıda ilk parçayı yapmak |
-| 3,5. saat | Köylülerin evleri büyür, köy yapıları kurulur | Üç köylüye parça vermek |
+| 2,5. saat | Köy yolu, paralı. Köyde takas tablosu, ilk üç takasla | Kaynakçıda ilk parçayı yapmak |
+| 3,5. saat | Köylülerin evleri büyür, köy yapıları kurulur | Üç takas yapmak |
 | 4,5. saat | Eserler, gizli yerler ve defter | 6. kat |
 | 5,5. saat | Bekçiler, ardından Dayı | 7. kat |
-| 6–8. saat | Alt katların kendi kuralları, son malzeme | Derinlik |
+| 6–8. saat | Alt katların kendi kuralları, tabloda daha kârlı takaslar | Derinlik |
 | 8–10. saat | Yeni sistem yok, biriken her şeyin karşılığı: en güçlü makine, son kapı, yerin kalbi | |
 
 - Sade bölüm yaklaşık 2 saat sürer. Rahat oyuncu bugün 6. seviyeye o sırada geliyor ve döngüyü ezberlemiş oluyor. Ölçüm başka bir an gösterirse taşı ve nedenini yaz.
@@ -41,26 +41,62 @@ Süreler rahat oyuncuya göredir. Kapıyı saat değil, oyuncunun yaptığı iş
 - İlk 2 saatte ekranda yalnızca para, yakıt, can, derinlik ve ambar durur; harita düğmesi açılınca eklenir. Aynı anda birden çok ipucu çıkmaz.
 
 ## 3. Kaynakçı
-- Yalnızca derindeki madenler birleşir: yakut (yaklaşık 1.150 m) ve altındaki 8 maden. Üsttekiler hep doğrudan satılır.
-- İki ya da üç maden tek parça olur: menteşe, tencere, fener, pusula, saat gibi köyde gerçekten kullanılan şeyler. 8–10 tarif yeter, her derin maden yeni bir tarif getirir.
-- Kaynak, sen kazarken sürer. Oyuncu başında beklemez.
-- Her parçada bir seçim vardır: Alım'da paraya satmak ya da köylüye verip malzeme almak. İkisi de bazen doğru olmalı.
+Madenler burada parçaya dönüşür. Kaynak, sen kazarken sürer; oyuncu başında beklemez.
 
-## 4. Köy
-- Köy, yeraltından kurtarılan madencilerle dolar. Sipariş panosu ve liste yoktur. Köylü kapısının önünde durur, ne istediğini konuşma balonunda resimle gösterir.
-- Her köylü tek şey ister. Süre, ceza ve kaçırma yoktur; istek karşılanana kadar bekler.
-- Karşılığında vida, dişli ya da çekirdek verir. Bunlar parayla ve reklamla alınmaz.
-- **Vida** 7–8., **dişli** 9–10., **çekirdek** 11–12. seviye parçalar içindir. Sırayla çıkarlar, dördüncü bir malzeme olmaz.
-- Verilen parça köyde görünsün: fener verilince sokak aydınlanır, saat verilince kule çalışır.
+| Parça | Gereken maden |
+|---|---|
+| Altın külçesi | 3 altın |
+| Kolye | 2 gümüş + 1 zümrüt |
+| Yüzük | 2 altın + 1 yakut |
+| Pırlanta | 2 elmas |
+| Pusula | 2 titan + 1 yıldıztaşı |
+| Safir küpe | 1 platin + 2 safir |
+| Kehribar vazo | 1 altın + 2 kehribar |
+| Kara maske | 1 platin + 2 obsidyen |
+| Ay feneri | 1 kehribar + 2 ay taşı |
+| Kor kalp | 1 obsidyen + 2 kor taşı |
+
+- Tarif, içindeki en derin maden ilk kez bulununca görünür.
+- Her parçada bir seçim vardır: Alım'da paraya satmak ya da köyde takas etmek. İkisi de bazen doğru olmalı.
+
+## 4. Köy ve takas tablosu
+Köyün ortasında, **neyin karşılığında ne verildiğini gösteren** bir takas tablosu durur. Oyuncu tabloya bakar, gereken parçaları kaynakçıda yapar, köyde takas eder, aldığı malzemeyle garajda makinesini yükseltir.
+
+| Takas | Verdiğin | Aldığın | Ne zaman görünür |
+|---|---|---|---|
+| 1 | 1 kolye + 1 yüzük | 1 kalas | Köy açılınca |
+| 2 | 2 pırlanta + 3 altın külçesi | 1 çivi | Köy açılınca |
+| 3 | 1 safir küpe + 1 pusula | 1 vida | Köy açılınca |
+| 4 | 1 kehribar vazo + 2 yüzük | 3 kalas | Kehribar bulununca |
+| 5 | 1 kara maske + 1 pırlanta | 3 çivi | Obsidyen bulununca |
+| 6 | 1 ay feneri + 1 safir küpe | 3 vida | Ay taşı bulununca |
+| 7 | 1 kor kalp | 2 kalas + 2 çivi + 2 vida | Kor taşı bulununca |
+
+- Tablo sabittir: takaslar değişmez, süresi dolmaz, istenen kadar tekrarlanır. Sayılar başlangıç önerisidir, botla ayarlanır.
+- Her satırda resimler, adetler ve elindeki miktar yazar: "Kolye 1/1, Yüzük 0/1". Hepsi tamamsa satır parlar ve "Takas et" düğmesi çalışır. Takas yalnızca basınca olur.
+- Eksik parçaya basınca kaynakçıdaki tarifi görünür: hangi madenden kaç tane, kaç metrede.
+- Tablo köyden uzaktayken de bakılabilsin; takas yalnızca köyde yapılsın.
+- Garajdaki yükseltme de ne istediğini gösterir, basınca hangi takastan geldiğini söyler. Böylece zincir iki yönden de okunur.
+- Malzemeler parayla ve reklamla alınmaz. Üç çeşittir, dördüncüsü olmaz.
+
+| Parça seviyesi | Para yanında istenen |
+|---|---|
+| 1–6 | Yalnızca para |
+| 7–8 | Kalas |
+| 9–10 | Kalas + çivi |
+| 11–12 | Kalas + çivi + vida |
+
+- Köy, yeraltından kurtarılan madencilerle dolar. Takas tablosu onlara bağlı değildir; kimse kurtarılmasa da çalışır.
+- Takas yaptıkça köy değişsin: evler büyür, sokak aydınlanır.
 - Bugünkü 12 yapıyı ele, yalnızca oyuna gerçekten etki edenleri bırak.
 
 ## 5. Bina bina tasarım
-Her biri için en az 10 dakika ayır: Kayıt, Yakıt, Alım, Garaj, Market, Kaynakçı, köy yolu, köy meydanı, sekiz köylü evi, kalan köy yapıları, yeraltı deposu. Başlangıç ve bitiş saatini günlüğe yaz.
+Her biri için en az 10 dakika ayır: Kayıt, Yakıt, Alım, Garaj, Market, Kaynakçı, köy yolu, köy meydanı, takas tablosu, sekiz köylü evi, kalan köy yapıları, yeraltı deposu. Başlangıç ve bitiş saatini günlüğe yaz.
 
 Her binada şunlar olsun: uzaktan tanınan bir siluet, kendine ait bir hareket ve ses, açılırken kısa bir kurulma sahnesi, sıradan liste gibi durmayan kendi ekranı. Üç boyutta görüntüsüne bak: 390×844, 360×640, 844×390. Birbirine benzeyen iki bina varsa birini baştan çiz.
 
 ## 6. "Bir el daha" nasıl dedirtecek
-- Her inişin sonunda bir sonraki şey yakın dursun: parçaya kalan para, köylünün beklediği tek parça, görünen ama inilemeyen derinlik.
+- Her inişin sonunda bir sonraki şey yakın dursun: parçaya kalan para, takasa eksik kalan tek parça, görünen ama inilemeyen derinlik.
 - Yeni bir şey açıldığında oyuncu onu aynı dakikada kullansın.
 - Güçlenmek hissedilsin: eskiden zorlayan kat artık kolay kazılsın.
 - Dönüşlerde gerilim olsun, ama ölüm sürpriz olmasın.
@@ -73,7 +109,7 @@ Her binada şunlar olsun: uzaktan tanınan bir siluet, kendine ait bir hareket v
 
 ## 8. Değişmeyecek kurallar
 - Reklam kendiliğinden açılmaz, reklam binası olmaz, reklam ilerlemek için gerekmez. Hile, baskı, para tuzağı yok.
-- Günün madeni, matkap huyu, yavru köstebek, sipariş ve ilan panosu yok.
+- Günün madeni, matkap huyu, yavru köstebek, süreli sipariş ve ilan panosu yok. Takas tablosu bunlardan değildir.
 - Yakıt, kayıt ve satış yalnızca basınca çalışır. Satarken her madenin adedi, fiyatı ve toplamı görünür.
 - Dükkânlar oyunu durdurmaz, "Çık" düğmesi yoktur, makine yürüyünce kapanır.
 - Joystick dokunulan yerde çıkar, kaymaz, saydamdır.
@@ -90,7 +126,7 @@ Saati `date -u` ile tut. **8 saat dolmadan bitti deme.**
 | 0:30–1:30 | Kalkacakları kaldır, açılış sırasını ve eski kayıt geçişini kur |
 | 1:30–3:30 | İlk beş bina, yeraltı deposu ve sade ilk 2 saat |
 | 3:30–4:45 | Kaynakçı |
-| 4:45–6:00 | Köy, evler, köylüler, malzemeler |
+| 4:45–6:00 | Köy, takas tablosu, evler, malzemeler |
 | 6:00–7:00 | Süre ve denge ölçümü |
 | 7:00–8:00 | Sıkılmış oyuncu gibi baştan oyna, en çok sıkan 5 şeyi düzelt |
 | 8:00–10:00 | Kalan kusurlar, en zayıf bina, son denetimler |
@@ -100,7 +136,7 @@ Bir iş erken biterse süreyi en zayıf yeri yeniden oynayıp düzeltmeye ver, y
 ## 10. Bitti sayılması için
 - Yeni oyuncu ilk 40 dakikada yalnızca dört bina görüyor.
 - Altın sandık ve seri hiçbir yerde kalmadı.
-- Kaynakçı, köylü, malzeme ve yükseltme zinciri gerçek dokunuşla baştan sona denendi.
+- Maden, kaynakçı, takas tablosu, malzeme ve yükseltme zinciri gerçek dokunuşla baştan sona denendi; yedi takasın hepsi yapıldı.
 - Rahat oynayan 8 botun ortalaması 9,5–10,5 saat.
 - Eski kayıtlar açılıyor, bütün denetimler geçiyor, her bina üç ekran boyutunda görüldü.
 - Son rapor kısa: ne değişti, ölçülen süreler, denenmeyenler.

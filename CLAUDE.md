@@ -66,7 +66,8 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Sipariş ve ilan panosu olmayacak. Kazarken seri (ardışık maden) özelliği de olmayacak.
 - Satarken her madenin adedi, tane fiyatı ve toplamı görünsün, oyuncu görüp öyle satsın.
 - Yeraltındaki altın sandık kalkacak. Oyunun başı sade olacak: yalnızca kayıt, yakıt, alım, garaj; dinamit bile sonra açılacak.
-- Karmaşık şeyler sade hali sıkınca açılacak: paralı kaynakçı (derin madenler birleşir), paralı köy; köylü parçaya karşılık vida gibi yükseltme malzemesi verecek. Pano yine olmayacak.
+- Karmaşık şeyler sade hali sıkınca açılacak: paralı kaynakçı (madenler birleşip parça olur), paralı köy.
+- Köyde neyin karşılığında ne verildiğini gösteren sabit bir takas tablosu olacak (1 kolye + 1 yüzük = 1 kalas gibi). Alınan malzeme makineyi yükseltecek. Süreli sipariş yine olmayacak.
 - Rahat oynayan 10 saatte bitirsin.
 - Oyun bağımlılık yapacak kadar sürükleyici olsun (yukarıdaki sınırlar içinde).
 - Dükkânlar oyunu durdurmasın, "Çık" düğmesi olmasın; makine yürüyünce kapansın. Ekranlar sıradan liste gibi durmasın, kendine özgü olsun.
