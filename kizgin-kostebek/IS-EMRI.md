@@ -14,7 +14,7 @@ Bugün oyuncunun önüne ilk 1 saatte en az 13 ayrı şey çıkıyor: sandık, h
 - **Altın sandık:** yeraltındaki sandık, üç seçenekli kartı, onu gösteren oklu taşlar, kamptaki sandık ve "Hazine sandığı" adı. Sandığa bağlı ödüller başka bir işe bağlanır.
 - **Seri:** sayaç 26 Aralık'ta kaldırıldı. Seriyi andıran izler de gitsin: "Çift!" ve "İki kat!" yazıları, aynı yöne kazdıkça hızlanma.
 - **Fırın:** yerini kaynakçı alır. Külçe, takı ve benzeri her şey orada yapılır.
-- **Parçaların istediği ham maden:** yerini köyden takasla alınan kalas, çivi ve vida alır.
+- **Parçaların istediği ham maden:** yerini köyden takasla alınan 13 çeşit malzeme alır.
 
 ## 2. Açılış sırası
 Süreler rahat oyuncuya göredir. Kapıyı saat değil, oyuncunun yaptığı iş açar.
@@ -26,12 +26,12 @@ Süreler rahat oyuncuya göredir. Kapıyı saat değil, oyuncunun yaptığı iş
 | 25–35. dakika | Radyatör | İlk sıcaklık uyarısı |
 | 45. dakika | Market, paralı. Önce yalnızca dinamit ve yedek yakıt | İlk kayaya çarpmak |
 | 75. dakika | 1.000 metredeki yeraltı deposu | Oraya inmek |
-| **2. saat** | **Kaynakçı, paralı** | Parçaların çoğu 6. seviyede, para tek başına yetmiyor |
-| 2,5. saat | Köy yolu, paralı. Köyde takas tablosu, ilk üç takasla | Kaynakçıda ilk parçayı yapmak |
+| **2. saat** | **Kaynakçı, paralı** | Bir parçayı 6. seviyeye getirmek; 7. seviye para değil malzeme ister |
+| 2,5. saat | Köy yolu, paralı. Köyde takas tablosu, ilk iki takasla | Kaynakçıda ilk parçayı yapmak |
 | 3,5. saat | Köylülerin evleri büyür, köy yapıları kurulur | Üç takas yapmak |
 | 4,5. saat | Eserler, gizli yerler ve defter | 6. kat |
 | 5,5. saat | Bekçiler, ardından Dayı | 7. kat |
-| 6–8. saat | Alt katların kendi kuralları, tabloda daha kârlı takaslar | Derinlik |
+| 6–8. saat | Alt katların kendi kuralları, tabloya sırayla giren yeni malzemeler | Derinlik |
 | 8–10. saat | Yeni sistem yok, biriken her şeyin karşılığı: en güçlü makine, son kapı, yerin kalbi | |
 
 - Sade bölüm yaklaşık 2 saat sürer. Rahat oyuncu bugün 6. seviyeye o sırada geliyor ve döngüyü ezberlemiş oluyor. Ölçüm başka bir an gösterirse taşı ve nedenini yaz.
@@ -62,29 +62,49 @@ Madenler burada parçaya dönüşür. Kaynak, sen kazarken sürer; oyuncu başı
 ## 4. Köy ve takas tablosu
 Köyün ortasında, **neyin karşılığında ne verildiğini gösteren** bir takas tablosu durur. Oyuncu tabloya bakar, gereken parçaları kaynakçıda yapar, köyde takas eder, aldığı malzemeyle garajda makinesini yükseltir.
 
-| Takas | Verdiğin | Aldığın | Ne zaman görünür |
-|---|---|---|---|
-| 1 | 1 kolye + 1 yüzük | 1 kalas | Köy açılınca |
-| 2 | 2 pırlanta + 3 altın külçesi | 1 çivi | Köy açılınca |
-| 3 | 1 safir küpe + 1 pusula | 1 vida | Köy açılınca |
-| 4 | 1 kehribar vazo + 2 yüzük | 3 kalas | Kehribar bulununca |
-| 5 | 1 kara maske + 1 pırlanta | 3 çivi | Obsidyen bulununca |
-| 6 | 1 ay feneri + 1 safir küpe | 3 vida | Ay taşı bulununca |
-| 7 | 1 kor kalp | 2 kalas + 2 çivi + 2 vida | Kor taşı bulununca |
+| Aldığın | Verdiğin | Ne zaman görünür |
+|---|---|---|
+| 1 kalas | 1 kolye + 1 yüzük | Köy açılınca |
+| 1 çivi | 2 pırlanta + 3 altın külçesi | Köy açılınca |
+| 1 vida | 1 pusula + 1 safir küpe | İlk parça 8. seviye olunca |
+| 1 dişli | 1 kehribar vazo + 1 pusula | İlk parça 9. seviye olunca |
+| 1 yay | 1 kara maske + 2 safir küpe | İlk parça 10. seviye olunca |
+| 1 zincir | 1 ay feneri + 1 kara maske | İlk parça 11. seviye olunca |
+| 1 altın somun | 1 kor kalp + 5 altın külçesi | İlk parça 11. seviye olunca |
+| 1 bileme taşı | 2 pırlanta + 1 pusula | Matkap 8. seviye olunca |
+| 1 çelik levha | 2 pusula + 1 kolye | Gövde 8. seviye olunca |
+| 1 piston | 1 safir küpe + 2 yüzük | Motor 8. seviye olunca |
+| 1 boru | 1 kehribar vazo + 2 altın külçesi | Yakıt deposu 8. seviye olunca |
+| 1 pervane | 1 safir küpe + 1 pırlanta | Radyatör 8. seviye olunca |
+| 1 menteşe | 3 kolye + 1 altın külçesi | Ambar 8. seviye olunca |
 
 - Tablo sabittir: takaslar değişmez, süresi dolmaz, istenen kadar tekrarlanır. Sayılar başlangıç önerisidir, botla ayarlanır.
 - Her satırda resimler, adetler ve elindeki miktar yazar: "Kolye 1/1, Yüzük 0/1". Hepsi tamamsa satır parlar ve "Takas et" düğmesi çalışır. Takas yalnızca basınca olur.
 - Eksik parçaya basınca kaynakçıdaki tarifi görünür: hangi madenden kaç tane, kaç metrede.
 - Tablo köyden uzaktayken de bakılabilsin; takas yalnızca köyde yapılsın.
 - Garajdaki yükseltme de ne istediğini gösterir, basınca hangi takastan geldiğini söyler. Böylece zincir iki yönden de okunur.
-- Malzemeler parayla ve reklamla alınmaz. Üç çeşittir, dördüncüsü olmaz.
+- Malzemeler parayla ve reklamla alınmaz.
 
-| Parça seviyesi | Para yanında istenen |
+### Garajda yükseltme ne ister
+6. seviyeye kadar yalnızca para, 7. seviyeden sonra yalnızca malzeme. İkisi hiçbir seviyede birlikte istenmez.
+
+| Seviye | İstenen |
 |---|---|
-| 1–6 | Yalnızca para |
-| 7–8 | Kalas |
-| 9–10 | Kalas + çivi |
-| 11–12 | Kalas + çivi + vida |
+| 2–6 | Yalnızca para |
+| 7 | 3 kalas |
+| 8 | 2 kalas + 2 çivi |
+| 9 | 2 çivi + 2 vida + 1 özel malzeme |
+| 10 | 2 vida + 2 dişli + 1 özel malzeme |
+| 11 | 2 dişli + 2 yay + 2 özel malzeme |
+| 12 | 2 yay + 2 zincir + 2 özel malzeme + 1 altın somun |
+
+Özel malzeme her parçada başkadır: matkap bileme taşı, gövde çelik levha, motor piston, yakıt deposu boru, radyatör pervane, ambar menteşe ister.
+
+- Her seviye bir öncekinin malzemesini de kullanır, elde kalan boşa gitmez.
+- Malzemeler teker teker tanıtılır; 13'ü birden asla gösterilmez. Her birinin kendi çizimi ve düşme sesi olur.
+- Kilitlenme olmasın: bir seviyenin istediği maden, oyuncunun o anki radyatörüyle inebildiği derinlikte bulunur. Bunu denetle.
+- Bütün parçaları bitirmek 180 malzeme ister. Adetler başlangıç önerisidir, botla ayarlanır.
+- 7. seviyeden sonra para işe yarasın: yakıt, onarım, market, kaynakçıyı büyütmek, yeraltı depoları, köy evleri ve yapıları.
 
 - Köy, yeraltından kurtarılan madencilerle dolar. Takas tablosu onlara bağlı değildir; kimse kurtarılmasa da çalışır.
 - Takas yaptıkça köy değişsin: evler büyür, sokak aydınlanır.
@@ -136,7 +156,8 @@ Bir iş erken biterse süreyi en zayıf yeri yeniden oynayıp düzeltmeye ver, y
 ## 10. Bitti sayılması için
 - Yeni oyuncu ilk 40 dakikada yalnızca dört bina görüyor.
 - Altın sandık ve seri hiçbir yerde kalmadı.
-- Maden, kaynakçı, takas tablosu, malzeme ve yükseltme zinciri gerçek dokunuşla baştan sona denendi; yedi takasın hepsi yapıldı.
+- Maden, kaynakçı, takas tablosu, malzeme ve yükseltme zinciri gerçek dokunuşla baştan sona denendi; on üç takasın hepsi yapıldı.
+- 7. seviyeden sonra hiçbir yükseltme para istemiyor.
 - Rahat oynayan 8 botun ortalaması 9,5–10,5 saat.
 - Eski kayıtlar açılıyor, bütün denetimler geçiyor, her bina üç ekran boyutunda görüldü.
 - Son rapor kısa: ne değişti, ölçülen süreler, denenmeyenler.
