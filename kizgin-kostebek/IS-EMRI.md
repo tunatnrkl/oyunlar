@@ -1,0 +1,106 @@
+# Kızgın Köstebek: sade başlayan, sonra açılan oyun (8–10 saatlik iş emri)
+
+Kullanıcı bu metni sohbete atınca ya da "uygula" deyince iş başlar.
+
+## Görev
+`kizgin-kostebek/` oyununu 8–10 saat boyunca geliştir. Oyun ilk başta çok sade olsun: kaz, sat, yakıt al, kaydet, güçlen. Bu döngü eskimeye başladığı anda yeni bir şey açılsın. Rahat oynayan biri oyunu 10 saatte bitirsin.
+
+Sıfırdan yazma. Kazma, sürüş, makine, çizimler ve katlar kalsın. Açılış sırası, fırın ve köy yeniden kurulsun. Bana soru sorma, en iyi yolu seç.
+
+## Neden
+Bugün oyuncunun önüne ilk 1 saatte en az 13 ayrı şey çıkıyor: sandık, hedef, gizli yer, not, eser, fırın, madenci, köy yapısı, ev, hazine, vagon, kristal, yeraltı deposu. Hiçbirine alışamadan yenisi geliyor. Rahat oynayan da 11,4 saatte bitiriyor.
+
+## 1. Kalkacaklar
+- **Altın sandık:** yeraltındaki sandık, üç seçenekli kartı, onu gösteren oklu taşlar, kamptaki sandık ve "Hazine sandığı" adı. Sandığa bağlı ödüller başka bir işe bağlanır.
+- **Seri:** sayaç 26 Aralık'ta kaldırıldı. Seriyi andıran izler de gitsin: "Çift!" ve "İki kat!" yazıları, aynı yöne kazdıkça hızlanma.
+- **Külçe:** tek madeni pişirme kalkar. Birleştirme tek ve anlaşılır bir iş olur.
+- **Parçaların istediği ham maden:** yerini köyden gelen vida, dişli ve çekirdek alır.
+
+## 2. Açılış sırası
+Süreler rahat oyuncuya göredir. Kapıyı saat değil, oyuncunun yaptığı iş açar.
+
+| Ne zaman | Ne açılır | Ne açtırır |
+|---|---|---|
+| 0. dakika | Kayıt, Yakıt, Alım, Garaj. Garajda yalnızca matkap, depo, ambar | Başlangıç |
+| 10–15. dakika | Garajda gövde ve motor, sonra harita | İlk üç parçayı almak |
+| 25–35. dakika | Radyatör | İlk sıcaklık uyarısı |
+| 45. dakika | Market, paralı. Önce yalnızca dinamit ve yedek yakıt | İlk kayaya çarpmak |
+| 75. dakika | 1.000 metredeki yeraltı deposu | Oraya inmek |
+| **2. saat** | **Kaynakçı, paralı** | Parçaların çoğu 6. seviyede, para tek başına yetmiyor |
+| 2,5. saat | Köy yolu, paralı. İlk köylü | Kaynakçıda ilk parçayı yapmak |
+| 3,5. saat | Köylülerin evleri büyür, köy yapıları kurulur | Üç köylüye parça vermek |
+| 4,5. saat | Eserler, gizli yerler ve defter | 6. kat |
+| 5,5. saat | Bekçiler, ardından Dayı | 7. kat |
+| 6–8. saat | Alt katların kendi kuralları, son malzeme | Derinlik |
+| 8–10. saat | Yeni sistem yok, biriken her şeyin karşılığı: en güçlü makine, son kapı, yerin kalbi | |
+
+- Sade bölüm yaklaşık 2 saat sürer. Rahat oyuncu bugün 6. seviyeye o sırada geliyor ve döngüyü ezberlemiş oluyor. Ölçüm başka bir an gösterirse taşı ve nedenini yaz.
+- Açılmamış hiçbir şey görünmez: adı, düğmesi, kilidi, sayacı yok. Yeri boş arazidir.
+- Yirmi dakikada en çok bir yeni sistem açılır, aynı inişte iki tane açılmaz.
+- Sade bölüm boş kalmasın: 3–8 dakikada bir parça alınsın, her katta yeni maden ve yeni görüntü olsun.
+- İlk 2 saatte ekranda yalnızca para, yakıt, can, derinlik ve ambar durur; harita düğmesi açılınca eklenir. Aynı anda birden çok ipucu çıkmaz.
+
+## 3. Kaynakçı
+- Yalnızca derindeki madenler birleşir: yakut (yaklaşık 1.150 m) ve altındaki 8 maden. Üsttekiler hep doğrudan satılır.
+- İki ya da üç maden tek parça olur: menteşe, tencere, fener, pusula, saat gibi köyde gerçekten kullanılan şeyler. 8–10 tarif yeter, her derin maden yeni bir tarif getirir.
+- Kaynak, sen kazarken sürer. Oyuncu başında beklemez.
+- Her parçada bir seçim vardır: Alım'da paraya satmak ya da köylüye verip malzeme almak. İkisi de bazen doğru olmalı.
+
+## 4. Köy
+- Köy, yeraltından kurtarılan madencilerle dolar. Sipariş panosu ve liste yoktur. Köylü kapısının önünde durur, ne istediğini konuşma balonunda resimle gösterir.
+- Her köylü tek şey ister. Süre, ceza ve kaçırma yoktur; istek karşılanana kadar bekler.
+- Karşılığında vida, dişli ya da çekirdek verir. Bunlar parayla ve reklamla alınmaz.
+- **Vida** 7–8., **dişli** 9–10., **çekirdek** 11–12. seviye parçalar içindir. Sırayla çıkarlar, dördüncü bir malzeme olmaz.
+- Verilen parça köyde görünsün: fener verilince sokak aydınlanır, saat verilince kule çalışır.
+- Bugünkü 12 yapıyı ele, yalnızca oyuna gerçekten etki edenleri bırak.
+
+## 5. Bina bina tasarım
+Her biri için en az 10 dakika ayır: Kayıt, Yakıt, Alım, Garaj, Market, Kaynakçı, köy yolu, köy meydanı, sekiz köylü evi, kalan köy yapıları, yeraltı deposu. Başlangıç ve bitiş saatini günlüğe yaz.
+
+Her binada şunlar olsun: uzaktan tanınan bir siluet, kendine ait bir hareket ve ses, açılırken kısa bir kurulma sahnesi, sıradan liste gibi durmayan kendi ekranı. Üç boyutta görüntüsüne bak: 390×844, 360×640, 844×390. Birbirine benzeyen iki bina varsa birini baştan çiz.
+
+## 6. "Bir el daha" nasıl dedirtecek
+- Her inişin sonunda bir sonraki şey yakın dursun: parçaya kalan para, köylünün beklediği tek parça, görünen ama inilemeyen derinlik.
+- Yeni bir şey açıldığında oyuncu onu aynı dakikada kullansın.
+- Güçlenmek hissedilsin: eskiden zorlayan kat artık kolay kazılsın.
+- Dönüşlerde gerilim olsun, ama ölüm sürpriz olmasın.
+
+## 7. Süre ve denge
+- Asıl hedef: rahat oynayan ortalama 10 saat (9,5–10,5). Durmadan oynayan 8 saate yakın kalsın; ikisi çatışırsa rahat oyuncu önce gelir.
+- Bot yeni sistemleri gerçekten kullansın. Hedef tutsun diye bot hızlandırılmaz. En az 8 + 8 botla ölç.
+- Rahat oyuncunun fazladan zamanını kısalt: boş dönüş, uzun yol, anlamsız bekleme. Yalnızca fiyat indirme.
+- 30 dakikadan uzun yeniliksiz bölüm kalmasın.
+
+## 8. Değişmeyecek kurallar
+- Reklam kendiliğinden açılmaz, reklam binası olmaz, reklam ilerlemek için gerekmez. Hile, baskı, para tuzağı yok.
+- Günün madeni, matkap huyu, yavru köstebek, sipariş ve ilan panosu yok.
+- Yakıt, kayıt ve satış yalnızca basınca çalışır. Satarken her madenin adedi, fiyatı ve toplamı görünür.
+- Dükkânlar oyunu durdurmaz, "Çık" düğmesi yoktur, makine yürüyünce kapanır.
+- Joystick dokunulan yerde çıkar, kaymaz, saydamdır.
+- Tehlikeler sayılarla önceden söylenir. Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz.
+- Oyun Türkçe, internetsiz ve tek dosyadır. Ad, çizim, söz ve hikâye bize aittir.
+- Eski kayıt bozulmaz: oyuncunun açtığı şey açık kalır, kaldırılan şeylerin karşılığı para ya da malzeme olarak verilir.
+
+## 9. Çalışma planı
+Saati `date -u` ile tut. **8 saat dolmadan bitti deme.**
+
+| Saat | İş |
+|---|---|
+| 0:00–0:30 | Yeni oyuncu gibi oyna, bugünkü hali ölç, sıkan yerleri yaz |
+| 0:30–1:30 | Kalkacakları kaldır, açılış sırasını ve eski kayıt geçişini kur |
+| 1:30–3:30 | İlk beş bina, yeraltı deposu ve sade ilk 2 saat |
+| 3:30–4:45 | Kaynakçı |
+| 4:45–6:00 | Köy, evler, köylüler, malzemeler |
+| 6:00–7:00 | Süre ve denge ölçümü |
+| 7:00–8:00 | Sıkılmış oyuncu gibi baştan oyna, en çok sıkan 5 şeyi düzelt |
+| 8:00–10:00 | Kalan kusurlar, en zayıf bina, son denetimler |
+
+Bir iş erken biterse süreyi en zayıf yeri yeniden oynayıp düzeltmeye ver, yeni özellik yığma. Her bölümden sonra denetimleri çalıştır, `GUNLUK.md` dosyasına yaz, kaydet, gönder ve oyun sayfasını güncelle.
+
+## 10. Bitti sayılması için
+- Yeni oyuncu ilk 40 dakikada yalnızca dört bina görüyor.
+- Altın sandık ve seri hiçbir yerde kalmadı.
+- Kaynakçı, köylü, malzeme ve yükseltme zinciri gerçek dokunuşla baştan sona denendi.
+- Rahat oynayan 8 botun ortalaması 9,5–10,5 saat.
+- Eski kayıtlar açılıyor, bütün denetimler geçiyor, her bina üç ekran boyutunda görüldü.
+- Son rapor kısa: ne değişti, ölçülen süreler, denenmeyenler.
