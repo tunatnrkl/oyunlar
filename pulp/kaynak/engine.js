@@ -69,7 +69,7 @@ function newGame(o) {
   const b = BALLS[o.ball] || BALLS.iron, P = o.perm || {};
   const S = { t: 0, W: o.W, H: o.H, B: b, perm: P, up: {}, lvl: 1, xp: 0, need: 5, pend: 0, score: 0, kills: 0, combo: 0, comboT: 0, best: 0, fz: 0, fzNeed: 45, fzT: 0, fzN: 0,
     hx: o.W / 2, hy: o.H / 2, tx: o.W / 2, ty: o.H / 2, vx: 0, vy: 0, hp: 0, maxHp: 3 + (P.hp || 0), inv: 0, balls: [], en: [], seeds: [], fires: [], shots: [], spits: [], items: [], ev: [], q: [],
-    spawn: 0, ring: 24, bossI: 0, boss: 0, stompT: 0, teslaT: 0, over: null, won: false, sugar: 0, golds: 0, bosses: 0, fused: 0, id: 1, tut: !!o.tut, goldT: 20 + R() * 22, order: ['melon', 'king', 'nut'], by: null, intro: o.tut ? 0 : 2 };
+    spawn: 0, ring: 24, bossI: 0, boss: 0, stompT: 0, teslaT: 0, over: null, won: false, sugar: 0, golds: 0, bosses: 0, fused: 0, id: 1, tut: !!o.tut, goldT: 20 + R() * 22, order: ['melon', 'king', 'nut'], by: null, intro: o.tut ? 0 : 2, spice: o.spice || 0 };
   S.hp = S.maxHp;
   if (o.shuffle) for (let i = 2; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [S.order[i], S.order[j]] = [S.order[j], S.order[i]]; }
   if (b.up) S.up[b.up] = 1;
@@ -85,9 +85,9 @@ const ropeL = (S, i) => 118 * (S.B.rope || 1) * Math.pow(1.2, lv(S, 'rope')) * [
 const power = S => (S.B.pow || 1) * (1 + .35 * lv(S, 'power')) * (1 + .1 * (S.perm.pow || 0)) * (S.fzT > 0 ? 2.2 : 1);
 const magR = S => S.fzT > 0 ? 2000 : 85 * Math.pow(1.9, lv(S, 'mag'));
 function add(S, k, x, y, hpM) {
-  const F = FRUIT[k], late = Math.max(0, S.t - WIN);
-  const m = hpM || (F.boss ? Math.pow(1.02, late) : (1 + Math.pow(S.t / 62, 2)) * Math.pow(1.022, late));
-  const e = { id: S.id++, k, x, y, vx: 0, vy: 0, r: F.r, hp: F.hp * m, max: F.hp * m, cd: [0, 0, 0], flash: 0, ice: 0, a: R() * TAU, t: 0, st: 0, still: 0, kx: 0, ky: 0, burn: 0 };
+  const F = FRUIT[k], late = Math.max(0, S.t - WIN), hot = 1 + .2 * S.spice;
+  const m = hpM || (F.boss ? Math.pow(1.02, late) : (1 + Math.pow(S.t / 62, 2)) * Math.pow(1.022, late)) * hot;
+  const e = { id: S.id++, k, x, y, vx: 0, vy: 0, r: F.r, hp: F.hp * m, max: F.hp * m, cd: [0, 0, 0], flash: 0, ice: 0, a: R() * TAU, t: 0, st: 0, still: 0, kx: 0, ky: 0, fly: 0, ch: 0 };
   S.en.push(e); return e;
 }
 function edge(S) { const m = 36, p = R() * 2 * (S.W + S.H); return p < S.W ? [p, -m] : p < 2 * S.W ? [p - S.W, S.H + m] : p < 2 * S.W + S.H ? [-m, p - 2 * S.W] : [S.W + m, p - 2 * S.W - S.H]; }
@@ -127,9 +127,16 @@ function zap(S, x, y, n, d, not) {
   let px = x, py = y; const hit = { [not]: 1 };
   for (let i = 0; i < n; i++) { let b = null, bd = 190; for (const e of S.en) if (!e.dead && !hit[e.id]) { const q = hyp(e.x - px, e.y - py) - e.r; if (q < bd) { bd = q; b = e; } } if (!b) break; hit[b.id] = 1; S.ev.push({ e: 'zap', x: px, y: py, x1: b.x, y1: b.y }); px = b.x; py = b.y; hurtE(S, b, d, { by: 'zap' }); }
 }
+// a fruit knocked away by the ball bowls over the fruit it runs into, and so on down the line
+function bowl(S, a, b) {
+  if (b.fly > a.fly) [a, b] = [b, a];
+  const v = hyp(a.kx, a.ky); if (v < 230 || b.fly > 0 || a.dead || b.dead || b.k === 'gold') return;
+  const d = power(S) * 1 * Math.min(2, v / 260), ch = a.ch + 1; a.fly = 0; if (!FRUIT[b.k].boss) { b.kx += a.kx * .85; b.ky += a.ky * .85; b.fly = .3; b.ch = ch; } a.kx *= .3; a.ky *= .3;
+  S.ev.push({ e: 'bowl', x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, n: ch }); hurtE(S, b, d, { by: 'bowl' }); hurtE(S, a, d * .6, { by: 'bowl' });
+}
 function ouch(S, by) {
   if (S.inv > 0 || S.fzT > 0 || S.over) return;
-  S.hp--; S.by = by; S.inv = 1.0; S.combo >>= 1; if (S.combo) S.comboT = 2.2; S.ev.push({ e: 'ouch' }); if (S.hp === 1 && S.fzT <= 0) S.fz = Math.max(S.fz, Math.round(S.fzNeed * .7)); if (S.hp === 1 && S.fzT <= 0) S.fz = Math.max(S.fz, Math.round(S.fzNeed * .7));
+  S.hp--; S.by = by; S.inv = 1.0; S.combo >>= 1; if (S.combo) S.comboT = 2.2; S.ev.push({ e: 'ouch' }); if (S.hp === 1 && S.fzT <= 0) S.fz = Math.max(S.fz, Math.round(S.fzNeed * .7));
   for (const e of S.en) { const d = hyp(e.x - S.hx, e.y - S.hy); if (d < 210 && !FRUIT[e.k].boss) { e.kx += (e.x - S.hx) / (d || 1) * 460; e.ky += (e.y - S.hy) / (d || 1) * 460; } }
   if (S.hp <= 0) { S.over = 'dead'; S.ev.push({ e: 'dead' }); }
 }
@@ -162,8 +169,8 @@ function step(S, dt) {
   if (S.up.tesla && (S.teslaT += dt) > .28) { S.teslaT = 0; for (const b of S.balls) zap(S, b.x, b.y, 2, 1.8 * pw, -1); }
   // enemies
   for (const e of S.en) {
-    const F = FRUIT[e.k]; e.t += dt; e.flash -= dt; e.ice -= dt; e.still -= dt;
-    let ax = S.hx - e.x, ay = S.hy - e.y, d = hyp(ax, ay) || 1; ax /= d; ay /= d; let v = F.sp * (1 + Math.min(.9, Math.max(0, S.t - 30) / 200));
+    const F = FRUIT[e.k]; e.t += dt; e.flash -= dt; e.ice -= dt; e.still -= dt; e.fly -= dt;
+    let ax = S.hx - e.x, ay = S.hy - e.y, d = hyp(ax, ay) || 1; ax /= d; ay /= d; let v = F.sp * (1 + Math.min(.9, Math.max(0, S.t - 30) / 200)) * (1 + .08 * S.spice);
     if (e.k === 'lemon' || e.k === 'melon' || e.k === 'nut' || e.k === 'durian') { // wind up, then dash
       const per = e.k === 'lemon' ? 3 : 3.8, w = .7, q = (e.t + e.id % 3 * .5) % per;
       if (q > per - w - .45 && q < per - .45) { e.st = 1; v = 0; e.ax = ax; e.ay = ay; } else if (q >= per - .45) { e.st = 2; v = e.k === 'lemon' ? 460 : 520; if (e.ax != null) { ax = e.ax; ay = e.ay; } } else e.st = 0;
@@ -181,7 +188,7 @@ function step(S, dt) {
       if ((e.cd[b.i] -= dt) > 0) continue; const q = hyp(b.x - e.x, b.y - e.y); if (q > br + e.r) continue;
       const sp = Math.max(hyp(b.vx, b.vy), 120), nx = (e.x - b.x) / (q || 1), ny = (e.y - b.y) / (q || 1); e.cd[b.i] = .2;
       let dm = pw * (.55 + sp / 480), crit = R() < .15 * lv(S, 'crit'), die = 0; if (S.B.dice) { die = 1 + Math.floor(R() * 6); dm *= die / 2.6; } if (crit) dm *= 3;
-      const kb = F.boss ? 30 : 190 + sp * .28; e.kx += nx * kb; e.ky += ny * kb; if (lv(S, 'ice')) e.ice = Math.max(e.ice, .8 * lv(S, 'ice'));
+      const kb = F.boss ? 30 : 220 + sp * .32; e.kx += nx * kb; e.ky += ny * kb; if (!F.boss) { e.fly = .4; e.ch = 0; } if (lv(S, 'ice')) e.ice = Math.max(e.ice, .8 * lv(S, 'ice'));
       const x = e.x, y = e.y; hurtE(S, e, dm, { crit, by: 'ball', die }); if (lv(S, 'zap')) zap(S, x, y, lv(S, 'zap') + 1, .7 * pw, e.id);
       if (!e.dead) { const vn = b.vx * nx + b.vy * ny; if (vn > 0 && !fz) { const c = F.boss ? 1.1 : .45; b.vx -= nx * vn * c; b.vy -= ny * vn * c; } }
     }
@@ -195,12 +202,12 @@ function step(S, dt) {
   for (const s of S.spits) { s.x += s.vx * dt; s.y += s.vy * dt; s.t -= dt; for (const e of S.en) if (!e.dead && e.id !== s.from && hyp(e.x - s.x, e.y - s.y) < e.r + 5) { hurtE(S, e, s.d, { by: 'spit' }); s.t = 0; break; } } S.spits = S.spits.filter(s => s.t > 0);
   for (const s of S.shots) { s.x += s.vx * dt; s.y += s.vy * dt; s.t -= dt; if (hyp(s.x - S.hx, s.y - S.hy) < 19) { ouch(S, s.k); s.t = 0; } for (const b of S.balls) if (hyp(s.x - b.x, s.y - b.y) < br + 8) { s.t = 0; S.ev.push({ e: 'block', x: s.x, y: s.y }); } } S.shots = S.shots.filter(s => s.t > 0 && s.x > -40 && s.y > -40 && s.x < S.W + 40 && s.y < S.H + 40);
   // keep fruit from stacking
-  const E = S.en; for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) { const a = E[i], b = E[j], x = b.x - a.x, y = b.y - a.y, m = (a.r + b.r) * .86; if (x > m || x < -m || y > m || y < -m) continue; const d = hyp(x, y) || 1; if (d < m) { const p = (m - d) / d * .3, wa = b.r / (a.r + b.r); a.x -= x * p * wa; a.y -= y * p * wa; b.x += x * p * (1 - wa); b.y += y * p * (1 - wa); } }
+  const E = S.en; for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) { const a = E[i], b = E[j], x = b.x - a.x, y = b.y - a.y, m = (a.r + b.r) * .86; if (x > m || x < -m || y > m || y < -m) continue; const d = hyp(x, y) || 1; if (d < m) { if (a.fly > 0 || b.fly > 0) bowl(S, a, b); const p = (m - d) / d * .3, wa = b.r / (a.r + b.r); a.x -= x * p * wa; a.y -= y * p * wa; b.x += x * p * (1 - wa); b.y += y * p * (1 - wa); } }
   S.en = S.en.filter(e => !e.dead);
   // seeds and items
   const mr = magR(S); let got = 0;
   for (const s of S.seeds) { s.t += dt; const x = S.hx - s.x, y = S.hy - s.y, d = hyp(x, y) || 1; if (s.pull || (s.t > .25 && d < mr)) { s.pull = (s.pull || 160) + 1500 * dt; s.x += x / d * s.pull * dt; s.y += y / d * s.pull * dt; } else { const q = Math.exp(-dt * 5); s.vx *= q; s.vy *= q; s.x = clamp(s.x + s.vx * dt, 14, S.W - 14); s.y = clamp(s.y + s.vy * dt, 14, S.H - 14); } if (d < 22 + (s.pull || 0) * dt) { s.got = 1; got += s.v; } }
-  if (got) { S.seeds = S.seeds.filter(s => !s.got); S.xp += got; S.ev.push({ e: 'seed', n: got }); while (S.xp >= S.need) { S.xp -= S.need; S.lvl++; S.pend++; S.need = Math.round(5 + S.lvl * 3.2 + S.lvl * S.lvl * .42); S.ev.push({ e: 'level' }); } }
+  if (got) { S.seeds = S.seeds.filter(s => !s.got); S.xp += got; S.ev.push({ e: 'seed', n: got }); while (S.xp >= S.need) { S.xp -= S.need; S.lvl++; S.pend++; S.need = Math.round(6 + S.lvl * 7 + S.lvl * S.lvl * .25); S.ev.push({ e: 'level' }); } }
   for (const i of S.items) { i.t += dt; if (hyp(i.x - S.hx, i.y - S.hy) < 44) { i.got = 1; if (i.k === 'heart') S.hp = Math.min(S.maxHp, S.hp + 1); if (i.k === 'magnet') for (const s of S.seeds) s.pull = 300; S.ev.push({ e: 'item', k: i.k, x: i.x, y: i.y }); } } S.items = S.items.filter(i => !i.got);
   if (S.tut) { if (!S.en.length) { S.tut = false; S.ev.push({ e: 'tutdone' }); } return; }
   // spawning
@@ -221,6 +228,6 @@ function cards(S, n = 3) {
 function take(S, k) { S.up[k] = (S.up[k] || 0) + 1; if (UP[k].need) S.fused++; if (k === 'heart') { S.maxHp++; S.hp = S.maxHp; } if (k === 'ball') setBalls(S); }
 const giftSize = () => { const r = R(); return r < .06 ? 5 : r < .32 ? 3 : 1; };
 function gift(S, n = giftSize()) { const out = []; for (let i = 0; i < n; i++) { const c = cards(S, 1); if (!c.length) break; take(S, c[0]); out.push(c[0]); } return out; }
-const payout = S => Math.round(S.sugar + S.kills / 12 + S.t / 5);
+const payout = S => Math.round((S.sugar + S.kills / 12 + S.t / 5) * (1 + .25 * S.spice));
 root.Pulp = { WIN, FRUIT, BOSSES, UP, BALLS, PERM, NAME, newGame, step, cards, take, gift, giftSize, ballR, ropeL, payout, magR };
 })(typeof window !== 'undefined' ? window : globalThis);

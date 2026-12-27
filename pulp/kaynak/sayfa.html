@@ -27,6 +27,8 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
 #hp canvas.off{opacity:.25;filter:grayscale(1)}
 #clock{position:absolute;left:0;right:0;top:25px;text-align:center;font-size:30px;line-height:1}
 #score{position:absolute;right:62px;top:27px;text-align:right;font-size:25px;line-height:1.05}
+#score.rec{color:#b86a00}#chase{position:absolute;right:62px;top:54px;font-size:15px;line-height:1;color:#7a3a58}
+#spice{display:flex;align-items:center;gap:10px;font-size:18px;background:var(--white);border:4px solid var(--ink);border-radius:18px;padding:6px}#spice .btn{padding:4px 0;width:50px;font-size:26px;box-shadow:none}#spice .btn:disabled{opacity:.3}#spt{min-width:min(280px,46vw);text-align:center;line-height:1.15}
 #pz{pointer-events:auto;position:absolute;right:8px;top:24px;width:46px;height:46px;display:grid;place-items:center}
 #bossb{position:absolute;top:64px;left:50%;width:min(420px,76vw);transform:translateX(-50%);text-align:center;font-size:18px}
 .barr{height:18px;border:4px solid var(--ink);border-radius:10px;background:var(--white);overflow:hidden}.barr i{display:block;height:100%;background:var(--red);transform-origin:0 0}
@@ -88,7 +90,7 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
 <canvas id="bg" aria-hidden="true"></canvas>
 <canvas id="c" aria-label="Game area. Drag, move the mouse, or use the arrow keys to run."></canvas>
 <div id="hud" hidden>
-  <div id="xp"><i></i><b></b></div><div id="hp"></div><div id="clock" class="f"></div><div id="score" class="f"></div>
+  <div id="xp"><i></i><b></b></div><div id="hp"></div><div id="clock" class="f"></div><div id="score" class="f"></div><div id="chase" class="f"></div>
   <button id="pz" aria-label="Pause"><svg width="24" height="26" fill="#3b1428"><rect x="3" y="2" width="7" height="22" rx="2"/><rect x="14" y="2" width="7" height="22" rx="2"/></svg></button>
   <div id="bossb" class="f" hidden><span></span><div class="barr"><i></i></div></div>
   <div id="combo" class="f"></div>
@@ -97,14 +99,14 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
 </div>
 <section id="title" class="ov"><div class="in">
   <header><h1>Pulp!</h1><p>Swing the ball. Smash the fruit.</p></header>
-  <footer><button class="btn go" id="play">Play</button><div class="row"><button class="btn" id="shopb"></button><button class="btn mute"></button></div></footer>
+  <footer><div id="spice" class="f" hidden><button class="btn" id="spm" aria-label="Less spice">&minus;</button><span id="spt"></span><button class="btn" id="spp" aria-label="More spice">+</button></div><button class="btn go" id="play">Play</button><div class="row"><button class="btn" id="shopb"></button><button class="btn mute"></button></div></footer>
 </div></section>
 <section id="level" class="ov" hidden><div class="in"><h2>Level up!</h2><div class="cards"></div></div></section>
 <section id="gift" class="ov" hidden><div class="in"><h2>Boss loot!</h2><div class="cards"></div><button class="btn go" id="gok">Smash on</button></div></section>
 <section id="pause" class="ov" hidden><div class="in"><h2>Paused</h2><div class="panel"><h3>Missions</h3><div class="mis"></div><h3>Fusions</h3><div class="fuses"></div></div><button class="btn go" id="res">Resume</button><div class="row"><button class="btn mute"></button><button class="btn" id="quit">End run</button></div></div></section>
 <section id="over" class="ov" hidden><div class="in">
   <h2></h2><div class="panel"><div><div id="big" class="f">0</div><div id="bestl"></div></div><div id="why"></div><div class="st"></div><div class="mis"></div><div class="unl"></div></div>
-  <button class="btn go" id="again">Play again</button><div class="row"><button class="btn" id="shop2"></button></div>
+  <button class="btn go" id="again">Play again</button><div class="row"><button class="btn" id="shop2"></button><button class="btn" id="menu" hidden>Change spice</button></div>
 </div></section>
 <section id="shop" class="ov" hidden><div class="in"><h2>Shop</h2><div class="sug panel" id="wallet" style="width:auto;display:inline-flex;padding:8px 18px"></div><div class="grid"></div><div class="grid"></div><h3 id="fcount"></h3><div class="fuses"></div><button class="btn go" id="back" style="position:sticky;bottom:4px">Done</button></div></section>
 <div id="toast" aria-live="polite"></div>

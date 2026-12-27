@@ -59,8 +59,8 @@ Kurallar ve dosya düzeni `pulp/README.md` içindedir. `index.html` elle düzenl
 ### Durum
 - Son güncelleme: karışık boss sırası, komboyu yarıya indiren ceza, kaybetme nedeni, seçilen boss ödülü, füzyon defteri.
 - Kullanıcı "çok zor ölünüyor" dedi; oyun sertleştirildi (iyi kaçan botta kazanma %69'dan %18'e, bütün güçlerle %100'den %72'ye). Yeni ayarı henüz denemedi.
-- His turu (26.12): tek kalp kurtuluşu, ekran süpüren Frenzy, kombo ve gerilim sesleri. Eşleştirilmiş 400 elde ortanca süre 118'den 129 saniyeye (+%9,5); daha fazla kolaylaştırma yapma. Ses ve görüntüler oyuncuyla denenmedi.
-- Önerilen, henüz onaylanmamış: kazandıkça açılan zorluk kademeleri. Başlangıç zorlaştırılmaz.
+- His turu (26.12): tek kalp kurtuluşu, ekran süpüren Frenzy, kombo ve gerilim sesleri. Eşleştirilmiş 400 elde ortanca süre 118'den 129 saniyeye (+%9,5); sonraki turda geri alındı; kolaylaştırma yapma. Ses ve görüntüler oyuncuyla denenmedi.
+- Son tur (27.12, kullanıcı serbest bıraktı): meyve bovlingi, kazandıkça açılan Spice kademeleri, oyun içi rekor kovalama eklendi; orta ekran yazıları yarıya indi, erken seviye menüleri seyrekleşti. Ortanca süre 129'dan 110 saniyeye. Başlangıç zorlaştırılmaz.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 
 ## İlmek (`ilmek/`)

@@ -1,7 +1,7 @@
 // Pulp! sound: everything is synthesised, plus a small band that gets busier with the action.
 (function () {
 'use strict';
-let ac, out, mus, noise, on = true, nextT = 0, beat = 0, heat = 0, playing = false, last = 0, cnt = 0;
+let ac, out, mus, noise, on = true, nextT = 0, beat = 0, heat = 0, playing = false, last = 0, lastB = 0, cnt = 0;
 const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 function init() {
   if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); return; }
@@ -31,6 +31,7 @@ window.Snd = { init, band, get on() { return on; }, set(v) { on = v; if (out) ou
   thump() { tone(75, { to: 42, dur: .12, v: .5, type: 'sine' }); tone(70, { to: 40, at: .16, dur: .12, v: .35, type: 'sine' }); },
   ready(k) { tone(660 + k * 660, { dur: .07, v: .1, type: 'square' }); },
   calm() { hiss({ f: 5000, to: 250, dur: .45, v: .28 }); tone(520, { to: 130, dur: .45, v: .14 }); },
+  bowl(n) { const t = performance.now(); if (t - lastB < 60) return; lastB = t; tone(620 + Math.min(n, 8) * 130, { to: 260, dur: .06, v: .13 }); hiss({ f: 2200, dur: .03, v: .12 }); },
   seed() { tone(1500 + Math.random() * 500, { dur: .05, v: .05, type: 'sine' }); }, boom() { hiss({ f: 700, to: 90, dur: .35, v: .55, ft: 'lowpass' }); tone(110, { to: 38, dur: .3, v: .35, type: 'sine' }); }, zap() { tone(1400, { to: 300, dur: .09, v: .05, type: 'sawtooth' }); },
   level() { [60, 64, 67, 72, 76].forEach((m, i) => tone(hz(m), { at: i * .055, v: .16, dur: .25 })); }, pick() { [67, 72, 79].forEach((m, i) => tone(hz(m), { at: i * .05, v: .15, dur: .22 })); }, tap() { tone(520, { v: .1, dur: .07 }); },
   ouch() { tone(300, { to: 90, dur: .3, v: .3, type: 'sawtooth' }); hiss({ f: 400, dur: .2, v: .3 }); }, boss() { [40, 40, 41, 40].forEach((m, i) => tone(hz(m), { at: i * .2, v: .3, dur: .3, type: 'sawtooth' })); }, frenzy() { for (let i = 0; i < 10; i++) tone(hz(60 + i * 2), { at: i * .035, v: .13, dur: .2, type: 'square' }); hiss({ f: 300, to: 6000, dur: .5, v: .3 }); },

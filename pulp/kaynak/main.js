@@ -18,12 +18,22 @@
      d3 screen-wide shock 64% but timed combo breaks +37%; d4 longer combo timer, no effect; d5 d3 + combo
      frozen during Frenzy, KEPT (64%, combo breaks below old; final median 129 s, +9.5%, 71 wins).
    - Sound/visual (bots cannot judge these, only that they fire): pitch no longer stops at combo 25, chime per
-     multiplier step, combo-lost sting, last-heart pulse and heartbeat, Frenzy-ready throb, Frenzy-end sweep. */
+     multiplier step, combo-lost sting, last-heart pulse and heartbeat, Frenzy-ready throb, Frenzy-end sweep.
+   2026-12-27, free hand from the player ("cut what is useless, add what is needed"). Same 400 seeds, before -> after.
+   - CUT: big centre banners 15.4 -> 8.2 per minute (small combo praise, Surrounded, repeated pear hint).
+   - CUT: level-up menus at 30-60 s 10.1 -> 8.5 per minute, by a steeper early level curve.
+   - ADDED: bowling, a knocked fruit damages what it hits. Unlimited: 800 hits/min and median 166 s, REJECTED; only
+     hard knocks count (v >= 230) and the level curve pays for it.
+   - ADDED: Spice 1-5, opens by beating Durian. Bot with all shop powers wins 35% / 13% / 13% at 0 / 2 / 5 (60 runs each),
+     median 184 / 131 / 83 s. Hidden until the first win.
+   - ADDED: the old record shows on the HUD within reach, then "New best!".
+   - Difficulty: median 129 -> 110 s, wins 71 -> 61, first deaths (p10) 52 s unchanged. Harder curve f1 (92 s) and
+     softer g1, g2 (126, 127 s) REJECTED. */
 (function () {
 'use strict';
 const G = window.Pulp, A = window.Art, Snd = window.Snd, $ = i => document.getElementById(i), TAU = Math.PI * 2, hyp = Math.hypot, INK = A.INK, R = Math.random;
 const cv = $('c'), c = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, FN = '"Lilita One",Nunito,sans-serif';
-const KEY = 'pulp.v1', sv = Object.assign({ sugar: 0, best: 0, bestT: 0, runs: 0, kills: 0, balls: ['iron'], ball: 'iron', perm: {}, done: {}, found: {}, mute: false, wins: 0 }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
+const KEY = 'pulp.v1', sv = Object.assign({ sugar: 0, best: 0, bestT: 0, runs: 0, kills: 0, balls: ['iron'], ball: 'iron', perm: {}, done: {}, found: {}, mute: false, wins: 0, spice: 0, hot: 0 }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(sv)); } catch (e) {} };
 Snd.set(!sv.mute);
 
@@ -55,18 +65,18 @@ const icons = (el, f, w, d) => A.icon(el, f, w, d);
 const show = id => { if (id) { $('low').hidden = true; delete last.low; } for (const x of ['title', 'level', 'gift', 'pause', 'over', 'shop']) $(x).hidden = x !== id; if (id) $(id).scrollTop = 0; cv.classList.toggle('play', !id); };
 const fmt = n => Math.round(n).toLocaleString('en-US'), clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 
-function fresh(o) { S = G.newGame(Object.assign({ W: vw / sc, H: vh / sc, ball: sv.ball, perm: sv.perm }, o)); parts = []; nums = []; rays = []; trail = []; words = []; acc = 0; hold = 0; ts = 1; shake = 0; shownScore = 0; flash = 0; ending = 0; last = {}; A.cloth(sx2, S.W, S.H); }
+function fresh(o) { S = G.newGame(Object.assign({ W: vw / sc, H: vh / sc, ball: sv.ball, perm: sv.perm, spice: sv.spice }, o)); parts = []; nums = []; rays = []; trail = []; words = []; acc = 0; hold = 0; ts = 1; shake = 0; shownScore = 0; flash = 0; ending = 0; last = {}; A.cloth(sx2, S.W, S.H); }
 function start() {
   Snd.init(); pickM(); tgift = 0; fresh({ tut: !sv.taught, shuffle: sv.runs > 0 }); mode = 'play'; banked = false; $('toast').hidden = false; keys = {}; touch = null; show(null); $('hud').hidden = false; Snd.play(true); hud();
   if (!S.tut) word('Go!', 90, '#ffd21f');
   S.pend += sv.perm.head || 0; // Head start upgrades open right away
 }
-function title() { mode = 'title'; fresh({ ball: ['disco', 'sun', 'iron'][R() * 3 | 0], perm: { hp: 90 } }); for (const k of ['size', 'spit', 'rope']) G.take(S, k); S.t = 40; S.bossI = 9; S.goldT = 1e9; $('hud').hidden = true; Snd.play(false); $('shopb').textContent = 'Shop'; mute(); show('title'); }
+function title() { mode = 'title'; fresh({ ball: ['disco', 'sun', 'iron'][R() * 3 | 0], perm: { hp: 90 }, spice: 0 }); for (const k of ['size', 'spit', 'rope']) G.take(S, k); S.t = 40; S.bossI = 9; S.goldT = 1e9; $('hud').hidden = true; Snd.play(false); $('shopb').textContent = 'Shop'; mute(); spice(); show('title'); }
 
 // ---- words and effects ----
 function word(t, s, col, y) { if (words.length > 1) words.shift(); words.push({ t, s, col, a: 0, y: y || S.H * .3 }); }
 function burst(x, y, n, col, v) { if (calm) n = n / 3 | 0; for (let i = 0; i < n && parts.length < 240; i++) { const a = R() * TAU, q = v * (.3 + R()); parts.push({ x, y, vx: Math.cos(a) * q, vy: Math.sin(a) * q, r: 3 + R() * 7, a: 0, l: .25 + R() * .4, col }); } }
-const PRAISE = [[10, 'Juicy!'], [25, 'Squished!'], [50, 'Smoothie!'], [100, 'Fruit salad!'], [200, 'Total pulp!'], [350, 'Jam session!'], [500, 'Unpeelable!'], [750, 'Vitamin overload!'], [1000, 'Fruit extinction!']];
+const PRAISE = [[100, 'Fruit salad!'], [200, 'Total pulp!'], [350, 'Jam session!'], [500, 'Unpeelable!'], [750, 'Vitamin overload!'], [1000, 'Fruit extinction!']];
 function toast(t) { tq.push(t); if (tq.length === 1) nextT(); }
 function nextT() { const d = document.createElement('div'); d.textContent = tq[0]; $('toast').append(d); setTimeout(() => { d.remove(); tq.shift(); if (tq.length) nextT(); }, 2100); }
 function events() {
@@ -79,24 +89,27 @@ function events() {
       if (e.boss) { word(e.boss + ' pulped!', 54, '#fff'); if (!calm) ts = .15; } break; }
     case 'zap': rays.push({ x: e.x, y: e.y, x1: e.x1, y1: e.y1, a: 0 }); if (sfx) sfx.zap(); break;
     case 'boom': parts.push({ x: e.x, y: e.y, vx: 0, vy: 0, r: e.r, a: 0, l: .28, col: e.by === 'stomp' ? '#fff' : '#ff8a1f', ring: 1 }); sh = Math.max(sh, 4); if (sfx) sfx.boom(); break;
+    case 'bowl': if (sfx) sfx.bowl(e.n); parts.push({ x: e.x, y: e.y, vx: 0, vy: 0, r: 24 + Math.min(e.n, 6) * 5, a: 0, l: .16, col: '#fff', ring: 1 }); if (!q && e.n === 8 && S.t - (last.strike || -9) > 8) { last.strike = S.t; nums.push({ x: e.x, y: e.y - 30, t: 'STRIKE!', s: 46, col: '#5fe0c4', a: 0 }); sh = Math.max(sh, 7); } break;
     case 'block': burst(e.x, e.y, 4, '#fff', 180); break;
     case 'seed': if (sfx) sfx.seed(); break;
     case 'ouch': if (sfx) sfx.ouch(); sh = 16; flash = 1; if (!calm) ts = .25; if (!q && S.hp === 1) { word('LAST HEART!', 70, '#ff3b5c'); if (!calm) ts = .12; } break;
-    case 'comboend': if (q) break; Snd.lost(); word('x' + Math.min(20, 1 + Math.floor(e.n / 10)) + ' combo lost', 40, '#fff'); break;
+    case 'comboend': if (q) break; Snd.lost(); nums.push({ x: S.hx, y: S.hy - 44, t: e.n + ' combo lost', s: 28, col: '#fff', a: 0 }); break;
     case 'fzend': if (q) break; Snd.calm(); break;
     case 'dead': if (q) break; ending = .001; Snd.dead(); Snd.play(false); burst(S.hx, S.hy, 30, '#d8452f', 330); break;
     case 'level': if (sfx) sfx.level(); burst(S.hx, S.hy, 24, '#5fe0c4', 340); break;
     case 'frenzy': if (q) break; word('FRENZY!', 100, '#ff5b2a'); Snd.frenzy(); sh = 12; break;
     case 'boss': if (q) break; word(G.FRUIT[e.k].boss + '!', 62, '#ff3b5c'); Snd.boss(); sh = 8; break;
-    case 'ring': if (!q) word('Surrounded!', 50, '#fff', S.H * .2); break;
-    case 'gold': if (!q) { word('Golden pear! Catch it!', 40, '#ffd21f', S.H * .2); Snd.gold(); } break;
-    case 'won': if (q) break; sv.wins++; store(); Snd.win(); setTimeout(() => word('Picnic saved!', 84, '#ffd21f'), 900); toast('Endless mode: how long can you last?'); break;
+    case 'gold': if (!q) { if (!sv.pear) { sv.pear = 1; word('Golden pear! Catch it!', 40, '#ffd21f', S.H * .2); } Snd.gold(); } break;
+    case 'won': if (q) break; sv.wins++; if (S.spice >= sv.hot && sv.hot < HOT) { sv.hot++; toast(`Spice ${sv.hot} unlocked!`); } store(); Snd.win(); setTimeout(() => word('Picnic saved!', 84, '#ffd21f'), 900); toast('Endless mode: how long can you last?'); break;
     case 'item': if (e.k === 'gift') { if (!q) tgift = .15; } else if (sfx) { sfx.gold(); word(e.k === 'heart' ? '+1 heart' : 'Seed magnet!', 44, '#fff'); } break;
     case 'tutdone': sv.taught = 1; store(); word('Here they come!', 62, '#ffd21f'); S.intro = 0; break;
   }
   S.ev.length = 0; if (!calm) shake = Math.max(shake, Math.min(sh, 20));
 }
 let tgift = 0;
+const HOT = 5; if (sv.wins && !sv.hot) sv.hot = 1; // earlier winners start with the first spice level open
+function spice() { const e = $('spice'); e.hidden = !sv.hot; if (!sv.hot) return; $('spt').textContent = sv.spice ? `Spice ${sv.spice}: tougher fruit, +${sv.spice * 25}% sugar` : 'Spice: off'; $('spm').disabled = !sv.spice; $('spp').disabled = sv.spice >= sv.hot; }
+for (const [i, d] of [['spm', -1], ['spp', 1]]) $(i).onclick = () => { sv.spice = Math.max(0, Math.min(sv.hot, sv.spice + d)); store(); Snd.init(); Snd.tap(); spice(); };
 function missions() { for (const i of act) if (!sv.done[i] && stat(M[i][1]) >= M[i][2]) { sv.done[i] = 1; sv.sugar += M[i][3]; store(); toast(`Mission done! +${M[i][3]} sugar`); Snd.gold(); } }
 
 // ---- input ----
@@ -153,11 +166,11 @@ function finish() {
   const o = $('over'); o.querySelector('h2').textContent = S.won ? 'Picnic saved!' : rec && old ? 'New best!' : ['Out of ant!', 'Squashed!', 'Fruit 1, ant 0', 'Jammed!'][R() * 4 | 0];
   const bo = S.over === 'dead' && S.boss && S.en.find(e => e.id === S.boss); $('why').hidden = S.over !== 'dead' || !S.by; if (S.by) { $('why').innerHTML = `<canvas></canvas><span><b>Squashed by ${G.NAME[S.by]}</b>${bo ? `<br>${G.FRUIT[bo.k].boss} had ${Math.max(1, Math.ceil(bo.hp / bo.max * 100))}% health left` : ''}</span>`; icons($('why').firstChild, A.ART[S.by], 48); }
   $('bestl').textContent = rec && old ? `Old best: ${fmt(old)}` : `Best: ${fmt(sv.best)}`; o.querySelector('.st').innerHTML = `<div><b>${clock(S.t)}</b>survived</div><div><b>${fmt(S.kills)}</b>smashed</div><div><b>${fmt(S.best)}</b>top combo</div><div><b>+${pay}</b>sugar</div>`;
-  mis(o.querySelector('.mis'), act); $('shop2').textContent = 'Shop'; unlock(); show('over');
+  mis(o.querySelector('.mis'), act); $('shop2').textContent = 'Shop'; $('menu').hidden = !sv.hot; unlock(); show('over');
   const t0 = performance.now(), tick = () => { const k = Math.min(1, (performance.now() - t0) / 800), e = 1 - (1 - k) ** 3; $('big').textContent = fmt(S.score * e); if (mode !== 'over') return; if (k < 1) { Snd.count(k); requestAnimationFrame(tick); } else if (rec && old) Snd.win(); }; tick();
 }
 function unlock() { const k = Object.keys(G.BALLS).find(b => !sv.balls.includes(b)), u = $('over').querySelector('.unl'); if (!k) { u.innerHTML = ''; return; } const b = G.BALLS[k], ready = sv.sugar >= b.cost; u.innerHTML = `<canvas></canvas><div><b class="f">${ready ? b.n + ' is ready in the shop!' : 'Next: ' + b.n}</b><br>${fmt(Math.min(sv.sugar, b.cost))} / ${fmt(b.cost)} sugar<div class="barr"><i style="transform:scaleX(${Math.min(1, sv.sugar / b.cost)})"></i></div></div>`; icons(u.firstChild, A.BALL[k], 66, !ready); }
-$('play').onclick = $('again').onclick = start;
+$('play').onclick = $('again').onclick = start; $('menu').onclick = () => { Snd.tap(); title(); };
 let from = 'title';
 function shop() {
   $('wallet').innerHTML = `<canvas></canvas>${fmt(sv.sugar)} sugar`; icons($('wallet').firstChild, A.ICON.sugar, 34); fusions($('shop').querySelector('.fuses')); $('fcount').textContent = `Fusions found: ${Object.keys(sv.found).length} of 4`; const [a, b] = $('shop').querySelectorAll('.grid'); a.innerHTML = b.innerHTML = '';
@@ -175,6 +188,8 @@ function hud() {
   put('hp', S.hp + '/' + S.maxHp, () => { const h = $('hp'); h.innerHTML = ''; for (let i = 0; i < S.maxHp; i++) { const x = document.createElement('canvas'); if (i >= S.hp) x.className = 'off'; h.append(x); icons(x, A.heart, vw < 640 ? 26 : 32); } });
   put('xp', (S.xp / S.need).toFixed(3), v => $('xp').firstChild.style.transform = `scaleX(${v})`); put('lv', S.lvl, v => $('xp').lastChild.textContent = 'Level ' + v); put('t', clock(S.t), v => $('clock').textContent = v);
   shownScore += (S.score - shownScore) * .2; if (S.score - shownScore < 1) shownScore = S.score; put('sc', fmt(shownScore), v => $('score').textContent = v);
+  // chase the old record: it shows up once within reach and turns gold when beaten
+  if (sv.best >= 500) { const st = S.score > sv.best ? 2 : S.score > sv.best * .4 ? 1 : 0; put('rec', st, v => { $('chase').textContent = v === 1 ? 'Best ' + fmt(sv.best) : v === 2 ? 'New best!' : ''; $('score').classList.toggle('rec', v === 2); if (v === 2) { word('New best!', 76, '#ffd21f'); Snd.win(); } }); } else put('rec', 0, () => { $('chase').textContent = ''; $('score').classList.remove('rec'); });
   put('cb', S.combo > 4 ? S.combo : 0, v => $('combo').innerHTML = v ? `${v}<small>combo x${Math.min(20, 1 + Math.floor(v / 10))}</small>` : ''); put('cs', (1 + comboPop * .18).toFixed(2), v => $('combo').style.transform = `scale(${v})`);
   put('fz', S.fzT > 0 ? (S.fzT / 6).toFixed(2) : (S.fz / S.fzNeed).toFixed(2), v => $('fz').querySelector('i').style.transform = `scaleX(${v})`);
   // one heart left: red pulse and heartbeat. Frenzy nearly full: the bar throbs and ticks higher

@@ -11,6 +11,8 @@ Tek dosyalık, internetsiz bir aksiyon oyunu; oyun dili İngilizce. Minik bir ka
 | Çekirdek toplamak | Seviye atlar, 3 güçten biri seçilir | `need`, `cards` |
 | Peş peşe ezmek | Kombo: her 10 ezişte puan katı +1, en çok 20 kat | `kill` |
 | Frenzy çubuğu dolar | Ekranı süpüren patlama, 6 saniye dev gülle ve dokunulmazlık; kombo süresi donar | `fzNeed`, `fzT`, `kill` |
+| Gülle meyveyi sert savurur | Savrulan meyve çarptığını ezer, zincir sürebilir | `bowl` |
+| Durian yenilir | Bir üst Spice kademesi açılır (en çok 5): meyveler daha sağlam ve hızlı, şeker kademe başına +%25 | `spice`, `hot` |
 | Boss yenilir | Hediye: 1 güç (oyuncu seçer), 3 ya da 5 güç (sürpriz) | `giftSize` |
 | Meyve ya da diken değer | 1 kalp gider, kombo yarıya iner | `ouch` |
 | Tek kalbe düşülür | Frenzy çubuğu en az %70'e sıçrar; kırmızı nabız ve kalp atışı | `ouch` |
