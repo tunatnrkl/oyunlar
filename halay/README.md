@@ -13,7 +13,7 @@ Tek dosyalık, internetsiz, sonsuz bir halka oyunu. Dikey ekranda tek parmakla o
 | Meydana sığandan fazla dansçı | El biter |
 
 
-**Zorluk:** Çembere yalnızca oyuncu ekler. Meydan 16 kişiyle başlar ve 20 hamlede bir daralır (en az 11). Tür sayısı 4'ten 6'ya çıkar.
+**Zorluk:** Çembere yalnızca oyuncu ekler. Meydan 16 kişiyle başlar ve düzenli olarak bir kişi daralır (18 hamlede bir, giderek 8 hamlede bir; en az 9). Çevredeki yay daralmaya kalanı gösterir. 3 ve üstü zincir meydanı geri açar: 3 zincir +1, 4 zincir +2 (en çok 16). Tür sayısı 4'ten 6'ya çıkar.
 
 **Adalet:** Dansçılar torbadan çekilir (her türden ikişer), oyun oyuncunun durumuna göre sıra değiştirmez. Her el, içinde hazır bir zincir bulunan bir halkayla başlar; bunu başlatacak dansçı ilk üç sıradadır.
 
@@ -23,9 +23,9 @@ Tek dosyalık, internetsiz, sonsuz bir halka oyunu. Dikey ekranda tek parmakla o
 
 | Bot | Ortanca puan | Ortanca hamle | İlk 30 saniyede 3+ zincir |
 |---|---|---|---|
-| Rastgele | 460 | 12 | %39 |
-| Acemi (yalnızca o anki hamleye bakar) | 9.110 | 154 | %100 |
-| Usta (görünen üç dansçıyı hesaplar) | 21.310 | 116 | %100 |
+| Rastgele | 90 | 10 | %36 |
+| Acemi (yalnızca o anki hamleye bakar) | 6.630 | 110 | %99 |
+| Usta (görünen üç dansçıyı hesaplar) | 40.420 | 233 | %100 |
 
 **Hedef:** Ekranda hep yakın bir basamak görünür (100, 150, 250, 400, 600 ve 10 katları); rekor daha yakınsa hedef rekordur.
 
