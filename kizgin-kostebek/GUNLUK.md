@@ -170,3 +170,4 @@ Saatler UTC'dir ve `date` komutundan alınır.
 
 # 28 Aralık: sade başlayan oyun (IS-EMRI.md)
 - Başladı: 2026-12-28 08:09
+- 08:18: Çekirdek kurallar bitti, 6 alt ajan başladı (kontrol, bina 1, bina 2, ekranlar, resim+ses, denge).
