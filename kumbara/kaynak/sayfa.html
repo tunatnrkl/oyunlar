@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kumbara</title>
-<meta name="claude:search" content="Kumbara, tek parmakla oynanan sonsuz bir kum torbası oyunu. Torbayı sürükleyip bırakırsın, renkli kumu dökülür. Aynı renk soldan sağa birleşince patlar, üstteki kum çöker. Dikey ekran, koyu taş ocağı, parlak renkli kumlar; düşen kum bulmacası.">
+<meta name="claude:search" content="Kumbara, tek parmakla oynanan sonsuz bir kum torbası oyunu. Torbayı sürükleyip bırakırsın, renkli kumu dökülür. Aynı renk soldan sağa birleşince patlar, üstteki kum çöker. Dikey ekran, kum ocağı, gömülü altın sikkeler, açılan gökyüzleri, parlak renkli kumlar; düşen kum bulmacası.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0f2a30">
 <style>
@@ -20,6 +20,11 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0f2a30;color:var(--in
 #hedef b{display:block;height:100%;width:0;background:var(--altin);transition:width .3s}
 #sag{display:flex;gap:4px;align-items:flex-start}
 #sirada{width:92px;height:76px;display:block}
+#sagalt{display:flex;flex-direction:column;align-items:center}
+#cuzdan{font:400 20px/1 'Saira Stencil One',sans-serif;color:var(--altin);display:flex;gap:4px;align-items:center;margin-top:3px}
+#cuzdan::before,#kumb::before{content:'';width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#b87400 0 18%,#ffd24a 20% 55%,#b87400 57% 68%,#ffd24a 70%)}
+#cuzdan.zip{animation:zip .25s}
+@keyframes zip{40%{transform:scale(1.5)}}
 #ses{pointer-events:auto;width:44px;height:44px;border:0;background:none;color:var(--soluk);padding:10px;cursor:pointer}
 #ses svg{display:block;width:24px;height:24px}
 #ses[aria-pressed=false] .dalga{display:none}#ses[aria-pressed=true] .carpi{display:none}
@@ -29,9 +34,13 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0f2a30;color:var(--in
 #neden{font-size:17px;text-wrap:balance}
 #sonPuan{font:400 60px/1 'Saira Stencil One',sans-serif;margin:10px 0 4px}
 #fark{color:var(--altin);font-size:18px}
+#kumb{margin-top:14px;display:flex;gap:8px;align-items:center;font-size:16px;text-align:left}
+#kumb::before{width:26px;height:26px;flex:none}
+#kumb div{flex:1}#kumb i{display:block;height:8px;margin-top:4px;border-radius:4px;background:#ffffff24;overflow:hidden}
+#kumb b{display:block;height:100%;width:0;background:var(--altin);transition:width .9s .3s cubic-bezier(.2,.8,.3,1)}
 #tekrar{margin-top:16px;font:400 24px/1 'Saira Stencil One',sans-serif;background:var(--ink);color:#0f2a30;padding:14px 10px;border-radius:4px}
 @keyframes in{from{opacity:0;transform:translate(-50%,30px)}}
-@media(prefers-reduced-motion:reduce){#son.acik{animation:none}#hedef b{transition:none}}
+@media(prefers-reduced-motion:reduce){#son.acik{animation:none}#hedef b,#kumb b{transition:none}#cuzdan.zip{animation:none}}
 </style>
 </head>
 <body>
@@ -39,15 +48,16 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0f2a30;color:var(--in
 <div id="ust">
   <div><div id="puan">0</div><div id="rekor"></div><div id="hedef"><span id="hedefYazi"></span><i><b id="hedefBar"></b></i></div></div>
   <div id="sag"><canvas id="sirada" aria-label="Sıradaki torba"></canvas>
-  <button id="ses" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18.5v-13l-4.500 4z" fill="currentColor" stroke-linejoin="round"/><path class="dalga" d="M15.500 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8.500 8.500 0 0 1 0 11"/><path class="carpi" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
+  <div id="sagalt"><button id="ses" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18.5v-13l-4.500 4z" fill="currentColor" stroke-linejoin="round"/><path class="dalga" d="M15.500 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8.500 8.500 0 0 1 0 11"/><path class="carpi" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><div id="cuzdan">0</div></div></div>
 </div>
-<div id="son" role="status"><div id="neden"></div><div id="sonPuan"></div><div id="fark"></div><div id="tekrar">DOKUN, YENİDEN</div></div>
+<div id="son" role="status"><div id="neden"></div><div id="sonPuan"></div><div id="fark"></div><div id="kumb"><div><span id="kumbYazi"></span><i><b id="kumbBar"></b></i></div></div><div id="tekrar">DOKUN, YENİDEN</div></div>
 <script>
 /* AUDIT LOG
    Hamle  : Bir torbayı yatayda nişanlayıp bırakmak; torba değdiği yerde patlar ve kumu dökülür.
    Tur    : Bitmesine bir torba kalmış köprüyle başlar, kum çizginin üstünde kalıp son şans torbaları da tükenince biter.
    Baskı  : Oyuncunun kendi yığdığı kum yükselir, her patlama da tehlike çizgisini biraz indirir.
    Patlama: Bir renk soldan sağa birleşince o öbeğin tamamı yanar; büyük öbek karesel puan verir, deprem boyu çizgiyi geri iter.
+   Sikke  : Kuma gömülü ödüldür; ancak kendi renginin köprüsü patlayınca alınır, turlar arasında birikip yeni gökyüzü açar.
    Kayıp  : Çizgiyi aşan kumu üç torbada indirememektir; bitiş ekranı en yakın köprüyü ve eksik kalan boşluğu gösterir. */
 {
 'use strict';

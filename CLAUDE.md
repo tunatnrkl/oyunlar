@@ -52,12 +52,14 @@ Kurallar ve dosya düzeni `kumbara/README.md` içindedir. `index.html` elle düz
 - Renkli kum torbaları teker teker düşsün, yerini oynayan seçsin; aynı renk soldan sağa birleşince silinsin.
 - Dikey ekran, tek parmak, sonsuz, "bir tane daha" dedirten. Tek mekanik; dark pattern yasak.
 - Tek HTML, bütün ayarlar tek `CONFIG` bloğunda, kodda AUDIT LOG yorumu; test kodu oyunda kalmaz.
+- Kum ince taneli görünsün; oyun daha da bağımlılık yapsın.
 
 ### Sayfa (yalnızca sahibi görür)
 - Oyun: https://claude.ai/artifact/UK6ApBp1XRg7hHThwkLZwA
 
 ### Durum
-- İlk sürüm. Fizik değişirse `araclar/denge.js` ile ezber kalıpları (`orta`, `iki`, `uc`) da ölçülür: kum kayganken hep ortaya basmak ustayı geçiyordu.
+- Son güncelleme: ince kum (`olcek` 2,5), gömülü sikkeler, hazine, turlar arası kumbara ve 6 gökyüzü, daha sık köprü.
+- Fizik değişirse `araclar/denge.js` ile ezber kalıpları (`orta`, `iki`, `uc`) da ölçülür: kum kayganken hep ortaya basmak ustayı geçiyordu. Kaba ölçekte masum görünen kalıp ince kumda açık verebilir, gerçek ölçekte sına.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 
 ## İlmek (`ilmek/`)

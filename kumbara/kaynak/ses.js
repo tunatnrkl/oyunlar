@@ -38,6 +38,7 @@ const Ses = {
     this.nota(110 - kademe * 18, .35 + kademe * .28, .6 + kademe * .15, 'sine', .02, 28);
     if (kademe > 1) this.hisir(260, 60, .5 + kademe * .3, .8, .05, .5);
   },
+  sikke(n) { this.nota(this.dizi(10 + n), .12, .2, 'square'); this.nota(this.dizi(13 + n), .4, .22, 'triangle', .07); },
   alarm() { this.nota(330, .16, .3, 'square'); this.nota(247, .24, .3, 'square', .17); },
   kalp() { this.nota(62, .13, .7, 'sine', 0, 40); this.nota(56, .13, .5, 'sine', .19, 36); },
   altin() { [0, 2, 4, 7].forEach((n, i) => this.nota(this.dizi(8 + n), .3, .16, 'sine', i * .05)); },
