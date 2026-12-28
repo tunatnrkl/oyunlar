@@ -324,10 +324,11 @@ class Oyun{
   const uc=g.y<0&&s.yakit>0;const hx=g.x*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:7));
   if(uc){this.vy-=(16+16*this.agir)*dt;this.ruzBak(dt,this.vy<=-V*.9&&Math.abs(this.vx)<V*.35);this.vy=Math.max(-V*(1+.5*this.ruz),this.vy);this.ucus=1}else if(g.x&&!yer0)this.ucus=.5;if(!uc)this.ruzBak(dt,false);
   const dal=g.y>0&&!yer0,tuy=this.kat==10||s.kur===2; // aşağı itince dalar, motoru güçlü olan daha hızlı iner
-  const ay=tuy;this.vy=Math.min(dal?Math.max(17,V):ay?5.5:17,this.vy+(dal?22:ay?5:12.5)*dt);
+  const ay=tuy,suz=!yer0&&g.x&&!g.y&&s.yakit>0&&(this.vs||0)<5&&!this.firla&&(this.vy>=0||this.itti);if(uc)this.itti=1;else if(this.vy>=0)this.itti=0; // havada yalnız yana gidiyorsa hızı söner, yavaşça süzülür; sert düşüşü kurtarmaz
+  if(suz)this.vy+=((ay?1.8:2.8)-this.vy)*Math.min(1,dt*8);else this.vy=Math.min(dal?Math.max(17,V):ay?5.5:17,this.vy+(dal?22:ay?5:12.5)*dt);
   const bc=this.bacada;if(bc&&g.y<=0){if(!this.buhar){this.buhar=1;this.olay('baca',{x:bc.x,y:s.py});bc.g=1}this.vy=Math.max(-19,this.vy-70*dt);this.ucus=0;s.px+=(bc.x-s.px)*Math.min(1,dt*6)*(g.x?0:1)}else if(!bc)this.buhar=0;
   if(this.suda&&this.vy>2.4){this.vy=2.4;this.vs=0}
-  if(uc||this.vy<=0){this.vs=Math.max(0,this.vy);if(this.vy<=0)this.firla=0}else this.vs=Math.min(34,(this.vs||0)+12.5*dt);if(!s.ders.dusme&&s.sev<20&&!tuy&&this.vs>5&&s.py>1&&!this.firla&&!this.dolu(this.cx,this.cy+1)&&!this.dolu(this.cx,this.cy+2)){this.olay('hizli');s.ders.dusme=1;this.ilkD=this.t} // vs: serbest düşüş hızı
+  if(uc||suz||this.vy<=0){this.vs=Math.max(0,this.vy);if(this.vy<=0)this.firla=0}else this.vs=Math.min(34,(this.vs||0)+12.5*dt);if(!s.ders.dusme&&s.sev<20&&!tuy&&this.vs>5&&s.py>1&&!this.firla&&!this.dolu(this.cx,this.cy+1)&&!this.dolu(this.cx,this.cy+2)){this.olay('hizli');s.ders.dusme=1;this.ilkD=this.t} // vs: serbest düşüş hızı
   // kuyudan geçerken yana itiyorsa bir karelik tünelin ağzına tutunur, önünden kayıp gitmez
   if(!yer0&&!s.dev&&Math.abs(g.x)>.45&&Math.abs(g.x)>Math.abs(g.y)*.7){const d=Math.sign(g.x),X=this.cx+d,yy=s.py+this.vy*dt,Y=Math.round(yy);if(Y>0&&Math.abs(yy-Y)<.32&&Math.abs(s.px-this.cx)<.25&&!this.dolu(X,Y)&&this.dolu(X,Y+1)&&this.dolu(X,Y-1)){s.py+=(Y-s.py)*Math.min(1,dt*24);this.vy=this.vs=this.firla=0;this.vx=d*Math.max(Math.abs(this.vx),3)}}
   // yatay
