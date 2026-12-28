@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kor Zincir</title>
+<meta name="claude:search" content="Kor Zincir, telefonda dikey ve tek parmakla oynanan Türkçe bir Bitcoin madenciliği idle oyunu. Kendi kendine ısınan makineler tek çizgide bağlanır, ısı son makinede kor olarak birikir, kora dokununca patlar. Sarı bir termal kamera gövdesi içinde mor, turuncu ve sarı ısı görüntüsü. Gerçek para içermez.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffc21a">
+<style>
+/*FONT*/
+:root{color-scheme:light;--govde:#ffc21a;--murek:#1b1230;--ekran:#170d3b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--govde);color:var(--murek);font:600 17px/1.2 'Barlow Condensed',system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .6s}
+#sahne{position:relative;height:100%;width:100%;max-width:max(320px,min(560px,calc((100dvh - 236px)*.86)));margin:auto;display:flex;flex-direction:column;gap:8px;touch-action:none;
+padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.sira{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sigorta{display:flex;gap:5px;align-items:center}
+#sigorta i{width:15px;height:26px;border:3px solid var(--murek);border-radius:5px;background:linear-gradient(var(--murek),var(--murek)) center/3px 100% no-repeat,#fff8}
+#sigorta i.y{background:var(--murek);opacity:.9;transform:rotate(14deg)}
+#cuzdan{font-size:18px;font-variant-numeric:tabular-nums;margin-left:auto}
+#ses{width:44px;height:44px;margin:-6px -6px -6px 0;border:0;background:none;color:inherit;padding:10px;cursor:pointer}
+#ses svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ses[aria-pressed=false] .d{display:none}#ses[aria-pressed=true] .k{display:none}
+#skor{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+#puan{font-weight:800;font-size:clamp(46px,15vw,68px);line-height:.86;font-variant-numeric:tabular-nums;transform-origin:0 100%}
+#rekor{text-align:right;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#blok{position:relative;height:24px;border-radius:7px;background:#0002;overflow:hidden;font-size:15px}
+#blok b{position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+#blok span{position:absolute;inset:0;padding:3px 10px;display:flex;justify-content:space-between}
+#ekran{flex:1;min-height:0;border-radius:20px;background:var(--ekran);box-shadow:0 0 0 5px var(--murek),inset 0 0 0 2px #fff2}
+#alt{height:74px;display:grid;padding-top:8px}
+#alt>*{grid-area:1/1}
+#ipucu{align-self:center;text-align:center;font-weight:800;font-size:24px;line-height:1.05;text-wrap:balance}
+#olcek{align-self:center;display:grid;gap:5px;font-size:15px}
+#olcek i{height:14px;border-radius:7px;border:3px solid var(--murek);background:linear-gradient(90deg,#33218a,#7a259f 25%,#b52b80 49%,#ff5a36 50%,#ffa51f 74%,#ffe45c 92%,#fff)}
+#olcek div{display:flex;justify-content:space-between}
+button.is{font:inherit;border:0;border-radius:14px;color:#fff;background:var(--murek);cursor:pointer;touch-action:manipulation}
+#tesis{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;text-align:left;position:relative;overflow:hidden}
+#tesis:disabled{background:#0002;color:var(--murek);cursor:default}
+#tesis b{position:absolute;inset:0;background:#fff6;transform-origin:0 50%}#tesis:not(:disabled) b{display:none}
+#tesis span{position:relative;line-height:1.15}#tesis strong{font-weight:800;font-size:21px;display:block}
+#tesis .f{text-align:right;white-space:nowrap}
+#son{position:absolute;z-index:3;left:22px;right:22px;background:#fff;color:#1b1230;border-radius:18px;padding:18px 18px 16px;text-align:center;box-shadow:0 0 0 5px var(--murek);animation:gel .28s cubic-bezier(.2,1.5,.4,1)}
+#son p{margin:0}#son .neden{font-size:20px;text-wrap:balance}
+#son .buyuk{font-weight:800;font-size:clamp(48px,16vw,72px);line-height:.95;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+#son .fark{font-size:19px}#son .para{font-size:17px;margin-top:6px}
+#tekrar{width:100%;height:58px;margin-top:14px;font-weight:800;font-size:25px}
+#not{position:absolute;z-index:4;left:50%;top:38%;transform:translate(-50%,-50%);background:#fff;color:#1b1230;border-radius:14px;padding:12px 18px;font-weight:800;font-size:21px;text-align:center;width:max-content;max-width:84%;box-shadow:0 0 0 4px var(--murek);pointer-events:none;animation:gel .28s}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes gel{from{opacity:0;transform:translateY(20px) scale(.9)}}
+#not{animation-name:gel2}@keyframes gel2{from{opacity:0}}
+@media(max-height:620px){#son{padding:10px}#son .buyuk{font-size:40px;margin:2px 0}#son .neden,#son .fark{font-size:16px}#son .para{display:none}#tekrar{height:46px;margin-top:8px}#alt{height:60px}#puan{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="sahne">
+  <div class="sira">
+    <div id="sigorta" role="img" aria-label="Üç sigorta sağlam"><i></i><i></i><i></i></div>
+    <div id="cuzdan"></div>
+    <button id="ses" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="d" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/><path class="k" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  </div>
+  <div id="skor"><div id="puan">0</div><div id="rekor"></div></div>
+  <div id="blok"><b></b><span><em style="font-style:normal"></em><em style="font-style:normal"></em></span></div>
+  <div id="ekran"></div>
+  <div id="alt">
+    <div id="olcek" hidden><i></i><div><span>Soğuk</span><span>Hazır</span><span>Yanık</span></div></div>
+    <div id="ipucu" hidden></div>
+    <button id="tesis" class="is" hidden><b></b><span class="a"></span><span class="f"></span></button>
+  </div>
+  <canvas></canvas>
+  <section id="son" hidden aria-live="polite"><p class="neden"></p><p class="buyuk"></p><p class="fark"></p><p class="para"></p><button id="tekrar" class="is">Bir tur daha</button></section>
+  <div id="not" hidden></div>
+</main>
+<script>
+{
+/*KOD*/
+}
+</script>
+</body>
+</html>

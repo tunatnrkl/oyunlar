@@ -47,3 +47,17 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU
+
+## Kor Zincir (`kor-zincir/`)
+
+Bitcoin madenciliği idle oyunu. Kurallar ve ölçümler `kor-zincir/README.md` içindedir. `index.html` elle düzenlenmez, `kaynak/` değiştirilip `yap.py` çalıştırılır.
+
+### Kullanıcının istekleri
+- Tek parmak, dikey ekran, tek mekanik, derin ustalık. Loop'a hizmet etmeyen her şey çıkarılır.
+- Dark pattern yok. Tüm ayarlar `CONFIG` içinde, kodun başında AUDIT LOG yorumu durur. Test kodu oyunda kalmaz.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/Ns9GtkwRB6xhjvRsaLQMSc
+
+### Durum
+- İlk sürüm. Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
