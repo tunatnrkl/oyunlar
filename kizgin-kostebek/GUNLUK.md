@@ -175,4 +175,4 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - 08:41: İlk beş bina, örtülü arsa ve kurulma sahnesi birleşti (kaynak/kurulus.js). Gerçek süre bina başına 1–3 dk idi; ikinci tasarım turu başlatıldı.
 - 08:45: Kaynakçı, köy, evler, yapılar ve depo çizimleri birleşti (kaynak/koy.js); takas arttıkça köy süsleniyor. Toplam 21 dk sürmüştü; ikinci tur başlatıldı.
 - 08:54: Parmak kaydırma birleşti. Ölçüm: yukarıdan sağa 20–40 px'te dönüş, ±6 px titreme yön bozmaz, acemi parmak modelinde istenmeyen kazı dikte %1–2, yatayda %2–6. Gerçek telefonda denenmedi.
-- 09:05: Denge birleşti: rahat 9,89 saat (9,16–10,68), durmadan 7,30 (6,85–7,50), 8+8 bot. En uzun yeniliksiz boşluk 25–28 dk. Toplam malzeme 180 → 336. Kehribar tıkanması bulundu ve düzeltildi. `araclar/kural.js` 20 kural sınaması.
+- 08:59: Denge birleşti: rahat 9,89 saat (9,16–10,68), durmadan 7,30 (6,85–7,50), 8+8 bot. En uzun yeniliksiz boşluk 25–28 dk. Toplam malzeme 180 → 336. Kehribar tıkanması bulundu ve düzeltildi. `araclar/kural.js` 20 kural sınaması.
