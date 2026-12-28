@@ -69,11 +69,12 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Karmaşık şeyler sade hali sıkınca açılacak: paralı kaynakçı (madenler birleşip parça olur), paralı köy.
 - Köyde neyin karşılığında ne verildiğini gösteren sabit bir takas tablosu olacak (1 kolye + 1 yüzük = 1 kalas gibi). Alınan malzeme makineyi yükseltecek: 13 çeşit malzeme; belli bir seviyeden (7) sonra yükseltme para değil yalnızca malzeme isteyecek. Süreli sipariş yine olmayacak.
 - Rahat oynayan 10 saatte bitirsin.
+- Bu oyunda ana model yönetici olsun, belirli işler için alt ajanlar kursun.
 - Oyun bağımlılık yapacak kadar sürükleyici olsun (yukarıdaki sınırlar içinde).
 - Dükkânlar oyunu durdurmasın, "Çık" düğmesi olmasın; makine yürüyünce kapansın. Ekranlar sıradan liste gibi durmasın, kendine özgü olsun.
 - Makine özenle çizilsin; matkap ucu ve parçalar seviyeye göre değişsin.
 - Matkap huyu, yavru köstebek ve günün madeni eklenmeyecek.
-- Telefonda makineyi hareket ettirmek kolay olsun. Yönlendirme joystick ile olsun: dokunulan yerde çıksın, sürükleyince yeri kaymasın, saydam olsun.
+- Telefonda makineyi hareket ettirmek kolay olsun. Yönlendirme parmak kaydırmayla olsun, joystick kalktı (28 Aralık): parmak yukarı kayınca yukarı gider, kaldırmadan sağa kayınca sağa döner.
 - Seviye fiyatları Motherload'dan geldi; kullanıcı sonra ekonominin süreye göre yeniden ayarlanmasını istedi.
 
 ### Sayfa (yalnızca sahibi görür)
@@ -83,7 +84,7 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Son güncelleme (4 saatlik geliştirme, ayrıntısı `kizgin-kostebek/GUNLUK.md`): katların kendi ses, ışık ve kuralları; gizli yerler, notlar ve ninni; 6 bekçi; 12 kasaba yapısı ve yaşayan madenciler; yüzeyden depoya "İn" asansörü; madeni yenileyen deprem ve zengin damar; kolay sürüş (yukarı basılı tut, eve dön); kayıt hatırlatması; her tutuşta sığan ekranlar.
 - Sonra: seri kaldırıldı; fiyatları gösteren alım tezgâhı; yük sıradaki parçaya yetince haber; dev mantar artık her düşüşte zıplatır.
 - Bot ölçümü: durmadan oynayan ortalama 7,8 saat (7,3–8,5), rahat oynayan ortalama 11,4 saat (10,9–12,1; hedef 10, biraz üstünde).
-- Sıradaki iş: `kizgin-kostebek/IS-EMRI.md`. Yazıldı, uygulanmadı. Kullanıcı "uygula" deyince ya da metni sohbete atınca 8–10 saat çalışılır; o zamana kadar başlama.
+- Sıradaki iş: `kizgin-kostebek/IS-EMRI.md`. 28 Aralık'ta uygulanmaya başladı; ilerleme `GUNLUK.md` içinde.
 - Gerçek reklam bağlı değil: `window.KizginReklam` kancası hazır, şimdilik deneme yayını çıkar.
 - Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz; yakıtı oyuncu taşır, madenler yüzeyde satılır.
 - Ad, çizim, söz ve hikâye bize ait kalır; Motherload'dan kopyalanmaz.

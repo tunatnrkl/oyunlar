@@ -132,7 +132,7 @@ Her binada şunlar olsun: uzaktan tanınan bir siluet, kendine ait bir hareket v
 - Günün madeni, matkap huyu, yavru köstebek, süreli sipariş ve ilan panosu yok. Takas tablosu bunlardan değildir.
 - Yakıt, kayıt ve satış yalnızca basınca çalışır. Satarken her madenin adedi, fiyatı ve toplamı görünür.
 - Dükkânlar oyunu durdurmaz, "Çık" düğmesi yoktur, makine yürüyünce kapanır.
-- Joystick dokunulan yerde çıkar, kaymaz, saydamdır.
+- Yönlendirme parmak kaydırmadır, joystick yoktur. Makine parmağın son kaydığı yöne gider; parmak kalkmadan yön değişir, kalkınca durur.
 - Tehlikeler sayılarla önceden söylenir. Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz.
 - Oyun Türkçe, internetsiz ve tek dosyadır. Ad, çizim, söz ve hikâye bize aittir.
 - Eski kayıt bozulmaz: oyuncunun açtığı şey açık kalır, kaldırılan şeylerin karşılığı para ya da malzeme olarak verilir.

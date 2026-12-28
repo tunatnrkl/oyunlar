@@ -167,3 +167,6 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Bitti: 18:44
 - Sınama düzeltmesi: "eser bulundu" ve "kaza raporu" ara sıra düşüyordu. Neden oyun değil sınamaydı: yük altında oyun saati geri kalıyor, tuş kısa basılmış oluyordu. Beklemeler oyun saatine bağlandı; yük altında 3/3 temiz.
 - Bitti: 18:52
+
+# 28 Aralık: sade başlayan oyun (IS-EMRI.md)
+- Başladı: 2026-12-28 08:09
