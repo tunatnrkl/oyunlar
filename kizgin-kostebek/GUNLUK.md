@@ -172,3 +172,4 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Başladı: 2026-12-28 08:09
 - 08:18: Çekirdek kurallar bitti, 6 alt ajan başladı (kontrol, bina 1, bina 2, ekranlar, resim+ses, denge).
 - 08:30: 23 parça/malzeme resmi, yeni sesler ve ses dengesi birleşti (alt ajan; resimler gözle incelendi, sesler yalnız ölçüldü).
+- 08:41: İlk beş bina, örtülü arsa ve kurulma sahnesi birleşti (kaynak/kurulus.js). Gerçek süre bina başına 1–3 dk idi; ikinci tasarım turu başlatıldı.
