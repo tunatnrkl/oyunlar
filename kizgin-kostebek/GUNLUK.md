@@ -174,4 +174,4 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - 08:30: 23 parça/malzeme resmi, yeni sesler ve ses dengesi birleşti (alt ajan; resimler gözle incelendi, sesler yalnız ölçüldü).
 - 08:41: İlk beş bina, örtülü arsa ve kurulma sahnesi birleşti (kaynak/kurulus.js). Gerçek süre bina başına 1–3 dk idi; ikinci tasarım turu başlatıldı.
 - 08:45: Kaynakçı, köy, evler, yapılar ve depo çizimleri birleşti (kaynak/koy.js); takas arttıkça köy süsleniyor. Toplam 21 dk sürmüştü; ikinci tur başlatıldı.
-- 08:56: Parmak kaydırma birleşti. Ölçüm: yukarıdan sağa 20–40 px'te dönüş, ±6 px titreme yön bozmaz, acemi parmak modelinde istenmeyen kazı dikte %1–2, yatayda %2–6. Gerçek telefonda denenmedi.
+- 08:54: Parmak kaydırma birleşti. Ölçüm: yukarıdan sağa 20–40 px'te dönüş, ±6 px titreme yön bozmaz, acemi parmak modelinde istenmeyen kazı dikte %1–2, yatayda %2–6. Gerçek telefonda denenmedi.
