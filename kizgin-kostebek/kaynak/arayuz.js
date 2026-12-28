@@ -234,7 +234,7 @@ function olaylar(){const L=oy.ol;oy.ol=[];for(const e of L){const s=oy.s,k=katOf
  else if(e.ad=='madenci'){Ses.telsiz();sac(e.x+.5,e.y+.5,20,['#fff','#ffcb3d'],5,.08,3,1);ipucu(`${KURT[e.n].ad} makinene bindi. Yüzeye çıkar!`,4);titre(40)}
  else if(e.ad=='kurtuldu'){Ses.alkis();Ses.seviye();sac(EVX[e.n]+.5,.2,40,['#ff5a7a','#ffcb3d','#2fae72','#4fb3e8'],7,.1,5);ipucu(`${KURT[e.n].ad} köye yerleşti. ${KURT[e.n].ne}.`,5);kaydet()}
  else if(e.ad=='teklif'){const a=ACILIS.find(a=>a.k==e.k);telsiz({kim:'d',s:`${a.ad} için yer hazır. ${a.ne} ${tl(a.f)} para.`})}
- else if(e.ad=='acildi'){Ses.kur();bant(e.ad_||ACILIS.find(a=>a.k==e.k).ad,e.ne);KS.kurulus={k:e.k,t:0};KS.sevin=3;if(bin)binaCiz();kaydet()}
+ else if(e.ad=='acildi'){const a_=ACILIS.find(a=>a.k==e.k),bn=()=>bant(e.ad_||a_.ad,e.ne);KS.kurulus={k:e.k,t:0,son:a_.bina?bn:null};if(!a_.bina){Ses.kur();bn()}KS.sevin=3;if(bin)binaCiz();kaydet()}
  else if(e.ad=='takas'){Ses.takas(e.k);if(e.ilk)rozet(malSim(e.k),MAL[e.k].ad,'İlk '+MAL[e.k].ad.toLocaleLowerCase('tr'))}
  else if(e.ad=='urunAlindi'){Ses.ors();if(e.ilk)rozet(urunSim(e.id),URUN[e.id].ad,'İlk kez yaptın')}
  else if(e.ad=='urunSatis'){Ses.para(9);yazi(bnX('alim'),-3.3,'+'+tl(e.p),'#ffe27a',1.7)}
