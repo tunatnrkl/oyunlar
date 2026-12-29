@@ -9,18 +9,18 @@ const KATAD=['Kızıl toprak','Kil yatağı','Taş ocağı','Kristal mağaralar'
 const MADEN={
  a:{ad:'Demir',d:30,kg:10,p:150,m:-130},b:{ad:'Bakır',d:60,kg:10,p:300,m:-80},c:{ad:'Gümüş',d:100,kg:10,p:500,m:-30},d:{ad:'Altın',d:250,kg:20,p:1250,m:0},e:{ad:'Platin',d:450,kg:30,p:3000,m:70},
  f:{ad:'Titan',d:800,kg:40,p:6500,m:140},g:{ad:'Zümrüt',d:1400,kg:50,p:13000,m:215},h:{ad:'Yakut',d:2400,kg:60,p:25000,m:300},i:{ad:'Elmas',d:4000,kg:70,p:45000,m:395},j:{ad:'Yıldıztaşı',d:6000,kg:80,p:75000,m:495},
- k:{ad:'Safir',d:9500,kg:90,p:120000,m:600},l:{ad:'Kehribar',d:15500,kg:100,p:190000,m:735},m:{ad:'Obsidyen',d:26500,kg:115,p:290000,m:880},n:{ad:'Ay taşı',d:45000,kg:130,p:440000,m:1025},o:{ad:'Kor taşı',d:72000,kg:150,p:650000,m:1165}};
+ k:{ad:'Safir',d:9500,kg:90,p:120000,m:600},l:{ad:'Kehribar',d:14000,kg:100,p:190000,m:735},m:{ad:'Obsidyen',d:20000,kg:115,p:290000,m:880},n:{ad:'Ay taşı',d:28000,kg:130,p:440000,m:1025},o:{ad:'Kor taşı',d:40000,kg:150,p:650000,m:1165}};
 const HAM='abcdefghijklmno',isMaden=c=>c>='a'&&c<='o',HAZ_P=100000,ODUL=28500000,KAYA_Y=66,LAV_Y=240,GAZ_Y=380;
 // Kaynakçı: madenler parçaya dönüşür. y: bir parça için gerekenler (son yazılan en derin maden)
 const TAK=1.6;
-const URUN={kulce:{ad:'Altın külçesi',y:{d:3}},kolye:{ad:'Kolye',y:{c:2,g:1}},yuzuk:{ad:'Yüzük',y:{d:2,h:1}},pirlanta:{ad:'Pırlanta',y:{i:2}},pusula:{ad:'Pusula',y:{f:2,j:1}},kupe:{ad:'Safir küpe',y:{e:1,k:2}},vazo:{ad:'Kehribar vazo',y:{d:1,l:2}},maske:{ad:'Kara maske',y:{e:1,m:2}},fener:{ad:'Ay feneri',y:{l:1,n:2}},kalp:{ad:'Kor kalp',y:{m:1,o:2}}};
+const URUN={kulce:{ad:'Altın külçesi',y:{d:3}},kolye:{ad:'Kolye',y:{c:2,g:1}},yuzuk:{ad:'Yüzük',y:{d:2,h:1}},pirlanta:{ad:'Pırlanta',y:{i:2}},pusula:{ad:'Pusula',y:{f:3,j:1}},kupe:{ad:'Safir küpe',y:{e:1,k:3}},vazo:{ad:'Kehribar vazo',y:{d:1,l:3}},maske:{ad:'Kara maske',y:{e:1,m:3}},fener:{ad:'Ay feneri',y:{l:1,n:3}},kalp:{ad:'Kor kalp',y:{m:1,o:3}}};
 const URK=Object.keys(URUN),urDerin=u=>Object.keys(URUN[u].y).sort().pop();
 // Yükseltme malzemeleri: yalnızca köydeki takastan gelir. v: karşılığında verilenler, sv: tabloda görünmesi için gereken parça seviyesi (dizi sırası), p: yalnız bu parça için
-const MAL={kalas:{ad:'Kalas',v:{kolye:1,yuzuk:1}},civi:{ad:'Çivi',v:{pirlanta:2,kulce:3}},vida:{ad:'Vida',v:{pusula:1,kupe:1},sv:7},disli:{ad:'Dişli',v:{vazo:1,pusula:1},sv:8},yay:{ad:'Yay',v:{maske:1,kupe:2},sv:9},zincir:{ad:'Zincir',v:{fener:1,maske:1},sv:10},somun:{ad:'Altın somun',v:{kalp:1,kulce:5},sv:10},
+const MAL={kalas:{ad:'Kalas',v:{kolye:1,yuzuk:1}},civi:{ad:'Çivi',v:{pirlanta:2,kulce:3}},vida:{ad:'Vida',v:{pusula:1,kupe:1},sv:7},disli:{ad:'Dişli',v:{vazo:1,pusula:1},sv:8},yay:{ad:'Yay',v:{maske:1,kupe:2},sv:9},zincir:{ad:'Zincir',v:{fener:1,maske:1},sv:10},somun:{ad:'Altın somun',v:{kalp:1,kulce:3},sv:10},
  bileme:{ad:'Bileme taşı',v:{pirlanta:2,pusula:1},sv:7,p:'matkap'},levha:{ad:'Çelik levha',v:{pusula:2,kolye:1},sv:7,p:'govde'},piston:{ad:'Piston',v:{kupe:1,yuzuk:2},sv:7,p:'motor'},boru:{ad:'Boru',v:{vazo:1,kulce:2},sv:7,p:'depo'},pervane:{ad:'Pervane',v:{kupe:1,pirlanta:1},sv:7,p:'sogutucu'},mentese:{ad:'Menteşe',v:{kolye:3,kulce:1},sv:7,p:'ambar'}};
 const MALK=Object.keys(MAL),OZ={};for(const k of MALK)if(MAL[k].p)OZ[MAL[k].p]=k;
 // 7. seviyeden (dizi sırası 6) sonra yükseltme para değil malzeme ister. oz: parçanın kendi malzemesi
-const ISTEK={6:{kalas:3},7:{kalas:2,civi:2},8:{civi:2,vida:2,oz:1},9:{vida:2,disli:2,oz:1},10:{disli:2,yay:2,oz:2},11:{yay:2,zincir:2,oz:2,somun:1}},PARA_SON=5;
+const ISTEK={6:{kalas:6},7:{kalas:4,civi:3},8:{civi:2,vida:3,oz:2},9:{vida:3,disli:5,oz:2},10:{disli:4,yay:5,oz:3},11:{yay:5,zincir:4,oz:3,somun:2}},PARA_SON=5;
 const FIRIN={goz:[1,2,2,3,3,4],kap:[12,20,35,55,85,130],f:[0,60000,300000,1200000,4000000,9000000],l:['Tek uçlu kaynak','Çift uçlu kaynak','Büyük örs','Üç uçlu kaynak','Harlı ocak','Dev atölye']};
 // Açılış sırası. Oyun dört binayla başlar; koşul sağlanınca yüzeyde teklif edilir (1), parası ödenince ya da bedavaysa açılır (2). ara: bir öncekinden sonra geçmesi gereken en az süre (sn)
 const ACILIS=[
@@ -28,26 +28,25 @@ const ACILIS=[
  {k:'harita',ara:240,kos:o=>o.s.sv.govde>0||o.s.sv.motor>0||o.s.derin>=KSIN[1]+20,ad:'Harita',ne:'Kazdığın her yer burada.'},
  {k:'sogutucu',ara:0,kos:o=>o.s.derin>=130,ad:'Radyatör',ne:'Aşağısı ısınıyor. Garajda sıcağa dayanan parça var.'},
  {k:'market',f:8000,ara:420,bina:'market',kos:o=>o.s.kayaC>0||o.s.derin>=190,ad:'Market',ne:'Kayayı patlatacak dinamit burada satılır.'},
- {k:'kaynak',f:180000,ara:600,bina:'isle',kos:o=>Object.values(o.s.sv).some(v=>v>=PARA_SON),ad:'Kaynakçı',ne:'Madenleri birleştirip parça yapar.'},
- {k:'koy',f:300000,ara:300,bina:'koy',kos:o=>o.s.acik.kaynak>1&&o.s.say.islenen>0,ad:'Köy yolu',ne:'Köylüler parçana karşılık yükseltme malzemesi verir.'},
- {k:'evler',ara:900,kos:o=>o.s.acik.koy>1&&(o.s.say.takas||0)>=3,ad:'Köy büyüyor',ne:'Artık evleri ve meydanı sen büyütebilirsin.'},
- {k:'defter',ara:900,kos:o=>o.s.acik.koy>1&&o.s.derin>=KSIN[7]+6,ad:'Defter',ne:'Eserler, gizli yerler ve hedefler burada.'},
- {k:'bekci',ara:1200,kos:o=>o.s.acik.defter>1&&o.s.derin>=KSIN[8]+4,ad:'Bekçiler',ne:'Derinde uyuyan altı bekçi var. Haritadaki notalara bak.'}];
+ {k:'kaynak',f:220000,ara:600,bina:'isle',kos:o=>Object.values(o.s.sv).some(v=>v>=PARA_SON),ad:'Kaynakçı',ne:'Madenleri birleştirip parça yapar.'},
+ {k:'koy',f:280000,ara:300,bina:'koy',kos:o=>o.s.acik.kaynak>1&&o.s.say.islenen>0,ad:'Köy yolu',ne:'Köylüler parçana karşılık yükseltme malzemesi verir.'},
+ {k:'evler',ara:1800,kos:o=>o.s.acik.koy>1&&(o.s.say.takas||0)>=22,ad:'Köy büyüyor',ne:'Artık evleri ve meydanı sen büyütebilirsin.'},
+ {k:'defter',ara:1500,kos:o=>o.s.acik.koy>1&&o.s.derin>=KSIN[7]+6,ad:'Defter',ne:'Eserler, gizli yerler ve hedefler burada.'},
+ {k:'bekci',ara:2400,kos:o=>o.s.acik.defter>1&&o.s.derin>=KSIN[8]+4,ad:'Bekçiler',ne:'Derinde uyuyan altı bekçi var. Haritadaki notalara bak.'}];
 // marketin rafı da sırayla dolar
 const RAF={dinamit:o=>true,yedek:o=>true,tamir:o=>o.s.derin>=LAV_Y,varil:o=>o.s.dpo.some(d=>d.ac),buyuk:o=>o.s.derin>=340,aktar:o=>o.s.derin>=430,isin:o=>o.s.derin>=430,yildiz:o=>!!o.s.yendi};
 const HAZINE={1:{ad:'Dinozor kemiği',d:1000},2:{ad:'Gümüş heykelcik',d:5000},3:{ad:'Yaratık iskeleti',d:25000},4:{ad:'Kayıp tılsım',d:250000}};
-const FY=[0,750,2000,5000,20000,100000,500000,1000000,1800000,3000000,4500000,6000000];
-// 7. seviyeden sonra parçaların fiyatı ayrışır: hepsi birden değil, sırayla alınır
-const ZAM=[,,,,,1.05],FARK={depo:.7,motor:.9,matkap:1.1,ambar:1.2,govde:1.3,sogutucu:.7};
+// 6. seviyeye (dizi sırası 5) kadar para; parçaların fiyatı ayrıdır ki hepsi birden değil, sırayla alınsın
+const FY={matkap:[0,750,1800,5000,42000,215000],govde:[0,1100,2400,6000,55000,275000],motor:[0,1200,2800,7500,35000,180000],depo:[0,900,2000,4500,26000,145000],sogutucu:[0,2500,6500,20000,70000,320000],ambar:[0,1000,3200,9000,48000,245000]};
 const PARCA={
  matkap:{ad:'Matkap',ne:'Daha hızlı kazar',v:[20,28,40,50,70,95,120,150,185,225,270,320],l:['Paslı uç','Çelik uç','Altın uç','Zümrüt uç','Yakut uç','Elmas uç','Yıldız uç','Safir uç','Kehribar uç','Obsidyen uç','Ay uç','Kor uç']},
  govde:{ad:'Gövde',ne:'Daha çok hasar kaldırır',v:[10,17,30,50,80,120,180,260,360,480,640,850],l:['Teneke','Demir','Tunç','Çelik','Platin','Titan','Kalkanlı','Safir','Kehribar','Obsidyen','Ay taşı','Kor']},
  motor:{ad:'Motor',ne:'Hızlı uçar, ağır taşır',v:[150,160,170,180,190,200,210,225,240,260,280,300],l:['Eski motor','Dört silindir','Turbo','Altı silindir','Sekiz silindir','On iki silindir','Canavar','Çift canavar','Jet','Çift jet','Roket','Kuyruklu yıldız']},
  depo:{ad:'Yakıt deposu',ne:'Daha uzun kalırsın',v:[10,15,25,40,60,100,150,200,260,330,410,500],l:['Bidon','Orta depo','Büyük depo','Dev depo','Tanker','Tır deposu','Sıkıştırılmış','Çift tank','Gemi tankı','Rafineri','Yoğun yakıt','Sonsuz gibi']},
- sogutucu:{ad:'Radyatör',ne:'Sıcağa, lava ve gaza dayanır',v:[0,10,25,40,60,80,83,86,88,90,92,94],l:['Izgara','Çift fan','Türbin','Çift türbin','Buz gazı','Üçlü türbin','Kar motoru','Sıvı azot','Kutup pompası','Buzul kalbi','Sıfır noktası','Ebedi kış'],f:[0,2000,5000,20000,100000,500000,1000000,1800000,3000000,4300000,5200000,6000000]},
- ambar:{ad:'Ambar',ne:'Daha çok maden taşır',v:[7,15,25,40,70,120,150,180,215,250,290,330],l:['Sepet','Orta kasa','Büyük kasa','Dev kasa','Konteyner','Vagon','Çift vagon','Kamyon','Tır kasası','Mavna','Gemi ambarı','Dipsiz kuyu'],f:[0,750,2000,5000,20000,150000,500000,1000000,1800000,3000000,4500000,6000000]}};
+ sogutucu:{ad:'Radyatör',ne:'Sıcağa, lava ve gaza dayanır',v:[0,10,25,40,60,80,83,86,88,90,92,94],l:['Izgara','Çift fan','Türbin','Çift türbin','Buz gazı','Üçlü türbin','Kar motoru','Sıvı azot','Kutup pompası','Buzul kalbi','Sıfır noktası','Ebedi kış']},
+ ambar:{ad:'Ambar',ne:'Daha çok maden taşır',v:[7,15,25,40,70,120,150,180,215,250,290,330],l:['Sepet','Orta kasa','Büyük kasa','Dev kasa','Konteyner','Vagon','Çift vagon','Kamyon','Tır kasası','Mavna','Gemi ambarı','Dipsiz kuyu']}};
 // radyatörün dayandığı derinlik (hücre); aşınca gövde yavaş yavaş erir
-const ISI_Y=[200,290,390,480,560,592,640,740,880,1030,1260,9999];
+const ISI_Y=[200,290,390,480,560,592,640,800,900,1040,1260,9999];
 const ESYA={
  yedek:{ad:'Yedek yakıt',ne:'Depoya yakıt ekler',f:2000,k:'Yakıt'},tamir:{ad:'Tamir robotu',ne:'Gövdeyi biraz onarır',f:7500,k:'Tamir'},
  dinamit:{ad:'Dinamit',ne:'Yakın çevreni patlatır',f:2000,k:'Dinamit'},buyuk:{ad:'Büyük patlayıcı',ne:'Geniş alanı patlatır',f:5000,k:'Bomba'},
@@ -70,13 +69,13 @@ const HEDEF=KSIN.flatMap((y,k)=>[{k,s:'derin',n:(KSIN[k+1]??KALP_Y+1)-1,ad:'Dibi
 const USTALIK={5:'Satışta %5 fazla kazanırsın',10:'Işığın daha uzağı görür',15:'Kaynak %20 hızlanır',20:'Düşmek canını yakmaz',25:'Satışta %5 daha kazanırsın',30:'Işığın bir kez daha uzar',35:'Enkazda yükünün dörtte üçü kalır',40:'Kaynak %20 daha hızlanır',45:'Patlayıcılar yarı fiyatına',50:'Satışta %10 daha kazanırsın'};
 const SEV_X=9,sevXp=l=>Math.round(SEV_X*l**1.55); // l. seviyeden sonrakine gereken
 // yeraltı depoları: 1000 metrede bir. Onarılınca açılır; yakıtını oyuncu varille doldurur, yük asansörü madeni yüzeye yollar
-const DEPO=[{y:262,f:10000,kap:200},{y:525,f:150000,kap:500},{y:787,f:900000,kap:1000},{y:1050,f:3000000,kap:2000}],DEPO_X=12,VARIL=100;
+const DEPO=[{y:262,f:32000,kap:200},{y:525,f:150000,kap:500},{y:787,f:900000,kap:1000},{y:1050,f:3000000,kap:2000}],DEPO_X=12,VARIL=100;
 // her katın gizli odasında bir eser
 const ESER=['Kırık testi','Bakır ayna','Taş balta','Kristal küre','Dev diş','Kor fener','Dayı’nın gençlik resmi','Kükürt şişesi','Cam maske','Işıklı mantar','Ay saati','Kalp anahtarı'];
 // kaybolan madenciler: kurtarılan kasabaya yerleşir, kalıcı bir iyilik yapar
 const KURT=[{k:6,ad:'Matkapçı Veli',ne:'%8 hızlı kazarsın'},{k:6,ad:'Kaynakçı Ayşe',ne:'Kaynak %15 hızlanır'},{k:7,ad:'Tamirci Zeki',ne:'Onarım yarı fiyatına'},{k:7,ad:'Pompacı Nuri',ne:'Yakıtın %10 az gider'},{k:8,ad:'Doktor Defne',ne:'Lav ve gaz %10 az yakar'},{k:8,ad:'Aşçı Fatma',ne:'Seviyen %15 hızlı dolar'},{k:9,ad:'Kuyumcu Selim',ne:'Parçalar Alım’da %5 pahalı satılır'},{k:10,ad:'Haritacı Deniz',ne:'Eser sinyali daha uzaktan gelir'}];
 // ev büyüdükçe iyilik de büyür: her madencinin dört ev seviyesi vardır. EV_F: 2., 3. ve 4. seviyenin fiyatı
-const EVX=[7.5,12.5,17.5,22.4,26.3,31.5,36.5,42.4],KURT_V=[[.92,.86,.8,.72],[.85,.75,.65,.5],[.5,.35,.2,.05],[.9,.84,.78,.7],[.9,.84,.78,.7],[1.15,1.3,1.45,1.7],[1.05,1.09,1.13,1.18],[1.5,1.9,2.3,3]],
+const EVX=[31.65,36.6,7.15,17.5,12.5,41.85,5.05,2.95],KURT_V=[[.92,.86,.8,.72],[.85,.75,.65,.5],[.5,.35,.2,.05],[.9,.84,.78,.7],[.9,.84,.78,.7],[1.15,1.3,1.45,1.7],[1.05,1.09,1.13,1.18],[1.5,1.9,2.3,3]],
  EV_NE=['Matkabın %8 / %14 / %20 / %28 hızlı','Kaynak %15 / %25 / %35 / %50 hızlı','Onarım %50 / %65 / %80 / %95 ucuz','Yakıtın %10 / %16 / %22 / %30 az gider','Lav ve gaz %10 / %16 / %22 / %30 az yakar','Seviyen %15 / %30 / %45 / %70 hızlı dolar','Parçalar %5 / %9 / %13 / %18 pahalı','Eser sinyali %50 / %90 / %130 / %200 uzaktan gelir'],
  EV_F=[[4000,60000,1200000],[8000,120000,1500000],[15000,250000,1700000],[40000,600000,2000000],[90000,1000000,2400000],[250000,1800000,3000000],[500000,2200000,3500000],[900000,2800000,4000000]];
 // köy yapıları: meydanda sırayla kurulur, her biri kalıcı bir iyilik getirir. İlk sürümde on ikiydi, dördü elendi (eski sıraları: ESKI_Y)
@@ -108,7 +107,7 @@ function bekciKoy(s,r){const H=s.H,G=s.G,ok=(x,y)=>{for(let b=-5;b<=4;b++)for(le
 const bekciOda=(H,q,c,G)=>{for(let b=-4;b<=3;b++)for(let a=-7;a<=7;a++)if(!(G&&G[(q.y+b)*EN+q.x+a]&&H[(q.y+b)*EN+q.x+a]=='.'))/* kazılmış yolun üstü kapanmaz */H[(q.y+b)*EN+q.x+a]=c||(b==3?'X':b==-4&&Math.abs(a)>5?'#':'.')};
 const YER_K=['kamp gol','maden makine','kamp makine','gol maden','makine kamp','gol maden','kamp makine','maden gol','kamp makine','gol maden','makine kamp','gol maden'];
 // kayıp madencilerin notları: her katta bir tane, o katın ilk gizli yerinde. [yazan (KURT sırası), söz]
-const NOT=[[0,'Sekiz kişi indik. Dayı “dibe inmeyin” dedi, nedenini söylemedi.'],[1,'Çorba hazır. Veli altın sandığı bakırları cebine doldurdu, hâlâ gülüyoruz.'],[2,'Vagonun freni tutmuyor. Tamir ederim dedim, vagonu bir daha gören olmadı.'],[3,'Kristaller mırıldanıyor. Defne, kalp atışına benziyor diyor.'],[4,'Dev kemikleri inceledim. Bu hayvan bir şeyden kaçarken ölmüş. Neden?'],[5,'Korda börek pişirdim. Üç dakikada oldu, tadı biraz kükürt.'],[6,'Dayı’nın kasasını bulduk. Paraların altında bir çocuk resmi var: kırmızı bir kalp.'],[7,'Haritam burada bitiyor. Dayı kapıyı bizi durdurmak için değil, korumak için kapatmış.'],[0,'Kara camda kendimi gördüm. Arkamda bir ışık vardı, kırmızı ve sakin.'],[1,'Mantarlara şarkı söyledik. Aşağıdaki nabız yavaşladı, hepimiz duyduk.'],[4,'Kalp kızgın değil, korkuyor. Her patlamada biraz daha hızlı atıyor.'],[7,'Onu susturma, uyut. Şarkımızın sözleri bu notlarda, sırayla oku.']];
+const NOT=[[0,'Sekiz kişi indik. Dayı “dibe inmeyin” dedi, nedenini söylemedi.'],[1,'Çorba hazır. Veli bakırları altın diye cebine doldurdu, hâlâ gülüyoruz.'],[2,'Vagonun freni tutmuyor. Tamir ederim dedim, vagonu bir daha gören olmadı.'],[3,'Kristaller mırıldanıyor. Defne, kalp atışına benziyor diyor.'],[4,'Dev kemikleri inceledim. Bu hayvan bir şeyden kaçarken ölmüş. Neden?'],[5,'Korda börek pişirdim. Üç dakikada oldu, tadı biraz kükürt.'],[6,'Dayı’nın kasasını bulduk. Paraların altında bir çocuk resmi var: kırmızı bir kalp.'],[7,'Haritam burada bitiyor. Dayı kapıyı bizi durdurmak için değil, korumak için kapatmış.'],[0,'Kara camda kendimi gördüm. Arkamda bir ışık vardı, kırmızı ve sakin.'],[1,'Mantarlara şarkı söyledik. Aşağıdaki nabız yavaşladı, hepimiz duyduk.'],[4,'Kalp kızgın değil, korkuyor. Her patlamada biraz daha hızlı atıyor.'],[7,'Onu susturma, uyut. Şarkımızın sözleri bu notlarda, sırayla oku.']];
 // ıvır zıvır: her katta iki tür, kazarken çıkar; yirmi dördü tamamlanınca çift maden şansı iki kat olur
 const IVIR=['Paslı kaşık','Tek eldiven','Kilden ördek','Çamurlu çizme','Kırık fener','Taş gözlük','Mor bilye','Kristal bardak','Fosil kurabiye','Dev tırnak','Yanık tava','Erimiş mum','Dayı’nın terliği','Bıyık tarağı','Kokulu çorap','Çürük yumurta','Kara ayna','Cam çatal','Mantar şemsiye','Işıklı şapka','Ay çöreği','Uçan düğme','Sıcak düdük','Kırmızı makara'];
 // yeni turun ocak kuralları: kalp yatışınca üçünden biri seçilir
@@ -324,10 +323,11 @@ class Oyun{
   const uc=g.y<0&&s.yakit>0;const hx=g.x*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:7));
   if(uc){this.vy-=(16+16*this.agir)*dt;this.ruzBak(dt,this.vy<=-V*.9&&Math.abs(this.vx)<V*.35);this.vy=Math.max(-V*(1+.5*this.ruz),this.vy);this.ucus=1}else if(g.x&&!yer0)this.ucus=.5;if(!uc)this.ruzBak(dt,false);
   const dal=g.y>0&&!yer0,tuy=this.kat==10||s.kur===2; // aşağı itince dalar, motoru güçlü olan daha hızlı iner
-  const ay=tuy;this.vy=Math.min(dal?Math.max(17,V):ay?5.5:17,this.vy+(dal?22:ay?5:12.5)*dt);
+  const ay=tuy,suz=!yer0&&g.x&&!g.y&&s.yakit>0&&(this.vs||0)<5&&!this.firla&&(this.vy>=0||this.itti);if(uc)this.itti=1;else if(this.vy>=0)this.itti=0; // havada yalnız yana gidiyorsa hızı söner, yavaşça süzülür; sert düşüşü kurtarmaz
+  if(suz)this.vy+=((ay?1.8:2.8)-this.vy)*Math.min(1,dt*8);else this.vy=Math.min(dal?Math.max(17,V):ay?5.5:17,this.vy+(dal?22:ay?5:12.5)*dt);
   const bc=this.bacada;if(bc&&g.y<=0){if(!this.buhar){this.buhar=1;this.olay('baca',{x:bc.x,y:s.py});bc.g=1}this.vy=Math.max(-19,this.vy-70*dt);this.ucus=0;s.px+=(bc.x-s.px)*Math.min(1,dt*6)*(g.x?0:1)}else if(!bc)this.buhar=0;
   if(this.suda&&this.vy>2.4){this.vy=2.4;this.vs=0}
-  if(uc||this.vy<=0){this.vs=Math.max(0,this.vy);if(this.vy<=0)this.firla=0}else this.vs=Math.min(34,(this.vs||0)+12.5*dt);if(!s.ders.dusme&&s.sev<20&&!tuy&&this.vs>5&&s.py>1&&!this.firla&&!this.dolu(this.cx,this.cy+1)&&!this.dolu(this.cx,this.cy+2)){this.olay('hizli');s.ders.dusme=1;this.ilkD=this.t} // vs: serbest düşüş hızı
+  if(uc||suz||this.vy<=0){this.vs=Math.max(0,this.vy);if(this.vy<=0)this.firla=0}else this.vs=Math.min(34,(this.vs||0)+12.5*dt);if(!s.ders.dusme&&s.sev<20&&!tuy&&this.vs>5&&s.py>1&&!this.firla&&!this.dolu(this.cx,this.cy+1)&&!this.dolu(this.cx,this.cy+2)){this.olay('hizli');s.ders.dusme=1;this.ilkD=this.t} // vs: serbest düşüş hızı
   // kuyudan geçerken yana itiyorsa bir karelik tünelin ağzına tutunur, önünden kayıp gitmez
   if(!yer0&&!s.dev&&Math.abs(g.x)>.45&&Math.abs(g.x)>Math.abs(g.y)*.7){const d=Math.sign(g.x),X=this.cx+d,yy=s.py+this.vy*dt,Y=Math.round(yy);if(Y>0&&Math.abs(yy-Y)<.32&&Math.abs(s.px-this.cx)<.25&&!this.dolu(X,Y)&&this.dolu(X,Y+1)&&this.dolu(X,Y-1)){s.py+=(Y-s.py)*Math.min(1,dt*24);this.vy=this.vs=this.firla=0;this.vx=d*Math.max(Math.abs(this.vx),3)}}
   // yatay
@@ -353,7 +353,7 @@ class Oyun{
  // mıknatıs: kazılan karenin yanındaki madenler gelir, yerleri boşalır
  cek(x,y){const s=this.s,R=s.sv.ambar>10?2:1;for(let b=-R;b<=R;b++)for(let a=-R;a<=R;a++){if(Math.abs(a)+Math.abs(b)>R||!(a||b))continue;const c=this.c(x+a,y+b);if(isMaden(c)&&this.adet<this.v('ambar')){this.kir(x+a,y+b);this.olay('cekildi',{x:x+a,y:y+b,c})}}}
  kir(x,y){const s=this.s,c=this.c(x,y);this.koy(x,y,'.');this.olay('kir',{x,y,c});
-  if(isMaden(c)&&s.sv.ambar>2&&this.adet>=this.v('ambar')){const u=Object.keys(s.yuk).filter(k=>s.yuk[k]>0).sort()[0];if(u&&u<c){if(!--s.yuk[u])delete s.yuk[u];this.olay('elendi',{x,y,u,c})}}
+  if(isMaden(c)&&s.sv.ambar>2&&this.adet>=this.v('ambar')){const L=this.lazim,u=Object.keys(s.yuk).filter(k=>s.yuk[k]>0&&!L.has(k)).sort()[0];if(u&&u<c){if(!--s.yuk[u])delete s.yuk[u];this.olay('elendi',{x,y,u,c})}}
   if(isMaden(c)&&s.sv.depo>2)s.yakit=Math.min(this.v('depo'),s.yakit+this.v('depo')*.004);
   if(isMaden(c)){if(this.adet<this.v('ambar')){const lavli=this.kat==5&&[1,2,3,4].some(k=>this.c(x+DX[k],y+DY[k])=='L'),n=(lavli||this.bay>0||this.r()<(s.ivTam?.1:.05))&&this.adet+1<this.v('ambar')?2:1;s.yuk[c]=(s.yuk[c]||0)+n;s.puan+=MADEN[c].p*s.tur*n;this.sayac('m_'+c,n);this.sayac('parca',n);this.xpAl((1+HAM.indexOf(c))*n);
    if(this.inis){this.inis.n+=n;this.inis.d+=this.deger(c)*n}this.olay('maden',{x,y,c,n});if(!this.yetti&&this.yeter){this.yetti=1;this.olay('yetti',{})}this.dmrBak(x,y)}else this.olay('dolu',{x,y,c})}
@@ -405,7 +405,7 @@ class Oyun{
  xpAl(n){if(!this.acik('defter'))return;const s=this.s;s.xp+=n*this.iyi(5);while(s.sev<50&&s.xp>=sevXp(s.sev)){s.xp-=sevXp(s.sev);s.sev++;this.olay('seviye',{n:s.sev,u:USTALIK[s.sev]})}}
  // ---- kaynakçı: uç başına bir parti; süre oyun içinde akar, kazarken de sürer. Maden ambardan, yüzey deposundan ve raftan alınır
  get firKap(){return FIRIN.kap[this.s.firin.l]}get firGoz(){return FIRIN.goz[this.s.firin.l]}
- firSure(n,i){const l=this.s.sev;return Math.round((20+n*.9+i*5)*(l>=40?.6:l>=15?.8:1)*this.iyi(1))}
+ firSure(n,i){const l=this.s.sev;return Math.round((120+n*1.5+i*14)*(l>=40?.6:l>=15?.8:1)*this.iyi(1))}
  get stok(){const T={...this.satilik};for(const c in this.s.raf)T[c]=(T[c]||0)+this.s.raf[c];return T}
  // tarif, içindeki en derin maden ilk kez bulununca görünür
  tarifVar(u){return(this.s.say['m_'+urDerin(u)]||0)>0||this.s.derin>MADEN[urDerin(u)].m+60}
@@ -454,8 +454,10 @@ class Oyun{
  // sıradaki en yakın şey: paralıysa f, malzemeliyse m dolu gelir. o: ne kadarı tamam (0-1)
  get sirada(){const s=this.s;let en=null;for(const k of this.parcalar){const l=s.sv[k]+1;if(l>=PARCA[k].v.length)continue;const m=this.istek(k),f=this.fiyat(k);const o=m.length?m.reduce((t,q)=>t+Math.min(q[1],q[2]),0)/m.reduce((t,q)=>t+q[1],0):Math.min(1,s.para/f),z=m.length?1e8*(l+1-o):f;if(!en||z<en.z)en={t:'parca',k,l,f,m:m.length?m:null,o,z}}
   if(!en&&YAPI[s.koy])en={t:'koy',f:YAPI[s.koy].f,m:null,o:Math.min(1,s.para/YAPI[s.koy].f)};return en}
- // malzemeli hedefte eksik halka: {mal, n (kaç tane daha), urun (yapılacak parça), un, maden, mn}
- get eksik(){const q=this.sirada;if(!q||!q.m)return null;const e=q.m.find(q=>q[2]<q[1]);if(!e)return null;const mal=e[0],n=e[1]-e[2];let u=null;for(const[id,a]of Object.entries(MAL[mal].v)){const d=a*n-(this.s.urun[id]||0);if(d>0){u={urun:id,un:d};break}}if(!u)return{mal,n};const T=this.stok;for(const[c,a]of Object.entries(URUN[u.urun].y)){const d=a*u.un-(T[c]||0);if(d>0)return{mal,n,...u,maden:c,mn:d}}return{mal,n,...u}}
+ // malzemeli hedefte eksik halka: {mal, n (kaç tane daha), urun (yapılacak parça), un, maden, mn}. Kaynakta duranlar da sayılır; yalnız onlar bekleniyorsa pisen:1. Yalnız {mal,n}: köyde takas edilebilir
+ get eksik(){const q=this.sirada;if(!q||!q.m)return null;const e=q.m.find(q=>q[2]<q[1]);if(!e)return null;const mal=e[0],n=e[1]-e[2];let u=null,pis=0;for(const[id,a]of Object.entries(MAL[mal].v)){let d=a*n-(this.s.urun[id]||0);if(d>0)for(const f of this.s.firin.y)if(f&&f.id==id){d-=f.n;pis=1}if(d>0){u={urun:id,un:d};break}}if(!u)return pis?{mal,n,pisen:1}:{mal,n};const T=this.stok;for(const[c,a]of Object.entries(URUN[u.urun].y)){const d=a*u.un-(T[c]||0);if(d>0)return{mal,n,...u,maden:c,mn:d}}return{mal,n,...u}}
+ // sıradaki parçanın tariflerinde geçen madenler: elek bunları atmaz
+ get lazim(){const L=new Set,q=this.acik('kaynak')&&this.sirada;for(const[m,n,v]of q&&q.m||[])if(v<n)for(const u in MAL[m].v)for(const c in URUN[u].y)L.add(c);return L}
  // yanında durulan istasyona basmak. dönen değer: iş görüldü mü
  bas(){const s=this.s,k=this.bina;if(s.mod!='oyun')return false;
   if(k=='kayit'){this.hizmet=1;this.olay('kayit',{ok:!this.caresiz});return true}
@@ -499,7 +501,7 @@ class Oyun{
  get tamirB(){return TAMIR_F*this.iyi(2)}
  tamirF(){return Math.ceil((this.v('govde')-this.s.can)*this.tamirB-1e-6)}
  tamirAl(l=1e9){const s=this.s,n=Math.min(this.tamirF(),l,s.para);if(n<1)return false;s.can=Math.min(this.v('govde'),s.can+n/this.tamirB);if(!this.tamirF())s.can=this.v('govde');s.para-=n;return true}
- fiyat(k,l=this.s.sv[k]+1){if(l>PARA_SON)return 0;const f=(PARCA[k].f||FY)[l];return l>4?Math.round(f*(FARK[k]||1)*ZAM[l]/10000)*10000:f}
+ fiyat(k,l=this.s.sv[k]+1){return FY[k][l]||0}
  // son kayıttan beri birikmiş emek: alınan parça ya da sekiz dakikadan uzun oyun
  get emek(){const s=this.s;return(s.kzA||0)>0||s.sure-(s.kzT||0)>480}
  al(k){const s=this.s,l=s.sv[k]+1,f=this.fiyat(k),m=this.istek(k);if(l>=PARCA[k].v.length||!this.parcaAcik(k)||s.para<f||m.some(q=>q[2]<q[1]))return false;for(const[id,n]of m){s.mal[id]-=n;if(!s.mal[id])delete s.mal[id]}s.para-=f;s.sv[k]=l;s.kzA=(s.kzA||0)+1;if(k=='depo')s.yakit=this.v('depo');if(k=='govde')s.can=this.v('govde');this.yetti=0;this.olay('aldi',{k});return true}
@@ -560,4 +562,4 @@ class Oyun{
 const yeniTur=(s,kur=null)=>{const o=yeniKayit(undefined,{...HEPSI});Object.assign(o,{puan:s.puan,tur:Math.min(99,s.tur+1),boya:s.boya,rk:s.rk,not:s.not,ivir:s.ivir,ivTam:s.ivTam,eser:s.eser,kupa:s.kupa||[],bit:(s.bit||0)+1,ders:Object.fromEntries(Object.entries(s.ders).filter(([k])=>!/^k(at|api)\d/.test(k))),kur,para:5000});const l=s.koy>=YAPI.length?5:3;for(const k in o.sv)o.sv[k]=l;if(o.kur===4)o.esya.dinamit+=3;o.yakit=PARCA.depo.v[l];o.can=PARCA.govde.v[l];for(let i=0;i<EN*BOY;i++){if(o.H[i]=='R'&&o.eser[katOf(i/EN|0)]||o.H[i]=='N'&&o.not[katOf(i/EN|0)])o.H[i]='#'}kuralH(o,rasgele(o.tohum^31));return o};
 // bu turda seçilebilecek üç kural: önce hiç oynanmamışlar
 const kuralSec=s=>{const r=rasgele(s.tohum^5),L=KURAL.map((_,i)=>[(s.kupa||[]).includes(i)?2:s.kur===i?1:0,r(),i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return L.slice(0,3).map(q=>q[2])};
-if(typeof module!='undefined')module.exports={KURAL,kuralSec,BEKCI,AT,KAPI_K,ninniTam,URUN,URK,urDerin,MAL,MALK,OZ,ISTEK,PARA_SON,ACILIS,BAC,binaAcik,RAF,YAPS,TAK,YET,NOT,IVIR,YER_AD,dunya,KEMIK,tamamla,YAPI,EV_F,EVX,KOY_X,sipSil,sur6,kayit5,DEPO,DEPO_X,ESER,KURT,HEDEF,HODUL,FIRIN,ISI_Y,KSIN,KALP_Y,ODA_A,sevXp,genislet,enkazBirak,GAZ_Y,BAS_X,KEN,YAK,Oyun,yeniKayit,yeniTur,MADEN,HAZINE,PARCA,ESYA,BINA,EN,BOY,ODA_Y,DX,DY,isMaden,katOf,HAM};
+if(typeof module!='undefined')module.exports={FY,ACILIS,KURAL,kuralSec,BEKCI,AT,KAPI_K,ninniTam,URUN,URK,urDerin,MAL,MALK,OZ,ISTEK,PARA_SON,BAC,binaAcik,RAF,YAPS,TAK,YET,NOT,IVIR,YER_AD,dunya,KEMIK,tamamla,YAPI,EV_F,EVX,KOY_X,sipSil,sur6,kayit5,DEPO,DEPO_X,ESER,KURT,HEDEF,HODUL,FIRIN,ISI_Y,KSIN,KALP_Y,ODA_A,sevXp,genislet,enkazBirak,GAZ_Y,BAS_X,KEN,YAK,Oyun,yeniKayit,yeniTur,MADEN,HAZINE,PARCA,ESYA,BINA,EN,BOY,ODA_Y,DX,DY,isMaden,katOf,HAM};
