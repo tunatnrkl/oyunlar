@@ -40,7 +40,7 @@ function oyna(no){const o=new K.Oyun(K.yeniKayit(TOH?+TOH+no:undefined)),s=o.s;o
  const say={gozYok:0,satilik:0,dar:{},darM:{},sure:{}},para={};const topla=()=>{for(let i=0;i<4;i++)o.firinAl(i)};
  while(t<SAAT*3600){s.sure=Math.max(s.sure,t);if(!s.yakit&&!s.para&&!o.satDeger)s.para=5;o.yakitAl(Math.max(0,o.v('depo')*.5-s.yakit));const ek=kasaba(o,say,yaz);t+=ek;
   o.yakitAl();
-  const hz=s.sv.govde>=(s.yendi?10:6)&&s.sv.sogutucu>=(s.yendi?11:4)&&s.sv.motor>4;let sav=0;o.ist={};
+  const hz=s.sv.govde>=(s.yendi?10:6)&&s.sv.sogutucu>=(s.yendi?11:K.ISI_Y.findIndex(q=>q>K.ODA_A))&&s.sv.motor>4;let sav=0;o.ist={};
   if(!s.yendi&&hz&&o.acik('market')&&s.derin>=430&&(s.para>330000||s.esya.buyuk>19)){sav=1;while(s.esya.tamir<10&&o.esyaAl('tamir'));while(s.esya.buyuk<32&&o.esyaAl('buyuk'));}
   const son=s.yendi&&hz&&K.ninniTam(s)&&s.sv.govde>10;/* her şey hazırsa son iniş için para biriktirir */if(son&&(s.para>3e6||s.esya.yildiz>19)){sav=2;while(s.esya.tamir<30&&o.esyaAl('tamir'));while(s.esya.yildiz<24&&o.esyaAl('yildiz'));}
   if(!sav)for(;!son;){const L=o.parcalar.filter(k=>o.fiyat(k)>0&&s.sv[k]+1<PARCA[k].v.length).map(k=>[o.fiyat(k),k,()=>o.al(k)]);for(const k of['market','kaynak','koy'])if(s.acik[k]==1){const f=K.ACILIS.find(a=>a.k==k).f;L.push([f*.6,'arsa '+k,()=>o.kur(k),f])}
