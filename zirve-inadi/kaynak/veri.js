@@ -1,6 +1,6 @@
 // Zirve İnadı: bütün sayılar ve metinler. Denge ayarı yalnızca bu dosyadan yapılır.
 const V = {
-  SURUM: 3,
+  SURUM: 4,
   EN: 48, BOY: 700, KARE_M: 4, KOY_BOY: 4,
   OYUK: .3, OYUK_YOL: .6, DINLEN: .5, // kaya yüzünde oyuk sıklığı, ana yolda sıklık, derin oyukta gücün dolduğu sınır
 
@@ -23,6 +23,11 @@ const V = {
     dil: { ad: 'Tüccar dili', is: 'Satış', kat: .08, r: 'yuzuk' }, dugum: { ad: 'Usta düğüm', is: 'İp uzunluğu', kat: .1, r: 'ipek' }, kan: { ad: 'Sıcak kan', is: 'Soğuğa dayanma süresi', kat: .15, r: 'mont' },
   },
   ASANSOR_DAG: 3, ASANSOR_FIYAT: 12000, ASANSOR_HIZ: 14, // yük asansörü bu dağda açılır; saniyede kare
+  // ---- ip ve istasyon ---- bir yedek ip + bir bağlama takımı = bir istasyon. Fiyat metreyle doğru orantılı, dağa göre
+  IP_METRE: [1, 3, 6, 10, 14, 22, 36, 60], TAKIM_FIYAT: [40, 150, 350, 700, 1200, 2200, 4000, 7000], TEDARIK_EN: 40,
+  ILK_IP: 5, ILK_TAKIM: 4,                               // her yeni dağa en az bununla başlanır
+  IN_HIZ: 60, CIK_HIZ: 42, CIK_GUC: .25,                 // istasyonlar arası saniyede kare; çıkışın güç payı (tırmanışa göre)
+  KAY_METRE: 10000, KAY_CAN: .04, KAY_ARA: 14,             // eldivensiz 100 metrede kayma: rakım / 10000; düşünce giden can; düşüşten sonra güvenli hamle
   BAG_SURE: .9,                                          // düğüm atma süresi
 
   // ---- taşlar (1 numaradan başlar) ----
@@ -72,11 +77,13 @@ const V = {
       yetenek: { 4: 'Tutunup dururken güç az az dolar', 8: 'Güç biterken bir yudum daha', 12: 'İnce hava fazladan güç yemez' } },
     canta: { ad: 'Çanta', is: 'Taşıma yeri', birim: '', deger: [7, 14, 27, 48, 78, 120, 150, 182, 216, 252, 290, 330], fiyatKat: 1.05, ozel: 'yama',
       yetenek: { 4: 'Düşersen yükün dörtte üçü kalır', 8: 'Yük botlara %25 hafif gelir', 12: 'Düşersen yükün hepsi kalır' } },
+    eldiven: { ad: 'Eldiven', is: 'Kayma ihtimalini düşürür', on: '%', birim: '', deger: [0, 20, 36, 49, 59, 67, 74, 79, 83, 87, 89, 91], fiyatKat: .7, ozel: 'recine',
+      yetenek: { 4: 'Düşünce canın yarı yarıya az gider', 8: 'İstasyona çıkmak güç yemez', 12: 'Düşünce canın hiç gitmez' } },
     ip: { ad: 'İp ve kask', is: 'En çok can ve ip boyu', birim: '', deger: [10, 18, 32, 52, 82, 120, 175, 250, 350, 480, 650, 850], uzun: [14, 17, 20, 24, 28, 33, 38, 44, 50, 57, 65, 75], fiyatKat: .85, ozel: 'ipek',
       yetenek: { 4: 'Düğümü üç kat hızlı atarsın', 8: 'Her çıkışta bir ölümcül darbeden kurtarır', 12: 'Islak kaya hiç can yakmaz' } },
   },
-  PARCA_SIRA: ['kazma', 'matara', 'canta', 'bot', 'ip', 'mont'],
-  FIYAT: [0, 0, 800, 3300, 8500, 36000, 150000],
+  PARCA_SIRA: ['kazma', 'matara', 'canta', 'mont', 'eldiven', 'bot', 'ip'],
+  FIYAT: [0, 0, 800, 2400, 7000, 20000, 75000],
 
   // ---- atölye ----
   ESYA: {
@@ -107,12 +114,13 @@ const V = {
     kaztuyu: { ad: 'Kaz tüyü', ic: { bros: 1, kupe: 1 }, parca: 'mont' },
     taban: { ad: 'Dikenli taban', ic: { can: 2, kolye: 1 }, parca: 'bot' },
     suzgec: { ad: 'Hava süzgeci', ic: { bros: 1, toka: 2 }, parca: 'matara' },
+    recine: { ad: 'Çam reçinesi', ic: { kupe: 1, kolye: 2 }, parca: 'eldiven' },
     yama: { ad: 'Deri yama', ic: { kolye: 3, toka: 1 }, parca: 'canta' },
     ipek: { ad: 'İpek ip', ic: { bros: 1, yuzuk: 2 }, parca: 'ip' },
   },
   ISTEK: { // 7-12. seviyelerin istediği malzeme
-    7: { kece: 15 }, 8: { percin: 3 }, 9: { percin: 2, karabina: 1, ozel: 2 },
-    10: { karabina: 3, tel: 3, ozel: 2 }, 11: { tel: 4, kayis: 4, ozel: 3 }, 12: { kayis: 4, makara: 5, ozel: 3, kanca: 2 },
+    7: { kece: 9 }, 8: { percin: 2 }, 9: { percin: 2, karabina: 1, ozel: 1 },
+    10: { karabina: 1, tel: 1, ozel: 1 }, 11: { tel: 1, kayis: 1, ozel: 1 }, 12: { kayis: 1, makara: 1, ozel: 1, kanca: 1 },
   },
 
   // ---- köy ---- (x: dükkânın ortası)

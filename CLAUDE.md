@@ -50,7 +50,8 @@ Kurallar, sınamalar ve ölçülen denge `zirve-inadi/README.md` içindedir. `in
 
 ### Kullanıcının istekleri
 - Dağa tırmanma oyunu. Arka plan baştan sona dağ yüzü; joystick ile oyuktan oyuğa tırmanılır, asıl mekanik budur. Maden kazma kalır. Zıplama yok (kullanıcı kaldırttı).
-- İp belli uzunlukta; bağlanmazsa yukarı gidilmez, inerken ipten tek seferde en aşağı sarkılır, seviyeyle uzar.
+- İp ve bağlama takımı satın alınır, istasyon kurdukça biter; ip fiyatı uzunluğuyla orantılı. İstasyon istasyon inilir, çıkılır; çıkmak biraz yavaş. Son istasyondan en çok bir ip boyu gidilir, tutan ip bağlanmaz.
+- Mont yükselmeden yükseğe çıkılmaz. Yükseldikçe kayma artar, eldiven düşürür. Düşeni son istasyon tutar, ip boyu kadar düşer, istasyona geri çıkabilir.
 - Prestij: toplam 8 dağ, ilki kısa, her biri öncekinden uzun. Kamp ancak yerine varınca kurulur. Yük asansörü 2. ya da 3. dağda açılır (şimdi 3).
 - Bütün düğmeler temaya uygun ama sade; oyuklar net seçilir; çadır, aşevi ve öteki binalar güzel durur.
 - Yeni özellik fikirleri önce madde madde sorulur, kullanıcı seçmeden eklenmez.
@@ -64,9 +65,9 @@ Kurallar, sınamalar ve ölçülen denge `zirve-inadi/README.md` içindedir. `in
 - Oyun: https://claude.ai/artifact/AUr3bQPQa21LVWg2A7DSe7
 
 ### Durum
-- Son güncelleme: ip ve sarkma, 8 dağ ve inat puanı, kamp yerleri, yük asansörü, yeni köy binaları ve düğmeler.
+- Son güncelleme: satın alınan ip ve bağlama takımı, istasyonlar arası iniş ve çıkış, kayma ve eldiven, düşünce ipte asılı kalma.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
-- Bilinen eksik: 6. dağ 5. dağdan kısa sürüyor; yeniliksiz en uzun boşluk 21–43 dakika; telefonda akıcılık bilinmiyor.
+- Bilinen eksik: 6. dağ 5. dağdan kısa sürüyor; rahat bot 10 yerine 8,5 saatte bitiriyor; yeniliksiz en uzun boşluk 13–31 dakika; telefonda akıcılık bilinmiyor.
 - Kullanıcıya yeni özellik listesi sunuldu, seçimi bekleniyor.
 
 ## İlmek (`ilmek/`)

@@ -146,13 +146,13 @@ const K = (() => {
   }
 
   // ---------- oyun durumu ----------
-  const BASLA = () => ({ kazma: 1, mont: 1, bot: 1, matara: 1, canta: 1, ip: 1 });
+  const BASLA = () => ({ kazma: 1, mont: 1, eldiven: 1, bot: 1, matara: 1, canta: 1, ip: 1 });
   function yeni(tohum, tur, kural, dag, eksik) {
     const h = uret(tohum, dag, eksik);
     const o = {
       surum: v.SURUM, tohum, tur: tur || 1, kural: kural == null ? -1 : kural, dag: dag || 1, zirve: false, ipler: [], sepet: [], asansor: false, inat: {}, puan: 0, ...h,
       para: 0, canta: {}, sandik: {}, esya: {}, malzeme: {}, sev: BASLA(),
-      acik: { cadir: 1, asevi: 1, tarti: 1, dukkan: 1 }, arsa: {}, parcaAcik: { kazma: 1, matara: 1, canta: 1 },
+      acik: { cadir: 1, asevi: 1, tarti: 1, dukkan: 1 }, arsa: {}, parcaAcik: { kazma: 1, matara: 1, canta: 1, mont: 1, eldiven: 1 }, ipStok: 2, takim: 1,
       acilis: 0, sonAcilis: -999, goz: [null, null, null], takasSay: 0, tuket: { fisek: 0, corba: 0, sargi: 0 },
       kampOn: v.DAG[(dag || 1) - 1].kamp.map(() => false), yardim: [false, false, false, false],
       eser: Array(12).fill(false), notlar: Array(12).fill(false), kurtar: Array(8).fill(false), bekci: [false, false, false, false], tasGor: {}, bolgeGor: 0,
@@ -187,20 +187,53 @@ const K = (() => {
     const d4 = Math.abs(ax) > Math.abs(ay) ? (ax > 0 ? 1 : 3) : ay > 0 ? 0 : 2;
     if (m !== null && (e === null || mp > ep - .02)) return m; if (e !== null) return e; return d4;
   }
-  // ---------- ip ---------- düğümler dağda kalır; en üst düğümden bir ip boyu yukarısı çıkılabilen en yüksek yerdir
+  // ---------- ip ---------- istasyonlar dağda kalır; bir istasyondan her yöne en çok bir ip boyu gidilir
   const inat = (o, k) => 1 + (o.inat[k] || 0) * v.INAT[k].kat;
   const ipUzun = o => Math.round(v.PARCA.ip.uzun[o.sev.ip - 1] * inat(o, 'dugum') * (o.kurtar[5] ? 1.15 : 1));
-  function ipUst(o) { let y = 0; for (const q of o.ipler) if (q[1] > y) y = q[1]; for (const n of o.nesne) if (n.t === 'kamp' && o.kampOn[n.k] && n.y > y) y = n.y; return y; }
-  const ipSinir = o => ipUst(o) + ipUzun(o), ipKalan = o => Math.max(0, ipSinir(o) - o.d.y);
-  const baglanir = o => { const d = o.d; return d.y > 1 && !d.hat && !(d.bag > 0) && !o.bk && d.y - ipUst(o) >= 2; };
-  function bagla(o) { if (!baglanir(o)) return false; o.d.bagIst = true; return true; } // hamle bitince düğüm atılır
-  function ipYolu(o, x, y) { // dağcıdan köye, düğümlerden geçen sarkma yolu
-    const l = [[x, y]]; let s = y; for (const q of o.ipler.concat(o.nesne.filter(n => n.t === 'kamp' && o.kampOn[n.k]).map(n => [n.x, n.y])).filter(q => q[1] < y).sort((a, b) => b[1] - a[1])) if (q[1] < s - 1) { l.push([q[0], q[1]]); s = q[1]; } l.push([Math.max(1, Math.min(EN - 2, l[l.length - 1][0])), 0]); return l;
+  function duraklar(o) { // bütün istasyonlar ve kurulu kamplar, aşağıdan yukarı: [x, y]
+    let n = o.ipler.length * 16; for (let i = 0; i < o.kampOn.length; i++) if (o.kampOn[i]) n += 1 << i; const c = o._dk; if (c && c.n === n && c.a === o.ipler) return c.l;
+    const l = o.ipler.concat(o.nesne.filter(q => q.t === 'kamp' && o.kampOn[q.k]).map(q => [q.x, q.y])).sort((a, b) => a[1] - b[1] || a[0] - b[0]).filter((q, i, d) => !i || q[0] !== d[i - 1][0] || q[1] !== d[i - 1][1]); o._dk = { n, a: o.ipler, l }; return l;
   }
-  function hatYer(o) { // ipte ya da hatta gidenin yeri: [x, y]
-    const h = o.d.hat, f = Math.min(1, 1 - Math.max(0, h.t) / h.sn), e = f * f * (3 - 2 * f); if (!h.yol) return [o.d.x + (h.x - o.d.x) * e, o.d.y + (h.y - o.d.y) * e];
-    const y = h.yol[0][1] * (1 - e); let i = 0; while (i < h.yol.length - 2 && h.yol[i + 1][1] > y) i++; const a = h.yol[i], b = h.yol[i + 1], u = (a[1] - y) / Math.max(.01, a[1] - b[1]); return [a[0] + (b[0] - a[0]) * Math.min(1, u), y];
+  const uzak = (q, x, y) => Math.hypot(q[0] - x, q[1] - y);
+  function kalanYer(o, x, y) { const L = ipUzun(o); let e = L - y; for (const q of duraklar(o)) { if (Math.abs(q[1] - y) > L - e) continue; const u = L - uzak(q, x, y); if (u > e) e = u; } return e; } // o kareye varınca ipten kalan
+  const menzilde = (o, x, y) => kalanYer(o, x, y) >= -.3, ipKalan = o => Math.max(0, kalanYer(o, o.d.x, o.d.y));
+  const ipUst = o => { const l = duraklar(o); return l.length ? l[l.length - 1][1] : 0; };
+  function tutan(o) { // dağcıyı tutan istasyon: ip boyundaki, ondan yukarıda olmayan en son istasyon; yoksa yukarıdaki en yakın
+    const d = o.d, L = ipUzun(o) + .5, l = duraklar(o); for (let i = l.length - 1; i >= 0; i--) if (l[i][1] <= d.y && uzak(l[i], d.x, d.y) <= L) return l[i]; if (d.y <= L && !l.some(q => uzak(q, d.x, d.y) <= L)) return null; let e = null, u = L; for (const q of l) { const a = uzak(q, d.x, d.y); if (a <= u) { u = a; e = q; } } return e;
   }
+  const durakta = o => duraklar(o).findIndex(q => q[0] === o.d.x && q[1] === o.d.y);
+  function altDurak(o) { const l = duraklar(o), i = durakta(o); if (i >= 0) return i ? l[i - 1] : [o.d.x, 0]; const t = tutan(o); if (t && t[1] <= o.d.y) return t; for (let k = l.length - 1; k >= 0; k--) if (l[k][1] < o.d.y) return l[k]; return [o.d.x, 0]; }
+  function ustDurak(o) { const l = duraklar(o), i = durakta(o); if (o.d.y === 0) return l[0] || null; if (i >= 0) return l[i + 1] || null; const L = ipUzun(o) + 2; for (const q of l) if (q[1] > o.d.y && uzak(q, o.d.x, o.d.y) <= L) return q; if (o.d.asili) { let e = null; for (const q of l) if (!e || uzak(q, o.d.x, o.d.y) < uzak(e, o.d.x, o.d.y)) e = q; return e; } return null; }
+  const baglaHak = o => Math.max(0, Math.min(o.ipStok - 1, o.takim)); // bir ip hep dağcıyı tutar, o bağlanmaz
+  function bagEngel(o) { const d = o.d; if (d.y < 2 || d.hat || d.bag > 0 || o.bk) return 'yer'; if (duraklar(o).some(q => uzak(q, d.x, d.y) < 3)) return 'yakin'; return o.ipStok < 2 ? 'ip' : o.takim < 1 ? 'takim' : null; }
+  const baglanir = o => !bagEngel(o);
+  function bagla(o) { const e = bagEngel(o); if (e) { if (e !== 'yer') olay(o, 'bagYok', { e }); return false; } o.d.bagIst = true; return true; } // hamle bitince istasyon kurulur
+  function kayittan(o, f) { const c = JSON.parse(o.kayit); f(c); o.kayit = JSON.stringify(c); }
+  const ipFiyat = o => Math.round(ipUzun(o) * v.KARE_M * v.IP_METRE[o.dag - 1]), takimFiyat = o => v.TAKIM_FIYAT[o.dag - 1];
+  const veresiye = o => koyde(o) && !baglaHak(o) && o.para < (o.ipStok < 2 ? ipFiyat(o) : 0) + (o.takim < 1 ? takimFiyat(o) : 0) && ![o.canta, o.sandik, o.esya].some(c => Object.values(c).some(n => n > 0)); // elinde hiçbir şey kalmayana dükkâncı bir istasyonluk malzeme verir
+  function armagan(o) { if (!veresiye(o)) return false; o.ipStok = Math.max(2, o.ipStok); o.takim = Math.max(1, o.takim); o.kayit = koyYaz(o); olay(o, 'aldi', { q: 'takim' }); return true; }
+  function tedarik(o, k, n) { // köyde yedek ip ya da bağlama takımı alır; aldığı anda kaydedilir
+    if (!koyde(o)) return 0; const ad = k === 'ip' ? 'ipStok' : 'takim', f = k === 'ip' ? ipFiyat(o) : takimFiyat(o); n = Math.min(n, v.TEDARIK_EN - o[ad], Math.floor(o.para / f)); if (n <= 0) return 0; o.para -= n * f; o[ad] += n; o.kayit = koyYaz(o); olay(o, 'aldi', { q: k }); return n;
+  }
+  // kayma ihtimali 100 metre (25 hamle) içindir; ekranda da bu sayı yazar
+  const kayma = (o, y) => Math.min(.95, metre(y === undefined ? o.d.y : y) / v.KAY_METRE * (1 - v.PARCA.eldiven.deger[o.sev.eldiven - 1] / 100));
+  function acikKare(o, x, y) { for (let R = 0; R < 12; R++) { let e = null, u = 1e9; for (let b = -R; b <= R; b++) for (let a = -R; a <= R; a++) { if (Math.max(Math.abs(a), Math.abs(b)) !== R) continue; const X = x + a, Y = y + b; if (X < 0 || X >= EN || Y < 1 || Y >= TEPE || o.T[ix(X, Y)] !== BOS) continue; const k = a * a + b * b + (b > 0 ? .5 : 0); if (k < u) { u = k; e = [X, Y]; } } if (e) return e; } return null; }
+  const dusHasar = o => Math.min(Math.ceil(maxCan(o) * v.KAY_CAN * (o.sev.eldiven >= 12 ? 0 : o.sev.eldiven >= 4 ? .5 : 1)), Math.max(0, Math.ceil(o.can) - 1));
+  function dus(o, neden) { // ip tutar: istasyondan, açılmış ip kadar aşağıda asılı kalır; canı sıfırlamaz
+    const d = o.d, s = tutan(o); let yer; if (s) { const u = uzak(s, d.x, d.y); yer = acikKare(o, s[0], Math.max(2, Math.round(s[1] - u))) || s; } else yer = [d.x, 0];
+    const m = dusHasar(o), u = Math.max(1, uzak(yer, d.x, d.y)); o.can = Math.max(1, o.can - m); o.bk = null; o.say.kayma = (o.say.kayma || 0) + 1; d.tut = v.KAY_ARA; d.asili = !!s;
+    git(o, yer, .3 + u / 40, 'dus'); olay(o, 'dusme', { m, neden, y: d.y - yer[1], koy: !s });
+  }
+  function git(o, yer, sn, tur) { const d = o.d; d.hat = { t: sn, sn, x: yer[0], y: yer[1], ox: d.x, oy: d.y, tur }; d.yon = null; d.p = 0; d.kir = -1; d.bag = 0; d.bagIst = false; d.kayS = 0; d.it = 0; d.geri = 0; }
+  function koyeIn(o) { // ipten bir istasyon aşağı; ilk istasyondan sonra köy
+    const d = o.d; if (d.y === 0 || d.hat) return false; const s = altDurak(o); git(o, s, Math.max(.45, uzak(s, d.x, d.y) / v.IN_HIZ), 'in'); olay(o, 'sark'); return true;
+  }
+  const cikGuc = (o, s) => o.d.asili || o.sev.eldiven >= 8 ? 0 : uzak(s, o.d.x, o.d.y) * v.GUC_KARE * v.CIK_GUC * gucKat(o, bolge(s[1]));
+  function cik(o) { // ipten bir istasyon yukarı
+    const d = o.d; if (d.hat || o.bk || d.bag > 0) return false; const s = ustDurak(o); if (!s) return false; const g = cikGuc(o, s); if (g > 0 && g >= o.guc) { olay(o, 'cikGucsuz'); return false; }
+    o.guc -= g; if (d.y === 0) { o.cikis = Object.assign({}, o.canta); o.cikisSay++; } git(o, s, Math.max(.6, uzak(s, d.x, d.y) / v.CIK_HIZ), 'cik'); d.asili = false; olay(o, 'tirmaniyor'); return true;
+  }
+  function hatYer(o) { const d = o.d, h = d.hat, f = Math.min(1, 1 - Math.max(0, h.t) / h.sn), e = h.tur === 'dus' ? f * f : f * f * (3 - 2 * f), a = h.ox === undefined ? d.x : h.ox, b = h.oy === undefined ? d.y : h.oy; return [a + (h.x - a) * e, b + (h.y - b) * e]; } // ipte ya da hatta gidenin yeri
 
   // ---------- değerler ----------
   const sv = (o, p) => v.PARCA[p].deger[o.sev[p] - 1];
@@ -232,8 +265,8 @@ const K = (() => {
     o.can -= m; olay(o, 'zarar', { m, kaynak });
     if (o.can <= 0) { if (o.sev.ip >= 8 && !o.kurtul) { o.kurtul = true; o.can = Math.max(1, maxCan(o) * .15); olay(o, 'kurtul'); } else yik(o, kaynak); }
   }
-  const NEDEN = { guc: 'Gücün bitti, ip gevşedi.', soguk: 'Soğuk kazandı, bu seferlik.', tas: 'Kafana taş düştü.', kar: 'Kar üstüne çöktü.', sarkit: 'Sarkıt düştü.', yildirim: 'Yıldırım çarptı.', cig: 'Çığ seni sürükledi.', kayma: 'Islak kayadan kaydın.', ruzgar: 'Rüzgâr kayaya çarptı.', bekci: 'Bekçi seni aşağı yolladı.' };
-  const KOY = ['para', 'canta', 'sandik', 'esya', 'malzeme', 'sev', 'acik', 'arsa', 'parcaAcik', 'acilis', 'goz', 'takasSay', 'tuket', 'kampOn', 'yardim', 'asansor'];
+  const NEDEN = { soguk: 'Soğuk kazandı, bu seferlik.', tas: 'Kafana taş düştü.', kar: 'Kar üstüne çöktü.', sarkit: 'Sarkıt düştü.', yildirim: 'Yıldırım çarptı.', cig: 'Çığ seni sürükledi.', kayma: 'Islak kayadan kaydın.', ruzgar: 'Rüzgâr kayaya çarptı.', bekci: 'Bekçi seni aşağı yolladı.' };
+  const KOY = ['para', 'canta', 'sandik', 'esya', 'malzeme', 'sev', 'acik', 'arsa', 'parcaAcik', 'acilis', 'goz', 'takasSay', 'tuket', 'kampOn', 'yardim', 'asansor', 'ipStok', 'takim'];
   const koyYaz = o => { const c = {}; for (const k of KOY) c[k] = o[k]; return JSON.stringify(c); };
   function yik(o, kaynak) { // kayar ve son kayıttan sürer
     const d = o.d, kalan = o.sev.canta >= 12 ? 1 : o.sev.canta >= 4 ? .75 : .5, ic = {}; let n = 0;
@@ -327,9 +360,10 @@ const K = (() => {
   function hareket(o, dt, yon) {
     const d = o.d; d.son += dt;
     if (d.sersem > 0) { d.sersem -= dt; yon = null; }
-    if (d.hat) { d.hat.t -= dt; if (d.hat.t <= 0) { const h = d.hat; d.hat = null; d.x = h.x; d.y = h.y; d.yon = null; d.p = 0; olay(o, 'hatBitti'); gir(o); } return; }
+    if (d.hat) { d.hat.t -= dt; if (d.hat.t <= 0) { const h = d.hat; d.hat = null; d.x = h.x; d.y = h.y; d.yon = null; d.p = 0; if (h.tur !== 'dus') d.asili = false; olay(o, 'hatBitti', { tur: h.tur }); gir(o); } return; }
+    if (o.guc <= 0 && d.y > 0 && !o.bk && d.yon === null) { if (yon !== null && yon !== undefined && o.sure - (o._gy || -9) > 2) { o._gy = o.sure; olay(o, 'gucYok'); } yon = null; }
     if (d.bagIst && d.yon === null) { d.bagIst = false; d.bag = v.BAG_SURE / (o.sev.ip >= 4 ? 3 : 1); d.kir = -1; }
-    if (d.bag > 0) { d.bag -= dt; if (d.bag > 0) return; d.bag = 0; o.ipler.push([d.x, d.y]); olay(o, 'baglandi', { y: d.y }); }
+    if (d.bag > 0) { d.bag -= dt; if (d.bag > 0) return; d.bag = 0; o.ipler.push([d.x, d.y]); o.ipStok--; o.takim--; kayittan(o, c => { c.ipStok = Math.max(1, c.ipStok - 1); c.takim = Math.max(0, c.takim - 1); }); d.asili = false; olay(o, 'baglandi', { y: d.y, n: baglaHak(o) }); }
     // rüzgâr ve ıslak kaya zorlaması
     if (o.ruz.faz === 2 && ruzgarli(o) && o.sev.mont < 8 && d.y > 0 && yon !== null && yon !== 1 && yon !== 3 && !o.bk) {
       o.ruz.it = (o.ruz.it || 0) + dt; if (o.ruz.it > .45 && d.yon === null) { o.ruz.it = 0; const w = o.ruz.yon > 0 ? 1 : 3, a = d.x + DX[w]; if (a >= 0 && a < EN && o.T[ix(a, d.y)] === BOS) { d.yon = w; d.p = 0; d.it = 1; } else { zarar(o, 'ruzgar', tehlike(o, bolge(d.y)) * .35); d.sersem = .5; if (o.d !== d) return; } }
@@ -348,15 +382,16 @@ const K = (() => {
       }
       const h = d.kayS ? 3.2 : hizi(o, d.yon) * (d.geri ? 1.6 : 1); d.p += h * dt; if (!d.kayS && !d.it) gucHarca(o, Math.min(1, h * dt) * kareGuc(o, d.yon));
       if (d.p >= 1) {
-        const y = d.yon; d.x += DX[y]; d.y += DY[y]; d.p -= 1; d.yon = null; d.it = 0; d.geri = 0; olay(o, 'adim'); gir(o); if (o.d !== d) return;
+        const y = d.yon; d.x += DX[y]; d.y += DY[y]; d.p -= 1; d.yon = null; d.it = 0; d.geri = 0; d.asili = false; olay(o, 'adim'); gir(o); if (o.d !== d) return; const zorla = d.kayS > 0;
+        if (d.y > 1 && !o.bk && !d.hat && !zorla && durakta(o) < 0) { if (d.tut > 0) d.tut--; else { o.say.adim = (o.say.adim || 0) + 1; if (hash(o.say.adim, 71, o.tohum) < 1 - Math.pow(1 - kayma(o), 1 / 25)) { dus(o, 'el'); return; } } }
         if (yon === null || d.hat) { d.p = 0; return; }
-        const a = d.x + DX[yon], b = d.y + DY[yon]; if (!d.bagIst && uzanir(o, d.x, d.y, yon) && o.T[ix(a, b)] === BOS && ipYeter(o, b)) d.yon = yon; else d.p = 0;
+        const a = d.x + DX[yon], b = d.y + DY[yon]; if (!d.bagIst && uzanir(o, d.x, d.y, yon) && o.T[ix(a, b)] === BOS && ipYeter(o, a, b)) d.yon = yon; else d.p = 0;
       }
       return;
     }
     if (yon === null) { d.kir = -1; return; }
     const a = d.x + DX[yon], b = d.y + DY[yon]; if (!uzanir(o, d.x, d.y, yon)) { d.kir = -1; return; }
-    if (!ipYeter(o, b)) { d.kir = -1; if (o.sure - (o._ip || -9) > 2) { o._ip = o.sure; olay(o, 'ipBitti'); } return; }
+    if (!ipYeter(o, a, b)) { d.kir = -1; if (o.sure - (o._ip || -9) > 2) { o._ip = o.sure; olay(o, 'ipBitti'); } return; }
     const i = ix(a, b), t = o.T[i];
     if (t === BOS) { d.kir = -1; d.yon = yon; d.p = 0; return; }
     if (!kirilir(o, i)) { d.kir = -1; if (t !== HAVA && o.sure - (o._sert || -9) > 2.5) { o._sert = o.sure; olay(o, t === MUH ? 'muhur' : 'sert', { i }); } return; }
@@ -365,7 +400,7 @@ const K = (() => {
     kirildi(o, i, true); d.kir = -1; d.yon = yon; d.p = 0;
     if (o.sev.kazma >= 4) { const a2 = a + DX[yon], b2 = b + DY[yon]; if (a2 >= 0 && a2 < EN && b2 > 0 && b2 < TEPE) { const j = ix(a2, b2); if (o.T[j] && kirilir(o, j)) { if (o.sev.kazma >= 12 && o.T[j] !== SERT) kirildi(o, j, true); else o.hasar.set(j, Math.max(.5, o.hasar.get(j) || 0)); } } }
   }
-  const ipYeter = (o, b) => b <= o.d.y || b <= ipSinir(o);
+  const ipYeter = (o, a, b) => { if (o.bk) return true; const k = kalanYer(o, a, b); return k >= -.3 || k > kalanYer(o, o.d.x, o.d.y); };
   function cevir(d, yon) { d.x += DX[d.yon]; d.y += DY[d.yon]; d.p = 1 - d.p; d.yon = yon; }
   function kaymaBit(o) { zarar(o, 'kayma', tehlike(o, 2) * .6); olay(o, 'kaymaBit'); }
 
@@ -392,8 +427,8 @@ const K = (() => {
     // güç uyarısı ve bitişi
     if (d.y > 0 && !d.hat) {
       const dg = donusGuc(o);
-      if (o.guc < dg && (o.uyG.guc == null || o.sure - o.uyG.guc > 9)) uyar(o, 'guc', `Güç bitiyor, ${say1(o.guc)} kaldı. Bitince kayarsın`, 0, 3);
-      if (o.guc <= 0) { if (o.sev.matara >= 8 && !o.yudum) { o.yudum = true; o.guc = maxGuc(o) * .15; olay(o, 'yudum'); } else { if (o.uyG.guc == null) o.surpriz.push('guc'); o.guc = 0; yik(o, 'guc'); return; } }
+      if (o.guc < dg && (o.uyG.guc == null || o.sure - o.uyG.guc > 9)) uyar(o, 'guc', `Güç bitiyor, ${say1(o.guc)} kaldı. Bitince ipte asılı kalırsın`, dusHasar(o), 3);
+      if (o.guc <= 0) { if (o.sev.matara >= 8 && !o.yudum) { o.yudum = true; o.guc = maxGuc(o) * .15; olay(o, 'yudum'); } else { o.guc = 0; if (!d.asili && durakta(o) < 0 && !kampta(o)) { if (o.uyG.guc == null) o.surpriz.push('guc'); dus(o, 'guc'); return; } } }
     } else if (d.y === 0) o.uyG.guc = null;
     const oynuyor = d.y >= v.KOY_BOY && !d.hat && !o.bk, sik = o.kural === 2 ? .6 : 1;
     // rüzgâr geçidi
@@ -461,7 +496,7 @@ const K = (() => {
   const ACILIS = [
     { ad: 'botkask', kosul: o => o.sev.kazma > 1 && o.sev.matara > 1 && o.sev.canta > 1, yap: o => { o.parcaAcik.bot = o.parcaAcik.ip = 1; } },
     { ad: 'harita', ara: 150, kosul: o => true, yap: o => { o.acik.harita = 1; } },
-    { ad: 'mont', kosul: o => o.say.soguk > 0, yap: o => { o.parcaAcik.mont = 1; } },
+    { ad: 'mont', kosul: o => o.say.soguk > 0, yap: o => { } },
     { ad: 'kamp', ara: 240, kosul: o => o.say.sert > 0 && o.sev.mont > 1, arsa: 'kamp' },
     { ad: 'atolye', kosul: o => Object.values(o.sev).some(s => s >= 6), arsa: 'atolye' },
     { ad: 'takas', kosul: o => o.acik.atolye && o.say.esya > 0, arsa: 'takas' },
@@ -481,11 +516,11 @@ const K = (() => {
   function sepetler(o) { for (const q of o.sepet) if (o.sure >= q.bitis) { const c = JSON.parse(o.kayit); for (const k in q.ic) { ver(o.sandik, k, q.ic[k]); ver(c.sandik, k, q.ic[k]); } o.kayit = JSON.stringify(c); q.bit = 1; olay(o, 'yukVardi', { n: q.n }); } o.sepet = o.sepet.filter(q => !q.bit); }
 
   // ---------- prestij: sıradaki dağ ----------
-  const KALIR = ['sev', 'acik', 'arsa', 'parcaAcik', 'acilis', 'goz', 'esya', 'malzeme', 'takasSay', 'tuket', 'yardim', 'eser', 'notlar', 'kurtar', 'bekci', 'tasGor', 'say', 'bolgeGor', 'cikisSay', 'asansor', 'inat', 'puan', 'sure', 'reklamBit', 'surpriz', 'sonAcilis'];
+  const KALIR = ['sev', 'acik', 'arsa', 'parcaAcik', 'acilis', 'goz', 'esya', 'malzeme', 'takasSay', 'tuket', 'yardim', 'eser', 'notlar', 'kurtar', 'bekci', 'tasGor', 'say', 'bolgeGor', 'cikisSay', 'asansor', 'inat', 'puan', 'sure', 'reklamBit', 'surpriz', 'sonAcilis', 'ipStok', 'takim'];
   const geride = o => { let tas = 0; for (const h of [o.canta, o.sandik]) for (const k in h) tas += h[k]; for (const q of o.sepet) tas += q.n; return { para: o.para, tas, kamp: o.kampOn.filter(Boolean).length, dugum: o.ipler.length }; };
   function gec(o, tohum) { // yeni dağın durumunu döndürür
     if (!o.zirve || o.dag >= v.DAG.length) return null; const n = o.dag + 1, on = v.DAG.slice(0, o.dag), eksik = { eser: on.flatMap(d => d.eser).filter(k => !o.eser[k]), not: on.flatMap(d => d.not).filter(k => !o.notlar[k]), kayip: on.map(d => d.kayip).filter(k => !o.kurtar[k]) };
-    const y = yeni(tohum, o.tur, o.kural, n, eksik); for (const k of KALIR) y[k] = JSON.parse(JSON.stringify(o[k])); y.say.enY = 0; y.sirt = -1; y.can = maxCan(y); y.guc = maxGuc(y); y.cig.say = 1; y.cig.t = 300; y.kirli = false; y.kayit = koyYaz(y); return y;
+    const y = yeni(tohum, o.tur, o.kural, n, eksik); for (const k of KALIR) y[k] = JSON.parse(JSON.stringify(o[k])); y.say.enY = 0; y.sirt = -1; y.ipStok = Math.max(v.ILK_IP, y.ipStok); y.takim = Math.max(v.ILK_TAKIM, y.takim); y.can = maxCan(y); y.guc = maxGuc(y); y.cig.say = 1; y.cig.t = 300; y.kirli = false; y.kayit = koyYaz(y); return y;
   }
   function inatAl(o, k) { if (!v.INAT[k] || o.puan < 1 || (o.inat[k] || 0) >= v.INAT_EN) return false; o.puan--; o.inat[k] = (o.inat[k] || 0) + 1; olay(o, 'inatAldi', { k }); return true; }
 
@@ -541,9 +576,6 @@ const K = (() => {
   const kampAlan = k => DAG.kamp[k][1];
   function kampKur(o) { const n = kampta(o); if (!n || o.kampOn[n.k] || o.para < kampAlan(n.k)) return false; o.para -= kampAlan(n.k); o.kampOn[n.k] = true; o.kayit = koyYaz(o); o.cikis = Object.assign({}, o.canta); olay(o, 'kampKuruldu', { k: n.k }); return true; } // kamp kurunca oyun da kaydedilir
   function kampaGit(o, k) { if (!koyde(o) || !o.kampOn[k]) return false; const n = o.nesne.find(q => q.t === 'kamp' && q.k === k); o.d.hat = { t: 2.4, sn: 2.4, x: n.x, y: n.y }; o.cikis = Object.assign({}, o.canta); o.cikisSay++; olay(o, 'hat'); return true; }
-  function koyeIn(o) { // düğümlü ipten sarkarak tek seferde köye
-    const d = o.d; if (d.y === 0 || d.hat) return false; const yol = ipYolu(o, d.x, d.y), sn = Math.min(6, 1.2 + d.y / 90); d.hat = { t: sn, sn, yol, x: yol[yol.length - 1][0], y: 0, asagi: 1 }; d.yon = null; d.p = 0; d.kir = -1; d.bag = 0; d.bagIst = false; d.kayS = 0; olay(o, 'sark'); return true;
-  }
   function birak1(o, k) { const d = o.d; for (let R = 0; R < 5; R++) for (let b = -R; b <= R; b++) for (let a = -R; a <= R; a++) { const x = d.x + a, y = d.y + b; if (Math.max(Math.abs(a), Math.abs(b)) !== R || x < 0 || x >= EN || y < 1 || y >= BOY) continue; const i = ix(x, y); if (o.T[i] === BOS && !o.O[i] && !o.nesneAt.has(i)) { o.O[i] = +k; return true; } } return false; }
   function birak(o, k) { if (!(o.canta[k] > 0) || o.d.y === 0) return false; if (!birak1(o, k)) return false; ver(o.canta, k, -1); olay(o, 'birakti', { k }); return true; }
   function reklamGuc(o) { o.reklamBit = o.sure + 300; olay(o, 'reklamGuc'); }
@@ -558,11 +590,12 @@ const K = (() => {
     if (!koy) {
       if (o.bk) return v.BEKCI[o.bk.n].ipucu; const n = kampta(o); if (n && !o.kampOn[n.k]) return `Burası kamp yeri. ${para(kampAlan(n.k))} akçeye kamp kurabilirsin.`;
       if (n && o.asansor && dolu) return 'Yük asansörü burada. Taşları köye indir.';
-      if (ipKalan(o) <= 2 && !(d.bag > 0)) return 'İp bitti. Bağla’ya bas, sonra devam et.';
-      if (o.guc < donusGuc(o)) return 'Güç bitiyor. İn’e bas, ipten köye sark.';
+      if (d.asili) return o.guc > 0 ? 'İp seni tuttu. Çık’a bas, istasyona dön.' : 'Gücün bitti. Çık ile istasyona ya da İn ile aşağı.';
+      if (ipKalan(o) < 2 && !(d.bag > 0) && durakta(o) < 0) return baglaHak(o) ? 'İp bitti. Bağla’ya bas, istasyon kur.' : `İp bitti, ${o.ipStok < 2 ? 'yedek ipin' : 'bağlama takımın'} yok. Dükkândan al.`;
+      if (o.guc < donusGuc(o)) return 'Güç bitiyor. İn’e bas, istasyon istasyon in.';
       if (o.soguk > .35) return o.parcaAcik.mont ? `Montunu yükselt, ${para(montSinir(o))} metreden sonrası donuyor.` : `${para(montSinir(o))} metreden sonrası donuyor. Aşağıda taş topla.`;
       if (dolu) return o.asansor && o.kampOn.some(Boolean) ? 'Çanta doldu. Kamptaki asansörle indir ya da köye in.' : 'Çanta doldu. İn’e bas, köyde sat.';
-      if (!o.ipler.length && d.y > 5) return `İpin ${ipUzun(o) * v.KARE_M} m. Bitmeden Bağla’ya bas.`;
+      if (!o.ipler.length && d.y > 5) return `İpin ${ipUzun(o) * v.KARE_M} m. Bitmeden Bağla ile istasyon kur.`;
       if (o.nesne.some(q => q.t === 'yuk')) { const q = o.nesne.find(q => q.t === 'yuk'); return `Düşen çantan ${para(metre(q.y))} metrede duruyor, geri al.`; }
     } else {
       if (o.guc < maxGuc(o) * .9) return 'Aşevinde çorba iç, gücün dolsun.';
@@ -572,6 +605,8 @@ const K = (() => {
       for (const b in o.arsa) if (o.para >= arsaF(b)) return `Paran yetiyor: ${arsaAd(b)} kurulsun.`;
       for (const p of v.PARCA_SIRA) if (o.parcaAcik[p]) { const q = yukseltDurum(o, p); if (q.olur) return `Dükkânda ${P[p].ad.toLocaleLowerCase('tr')} yükseltmeye hazır.`; }
       if (o.acik.takas) { const m = eksikMalzeme(o); if (m && takasEnCok(o, m) > 0) return `Köy meydanında ${v.MALZEME[m].ad.toLocaleLowerCase('tr')} takası hazır.`; }
+      if (veresiye(o)) return 'Dükkâncı sana bir istasyonluk ip verecek.';
+      if (!baglaHak(o)) { const e = o.ipStok < 2 ? 'ip' : 'takim'; if (o.para >= (e === 'ip' ? ipFiyat(o) : takimFiyat(o))) return e === 'ip' ? 'Yedek ipin yok. Dükkândan ip al.' : 'Bağlama takımın yok. Dükkândan al.'; }
       if (o.kirli) return 'Çadırda kaydet, sonra tırman.';
     }
     if (o.bitti) return 'Çan yeniden çalıyor.';
@@ -595,18 +630,21 @@ const K = (() => {
   function yaz(o) { const c = {}; for (const k in o) if (k !== 'olay' && k !== 'T' && k !== 'O' && k !== 'F' && k[0] !== '_') c[k] = o[k]; c.T = sik(o.T); c.O = sik(o.O); c.F = sik(o.F); return JSON.stringify(c); }
   function oku(s) { // bozuksa null döner, oyun çökmez
     try {
-      const c = JSON.parse(s); if (!c || c.surum !== v.SURUM || !c.d || !Array.isArray(c.nesne)) return null; const t = yeni0(c.tohum); 
+      const c = JSON.parse(s); if (!c || c.surum !== v.SURUM && c.surum !== 3 || !c.d || !Array.isArray(c.nesne)) return null; if (c.surum === 3) tasi(c); const t = yeni0(c.tohum); 
       for (const k in t) if (c[k] === undefined) c[k] = t[k];
       for (const k of ['para', 'can', 'guc', 'sure', 'soguk']) if (!Number.isFinite(c[k])) return null; for (const p in v.PARCA) if (!(c.sev[p] >= 1 && c.sev[p] <= 12)) return null;
       if (!(c.d.x >= 0 && c.d.x < EN && c.d.y >= 0 && c.d.y < BOY) || !(c.dag >= 1 && c.dag <= v.DAG.length) || !Array.isArray(c.ipler) || !Array.isArray(c.kampOn)) return null; JSON.parse(c.kayit);
       c.T = coz(c.T); c.O = coz(c.O); c.F = coz(c.F); c.olay = []; hazirla(c); return c;
     } catch (e) { return null; }
   }
+  function tasi(c) { // ipi sonsuz olan 3. sürüm kaydı: dağ, para ve malzeme aynen kalır, eldiven montla aynı seviyeden başlar
+    for (const q of [c, JSON.parse(c.kayit)]) { q.sev.eldiven = q.sev.mont; q.parcaAcik.mont = q.parcaAcik.eldiven = 1; q.ipStok = 5; q.takim = 4; if (q !== c) c.kayit = JSON.stringify(q); } c.d.hat = null; c.d.bag = 0; c.surum = v.SURUM;
+  }
   const yeni0 = () => ({ sepet: [], inat: {}, puan: 0, reklamBit: 0, yudum: false, kurtul: false, surpriz: [], uyG: {}, uyari: null, uyari2: null, dusen: [], kuyruk: [], bk: null, tasGor: {}, sandik: {}, canta: {}, esya: {}, malzeme: {} });
 
   return { yeni, adim, uret, yaz, oku, hedef, para, say1, bolge, ix, EN, BOY, N, get TEPE() { return TEPE; }, get DAG() { return DAG; }, DX, DY, YILDIZ,
     BOS, YUM, GEV, SERT, KAR, CAT, DUV, KAPI, GIZ, SARK, MUH, HAVA, GOR, ANA, ISLAK, AKIM, KAZI, IZ, CKAR, ODA,
     maxCan, maxGuc, cantaYer, montSinir, yuk, yukHiz, tasFiyat, esyaFiyat, fiyat, istek, donusGuc, kirSure, kirilir, takim, sv, hizi, kareGuc, gucKat, tasVar, tasarruf, kampta, pinarda, ruzgarli, cigGuvenli, koyde,
-    sat, hepsiniSat, sandiga, esyaSat, yukselt, yukseltDurum, corbaIc, kaydet, kur, kampFiyat, tuketAl, kullan, gozAl, pisir, pisirEnCok, pisirSure, rafaAl, takas, takasEnCok, yardimVer, yardimVar, kampKur, kampAlan, kampaGit, bagla, baglanir, ipUst, ipUzun, ipSinir, ipKalan, ipYolu, hatYer, yukIndir, gec, geride, inatAl, inat, arsaF, arsaAd, sec, dagSec, metre, rakim, koyeIn, birak, reklamGuc, eksikMalzeme, malzemeSozu, hash, gurultu, zar, disarida, cigDoldur, dusur, zarar, tutX, tutY, oyuk, ters, uzanir, yonSec, DERIN, UFAK };
+    sat, hepsiniSat, sandiga, esyaSat, yukselt, yukseltDurum, corbaIc, kaydet, kur, kampFiyat, tuketAl, kullan, gozAl, pisir, pisirEnCok, pisirSure, rafaAl, takas, takasEnCok, yardimVer, yardimVar, kampKur, kampAlan, kampaGit, bagla, baglanir, bagEngel, baglaHak, duraklar, durakta, altDurak, ustDurak, tutan, menzilde, kalanYer, tedarik, veresiye, armagan, ipFiyat, takimFiyat, kayma, dus, dusHasar, cik, cikGuc, ipUst, ipUzun, ipKalan, hatYer, yukIndir, gec, geride, inatAl, inat, arsaF, arsaAd, sec, dagSec, metre, rakim, koyeIn, birak, reklamGuc, eksikMalzeme, malzemeSozu, hash, gurultu, zar, disarida, cigDoldur, dusur, zarar, tutX, tutY, oyuk, ters, uzanir, yonSec, DERIN, UFAK };
 })();
 if (typeof module !== 'undefined') module.exports = K;
