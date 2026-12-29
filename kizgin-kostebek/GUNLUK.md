@@ -188,3 +188,4 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Kullanıcının seçtiği altı özellik eklendi: ısı çubuğu, soğuk su cepleri, ağır madenler, fosil müzesi (üç kalıcı güç), yardımcı köylüler, tek tek taşınan kayıp madenciler. Çizimler `kaynak/muze.js`.
 - Bekçi dövüşünde ısı çubuğu dolmaz; sınama, dövüşün ısı yüzünden kazanılmaz olduğunu gösterdi.
 - Bot ölçümü: rahat 10,0 (9,3–11,2), durmadan 7,0 (6,2–8,0). Kural sınaması 24.
+- Kaynakçı 95.000 parada açılır, son iki seviyenin malzemesi biraz azaldı: rahat 10,1 saat (8 bot), durmadan 6,2 ve 6,3 saat (2 bot). Öğretici el, dükkân ya da düğme açıkken gizlenir.

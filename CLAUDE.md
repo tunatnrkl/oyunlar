@@ -84,8 +84,8 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 ### Durum
 - Son güncelleme (4 saatlik geliştirme, ayrıntısı `kizgin-kostebek/GUNLUK.md`): katların kendi ses, ışık ve kuralları; gizli yerler, notlar ve ninni; 6 bekçi; 12 kasaba yapısı ve yaşayan madenciler; yüzeyden depoya "İn" asansörü; madeni yenileyen deprem ve zengin damar; kolay sürüş (yukarı basılı tut, eve dön); kayıt hatırlatması; her tutuşta sığan ekranlar.
 - Sonra: seri kaldırıldı; fiyatları gösteren alım tezgâhı; yük sıradaki parçaya yetince haber; dev mantar artık her düşüşte zıplatır.
-- Bot ölçümü (29 Aralık): rahat oynayan ortalama 10,0 saat (9,3–11,2), durmadan oynayan ortalama 7,0 saat (6,2–8,0).
-- `kizgin-kostebek/IS-EMRI.md` uygulandı; kalan: köyün üçüncü çizim turu, sıkılan oyuncu denemesi. İlerleme `GUNLUK.md` içinde.
+- Bot ölçümü (29 Aralık): rahat oynayan ortalama 10,1 saat (9,3–11,1, 8 bot), durmadan oynayan 6,2 ve 6,3 saat (yalnızca 2 bot; hedef 8 saatin altında).
+- `kizgin-kostebek/IS-EMRI.md` uygulandı; kalan: sıkılan oyuncu denemesi. İlerleme `GUNLUK.md` içinde.
 - 29 Aralık'ta kullanıcının seçtiği altı özellik eklendi: soğuk su cepleri, kayıp madenciler (aynı anda en çok 1), ısı çubuğu, ağır madenler, artısı olan fosil müzesi, yardımcı köylüler. Seçmedikleri: yeraltı nehri, kaçmalı deprem, farklı topraklar, ısı kalkanı, maden rayı, akılla yenilen bekçiler.
 - Kullanıcı aksini söyleyene kadar geliştirme sürer (29 Aralık).
 - Gerçek reklam bağlı değil: `window.KizginReklam` kancası hazır, şimdilik deneme yayını çıkar.

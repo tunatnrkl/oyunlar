@@ -66,7 +66,7 @@ Maden değerleri ve parça fiyatları süreye göre bizim ayarımızdır. Daha p
 | `araclar/deprem.js` | Depremden sonra depolardan yüzeye yol kalıyor mu: `node araclar/deprem.js KAYIT_KLASÖRÜ` |
 | `GUNLUK.md` | Geliştirme günlüğü: her turda sıkan şeyler, yapılanlar, ölçümler |
 
-**Son ölçüm (29 Aralık 2026, ısı çubuğu sonrası):** rahat oynayan 8 bot ortalama 10,0 saatte (9,3–11,2), durmadan oynayan 8 bot ortalama 7,0 saatte (6,2–8,0) bitirdi. Rahat botta yeni bir şey görmeden geçen en uzun süre 33 dakika.
+**Son ölçüm (29 Aralık 2026, kaynakçı 95.000 paraya indikten sonra):** rahat oynayan 8 bot ortalama 10,1 saatte (9,3–11,1) bitirdi. Durmadan oynayan 2 bot 6,2 ve 6,3 saatte bitirdi; önceki ayarda 8 bot ortalaması 7,0 saatti. Rahat botta yeni bir şey görmeden geçen en uzun süre 37 dakika.
 
 Tarayıcı isteyen denetimlerden önce bu klasörde `python3 -m http.server 8765` çalıştırılır.
 
