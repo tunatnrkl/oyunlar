@@ -352,11 +352,8 @@ class Oyun{
   // parmakla uçuş: hız doğrudan parmağın açısına ve uzaklığına gider, yatay tutunca alçalmaz, merkezde asılı kalır. Sert dalış eski kuraldadır
   if(g.a)this.asT=.45;else if(this.asT>0&&!g.x&&!g.y&&!yer0){this.asT-=dt;g={x:0,y:.12,a:1}}else this.asT=0;
   const an=g.a&&s.yakit>0&&g.y<=.9&&!(yer0&&g.y>=0)&&!(this.firla&&this.vy>0)&&!((this.vs||0)>7.5&&g.y>=0);
-  // yön değişince ince ayar için yavaş uçar, aynı yöne .7 sn gidince tam hıza çıkar
-  if(an&&(g.x||g.y)){const q=Math.atan2(g.y,g.x),f=Math.abs(Math.atan2(Math.sin(q-(this.ucQ??q)),Math.cos(q-(this.ucQ??q))));this.ucQ=(this.ucQ??q)+Math.atan2(Math.sin(q-(this.ucQ??q)),Math.cos(q-(this.ucQ??q)))*Math.min(1,dt*6);this.ucT=f>.6?Math.max(0,(this.ucT||0)-dt*5):Math.min(.7,(this.ucT||0)+dt*Math.hypot(g.x,g.y))}else this.ucT=Math.max(0,(this.ucT||0)-dt*2);
-  const ince=an?.52+.48*Math.min(1,Math.max(0,(this.ucT-.2)/.5)):1;
-  const uc=g.y<0&&s.yakit>0;const hx=g.x*ince*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:an?11:7));
-  if(an){const H=Math.min(V*.85,15),y_=(g.y>0?g.y*H:g.y*(H+(V-H)*g.y*g.y))*ince,a=y_<this.vy?(26+18*this.agir)*dt:30*dt,duz=g.y<-.9&&Math.abs(this.vx)<V*.35&&this.vy<=-V*.9;this.ruzBak(dt,duz);const h_=duz?-V*(1+.5*this.ruz):y_;this.vy+=Math.max(-a,Math.min(a,(h_-this.vy)*Math.min(1,dt*14)));this.ucus=1}
+  const uc=g.y<0&&s.yakit>0;const birak=an&&!g.x&&g.y>=0&&g.y<.13;const hx=g.x*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:birak?26:an?14:7));
+  if(an){const H=Math.min(V*.85,15),y_=(g.y>0?g.y*H:g.y*(H+(V-H)*g.y*g.y)),a=/* yavaşlama çok serttir ki parmak neredeyse makine de orada olsun */birak?99:Math.abs(y_)<Math.abs(this.vy)||y_*this.vy<0?170*dt:y_<this.vy?(26+18*this.agir)*dt:30*dt,duz=g.y<-.9&&Math.abs(this.vx)<V*.35&&this.vy<=-V*.9;this.ruzBak(dt,duz);const h_=duz?-V*(1+.5*this.ruz):y_;this.vy+=Math.max(-a,Math.min(a,(h_-this.vy)*Math.min(1,dt*(birak?26:14))));this.ucus=1}
   else if(uc){this.vy-=(16+16*this.agir)*dt;this.ruzBak(dt,this.vy<=-V*.9&&Math.abs(this.vx)<V*.35);this.vy=Math.max(-V*(1+.5*this.ruz),this.vy);this.ucus=1}else if(g.x&&!yer0)this.ucus=.5;if(!uc)this.ruzBak(dt,false);
   const dal=g.y>0&&!yer0,tuy=this.kat==10||s.kur===2; // aşağı itince dalar, motoru güçlü olan daha hızlı iner
   const ay=tuy,suz=!yer0&&g.x&&!g.y&&s.yakit>0&&(this.vs||0)<5&&!this.firla&&(this.vy>=0||this.itti);if(uc)this.itti=1;else if(this.vy>=0)this.itti=0; // havada yalnız yana gidiyorsa hızı söner, yavaşça süzülür; sert düşüşü kurtarmaz

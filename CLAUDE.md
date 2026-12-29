@@ -76,6 +76,9 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Matkap huyu, yavru köstebek ve günün madeni eklenmeyecek.
 - Telefonda makineyi hareket ettirmek kolay olsun. Ekranda joystick çizilmez, ama parmak kaydırma joystick mantığıyla çalışır: havada her açıya gidilir (29 Aralık).
 - Grafikler gerçekçi olsun (29 Aralık).
+- **İstenmeyen hiçbir özellik eklenmez, var olan hiçbir şey kaldırılmaz ya da kilitlenmez.** Ek fikirler önce madde madde sorulur, seçilenler yapılır (29 Aralık, kullanıcı buna kızdı).
+- Can yenileme yeri oyunun başından beri açık olsun (garajda).
+- Parmak kalkınca makine hemen dursun, uçmaya devam etmesin.
 - Az para kazandırsın, yavaş kazılsın; ısıyla sığda boğuşulsun, radyatör hissedilsin, başta her parça gereksin (29 Aralık).
 - Seviye fiyatları Motherload'dan geldi; kullanıcı sonra ekonominin süreye göre yeniden ayarlanmasını istedi.
 
@@ -89,7 +92,6 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Bot ölçümü (29 Aralık): rahat oynayan ortalama 10,1 saat (9,3–11,1, 8 bot), durmadan oynayan 6,2 ve 6,3 saat (yalnızca 2 bot; hedef 8 saatin altında).
 - `kizgin-kostebek/IS-EMRI.md` uygulandı; kalan: sıkılan oyuncu denemesi. İlerleme `GUNLUK.md` içinde.
 - 29 Aralık'ta kullanıcının seçtiği altı özellik eklendi: soğuk su cepleri, kayıp madenciler (aynı anda en çok 1), ısı çubuğu, ağır madenler, artısı olan fosil müzesi, yardımcı köylüler. Seçmedikleri: yeraltı nehri, kaçmalı deprem, farklı topraklar, ısı kalkanı, maden rayı, akılla yenilen bekçiler.
-- Kullanıcı aksini söyleyene kadar geliştirme sürer (29 Aralık).
 - 29 Aralık: havada her açıya uçuş ve gerçekçi görünüm (`kaynak/doku.js`) eklendi; Cam Bekçi yumuşadı.
 - Gerçek reklam bağlı değil: `window.KizginReklam` kancası hazır, şimdilik deneme yayını çıkar.
 - Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz; yakıtı oyuncu taşır, madenler yüzeyde satılır.

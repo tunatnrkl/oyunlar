@@ -142,6 +142,8 @@ button.rek{display:flex!important;align-items:center;justify-content:center;gap:
 .etk:not(.sec):not(.son){background:var(--ahsap),#bf9d6b}.etk.olur:not(.sec){background:var(--ahsap),#e9bf52}
 .tezg:not(.tekli) button span{background:radial-gradient(circle at 4px 7px,#4a2a16 1.6px,#0000 2.2px),radial-gradient(circle at calc(100% - 4px) 7px,#4a2a16 1.6px,#0000 2.2px),var(--ahsap),linear-gradient(#e0c089,#c39a5a)}
 #tezgah,.kasa{background-image:var(--sac)}
+/* garajda, makinenin yanındaki can yenileme düğmesi */
+.onar.kisa{position:absolute;right:0;bottom:2px;width:104px;min-height:58px;padding:5px 7px;display:grid;gap:3px;text-align:center;justify-items:stretch;align-content:center;z-index:1}.onar.kisa b{font-size:15px}.onar.kisa>i{display:block;height:9px;background:#04211d;padding:2px}.onar.kisa .fy{font-size:15px;line-height:1.1}
 /* cam kapsül: kenarı koyulaşan küre, üstte pencere yansıması, dipte ışık */
 .kapsl button>i::before{content:'';position:absolute;inset:0;border-radius:50%;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 92%,#ffffff45 0,#fff0 26%),radial-gradient(circle at 42% 34%,#fff0 48%,#0a051466 74%,#0a0514b8 100%)}
 .kapsl button>i::after{z-index:2;background:linear-gradient(160deg,#ffffffe0,#ffffff18)!important;filter:blur(.6px)}
@@ -512,11 +514,8 @@ class Oyun{
   // parmakla uçuş: hız doğrudan parmağın açısına ve uzaklığına gider, yatay tutunca alçalmaz, merkezde asılı kalır. Sert dalış eski kuraldadır
   if(g.a)this.asT=.45;else if(this.asT>0&&!g.x&&!g.y&&!yer0){this.asT-=dt;g={x:0,y:.12,a:1}}else this.asT=0;
   const an=g.a&&s.yakit>0&&g.y<=.9&&!(yer0&&g.y>=0)&&!(this.firla&&this.vy>0)&&!((this.vs||0)>7.5&&g.y>=0);
-  // yön değişince ince ayar için yavaş uçar, aynı yöne .7 sn gidince tam hıza çıkar
-  if(an&&(g.x||g.y)){const q=Math.atan2(g.y,g.x),f=Math.abs(Math.atan2(Math.sin(q-(this.ucQ??q)),Math.cos(q-(this.ucQ??q))));this.ucQ=(this.ucQ??q)+Math.atan2(Math.sin(q-(this.ucQ??q)),Math.cos(q-(this.ucQ??q)))*Math.min(1,dt*6);this.ucT=f>.6?Math.max(0,(this.ucT||0)-dt*5):Math.min(.7,(this.ucT||0)+dt*Math.hypot(g.x,g.y))}else this.ucT=Math.max(0,(this.ucT||0)-dt*2);
-  const ince=an?.52+.48*Math.min(1,Math.max(0,(this.ucT-.2)/.5)):1;
-  const uc=g.y<0&&s.yakit>0;const hx=g.x*ince*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:an?11:7));
-  if(an){const H=Math.min(V*.85,15),y_=(g.y>0?g.y*H:g.y*(H+(V-H)*g.y*g.y))*ince,a=y_<this.vy?(26+18*this.agir)*dt:30*dt,duz=g.y<-.9&&Math.abs(this.vx)<V*.35&&this.vy<=-V*.9;this.ruzBak(dt,duz);const h_=duz?-V*(1+.5*this.ruz):y_;this.vy+=Math.max(-a,Math.min(a,(h_-this.vy)*Math.min(1,dt*14)));this.ucus=1}
+  const uc=g.y<0&&s.yakit>0;const birak=an&&!g.x&&g.y>=0&&g.y<.13;const hx=g.x*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:birak?26:an?14:7));
+  if(an){const H=Math.min(V*.85,15),y_=(g.y>0?g.y*H:g.y*(H+(V-H)*g.y*g.y)),a=/* yavaşlama çok serttir ki parmak neredeyse makine de orada olsun */birak?99:Math.abs(y_)<Math.abs(this.vy)||y_*this.vy<0?170*dt:y_<this.vy?(26+18*this.agir)*dt:30*dt,duz=g.y<-.9&&Math.abs(this.vx)<V*.35&&this.vy<=-V*.9;this.ruzBak(dt,duz);const h_=duz?-V*(1+.5*this.ruz):y_;this.vy+=Math.max(-a,Math.min(a,(h_-this.vy)*Math.min(1,dt*(birak?26:14))));this.ucus=1}
   else if(uc){this.vy-=(16+16*this.agir)*dt;this.ruzBak(dt,this.vy<=-V*.9&&Math.abs(this.vx)<V*.35);this.vy=Math.max(-V*(1+.5*this.ruz),this.vy);this.ucus=1}else if(g.x&&!yer0)this.ucus=.5;if(!uc)this.ruzBak(dt,false);
   const dal=g.y>0&&!yer0,tuy=this.kat==10||s.kur===2; // aşağı itince dalar, motoru güçlü olan daha hızlı iner
   const ay=tuy,suz=!yer0&&g.x&&!g.y&&s.yakit>0&&(this.vs||0)<5&&!this.firla&&(this.vy>=0||this.itti);if(uc)this.itti=1;else if(this.vy>=0)this.itti=0; // havada yalnız yana gidiyorsa hızı söner, yavaşça süzülür; sert düşüşü kurtarmaz
@@ -2306,16 +2305,16 @@ function muzeCiz(K){for(const c of K.querySelectorAll('[data-fs]')){const t_=tuv
 // Kontrol: parmak, klavye ve dokunuş. giris() her karede yönü verir: {x:-1..1,y:-1..1}
 const $=i=>document.getElementById(i),tv=$('tv'),g=tv.getContext('2d'),ANAH='kizgin-kostebek-2';
 // görünmeyen joystick: parmağın değdiği yer merkezdir, merkezden uzaklık ve açı hızı ve yönü verir. JP uzunluğundan sonra merkez parmağın arkasından sürüklenir.
-// Havada her açı geçerlidir (acili). Yerde ve kazarken dört yön vardır ve daha kısa (IP) bir merkez kullanılır, yoksa yanlış kare kazılır (yon8). Merkeze dönünce havada asılı kalır, parmak kalkınca iner.
+// Havada her açı geçerlidir (acili). Yerde ve kazarken dört yön vardır ve daha kısa (IP) bir merkez kullanılır, yoksa yanlış kare kazılır (yon8). Merkeze dönünce havada asılı kalır, parmak kalkınca olduğu yerde durur, sonra iner.
 // pr: ekrandaki parmaklar, süren ilkidir (dok); bas: düğmenin ya da dükkânın üstüne konmuş, daha kaymamış parmak
-const IP=18,ESIK=11,DON=17,JP=42,OLU=8,FISKE=220,HIZ=.04,SAVUR=.3,TAU=25,TASI=.7,tus=new Set(),TUS={ArrowUp:1,KeyW:1,ArrowRight:2,KeyD:2,ArrowDown:3,KeyS:3,ArrowLeft:4,KeyA:4},SIFIR={x:0,y:0};
+const IP=18,ESIK=11,DON=17,JP=64,OLU=8,FISKE=220,HIZ=.04,TAU=25,TASI=.7,tus=new Set(),TUS={ArrowUp:1,KeyW:1,ArrowRight:2,KeyD:2,ArrowDown:3,KeyS:3,ArrowLeft:4,KeyA:4},SIFIR={x:0,y:0};
 let dok=null,pr=[],bas=null,iki=null,fis=null,tikYok=-9e9,yerT=-9e9;
 const bos=()=>{tus.clear();pr=[];dok=bas=iki=fis=null};
 const parmak=(e,q=e)=>({id:e.pointerId,x0:q.clientX,y0:q.clientY,ax:q.clientX,ay:q.clientY,jx:q.clientX,jy:q.clientY,x:q.clientX,y:q.clientY,t:performance.now(),v:null,vt:0,yol:0,hx:0,hy:0,st:e.timeStamp,ux:0,uy:0,dn:0});
 // yavaş kayma (titreme, gevşeyen parmak) çapayı da yanında taşır, böylece yönü az etkiler; HIZ px/ms üstü bilerek yapılmış sayılır
 function kay(d,x,y,t){const mx=x-d.x,my=y-d.y,dt=Math.max(1,t-d.st),k=1-Math.exp(-dt/TAU);d.hx+=(mx/dt-d.hx)*k;d.hy+=(my/dt-d.hy)*k;const f=d.v?TASI*Math.max(0,1-Math.hypot(d.hx,d.hy)/HIZ):0;d.ax+=mx*f;d.ay+=my*f;d.yol+=Math.hypot(mx,my);d.x=x;d.y=y;d.st=t;
  if(d.v){const w=d.hx*d.v.x+d.hy*d.v.y;if(w>=0){d.ux=x;d.uy=y;d.dn=0}else if(w<-HIZ&&!d.dn){d.dn=1;d.ax=d.ux;d.ay=d.uy}}
- const u=Math.hypot(x-d.ax,y-d.ay);if(u>IP){d.ax=x+(d.ax-x)*IP/u;d.ay=y+(d.ay-y)*IP/u}{const u=Math.hypot(x-d.jx,y-d.jy);if(d.g){const w=(d.hx*d.g.x+d.hy*d.g.y)/(Math.hypot(d.g.x,d.g.y)||1);if(w>=0){d.kx=x;d.ky=y;d.kn=0}else if(w<-SAVUR&&!d.kn&&d.kx!=null){d.kn=1;d.jx=d.kx;d.jy=d.ky}}if(u>JP){d.jx=x+(d.jx-x)*JP/u;d.jy=y+(d.jy-y)*JP/u}}yonBul(d)}
+ const u=Math.hypot(x-d.ax,y-d.ay);if(u>IP){d.ax=x+(d.ax-x)*IP/u;d.ay=y+(d.ay-y)*IP/u}{const u=Math.hypot(x-d.jx,y-d.jy);if(u>JP){d.jx=x+(d.jx-x)*JP/u;d.jy=y+(d.jy-y)*JP/u}}yonBul(d)}
 // d.v: sekiz yönden hangisi (yerde dört). Yeni yöne geçmek için sınırı belirgin biçimde aşmak gerekir
 function yonBul(d){yon8(d);d.g=d.v?acili(d):null}
 function yon8(d){const dx=d.x-d.ax,dy=d.y-d.ay,a=Math.abs(dx),b=Math.abs(dy);if(Math.hypot(dx,dy)<(d.v?DON:ESIK))return;const v=d.v,X=Math.sign(dx),Y=Math.sign(dy);let x,y;
@@ -2327,7 +2326,7 @@ function yon8(d){const dx=d.x-d.ax,dy=d.y-d.ay,a=Math.abs(dx),b=Math.abs(dy);if(
 function acili(d){const v=d.v,yerde=performance.now()-yerT<150||oy.kaz,dx=d.x-d.jx,dy=d.y-d.jy,u=Math.hypot(dx,dy);
  // yerdeyken çapraz yukarı iten parmak da kaldırır, yeter ki üstü açık olsun
  if(yerde&&(oy.kaz||oy.dolu(oy.cx,oy.cy-1)||v.y>=0&&!(u>OLU&&dy<-u*.4)))return{...v,a:1};
- if(u<OLU)return{x:0,y:0,a:1};const m=Math.max(.22,Math.min(1,(u-OLU)/(JP-OLU-6))**1.35),q=Math.atan2(Math.abs(dx),-dy)*57.3;return{x:q<8||q>172?0:dx/u*m,y:Math.abs(q-90)<7?0:dy/u*m,a:1}}
+ if(u<OLU)return{x:0,y:0,a:1};const m=Math.max(.12,Math.min(1,(u-OLU)/(JP-OLU-6))**1.8),q=Math.atan2(Math.abs(dx),-dy)*57.3;return{x:q<8||q>172?0:dx/u*m,y:Math.abs(q-90)<7?0:dy/u*m,a:1}}
 const basladi=d=>d.is||oy.kaz&&oy.kaz!=d.vk; // bu yöne dönünce yeni bir kare kazılmaya başlandı mı
 const giris=()=>{if(oy.yer)yerT=performance.now();if(tus.size)return{x:(tus.has(2)?1:0)-(tus.has(4)?1:0),y:tus.has(1)?-1:tus.has(3)?1:0};if(dok){if(dok.v){yonBul(dok);if(basladi(dok))dok.is=1}return dok.g||SIFIR}
  // fiske: parmak hemen kalksa da bir hareket olur; o an kazıyorsa kare bitince sırası gelir
@@ -2354,7 +2353,7 @@ addEventListener('pointermove',e=>{const id=e.pointerId;if(bas&&id==bas.id&&e.po
 for(const a of['pointerup','pointercancel'])addEventListener(a,e=>{const id=e.pointerId,t=performance.now(),ok=a=='pointerup';
  if(bas&&id==bas.id){if(bas.kay){tikYok=t;let el=bas.el,h=t-bas.t<60?(bas.hiz||0)*16:0;const q=()=>{if(Math.abs(h)<.4||bas||!el.isConnected)return;el.scrollTop+=h;h*=.94;requestAnimationFrame(q)};q()}bas=null}
  if(iki&&id==iki.id){const b=iki.b;if(ok&&b.isConnected&&t-iki.t<600&&Math.hypot(e.clientX-iki.x0,e.clientY-iki.y0)<ESIK){tikYok=t;b.click()}iki=null}
- const i=pr.findIndex(d=>d.id==id);if(i<0)return;const[d]=pr.splice(i,1);if(d.sur)tikYok=t;if(i)return;dok=pr[0]||null;if(!ok)return;if(!dok&&d.v&&t-d.vt<(oy.kaz?350:140)&&!basladi(d))fis={v:d.g,t,son:d.vt+FISKE,kaz:d.vk};binaTik(d)});
+ const i=pr.findIndex(d=>d.id==id);if(i<0)return;const[d]=pr.splice(i,1);if(d.sur)tikYok=t;if(i)return;dok=pr[0]||null;if(!ok)return;if(!dok&&d.v&&t-d.vt<(oy.kaz?350:140)&&!basladi(d)){if(oy.yer||oy.kaz)fis={v:d.g,t,son:d.vt+FISKE,kaz:d.vk}}/* havada fiske yok: bırakınca durur */binaTik(d)});
 // parmağın önünde makinenin gittiği yönü gösteren silik bir ok döner; ilk açılışta el hareketi gösterilir
 let elT=0;
 const elGoster=()=>{elT=1;$('kol').className='el';$('kol').hidden=false};
@@ -2434,11 +2433,11 @@ function meyCiz(){const c=$('meyC'),t_=c&&tuval(c),i=oy.s.koy,y=YAPI[i];if(!t_||
 // ---- garaj: 6. seviyeye kadar para, sonra yalnızca malzeme. Malzeme yuvaları doldukça renklenir; yuvaya basınca takası görünür
 const KISA_M={somun:'Somun',bileme:'Bileme',levha:'Levha'};let mlzAc=null;
 function garajCiz(I){const s=oy.s,G=PARCA[sekme],l=s.sv[sekme],f=sev>l?oy.fiyat(sekme,sev):0,ek=f-s.para,ml=sev>l?oy.istek(sekme,sev):[],mek=ml.reduce((t,q)=>t+Math.max(0,q[1]-q[2]),0),uz=sev>l+1,b=BIR[sekme],yt=YET[sekme][sev]||null,yz=v=>sekme=='sogutucu'?'%'+v:tl(v),son=son_(sekme),bi=sekme=='sogutucu'?'koruma':b;tipi(I,'garaj');if(mlzAc&&!ml.some(q=>q[0]==mlzAc))mlzAc=null;const tk=mlzAc&&oy.tablo.find(t=>t.k==mlzAc);
- I.innerHTML=`<div id="lift"><canvas id="ser"></canvas>${['ambar','motor','sogutucu','depo','govde','matkap'].filter(k=>oy.parcaAcik(k)).map(k=>{const sn=s.sv[k]==son_(k),p=sn?0:oy.fiyat(k),em=sn?[]:oy.istek(k),eks=em.find(q=>q[2]<q[1]),et=em.reduce((t,q)=>t+Math.max(0,q[1]-q[2]),0);return`<button class="etk ${k} ${sn?'son':s.para>=p&&!eks?'olur':''} ${k==sekme?'sec':''}" data-t="${k}"><b>${PAD[k]}</b><span>${sn?'En iyisi':em.length?eks?`<img src="${malSim(eks[0])}" alt=""> ${et} eksik`:'Hazır!':P+tl(p)}</span></button>`}).join('')}${mlzAc?`<div class="tkal">${tk&&oy.acik('koy')?takasH(tk,1):`<p>${MAL[mlzAc].ad}. ${adimKoy()}</p>`}</div>`:''}</div>
+ I.innerHTML=`<div id="lift"><canvas id="ser"></canvas>${['ambar','motor','sogutucu','depo','govde','matkap'].filter(k=>oy.parcaAcik(k)).map(k=>{const sn=s.sv[k]==son_(k),p=sn?0:oy.fiyat(k),em=sn?[]:oy.istek(k),eks=em.find(q=>q[2]<q[1]),et=em.reduce((t,q)=>t+Math.max(0,q[1]-q[2]),0);return`<button class="etk ${k} ${sn?'son':s.para>=p&&!eks?'olur':''} ${k==sekme?'sec':''}" data-t="${k}"><b>${PAD[k]}</b><span>${sn?'En iyisi':em.length?eks?`<img src="${malSim(eks[0])}" alt=""> ${et} eksik`:'Hazır!':P+tl(p)}</span></button>`}).join('')}${mlzAc?`<div class="tkal">${tk&&oy.acik('koy')?takasH(tk,1):`<p>${MAL[mlzAc].ad}. ${adimKoy()}</p>`}</div>`:''}<button class="onar kisa" id="onr"><b></b><i><u></u></i><span class="fy"></span></button></div>
   <div id="tezgah"><div class="olcu tekS ${ml.length?'mlz':''}"><h3>${G.l[sev]}${sekme=='govde'?' gövde':''}</h3><p>${sev>l?`<s>${yz(G.v[l])}</s> <b>${yz(G.v[sev])}</b> ${bi}`:`<b>${yz(G.v[sev])}</b> ${bi}`}<small>${G.ne}</small></p>${yt?`<p class="yet ${sev<=l?'var':''}"><b>${yt[0]}</b> ${yt[1]}.</p>`:''}</div>
   ${ml.length?`<div class="yuva ${ml.reduce((t,q)=>t+q[1],0)>7?'cok':''}">${ml.map(([m,n,e])=>{const v=Math.min(e,n);return`<button data-mz="${m}" class="${e>=n?'ta':''} ${mlzAc==m?'sec':''}" style="flex:${n}" aria-label="${MAL[m].ad} ${e}/${n}"><span>${Array.from({length:n},(_,i)=>`<i class="${i<e?'dolu':''}"><img src="${malSim(m)}" alt=""></i>`).join('')}</span><u style="--d:${v/n*100}%" class="${v?'dolu':''}"><img src="${malSim(m)}" alt=""><em>${v}/${n}</em></u><b>${KISA_M[m]||MAL[m].ad}</b></button>`}).join('')}</div>`:''}
   <div class="civ"><button data-c="${sev-1}" ${sev<1?'disabled':''} aria-label="Önceki seviye"></button>${G.v.map((_,i)=>`<i class="${i==sev?'sec':''} ${YET[sekme][i]?'yt':''}"><img src="${civata(i,i<=l?1:0)}" alt=""></i>`).join('')}<button data-c="${sev+1}" ${sev>=son?'disabled':''} aria-label="Sonraki seviye"></button></div>
-  <button class="tak ${sev>l&&(uz||ek>0||mek>0)?'yok':''}" data-s="${sev}" ${sev<=l?'disabled':''}>${sev==l?'Makinende takılı':sev<l?'Daha iyisi takılı':uz?'Önce '+G.l[l+1]+' tak':mek>0?`Eksik ${mek>1?mek+' ':''}malzemeyi bul`:ek>0?`<span>${P}${tl(ek)} eksik</span>`:`Tak${f?`<span>${P}${tl(f)}</span>`:''}`}</button></div>`;ipYer()}
+  <button class="tak ${sev>l&&(uz||ek>0||mek>0)?'yok':''}" data-s="${sev}" ${sev<=l?'disabled':''}>${sev==l?'Makinende takılı':sev<l?'Daha iyisi takılı':uz?'Önce '+G.l[l+1]+' tak':mek>0?`Eksik ${mek>1?mek+' ':''}malzemeyi bul`:ek>0?`<span>${P}${tl(ek)} eksik</span>`:`Tak${f?`<span>${P}${tl(f)}</span>`:''}`}</button></div>`;ipYer();onarCiz()}
 // malzemenin geldiği yer henüz kurulmadıysa ne yapılacağı
 const adimKoy=()=>{const a=oy.s.acik;return!a.kaynak?'Yalnızca takasla bulunur. Dayı yerini arıyor.':a.kaynak<2?'Önce kaynakçıyı kur, yolu oradan geçer.':a.koy==1?'Köyde takasla alınır, köy yolunu aç.':'Köyde takasla alınır, yol açılmak üzere.'};
 // ---- market: üstteki şeker makinesinin içi. Her eşya bir kapsülde durur, alınca kapsül düşer, yenisi gelir
@@ -2616,7 +2615,7 @@ function binaCiz(){const s=oy.s,I=$('ic'),od=I.contains(document.activeElement)&
  if(bin=='koy')koyCiz(I);
  if(bin=='alim')alimCiz(I);
  if(sc)I.querySelector(sc)?.focus({preventScroll:true})}
-function onarCiz(){const b=$('onr');if(!b)return;const s=oy.s,t=oy.tamirF(),m=oy.v('govde');b.querySelector('b').textContent=!t?'Gövden sapasağlam':oy.onar?'Onarılıyor, dokun dursun':'Gövdeyi onar';b.querySelector('u').style.width=s.can/m*100+'%';b.querySelector('.fy').innerHTML=t?P+tl(t):`${Math.ceil(s.can)} can`;b.classList.toggle('yok',!!t&&s.para<1);b.classList.toggle('tam',!t)}
+function onarCiz(){const b=$('onr');if(!b)return;const s=oy.s,t=oy.tamirF(),m=oy.v('govde');const k=bin=='garaj';b.querySelector('b').textContent=!t?k?'Canın dolu':'Gövden sapasağlam':oy.onar?k?'Doluyor':'Onarılıyor, dokun dursun':k?'Canı yenile':'Gövdeyi onar';b.querySelector('u').style.width=s.can/m*100+'%';b.querySelector('.fy').innerHTML=t?P+tl(t):`${Math.ceil(s.can)} can`;b.classList.toggle('yok',!!t&&s.para<1);b.classList.toggle('tam',!t)}
 function ipYer(){const L=$('lift'),c=$('ser');if(!L||!L.clientWidth)return;const w=L.clientWidth,h=L.clientHeight;c.width=w*C.d;c.height=h*C.d;c.style.width=w+'px';c.style.height=h+'px';ipler=[...L.querySelectorAll('.etk')].map(e=>{const sag=e.offsetLeft>w/2;return{k:e.dataset.t,x:sag?e.offsetLeft+7:e.offsetLeft+e.offsetWidth-7,y:e.offsetTop+e.offsetHeight/2,sec:e.classList.contains('sec')}})}
 // garajdaki büyük makine: seçtiğin parça üstünde denenir
 function serCiz(dt){const c=$('ser');if(!c)return;const q=c.getContext('2d'),w=c.width/C.d,h=c.height/C.d,z=Math.min((w-186)/1.12,(h-30)/1.05,250),t=C.t;q.setTransform(C.d,0,0,C.d,0,0);q.clearRect(0,0,w,h);serZ=Math.max(0,serZ-dt*2.2);
@@ -2645,7 +2644,7 @@ function satisGoster(e){const N=e.L.reduce((t,l)=>t+l.n,0),L=[],m=Math.min(20,N)
 let akT=0,firT=0;
 function dukkanBak(dt){const s=oy.s;if(bin=='isle'&&(firT-=dt)<=0){firT=.25;firSaat()}
  if(oy.akis){akT-=dt;if(akT<=0){akT=.085;Ses.dok(s.yakit/oy.v('depo'))}}
- if(bin=='market'&&oy.onar){onarCiz();if(Math.random()<.5)sac(oy.px+.5+(Math.random()-.5)*.7,oy.py+.4,1,['#ffe27a','#fff','#7fe0cd'],4,.06,12);akT-=dt;if(akT<=0){akT=.13;Ses.cekic()}}}
+ if((bin=='market'||bin=='garaj')&&oy.onar){onarCiz();if(Math.random()<.5)sac(oy.px+.5+(Math.random()-.5)*.7,oy.py+.4,1,['#ffe27a','#fff','#7fe0cd'],4,.06,12);akT-=dt;if(akT<=0){akT=.13;Ses.cekic()}}}
 // ---- yazılar
 // Aynı anda tek yazı görünür. Kısa tepkiler (3 saniyeden az) hemen çıkar, ötekiler sıraya girer; sıra en çok üç yazıdır
 let ipT=0,telT=0,sira=[];const ipYaz=(m,sn)=>{$('ipucu').textContent=m;$('ipucu').hidden=false;ipT=sn};

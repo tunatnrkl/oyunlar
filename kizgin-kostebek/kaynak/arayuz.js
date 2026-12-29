@@ -124,7 +124,7 @@ function binaCiz(){const s=oy.s,I=$('ic'),od=I.contains(document.activeElement)&
  if(bin=='koy')koyCiz(I);
  if(bin=='alim')alimCiz(I);
  if(sc)I.querySelector(sc)?.focus({preventScroll:true})}
-function onarCiz(){const b=$('onr');if(!b)return;const s=oy.s,t=oy.tamirF(),m=oy.v('govde');b.querySelector('b').textContent=!t?'Gövden sapasağlam':oy.onar?'Onarılıyor, dokun dursun':'Gövdeyi onar';b.querySelector('u').style.width=s.can/m*100+'%';b.querySelector('.fy').innerHTML=t?P+tl(t):`${Math.ceil(s.can)} can`;b.classList.toggle('yok',!!t&&s.para<1);b.classList.toggle('tam',!t)}
+function onarCiz(){const b=$('onr');if(!b)return;const s=oy.s,t=oy.tamirF(),m=oy.v('govde');const k=bin=='garaj';b.querySelector('b').textContent=!t?k?'Canın dolu':'Gövden sapasağlam':oy.onar?k?'Doluyor':'Onarılıyor, dokun dursun':k?'Canı yenile':'Gövdeyi onar';b.querySelector('u').style.width=s.can/m*100+'%';b.querySelector('.fy').innerHTML=t?P+tl(t):`${Math.ceil(s.can)} can`;b.classList.toggle('yok',!!t&&s.para<1);b.classList.toggle('tam',!t)}
 function ipYer(){const L=$('lift'),c=$('ser');if(!L||!L.clientWidth)return;const w=L.clientWidth,h=L.clientHeight;c.width=w*C.d;c.height=h*C.d;c.style.width=w+'px';c.style.height=h+'px';ipler=[...L.querySelectorAll('.etk')].map(e=>{const sag=e.offsetLeft>w/2;return{k:e.dataset.t,x:sag?e.offsetLeft+7:e.offsetLeft+e.offsetWidth-7,y:e.offsetTop+e.offsetHeight/2,sec:e.classList.contains('sec')}})}
 // garajdaki büyük makine: seçtiğin parça üstünde denenir
 function serCiz(dt){const c=$('ser');if(!c)return;const q=c.getContext('2d'),w=c.width/C.d,h=c.height/C.d,z=Math.min((w-186)/1.12,(h-30)/1.05,250),t=C.t;q.setTransform(C.d,0,0,C.d,0,0);q.clearRect(0,0,w,h);serZ=Math.max(0,serZ-dt*2.2);
@@ -153,7 +153,7 @@ function satisGoster(e){const N=e.L.reduce((t,l)=>t+l.n,0),L=[],m=Math.min(20,N)
 let akT=0,firT=0;
 function dukkanBak(dt){const s=oy.s;if(bin=='isle'&&(firT-=dt)<=0){firT=.25;firSaat()}
  if(oy.akis){akT-=dt;if(akT<=0){akT=.085;Ses.dok(s.yakit/oy.v('depo'))}}
- if(bin=='market'&&oy.onar){onarCiz();if(Math.random()<.5)sac(oy.px+.5+(Math.random()-.5)*.7,oy.py+.4,1,['#ffe27a','#fff','#7fe0cd'],4,.06,12);akT-=dt;if(akT<=0){akT=.13;Ses.cekic()}}}
+ if((bin=='market'||bin=='garaj')&&oy.onar){onarCiz();if(Math.random()<.5)sac(oy.px+.5+(Math.random()-.5)*.7,oy.py+.4,1,['#ffe27a','#fff','#7fe0cd'],4,.06,12);akT-=dt;if(akT<=0){akT=.13;Ses.cekic()}}}
 // ---- yazılar
 // Aynı anda tek yazı görünür. Kısa tepkiler (3 saniyeden az) hemen çıkar, ötekiler sıraya girer; sıra en çok üç yazıdır
 let ipT=0,telT=0,sira=[];const ipYaz=(m,sn)=>{$('ipucu').textContent=m;$('ipucu').hidden=false;ipT=sn};

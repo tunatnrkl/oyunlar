@@ -196,3 +196,5 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Cam Bekçi yumuşadı: çapraz ışının uyarısı 1,15 yerine 1,45 saniye, hasarı 75 yerine 58. Dövüş botu 12'de 1 yerine 7 yeniyor.
 - Uçuş, sahte parmakla ölçülerek düzeltildi (`araclar/hedef.js`): yerdeyken çapraz yukarı iten parmak artık kaldırır; duvara değmek kazmaz, 0,3 sn itmek gerekir; tünel ağzının yanına değince ağza kayar; yön değişince yavaş, düz gidince hızlı uçar. Sonuç: mağarada hedefe çoğu kez 1–1,6 sn'de varır; yanlış kazı üç koşuda 32'den, dört koşuda 1'e indi.
 - Ağır kusur giderildi: parmak çok hızlı ters savrulunca konum sayı olmaktan çıkıp kaydı bozabiliyordu. Kaynağı kapandı, bozulmuş kayıt da açılınca yüzeyde onarılır (`araclar/savur.js`).
+- Kullanıcı şikâyeti: can yenileme yalnızca kapalı duran Market'teydi. Garaja, baştan beri açık "Canı yenile" düğmesi kondu.
+- Kullanıcı şikâyeti: parmak kalkınca uçuş sürüyordu (en güçlü motorda 27 kare, 1,6 sn). Artık yarım kare içinde duruyor (`araclar/birak.js`). İzinsiz eklenmiş gizli hızlanma, ters yöne sıçrama ve havadaki fiske kaldırıldı; hız yalnızca parmağın uzaklığına bağlı.
