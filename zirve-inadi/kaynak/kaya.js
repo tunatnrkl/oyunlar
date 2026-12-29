@@ -41,12 +41,14 @@ const Kaya = (() => {
   // ---- parça ----
   const YK = new Float32Array(G * G), DR = new Float32Array(G * G), TZ = new Float32Array(G * G), CR = new Float32Array(G * G), CG = new Float32Array(G * G), CB = new Float32Array(G * G), AL = new Uint8Array(G * G), PR = new Float32Array(G * G);
   const KAT = 10; // kare türü: 0 kaya 1 gevşek 2 sert 3 kar 4 çatlak buz 5 duvar 6 gizli duvar 7 oda içi 8 kapı 9 mühür
-  function tur(o, x, y) { const a = x < 0 ? 0 : x >= K.EN ? K.EN - 1 : x; if (y < 0) return 0; if (y >= K.BOY) return -1; const i = K.ix(a, y), t = o.T[i]; if (t === K.HAVA) return -1; if (a !== x) return 0; return t === K.BOS || t === K.SARK ? (o.F[i] & K.ODA && !(o.F[i] & K.KAZI) ? 7 : 0) : [0, 0, 1, 2, 3, 4, 5, 8, 6, 0, 9, 0][t]; }
+  function tur(o, x, y) { const a = x < 0 ? 0 : x >= K.EN ? K.EN - 1 : x; if (y < 0) return 0; if (y >= K.BOY) return -1; const i = K.ix(a, y), t = o.T[i]; if (t === K.HAVA) return y >= K.MAG0 || !K.sonBol() ? 0 : -1; if (a !== x) return 0; return t === K.BOS || t === K.SARK ? (o.F[i] & K.ODA && !(o.F[i] & K.KAZI) ? 7 : 0) : [0, 0, 1, 2, 3, 4, 5, 8, 6, 0, 9, 0][t]; }
   const bos = (o, x, y) => x >= 0 && x < K.EN && y > 0 && y < K.BOY && o.T[K.ix(x, y)] === K.BOS;
   const imza = (o, x, y) => { if (x < 0 || x >= K.EN || y < 0 || y >= K.BOY) return 0; const i = K.ix(x, y); return 1 + o.T[i] * 4 + (o.F[i] & K.KAZI ? 2 : 0); };
+  const MAGK = { kar: 0 }, RN = [1, 1, 1]; function renkle(o, y) { // her dağın ve her bölümün kendi tonu; mağara koyu
+    const h = K.DAG.renk, q = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), o1 = (q[0] + q[1] + q[2]) / 3, s = hs(o.dag, o.bol, 7) - .5, m = y >= K.MAG0 ? .72 : 1; for (let i = 0; i < 3; i++) RN[i] = (1 + (q[i] / o1 - 1) * .34 + s * [.1, 0, -.1][i] + (hs(o.dag, o.bol, 8) - .5) * .1) * m; }
   const W = new Float32Array(KAT), KA = new Int8Array(144);
   function bol(o, cx, cy, i0, j0, i1, j1, veri) { // parçanın [i0,i1)x[j0,j1) pikselini hesaplar
-    yardimci(); const X0 = cx * B, Y1 = cy * B + B, a0 = Math.max(0, i0), a1 = i1 + 2 * M, b0 = Math.max(0, j0), b1 = j1 + 2 * M; const en = 12;
+    yardimci(); renkle(o, cy * B); const X0 = cx * B, Y1 = cy * B + B, a0 = Math.max(0, i0), a1 = i1 + 2 * M, b0 = Math.max(0, j0), b1 = j1 + 2 * M; const en = 12;
     for (let j = 0; j < en; j++) for (let i = 0; i < en; i++) KA[j * en + i] = tur(o, X0 - 4 + i, cy * B - 4 + j);
     for (let j = b0; j < b1; j++) for (let i = a0; i < a1; i++) { const q = j * G + i; DR[q] = 0; TZ[q] = 0; }
     // oyuklar
@@ -58,11 +60,11 @@ const Kaya = (() => {
       for (let j = ja; j < jb; j++) for (let i = ia; i < ib; i++) { const dx = (i - mx) / P, dy = (j - my) / P, p = (dx * ca + dy * sa) / rx, r = (dy * ca - dx * sa) / ry; const gi = X0 * P + i - M, gj = (K.BOY - Y1) * P + j - M, n = gen[((gj * 3 + s0) & R1) * R + ((gi * 3 + s0) & R1)] - .5, n2 = moloz[((gj + s0) & R1) * R + ((gi + s0) & R1)] - .5; let d = Math.sqrt(p * p + r * r) + n * (kz ? .7 : 1.25) + n2 * (kz ? .3 : .16); if (d > 1.5) continue; const q = j * G + i; let v = bas(1.12, kz ? .5 : .3, d) * de * od2; if (r > 0) v -= bas(1.5, 1.1, d) * bas(.8, 1.1, d) * .22 * sik(r, 0, 1) * (kz ? 0 : 1); if (v > DR[q] || v < 0 && DR[q] <= 0) DR[q] = v; if (kz) { const f = bas(1.3, .8, d); if (f > TZ[q]) TZ[q] = f; } }
     }
     for (let j = b0; j < b1; j++) {
-      const wy = Y1 - (j - M + .5) / P, gy = (K.BOY - Y1) * P + j - M;
+      const wy = Y1 - (j - M + .5) / P, rk = K.rakim(wy), gy = (K.BOY - Y1) * P + j - M;
       for (let i = a0; i < a1; i++) {
         const wx = X0 + (i - M + .5) / P, gx = X0 * P + i - M, q = j * G + i, ti = (gy & R1) * R + (gx & R1), g1 = gen[((gy >> 1) & R1) * R + ((gx >> 1) & R1)], g2 = gen[((gy * 3 >> 1) & R1) * R + ((gx * 3 >> 1) & R1)];
         // bölge geçişi: sınır düz çizgi değil, dalgalı
-        const yb = wy + K.DAG.taban + (g1 - .5) * 9, zi = sik(yb / 100 | 0, 0, 11), z = BOLGE[zi], D = doku(z.s), fr = yb - zi * 100; let gec = 0, z2 = z; if (fr < 5 && zi > 0) { z2 = BOLGE[zi - 1]; gec = .5 - fr / 10; } else if (fr > 95 && zi < 11) { z2 = BOLGE[zi + 1]; gec = .5 - (100 - fr) / 10; }
+        const yb = rk + (g1 - .5) * 9, zi = sik(yb / 100 | 0, 0, 11), z = BOLGE[zi], D = doku(z.s), fr = yb - zi * 100; let gec = 0, z2 = z; if (fr < 5 && zi > 0) { z2 = BOLGE[zi - 1]; gec = .5 - fr / 10; } else if (fr > 95 && zi < 11) { z2 = BOLGE[zi + 1]; gec = .5 - (100 - fr) / 10; }
         const gn = GEN(D.g, gx * .23 + 77, gy * .23 + 31), gb = GEN(D.g, gx * .09 + 177, gy * .09 + 231); let h = (D.h[ti] * .5 + gn * 1.9 + gb * 4.6) * z.k, l = D.l[ti] * .55 + g2 * .45, al = 255;
         let t = sik(.12 + l * .95 + (gn - .8) * .2 + (gb - .8) * .25, 0, 1), r = z.b[0] + (z.a[0] - z.b[0]) * t, g = z.b[1] + (z.a[1] - z.b[1]) * t, b = z.b[2] + (z.a[2] - z.b[2]) * t; if (gec) { r += (z2.b[0] + (z2.a[0] - z2.b[0]) * t - r) * gec; g += (z2.b[1] + (z2.a[1] - z2.b[1]) * t - g) * gec; b += (z2.b[2] + (z2.a[2] - z2.b[2]) * t - b) * gec; }
         const ak = akma[((gy >> 1) & R1) * R + ((gx >> 1) & R1)]; { const f = 1 - bas(.5, .78, ak) * .3; r *= f; g *= f; b *= f; } let parlak = z.is * .5;
@@ -87,13 +89,13 @@ const Kaya = (() => {
         }
         if (wy < 5) { const f = bas(5, .4, wy); r *= 1 - .25 * f; g *= 1 - .22 * f; b *= 1 - .2 * f; }
         const dr = DR[q], tz = TZ[q]; if (tz > 0) { const f = tz * .5; r += (z.a[0] * 1.12 - r) * f; g += (z.a[1] * 1.12 - g) * f; b += (z.a[2] * 1.12 - b) * f; parlak *= 1 - tz; }
-        YK[q] = h - dr * 1.9; CR[q] = r; CG[q] = g; CB[q] = b; AL[q] = al; PR[q] = parlak; if (sert) TZ[q] = -1;
+        YK[q] = h - dr * 1.9; CR[q] = r * RN[0]; CG[q] = g * RN[1]; CB[q] = b * RN[2]; AL[q] = al; PR[q] = parlak; if (sert) TZ[q] = -1;
       }
     }
     // ışık: sol üstten, alçak bir güneş
     const d = veri.data; const LX = -.52, LY = -.6, LZ = .61;
     for (let j = j0; j < j1; j++) {
-      const wy = Y1 - (j + .5) / P, gy = (K.BOY - Y1) * P + j, kz = BOLGE[sik((wy + K.DAG.taban) / 100 | 0, 0, 11)];
+      const wy = Y1 - (j + .5) / P, gy = (K.BOY - Y1) * P + j, kz = wy >= K.MAG0 ? MAGK : BOLGE[sik(K.rakim(wy) / 100 | 0, 0, 11)];
       for (let i = i0; i < i1; i++) {
         const q = (j + M) * G + i + M, e = (j * S + i) * 4; if (!AL[q]) { d[e + 3] = 0; continue; }
         const h = YK[q]; let nx = (YK[q - 1] - YK[q + 1]) * 5.8, ny = (YK[q - G] - YK[q + G]) * 5.8; const n = 1 / Math.sqrt(nx * nx + ny * ny + 1); nx *= n; ny *= n; let isik = nx * LX + ny * LY + n * LZ; isik = isik < 0 ? 0 : isik;
