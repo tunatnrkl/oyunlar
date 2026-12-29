@@ -44,6 +44,23 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 - Sonraya bırakılan fikir: günün tavası.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 
+## Zirve İnadı (`zirve-inadi/`)
+
+Kurallar, sınamalar ve ölçülen denge `zirve-inadi/README.md` içindedir. `index.html` elle düzenlenmez, `kaynak/` değiştirilip `yap.py` çalıştırılır.
+
+### Kullanıcının istekleri
+- Dağa tırmanma oyunu; tek parmakla kaydırma, joystick yok. Üretim ve takas süreli sipariş olmadan.
+- Her tehlike önceden, sayıyla söylenir. Hile, baskı, ganimet kutusu, günlük giriş, gerçek para yok. Reklam yalnızca oyuncu isterse.
+- Rahat oyuncu yaklaşık 10, hiç durmayan yaklaşık 8 saatte bitirir. Denge iki botla en az 8 dağda ölçülür.
+- Denenmemiş şeye "çalışıyor" denmez.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/AUr3bQPQa21LVWg2A7DSe7
+
+### Durum
+- İlk sürüm bitti. Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
+- Bilinen eksik: geç çıkışlar 6–8 dakika yerine 4–5 dakika; bazı dağlarda 50–80 dakikalık yeniliksiz boşluk var.
+
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU

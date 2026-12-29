@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Zirve İnadı</title>
+<meta name="claude:search" content="Zirve İnadı, telefonda tek parmakla oynanan Türkçe bir dağa tırmanma oyunu. Oyuncu dağcıyı kaydırarak yukarı çıkarır, kar ve kayayı kırar, değerli taş toplar, köyde satıp malzemesini güçlendirir. Kalın çizgili çizgi roman görünümünde, internetsiz çalışan, kazı oyunlarının ters yönde olanı.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2c1a33">
+<style>
+/*FONT*/
+:root{color-scheme:light;--ink:#2c1a33;--krem:#fff6e3;--sari:#ffd23f;--kir:#ff5a4d;--yes:#3fbf72;--mavi:#4a7dff;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#2c1a33;color:var(--ink);font:600 16px/1.3 "Baloo 2",system-ui,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none;position:fixed;inset:0}
+canvas#oyun{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:800 16px/1.15 "Baloo 2",system-ui,sans-serif;color:var(--ink);border:3px solid var(--ink);border-radius:14px;background:var(--sari);min-height:46px;min-width:46px;padding:6px 14px;box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled,button.y:disabled,button.m:disabled,button.b:disabled{background:#d9ccb8;color:#5d5262;box-shadow:0 2px 0 var(--ink);cursor:default}
+button.y{background:var(--yes)}button.m{background:#8fd0ff}button.b{background:var(--krem)}button.k{background:#ff8d80}
+[hidden]{display:none!important}
+#hud{position:absolute;inset:calc(var(--st) + 8px) calc(var(--sr) + 8px) auto calc(var(--sl) + 8px);pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px}
+#cubuk{display:grid;gap:5px;align-content:start;max-width:260px}
+.bar{position:relative;height:26px;border:3px solid var(--ink);border-radius:13px;background:#5a4763;overflow:hidden}
+.bar i{position:absolute;inset:0;transform-origin:left;background:linear-gradient(#ff9086 45%,#f2493c 45%)}
+.bar.guc i{background:linear-gradient(#ffe67a 45%,#ffc31f 45%)}.bar.sog i{background:linear-gradient(#c9f1ff 45%,#6cc9f5 45%)}
+.bar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:1px 9px 0;font:800 14px/1 "Baloo 2",sans-serif;color:#fff;text-shadow:0 1px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink),0 -1px 0 var(--ink)}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2px;background:#fff;border:1.5px solid var(--ink)}
+.bar.yan{animation:yan .5s infinite alternate}@keyframes yan{to{filter:brightness(1.35)}}
+#sagust{display:flex;gap:6px;align-items:flex-start;pointer-events:auto}
+#sagust button{padding:0;width:46px;height:46px;display:grid;place-items:center;background:var(--krem)}#sagust svg{width:26px;height:26px}
+#bilgi{display:grid;gap:5px;justify-items:end}
+.hap{background:var(--ink);color:#fff;border-radius:12px;padding:3px 10px;font:800 15px/1.25 "Baloo 2",sans-serif;white-space:nowrap}#para{color:var(--sari)}
+#hedef{grid-column:1/-1;justify-self:center;background:var(--krem);border:3px solid var(--ink);border-radius:14px;padding:5px 13px;font-size:15px;line-height:1.2;text-align:center;max-width:420px}
+#hud .uy{grid-column:1/-1;justify-self:center;background:var(--kir);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;font:800 16px/1.2 "Baloo 2",sans-serif;text-align:center;max-width:420px;position:relative;overflow:hidden;text-shadow:0 1px 0 var(--ink)}
+.uy b{color:var(--sari);white-space:nowrap}.uy i{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--sari);transform-origin:left}
+#alt{position:absolute;left:calc(var(--sl) + 10px);right:calc(var(--sr) + 10px);bottom:calc(var(--sb) + 14px);display:flex;gap:8px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+#alt>*{pointer-events:auto}#sol{display:flex;gap:8px;align-items:flex-end}
+.kut{position:relative;width:58px;height:58px;padding:0;background:var(--krem);display:grid;place-items:center}.kut img{width:42px;height:42px}
+.kut span{position:absolute;right:-5px;bottom:-8px;background:var(--ink);color:#fff;border-radius:9px;padding:0 6px;font:800 14px/20px "Baloo 2",sans-serif;white-space:nowrap}
+#in{min-height:58px;font-size:18px;background:#8fd0ff;padding:6px 16px}#yakin{min-height:58px;font-size:18px;flex:0 1 auto}
+#afis{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:min(86vw,440px)}
+#afis h2{font:400 32px/1.05 "ZirveBaslik","Baloo 2",sans-serif;color:var(--sari);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;animation:gel .35s cubic-bezier(.2,1.6,.5,1)}
+#afis p{display:inline-block;margin-top:8px;background:var(--krem);border:3px solid var(--ink);border-radius:14px;padding:6px 14px;font-size:16px}#afis img{width:74px;height:74px;display:block;margin:0 auto 2px}
+@keyframes gel{from{transform:scale(.4);opacity:0}}
+#pano{position:absolute;left:calc(var(--sl) + 6px);right:calc(var(--sr) + 6px);bottom:calc(var(--sb) + 6px);max-height:min(64%,560px);margin:auto;max-width:560px;border:4px solid var(--ink);border-radius:24px;background:var(--krem);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 5px 0 rgba(0,0,0,.35);animation:cik .22s cubic-bezier(.2,1.3,.5,1);touch-action:pan-y}
+@keyframes cik{from{transform:translateY(60%);opacity:.3}}
+#pano header{display:flex;align-items:center;gap:10px;padding:8px 14px 6px;flex:none}#pano h2{font:400 22px/1.1 "ZirveBaslik","Baloo 2",sans-serif;flex:1}
+#pano header .hap{font-size:16px}#ic{flex:1;overflow:auto;padding:2px 12px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#pano .not{font-size:14px;opacity:.85;text-align:center;margin:8px 0 0}
+#pano canvas.sah{display:block;width:100%;height:132px;margin-bottom:8px}
+.sira{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.esn{flex:1}
+.kart{border:3px solid var(--ink);border-radius:16px;padding:8px 10px;background:#fff}.kart small,.sm{font-size:14px;line-height:1.25;display:block}
+.kart strong{font-weight:800;font-size:16px;line-height:1.15}
+/* tartı */
+.p-tarti{background:#d3efe6!important}.kefe{display:grid;gap:7px}.kefe .kart{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:8px;align-items:center;border-radius:14px 14px 26px 26px;background:#fff7d6;padding:6px 10px}.kefe img{width:38px;height:38px}.kefe button{padding:4px 10px;min-height:44px}
+/* dükkân */
+.p-dukkan{background:#c98f5b radial-gradient(circle,#8d5a33 2.5px,transparent 3px) 0 0/22px 22px!important}.p-dukkan header{background:var(--mavi);color:#fff;border-bottom:4px solid var(--ink)}
+.aski{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:20px 10px;padding-top:18px}.aski .kart{position:relative;text-align:center;transform-origin:50% -14px;background:#fff6e3;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px 10px}.aski .kart:nth-child(odd){transform:rotate(-1deg)}.aski .kart:nth-child(even){transform:rotate(1deg)}
+.aski .kart:before{content:"";position:absolute;top:-17px;left:50%;width:14px;height:18px;margin-left:-7px;border:3.5px solid var(--ink);border-bottom:0;border-radius:9px 9px 0 0}.aski .kart>img{width:76px;height:76px}.aski button{width:100%;margin-top:auto}
+.aski .hazir{animation:sal 1.5s ease-in-out infinite alternate}@keyframes sal{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+.pul{display:flex;gap:2px;justify-content:center}.pul i{width:8px;height:9px;border:1.5px solid var(--ink);border-radius:3px;background:#e6d8c4}.pul i.d{background:var(--kir)}.pul i.o{border-radius:50%}
+.ist{display:flex;gap:4px 8px;flex-wrap:wrap;justify-content:center;font:800 14px/1 "Baloo 2",sans-serif}.ist span{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}.ist img{width:28px;height:28px}.yok{color:#c2281d}.var{color:#13743c}
+/* kamp, aşevi, çadır */
+.p-kamp{background:#e6b98a!important}.sandik3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sandik3 .kart{text-align:center;background:#d99c63 repeating-linear-gradient(0deg,transparent 0 26px,rgba(44,26,51,.35) 26px 28px);display:flex;flex-direction:column;align-items:center;gap:4px}.sandik3 img{width:56px;height:56px}.sandik3 small{background:var(--krem);border-radius:8px;padding:2px 5px}.sandik3 button{width:100%;padding:4px;margin-top:auto}
+.p-asevi{background:#ffd9a6!important}.p-cadir{background:#ffc79a!important}.buyuk{width:100%;min-height:64px;font-size:20px}
+/* atölye */
+.p-atolye{background:#e4d3f0!important}.tar{display:grid;gap:8px}.tar .kart{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 10px;align-items:center}.tar .kart>img{width:48px;height:48px}.tar .ist{justify-content:flex-start}
+/* takas panosu */
+.p-takas{background:#a9713f repeating-linear-gradient(0deg,transparent 0 62px,rgba(44,26,51,.45) 62px 65px)!important}.p-takas header{color:#fff}.kagit{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding-top:6px}
+.kagit .kart{position:relative;background:#fffbe9;border-radius:5px;border-width:2.5px;padding:12px 10px 10px}.kagit .kart:nth-child(3n){transform:rotate(-.8deg);background:#fff0d0}.kagit .kart:nth-child(3n+1){transform:rotate(.7deg)}.kagit .kart:before{content:"";position:absolute;top:-6px;left:50%;width:13px;height:13px;margin-left:-7px;border-radius:50%;background:var(--kir);border:2.5px solid var(--ink)}
+.degis{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 6px}.degis>img{width:46px;height:46px}.ok{width:26px;height:20px;flex:none}
+/* evler, müze, defter */
+.p-evler{background:#ffe2c4!important}.p-muze{background:#e6def2!important}.raf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-bottom:9px solid #8a5a35;padding:6px 4px 4px;margin-bottom:4px;text-align:center}.raf img{width:52px;height:52px}.raf .g{opacity:.22;filter:grayscale(1) brightness(.4)}
+.p-defter{background:#8a4b2a!important}.p-defter header{color:#fff}.sayfa{background:#fffaf0;border:3px solid var(--ink);border-radius:6px 16px 16px 6px;padding:10px 14px;margin-bottom:8px;border-left:10px solid #d9b98f;font-size:16px}
+.ev{display:grid;gap:8px}.ev .kart{display:flex;gap:10px;align-items:center}
+.ort{position:absolute;inset:0;background:rgba(44,26,51,.62);display:grid;place-items:center;padding:calc(var(--st) + 12px) 14px calc(var(--sb) + 12px);overflow:auto}
+.kutu{background:var(--krem);border:4px solid var(--ink);border-radius:24px;padding:18px;width:min(100%,420px);display:grid;gap:12px;text-align:center}.kutu h2{font:400 26px/1.1 "ZirveBaslik","Baloo 2",sans-serif}
+.kutu .kart{display:flex;align-items:center;gap:10px;text-align:left}.kutu .kart img{width:36px;height:36px}
+#harita{position:absolute;inset:0;background:#2c1a33;overflow:auto;-webkit-overflow-scrolling:touch}#hkap{position:relative;width:min(100% - 24px,384px);margin:70px auto 90px}#hkap canvas{width:100%;display:block;image-rendering:pixelated;border:3px solid #fff}
+#hkap img{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px}#hkap .bs{position:absolute;left:6px;background:var(--ink);color:#fff;border-radius:8px;padding:1px 8px;font-size:14px;opacity:.9}#hkapat{position:fixed;right:calc(var(--sr) + 12px);top:calc(var(--st) + 10px)}
+#baslik{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--st) + 7vh) 18px calc(var(--sb) + 26px);text-align:center;pointer-events:none}#baslik button{pointer-events:auto}
+#baslik h1{font:400 clamp(46px,15vw,84px)/.92 "ZirveBaslik","Baloo 2",sans-serif;color:var(--sari);-webkit-text-stroke:11px var(--ink);paint-order:stroke fill;transform:rotate(-3deg)}#baslik .dg{display:grid;gap:10px;width:min(100%,300px)}#baslik .dg button{min-height:58px;font-size:20px}
+#fin{position:absolute;left:0;right:0;bottom:calc(var(--sb) + 30px);text-align:center;padding:0 18px;pointer-events:none}#fin p{display:inline-block;max-width:460px;background:var(--krem);border:4px solid var(--ink);border-radius:18px;padding:10px 18px;font-size:18px}
+@media not all and (orientation:landscape) and (max-height:520px){#sagust{display:grid;grid-template-columns:auto auto}#bilgi{grid-row:1/3}#sagust button{grid-column:2}.panoAcik #alt{visibility:hidden}}
+@media(orientation:landscape) and (max-height:520px){#pano{left:auto;right:calc(var(--sr) + 6px);top:calc(var(--st) + 6px);bottom:auto;max-height:calc(100% - var(--st) - var(--sb) - 12px);width:min(52%,480px);margin:0}#hud{grid-template-columns:200px minmax(0,1fr) auto}#cubuk{grid-column:1;grid-row:1/4}#hedef{grid-column:2;grid-row:1;align-self:start}#hud .uy{grid-column:2;align-self:start}#uyari{grid-row:2}#uyari2{grid-row:3}#sagust{grid-column:3;grid-row:1/4}#pano canvas.sah{height:104px}.panoAcik #hedef,.panoAcik #sagust,.panoAcik .uy{display:none}#afis{top:44%}#baslik{padding-top:calc(var(--st) + 14px);padding-bottom:calc(var(--sb) + 14px)}#baslik h1{font-size:54px}#baslik h1 br{display:none}#baslik .dg{grid-auto-flow:column;grid-auto-columns:1fr;width:min(100%,460px)}.kutu{width:min(100%,560px);gap:8px;padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="oyun" aria-label="Dağ. Kaydırarak tırman, ok tuşları da çalışır."></canvas>
+<div id="hud" hidden>
+  <div id="cubuk"><div class="bar can"><i></i><b><span>Can</span><span id="canY"></span></b></div><div class="bar guc"><i></i><u></u><b><span>Güç</span><span id="gucY"></span></b></div><div class="bar sog" hidden><i></i><b><span>Soğuk</span><span id="sogY"></span></b></div></div>
+  <div id="sagust"><div id="bilgi"><span class="hap" id="para"></span><span class="hap" id="yuks"></span></div>
+    <button id="bHar" aria-label="Harita" hidden><svg viewBox="0 0 24 24" fill="#8fd0a8" stroke="#2c1a33" stroke-width="2.2" stroke-linejoin="round"><path d="M2 6l6-3 8 3 6-3v15l-6 3-8-3-6 3z"/><path d="M8 3v15M16 6v15"/></svg></button>
+    <button id="bAyar" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="#2c1a33" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+  <div id="hedef"></div><div id="uyari" class="uy" role="alert" hidden></div><div id="uyari2" class="uy" role="alert" hidden></div>
+</div>
+<div id="alt" hidden><div id="sol"><button class="kut" id="bCanta" aria-label="Çanta"><img alt=""><span></span></button><button class="kut" data-q="fisek" aria-label="Fişek" hidden><img alt=""><span></span></button><button class="kut" data-q="corba" aria-label="Yedek çorba" hidden><img alt=""><span></span></button><button class="kut" data-q="sargi" aria-label="Sargı" hidden><img alt=""><span></span></button></div><button id="yakin" hidden></button><button id="in" hidden>Köye in</button></div>
+<div id="afis" hidden></div>
+<section id="pano" hidden><header><h2></h2><span class="hap" id="pPara"></span></header><div id="ic"></div></section>
+<div id="harita" hidden><div id="hkap"></div><button id="hkapat">Kapat</button></div>
+<div id="fin" hidden></div>
+<div id="baslik"><h1>ZİRVE<br> İNADI</h1><div class="dg"></div></div>
+<div id="orta" class="ort" hidden></div>
+<script>
+/*KOD*/
+</script>
+</body>
+</html>

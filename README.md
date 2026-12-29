@@ -2,6 +2,7 @@
 
 | Oyun | Ne | Klasör |
 |---|---|---|
+| Zirve İnadı | Dağa tırman, taş topla, köyde sat, yüksel, zirvedeki çanı çaldır | [`zirve-inadi/`](zirve-inadi/) |
 | Şişir Patlat | Basılı tut, balonu şişir, bırak, zincirleme patlat. İnternetsiz çalışır | [`sisir-patlat/`](sisir-patlat/) |
 | Patlak | Bir mısıra kıvılcım çak, zincirleme patlat, kovayı doldur | [`patlak/`](patlak/) |
 | İlmek | Böcekleri ipe diz, kilim deseni kur, ipi çek | [`ilmek/`](ilmek/) |

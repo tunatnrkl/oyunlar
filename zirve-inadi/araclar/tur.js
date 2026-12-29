@@ -1,0 +1,3 @@
+// Sonraki turların üç kuralı da bitirilebiliyor mu: node tur.js [dağ sayısı]
+const { spawn } = require('child_process'); if (process.argv[2] === 'tek') { const g = require('./bot.js')(+process.argv[4], 'usta', { saat: 16, kural: +process.argv[3] }); console.log(`kural ${process.argv[3]} dağ ${process.argv[4]}: ${g.o.bitti ? 'BİTTİ' : 'kaldı y' + g.o.say.enY} ${(g.top / 3600).toFixed(1)} saat, düşüş ${g.o.say.dusus}, uyarısız ${g.o.surpriz.length}`); }
+else for (let k = 0; k < (process.argv[3] ? 1 : 3); k++) for (let t = 1; t <= (+process.argv[2] || 2); t++) spawn(process.execPath, [__filename, 'tek', k, t], { stdio: 'inherit' });
