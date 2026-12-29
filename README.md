@@ -8,3 +8,5 @@
 | İlmek | Böcekleri ipe diz, kilim deseni kur, ipi çek | [`ilmek/`](ilmek/) |
 
 Her oyun kendi klasöründe durur ve tek başına çalışır: klasördeki `index.html` dosyasını tarayıcıda açmak yeter.
+
+`docs/` klasörü GitHub Pages içindir; şimdilik yalnızca Kızgın Köstebek oradadır. Elle düzenlenmez, `kizgin-kostebek/kaynak/yap.py` yazar.

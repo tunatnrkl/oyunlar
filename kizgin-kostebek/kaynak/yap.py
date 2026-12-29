@@ -9,4 +9,9 @@ for ad,w,d in [('Paytone One',400,'pay'),('Nunito',800,'nun')]:
         b=base64.b64encode((s/'font'/f'{d}-{u}.woff2').read_bytes()).decode()
         f+=f"@font-face{{font-family:'{ad}';font-weight:{w};src:url(data:font/woff2;base64,{b}) format('woff2');unicode-range:{r}}}\n"
 kod='\n'.join((s/n).read_text() for n in ['kural.js','ses.js','cizim.js','doku.js','yerler.js','makine.js','urunler.js','kasaba.js','kurulus.js','koy.js','muze.js','giris.js','ekran.js','arayuz.js'])
-(s.parent/'index.html').write_text((s/'sayfa.html').read_text().replace('/*FONT*/',f).replace('/*KOD*/',kod))
+sayfa=(s/'sayfa.html').read_text().replace('/*FONT*/',f).replace('/*KOD*/',kod)
+(s.parent/'index.html').write_text(sayfa)
+# herkese açık sayfa (GitHub Pages, main dalının docs klasörü) aynı dosyayı sunar
+d=s.parent.parent/'docs'/'kizgin-kostebek'
+d.mkdir(parents=True,exist_ok=True)
+(d/'index.html').write_text(sayfa)

@@ -81,6 +81,7 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 
 ### Sayfa (yalnızca sahibi görür)
 - Oyun: https://claude.ai/artifact/H48Sv9UdkMqea4BBHqbZrr
+- Herkese açık: https://tunatnrkl.github.io/oyunlar/kizgin-kostebek/ (kullanıcı istedi, 29 Aralık). `docs/` klasöründen çıkar; güncelleme `main` dalına itilince açılır. Pages ayarını kullanıcı açar. Öteki oyunlar `docs/` içine onaysız konmaz.
 
 ### Durum
 - Son güncelleme (4 saatlik geliştirme, ayrıntısı `kizgin-kostebek/GUNLUK.md`): katların kendi ses, ışık ve kuralları; gizli yerler, notlar ve ninni; 6 bekçi; 12 kasaba yapısı ve yaşayan madenciler; yüzeyden depoya "İn" asansörü; madeni yenileyen deprem ve zengin damar; kolay sürüş (yukarı basılı tut, eve dön); kayıt hatırlatması; her tutuşta sığan ekranlar.
