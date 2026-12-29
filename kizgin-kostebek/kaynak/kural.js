@@ -381,6 +381,7 @@ class Oyun{
    if(!this.yer&&!s.dev&&Math.abs(g.x)>Math.abs(g.y)*.8){let en=.95,H=this.dolu(this.cx+duv,this.cy)?null:this.cy;if(H!=null)en=Math.abs(H-s.py);else for(const q of[-1,1]){const Y=this.cy+q,u=Math.abs(Y-s.py);if(u<en&&g.y*q>-.35&&Y>0&&!this.dolu(this.cx+duv,Y)&&!this.dolu(this.cx,Y)){en=u;H=Y}}if(H!=null){s.py+=Math.sign(H-s.py)*Math.min(en,dt*5.5);this.vy=0;this.itT=0}}}else this.itT=0;
   const sabir=!g.a||this.t-(this.kazB??-9)<.35,ity=sabir||this.itT>(this.yer&&this.konT>.3?0:.3),iny=sabir||this.konT>.16;
   // kazmaya başla; motor güçlenince havada yana, sonra yukarı da kazar
+  if(g.az)return; // joystick sonuna kadar itilmeden kazı başlamaz
   if(g.y<0&&(!g.a||-g.y>Math.abs(g.x)*1.3)&&s.sv.motor>6&&!s.dev&&this.dolu(this.cx,this.cy-1)&&s.py-this.cy<.06&&this.cy>1)this.kazBas(this.cx,this.cy-1,1);
   else if(!this.yer&&g.x&&(!g.a||Math.abs(g.x)>Math.abs(g.y)*1.3)&&duv==Math.sign(g.x)&&s.sv.motor>2&&s.py>.6&&Math.abs(this.vy)<9){if(ity)this.kazBas(this.cx+duv,this.cy,duv>0?2:4)}
   else if(this.yer){const x=this.cx,y=this.cy;if(g.y>0&&(!g.a||g.y>Math.abs(g.x)*1.3)){if(iny)this.kazBas(x,y+1,3)}else if(g.x&&duv==Math.sign(g.x)&&y>0&&ity)this.kazBas(x+duv,y,duv>0?2:4)}}

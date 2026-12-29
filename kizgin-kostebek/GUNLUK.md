@@ -199,3 +199,4 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Kullanıcı şikâyeti: can yenileme yalnızca kapalı duran Market'teydi. Garaja, baştan beri açık "Canı yenile" düğmesi kondu.
 - Kullanıcı şikâyeti: parmak kalkınca uçuş sürüyordu (en güçlü motorda 27 kare, 1,6 sn). Artık yarım kare içinde duruyor (`araclar/birak.js`). İzinsiz eklenmiş gizli hızlanma, ters yöne sıçrama ve havadaki fiske kaldırıldı; hız yalnızca parmağın uzaklığına bağlı.
 - Kullanıcı şikâyeti: bırakınca makine asılı kalıyordu ve ekranda joystick yoktu. Yeri kaymayan saydam joystick geri geldi; bırakınca ya da ortaya dönünce makine hemen düşüyor.
+- Kullanıcı şikâyeti: joystick ortada hâlâ hareket ediyordu ve az itmek de kazıyordu. Artık hız itişle orantılı, ortada duruyor; kazı yalnızca sonuna kadar itilince başlıyor.

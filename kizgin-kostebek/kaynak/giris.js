@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),tv=$('tv'),g=tv.getContext('2d'),ANAH='kiz
 // görünmeyen joystick: parmağın değdiği yer merkezdir, merkezden uzaklık ve açı hızı ve yönü verir. Merkez yerinde durur ve ekranda çizilir.
 // Havada her açı geçerlidir (acili). Yerde ve kazarken dört yön vardır (yon8). Merkeze dönmek ya da parmağı çekmek gazı keser, makine hemen düşer.
 // pr: ekrandaki parmaklar, süren ilkidir (dok); bas: düğmenin ya da dükkânın üstüne konmuş, daha kaymamış parmak
-const IP=18,ESIK=11,DON=17,JP=64,OLU=8,FISKE=220,tus=new Set(),TUS={ArrowUp:1,KeyW:1,ArrowRight:2,KeyD:2,ArrowDown:3,KeyS:3,ArrowLeft:4,KeyA:4},SIFIR={x:0,y:0};
+const IP=18,ESIK=11,DON=17,JP=64,OLU=14,TAM=52,FISKE=220,tus=new Set(),TUS={ArrowUp:1,KeyW:1,ArrowRight:2,KeyD:2,ArrowDown:3,KeyS:3,ArrowLeft:4,KeyA:4},SIFIR={x:0,y:0};
 let dok=null,pr=[],bas=null,iki=null,fis=null,tikYok=-9e9,yerT=-9e9;
 const bos=()=>{tus.clear();pr=[];dok=bas=iki=fis=null};
 const parmak=(e,q=e)=>({id:e.pointerId,x0:q.clientX,y0:q.clientY,ax:q.clientX,ay:q.clientY,jx:q.clientX,jy:q.clientY,x:q.clientX,y:q.clientY,t:performance.now(),v:null,vt:0,yol:0,hx:0,hy:0,st:e.timeStamp,ux:0,uy:0,dn:0});
@@ -16,11 +16,13 @@ function yon8(d){const dx=d.x-d.ax,dy=d.y-d.ay,a=Math.abs(dx),b=Math.abs(dy);if(
  else{const q=Math.atan2(a,-dy)*57.3,h=v?7:0,s=!v?-1:v.y<0?v.x?1:0:v.x?2:3,n=[34,62,130];let i=n.findIndex((t,i)=>q<t+(s<=i&&s>=0?h:-h));if(i<0)i=3;x=i==1||i==2?X:0;y=i<2?-1:i==3?1:0}
  if(v&&(x&&x==-v.x&&a<DON||y&&y==-v.y&&b<DON))return; // geri dönmek için o yönde de yeterince kaymalı
  if(!v||v.x!=x||v.y!=y){d.v={x,y};d.vt=performance.now();d.vk=oy.kaz;d.dn=0;d.ux=d.x;d.uy=d.y;d.is=0}}
-// oyuna giden yön: yerde ve kazarken d.v, havada ve kalkışta merkezden açı ile uzaklık
+// oyuna giden yön: yerde ve kazarken d.v, havada ve kalkışta merkezden açı ile uzaklık.
+// Hız itişle orantılıdır, ortada makine durur. Kazı yalnız sonuna (TAM) kadar itince başlar, yoksa az:1 gider
+const oran=u=>Math.max(0,Math.min(1,(u-OLU)/(TAM-OLU)))**1.5;
 function acili(d){const v=d.v,yerde=performance.now()-yerT<150||oy.kaz,dx=d.x-d.jx,dy=d.y-d.jy,u=Math.hypot(dx,dy);if(u<OLU)return SIFIR;
  // yerdeyken çapraz yukarı iten parmak da kaldırır, yeter ki üstü açık olsun
- if(yerde&&(oy.kaz||oy.dolu(oy.cx,oy.cy-1)||v.y>=0&&!(u>OLU&&dy<-u*.4)))return{...v,a:1};
- const m=Math.max(.12,Math.min(1,(u-OLU)/(JP-OLU-6))**1.8),q=Math.atan2(Math.abs(dx),-dy)*57.3;return{x:q<8||q>172?0:dx/u*m,y:Math.abs(q-90)<7?0:dy/u*m,a:1}}
+ if(yerde&&(oy.kaz||oy.dolu(oy.cx,oy.cy-1)||v.y>=0&&!(dy<-u*.4))){const b=dx*v.x+dy*v.y/* yönün kendi ekseninde itiş */,m=oran(b);return m?{x:v.x*m,y:v.y*m,a:1,az:b<TAM?1:0}:SIFIR}
+ const m=oran(u),q=Math.atan2(Math.abs(dx),-dy)*57.3;return m?{x:q<8||q>172?0:dx/u*m,y:Math.abs(q-90)<7?0:dy/u*m,a:1,az:u<TAM?1:0}:SIFIR}
 const basladi=d=>d.is||oy.kaz&&oy.kaz!=d.vk; // bu yöne dönünce yeni bir kare kazılmaya başlandı mı
 const giris=()=>{if(oy.yer)yerT=performance.now();if(tus.size)return{x:(tus.has(2)?1:0)-(tus.has(4)?1:0),y:tus.has(1)?-1:tus.has(3)?1:0};if(dok){if(dok.v){yonBul(dok);if(basladi(dok))dok.is=1}return dok.g||SIFIR}
  // fiske: parmak hemen kalksa da bir hareket olur; o an kazıyorsa kare bitince sırası gelir
