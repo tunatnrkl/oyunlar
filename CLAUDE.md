@@ -44,6 +44,26 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 - Sonraya bırakılan fikir: günün tavası.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
 
+## Derin Nefes (`derin-nefes/`)
+
+Dalgıç oyunu. Kurallar, dosya düzeni ve denemeler `derin-nefes/README.md` içindedir. `index.html` elle düzenlenmez, `kaynak/` değiştirilip `yap.py` çalıştırılır.
+
+### Kullanıcının istekleri
+- Tek dosya, internetsiz, dik ve yatay. Özgün ad, çizim ve hikâye.
+- Joystick çizilmez, parmak kaydırma joystick gibi çalışır. En önemli kısım budur.
+- Gerçekçi görünüm: kalın siyah çizgi ve düz renk yok.
+- Olmayacaklar: süreli sipariş, toplama serisi, altın sandık, günlük ödül, enerji, güç satışı, kendiliğinden açılan reklam.
+- Rahat oynayan yaklaşık 10, durmadan oynayan yaklaşık 8 saatte bitirsin.
+
+### Sayfa (yalnızca sahibi görür)
+- Oyun: https://claude.ai/artifact/3VzBzU7CFcPr89NSmAozRc
+
+### Durum
+- İlk sürüm baştan sona bitti: 10 bölge, 5 bekçi, 6 × 12 donanım, atölye, köy, market, müze, hikâyenin sonu.
+- Botlarla ölçülen süre: durmadan 7-8, rahat 9-10 saat.
+- Gerçek telefon ve gerçek oyuncu denemesi yok. Sesler dinlenmedi, kare hızı telefonda ölçülmedi.
+- Reklam yer tutucudur, gerçek reklam ağı bağlı değil.
+
 ## İlmek (`ilmek/`)
 
 İlk oyun; bitti, açık iş yok. Sayfa (yalnızca sahibi görür): https://claude.ai/artifact/EKZMqiRLnjLKvs9NJwuMCU

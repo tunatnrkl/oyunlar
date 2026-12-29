@@ -19,25 +19,25 @@ const bolgeNo = y => { let i = 9; while (i > 0 && y < BOLGE[i].y) i--; return i;
 
 // 15 değerli: f fiyat, kg ağırlık, s kesme süresi (güç 1 iken sn; 0 = değince alınır), b bölge ağırlıkları
 const DEGERLI = [
-  { id: 'kabuk',   ad: 'Deniz kabuğu',  f: 4,   kg: 1,  s: 0,   b: { 0: 6, 1: 2 } },
+  { id: 'kabuk',   ad: 'Deniz kabuğu',  f: 4,   kg: 1,  s: 0,   b: { 0: 7, 1: 4 } },
   { id: 'inci',    ad: 'İnci',          f: 9,   kg: 1,  s: .8,  b: { 0: 3, 1: 4, 2: 2, 4: 2 } },
   { id: 'kehribar',ad: 'Kehribar',      f: 18,  kg: 2,  s: 0,   b: { 1: 5, 2: 2, 3: 1 } },
   { id: 'mercan',  ad: 'Kızıl mercan',  f: 30,  kg: 3,  s: 1.5, b: { 2: 6, 3: 1 } },
   { id: 'bakir',   ad: 'Bakır cevheri', f: 46,  kg: 4,  s: 3,   b: { 2: 4, 3: 2, 4: 1 } },
-  { id: 'parca',   ad: 'Batık parçası', f: 62,  kg: 5,  s: 2,   b: { 3: 6, 5: 1 } },
+  { id: 'parca',   ad: 'Batık parçası', f: 62,  kg: 5,  s: 2,   b: { 3: 9, 5: 1 } },
   { id: 'gumus',   ad: 'Gümüş',         f: 80,  kg: 5,  s: 5,   b: { 3: 3, 4: 4, 5: 1, 6: 1 } },
   { id: 'altin',   ad: 'Altın',         f: 120,  kg: 7,  s: 7,   b: { 3: 2, 4: 3, 5: 2, 7: 2 } },
   { id: 'ametist', ad: 'Ametist',       f: 150, kg: 7,  s: 9,   b: { 4: 4, 5: 3, 8: 2 } },
   { id: 'aytasi',  ad: 'Ay taşı',       f: 195, kg: 8,  s: 12,  b: { 5: 6, 6: 2, 9: 2 } },
   { id: 'akua',    ad: 'Akuamarin',     f: 250, kg: 9,  s: 16,  b: { 6: 6, 7: 1 } },
-  { id: 'obsidyen',ad: 'Obsidyen',      f: 310, kg: 10, s: 20,  b: { 7: 5 } },
+  { id: 'obsidyen',ad: 'Obsidyen',      f: 310, kg: 10, s: 20,  b: { 7: 7 } },
   { id: 'yakut',   ad: 'Yakut',         f: 390, kg: 10, s: 25,  b: { 7: 4, 8: 1 } },
   { id: 'opal',    ad: 'Kemik opali',   f: 520, kg: 12, s: 32,  b: { 8: 6, 9: 2 } },
   { id: 'elmas',   ad: 'Kara elmas',    f: 760, kg: 14, s: 42,  b: { 9: 6 } },
 ];
 // Atölye: bulunanlar birleşip parça olur. t = sn
 const URUN = [
-  { id: 'tarak',   ad: 'Sedef tarak',    t: 14, g: { kabuk: 3, mercan: 1 } },
+  { id: 'tarak',   ad: 'Sedef tarak',    t: 14, g: { kabuk: 2, mercan: 1 } },
   { id: 'bilezik', ad: 'Bilezik',        t: 16, g: { bakir: 2, mercan: 1 } },
   { id: 'fener',   ad: 'Gemici feneri',  t: 18, g: { bakir: 1, parca: 1 } },
   { id: 'yuzuk',   ad: 'Yüzük',          t: 20, g: { gumus: 1, kehribar: 1 } },
@@ -55,10 +55,10 @@ const URUN = [
 const MALZEME = [
   { id: 'yay',    ad: 'Yay',         g: { kolye: 1, yuzuk: 1 } },
   { id: 'conta',  ad: 'Conta',       g: { bilezik: 1, tarak: 1 } },
-  { id: 'recine', ad: 'Reçine',      g: { tarak: 1, kehribar: 3 } },
+  { id: 'recine', ad: 'Reçine',      g: { tarak: 1, kehribar: 2 } },
   { id: 'boru',   ad: 'Bakır boru',  g: { bilezik: 1, fener: 1 } },
   { id: 'kaucuk', ad: 'Kauçuk',      g: { fener: 1, mercan: 3 } },
-  { id: 'deri',   ad: 'Deri',        g: { ayna: 1, tarak: 2 } },
+  { id: 'deri',   ad: 'Deri',        g: { ayna: 1, tarak: 1 } },
   { id: 'disli',  ad: 'Dişli',       g: { fener: 1, yuzuk: 1 } },
   { id: 'mercek', ad: 'Mercek',      g: { muhur: 1, ayna: 1 } },
   { id: 'celik',  ad: 'Çelik',       g: { kandil: 1, ayna: 1 } },
@@ -89,9 +89,9 @@ const DONANIM = [
     d: [14, 20, 28, 38, 50, 64, 80, 98, 120, 145, 172, 202, 240] },
 ];
 const DN = {}; DONANIM.forEach((d, i) => DN[d.id] = i);
-const PARA_SEV = [36, 120, 310, 680, 1250, 2300];                // seviye 1..6 temel fiyatı
+const PARA_SEV = [36, 125, 270, 820, 1800, 3500];                // seviye 1..6 temel fiyatı
 const ORTAK_MAL = ['mercek', 'celik', 'aku', 'titan', 'kece', 'tuz'];  // seviye 7..12 ortak malzemesi
-const MAL_SAY = [[2, 1], [2, 2], [3, 2], [3, 2], [3, 3], [3, 3]];
+const MAL_SAY = [[3, 1], [3, 2], [4, 3], [5, 3], [6, 4], [6, 5]];
 function bedel(gi, sev) {           // sev: alınacak seviye 1..12
   const g = DONANIM[gi];
   if (sev <= 6) { const p = PARA_SEV[sev - 1] * g.c; const y = p < 200 ? 5 : p < 1000 ? 10 : 50; return { para: Math.round(p / y) * y }; }
@@ -110,10 +110,10 @@ const BINA = [
   { id: 'kayit',  ad: 'Kayıt çanı',  x: -9 },
   { id: 'alim',   ad: 'Alım',        x: -14.5 },
   { id: 'donanim',ad: 'Donanım',     x: -21 },
-  { id: 'atolye', ad: 'Atölye',      x: -28,   para: 1700,  yer: 95,  neden: 'Bulduklarını birleştirir' },
-  { id: 'koy',    ad: 'Köy takası',  x: -35.5, para: 3400,  yer: 140, neden: 'Parça verir, malzeme alırsın' },
-  { id: 'market', ad: 'Market',      x: -42.5, para: 5500,  yer: 186, neden: 'Yedek tüp, fişek, patlatıcı' },
-  { id: 'muze',   ad: 'Fosil müzesi',x: -50,   para: 8000,  yer: 215, neden: 'Kemikler güce dönüşür' },
+  { id: 'atolye', ad: 'Atölye',      x: -28,   para: 2000,  yer: 95,  neden: 'Bulduklarını birleştirir' },
+  { id: 'koy',    ad: 'Köy takası',  x: -35.5, para: 4200,  yer: 140, neden: 'Parça verir, malzeme alırsın' },
+  { id: 'market', ad: 'Market',      x: -42.5, para: 7000,  yer: 186, neden: 'Yedek tüp, fişek, patlatıcı' },
+  { id: 'muze',   ad: 'Fosil müzesi',x: -50,   para: 11000,  yer: 215, neden: 'Kemikler güce dönüşür' },
 ];
 const BN = {}; BINA.forEach((b, i) => BN[b.id] = i);
 const KASABA_SOL = -56;
@@ -123,7 +123,7 @@ const MARKET = [
   { id: 'fisek',  ad: 'İşaret fişeği',  f: 140, en: 5, ne: 'Çevreyi aydınlatır, köpekbalığını kovar.' },
   { id: 'patlat', ad: 'Patlatıcı',      f: 260, en: 5, ne: '3 metre taşı kırar. 20 can yakar, uzaklaş.' },
 ];
-const ISTASYON_F = [0, 0, 1500, 2600, 4200, 6000, 8000, 10000, 12500, 15000];
+const ISTASYON_F = [0, 0, 1500, 3000, 5000, 8000, 11000, 14500, 18500, 23000];
 
 const FOSIL = [
   { ad: 'Yelken Balığı',    guc: 'Yüzüş %8 hızlanır',     k: 'hiz',   v: 1.08 },
@@ -160,8 +160,8 @@ const BEKCI = [
   { ad: 'Kelpçe',    tur: 'yengec',  z: 1, can: 15, vur: 20, saldiri: ['carp', 'atil'],               onSev: 2,  tanit: 'Yosunun kapısını tutan dev yengeç.' },
   { ad: 'Pasdiş',    tur: 'muren',   z: 3, can: 26, vur: 28, saldiri: ['atil', 'tara'],               onSev: 4,  tanit: 'Batığın içinde büyüyen müren.' },
   { ad: 'Kör Fener', tur: 'fener',   z: 5, can: 40, vur: 36, saldiri: ['atil', 'sac'],                onSev: 6,  tanit: 'Işığıyla çağırır, dişiyle karşılar.' },
-  { ad: 'Közkabuk',  tur: 'kaplum',  z: 7, can: 61, vur: 46, saldiri: ['sut', 'carp', 'atil'],        onSev: 8,  tanit: 'Sırtında ateş taşıyan kaplumbağa.' },
-  { ad: 'Yedikol',   tur: 'ahtapot', z: 9, can: 104, vur: 55, saldiri: ['carp', 'tara', 'sac', 'sut'], onSev: 11, tanit: 'Dibin son bekçisi. Sekizinci kolu zincirde.' },
+  { ad: 'Közkabuk',  tur: 'kaplum',  z: 7, can: 74, vur: 46, saldiri: ['sut', 'carp', 'atil'],        onSev: 8,  tanit: 'Sırtında ateş taşıyan kaplumbağa.' },
+  { ad: 'Yedikol',   tur: 'ahtapot', z: 9, can: 135, vur: 55, saldiri: ['carp', 'tara', 'sac', 'sut'], onSev: 11, tanit: 'Dibin son bekçisi. Sekizinci kolu zincirde.' },
 ];
 
 const SAYFA = [

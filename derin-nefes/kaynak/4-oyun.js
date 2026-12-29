@@ -91,7 +91,7 @@ class Oyun {
     if ((this.goz -= dt) < 0) { this.goz = .13; this.bak(); if (this.yolKirli && this.t - this.yolT > 2) { this.yolKur(); this.yolT = this.t; } }
   }
   yuru(dt, g) {
-    const K = this.K, S = this.S, h = 4.6, vx = g.m > 0 ? g.x * g.m * h * (1 + .35 * K.duz) : 0;
+    const K = this.K, S = this.S, h = 4.6, vx = g.m > 0 ? g.x * g.m * h * (1 + .9 * K.duz) : 0;
     K.duz = kis(0, 1, K.duz + (Math.abs(vx) > 3 ? dt : -dt * 3)); K.vx += (vx - K.vx) * Math.min(1, dt * 11); K.vy = 0;
     K.x = Math.max(KASABA_SOL, K.x + K.vx * dt); K.adim += Math.abs(K.vx) * dt; if (Math.abs(K.vx) > .3) K.sag = K.vx > 0 ? 1 : -1;
     const yy = rampaY(K.x) - .85; K.y += (yy - K.y) * Math.min(1, dt * 16); K.yon = 0; K.dok = 0;
@@ -154,7 +154,8 @@ class Oyun {
   // ---- taş kırma: değmek kırmaz, kısa bir an itmek gerekir
   kazma(dt, dx, dy, m, car) {
     const D = this.D, K = this.K;
-    const it = m > .45 && car && !this.yardim && dx * car[0] + dy * car[1] < -.55 && !this.kesim;
+    this.sik = m > .45 && car && this.v < .9 ? Math.min(1, (this.sik || 0) + dt) : Math.max(0, (this.sik || 0) - dt * 3);   // itiyor ama ilerlemiyor
+    const s = this.sik > .45, it = m > .45 && car && (s || !this.yardim) && dx * car[0] + dy * car[1] < (s ? -.2 : -.55) && !this.kesim;
     if (!it) { this.it = Math.max(0, this.it - dt * 2); if (this.it <= 0) this.kaz = null; return; }
     this.it = Math.min(.5, this.it + dt); if (this.it < .24) return;
     let en = -1, ev = 12; for (const u of [.7, 1.1]) for (const s of [0, .45, -.45, .62, -.62]) { const x = Math.floor(K.x + dx * u - dy * s), y = Math.floor(K.y + dy * u + dx * s); if (x < 1 || y < 1 || x >= GW - 1) continue; const i = y * GW + x, v = D.yog[i] - (Math.abs(s) + u - .7) * 75; if (D.yog[i] > 95 && v > ev) { ev = v; en = i; } }
@@ -172,7 +173,7 @@ class Oyun {
   kir(i, oyuncu) {
     const D = this.D; D.yog[i] = 0; const ml = D.mal[i]; D.mal[i] = 0; this.kirik[i >> 3] |= 1 << (i & 7); D.yeni = 1; this.yolKirli = true; this.kirli = true;
     const x = i % GW + .5, y = (i / GW | 0) + .5; this.kaz = null; this.olay('kir', { x, y, ml });
-    if (ml === M.SERT) { const l = [i]; while (l.length) { const k = l.pop(); for (const o of [1, -1, GW, -GW]) { const j = k + o; if (D.mal[j] === M.SERT) { D.yog[j] = 0; D.mal[j] = 0; this.kirik[j >> 3] |= 1 << (j & 7); l.push(j); } } } }   // sert tabaka bir bütün çöker
+    if (ml === M.SERT || ml === M.CATLAK) { const l = [i]; while (l.length) { const k = l.pop(); for (const o of [1, -1, GW, -GW, GW + 1, GW - 1, 1 - GW, -GW - 1]) { const j = k + o; if (D.mal[j] === ml) { D.yog[j] = 0; D.mal[j] = 0; this.kirik[j >> 3] |= 1 << (j & 7); l.push(j); } } } }   // sert tabaka ve çatlak duvar bir bütün çöker
     if (oyuncu && ml === M.TAS && Math.random() < .14) { const z = bolgeNo(y), l = DEGERLI.filter(d => d.b[z]); this.al(l[0], x, y); }
   }
   bilgi(y, k) { if (this.t - (this.bilgiT || -9) < 2.2) return; this.bilgiT = this.t; this.olay('bilgi', { y, k }); }

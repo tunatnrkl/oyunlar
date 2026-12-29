@@ -90,6 +90,9 @@ function dunyaKur() {
   // güneş alan ilk iniş yolu
   oy(16, 5, 5, 4); solucan(12, 5, 24, 16, 2.4, 99); solucan(24, 16, dx[1], 29, 2.2, 98);
 
+  // suda asılı duran taş kırıntılarını temizle
+  { const g = new Uint8Array(GW * GH); for (let i = 0; i < GW * GH; i++) { if (g[i] || yog[i] < 60) continue; const l = [i]; let sert = 0; g[i] = 1; for (let q = 0; q < l.length; q++) { const k = l[q]; if (mal[k] !== M.TAS) sert = 1; for (const o of [1, -1, GW, -GW]) { const j = k + o; if (j >= 0 && j < GW * GH && !g[j] && yog[j] >= 60) { g[j] = 1; l.push(j); } } } if (!sert && l.length < 34) for (const k of l) yog[k] = 0; } }
+
   // ulaşılabilir su (sert tabaka ve kapı geçilir sayılır)
   const er = new Uint8Array(GW * GH), kuy = [];
   const gec = i => yog[i] < 118 || mal[i] === M.SERT || mal[i] === M.KAPI;
@@ -168,6 +171,8 @@ function dunyaKur() {
     const g = D.gizli[z], iyi = tur.slice(-2);
     for (let k = 0; k < 4; k++) { const q = yapis(g.x - 1.8 + k * 1.2 + .3, g.y + (k % 2 ? -.6 : .6)); D.dugum.push({ no: D.dugum.length, t: DNO[iyi[k % iyi.length].id], x: q.x, y: q.y, a: q.a, z, gizli: 1 }); }
   }
+  // ilk dalışta boş dönülmesin: yamacın üstünde kolay birkaç parça
+  for (const [x, t] of [[7.6, 'kabuk'], [9.6, 'kabuk'], [11.4, 'kabuk'], [13.2, 'inci'], [15.2, 'kabuk'], [17.4, 'inci'], [19.5, 'kabuk']]) { let y = 1; while (y < 24 && f(x, y) < .5) y += .1; if (y < 24 && !D.dugum.some(d => Math.hypot(d.x - x, d.y - y) < 1.2)) { const q = yapis(x, y - .1); D.dugum.push({ no: D.dugum.length, t: DNO[t], x: q.x, y: q.y, a: q.a, z: 0 }); } }
   // süs: bölge başına yüzeye serpilir (çizim için)
   for (let z = 0; z < 10; z++) {
     const s = yer[z], n = [70, 120, 210, 95, 60, 110, 70, 80, 90, 80][z];
@@ -192,7 +197,7 @@ function uzaklik(D, kaynaklar, cik) {
   const kova = []; const it = (i, d) => { if (d < U[i]) { U[i] = d; const k = d * 2 | 0; (kova[k] || (kova[k] = [])).push(i); } };
   for (const k of kaynaklar) it(k, 0);
   const K = [[1, 1], [-1, 1], [GW, 1], [-GW, 1], [GW + 1, 1.42], [GW - 1, 1.42], [-GW + 1, 1.42], [-GW - 1, 1.42]];
-  for (let k = 0; k < kova.length; k++) { const l = kova[k]; if (!l) continue; for (let q = 0; q < l.length; q++) { const i = l[q], d = U[i]; if ((d * 2 | 0) !== k) continue; const x = i % GW; if (x < 1 || x > GW - 2) continue; for (const [o, c] of K) { const j = i + o; if (j < 0 || j >= U.length || D.yog[j] > 127) continue; let e = c; if (c > 1) { const p = D.yog[i + (o > 0 ? GW : -GW)] > 118, q = D.yog[j + (o > 0 ? -GW : GW)] > 118; if (p && q) continue; if (p || q) e = 2.2; } if (D.yog[j] > 100) e *= 2.5; it(j, d + e); } } kova[k] = null; }
+  for (let k = 0; k < kova.length; k++) { const l = kova[k]; if (!l) continue; for (let q = 0; q < l.length; q++) { const i = l[q], d = U[i]; if ((d * 2 | 0) !== k) continue; const x = i % GW; if (x < 1 || x > GW - 2) continue; for (const [o, c] of K) { const j = i + o; if (j < 0 || j >= U.length || D.yog[j] > 127) continue; let e = c; if (c > 1) { const p = D.yog[i + (o > 0 ? GW : -GW)] > 118, q = D.yog[j + (o > 0 ? -GW : GW)] > 118; if (p && q) { if ((D.yog[i] + D.yog[j] + D.yog[i + (o > 0 ? GW : -GW)] + D.yog[j + (o > 0 ? -GW : GW)]) / 4 > 104) continue; e = 5; } else if (p || q) e = 2.2; } if (D.yog[j] > 100) e *= 2.5; it(j, d + e); } } kova[k] = null; }
   return U;
 }
 function yuzeyKaynak(D) { const l = []; for (let x = 3; x < GW - 2; x++) if (D.yog[x + GW] < 118) l.push(x + GW, x); return l; }

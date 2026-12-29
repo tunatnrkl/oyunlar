@@ -26,7 +26,7 @@ vec3 gok(vec2 q){
 }
 void main(){
   float yz=sin(p.x*.9+uT*1.1)*.045+sin(p.x*2.3-uT*1.7)*.025+sin(p.x*.31+uT*.6)*.05;
-  float f=yog(p);vec3 T=dok(p);float kn=4.*f*(1.-f);float f2=f+(T.r-.5)*.42*kn;float aa=uPx*.55+.012;float m=smoothstep(.5-aa,.5+aa,f2);
+  float f=yog(p);vec3 T=dok(p);float kn=4.*f*(1.-f);float f2=f+(T.r-.66)*.36*kn;float aa=uPx*.55+.012;float m=smoothstep(.5-aa,.5+aa,f2);
   vec3 c;vec4 H=har(max(p,vec2(.5)));if(p.x<0.||p.y<0.)H=vec4(f,0.,smoothstep(0.,3.,p.y-rampa(p.x)),1.);
   float fe=fener(p);
   if(m<.999){
@@ -76,7 +76,7 @@ void main(){vec4 x=texture2D(uS,t);if(x.a<.004)discard;
  gl_FragColor=vec4(x.rgb*l,x.a)*c.a;}`;
 // taş rengi, tortu rengi, doku, ıslaklık — bölge başına
 const TAS_R = [[[.52, .46, .37], [.78, .68, .48], 'kaya'], [[.36, .38, .29], [.36, .46, .17], 'kaya'], [[.52, .38, .36], [.66, .50, .36], 'mercan'], [[.34, .35, .33], [.42, .43, .31], 'kaya'], [[.40, .34, .30], [.46, .40, .34], 'kaya'],
-  [[.24, .27, .36], [.27, .33, .42], 'kaya'], [[.42, .54, .64], [.80, .90, .96], 'buz'], [[.22, .18, .17], [.40, .24, .13], 'bazalt'], [[.44, .41, .35], [.66, .61, .50], 'kum'], [[.19, .18, .25], [.22, .21, .30], 'bazalt']];
+  [[.24, .27, .36], [.27, .33, .42], 'kaya'], [[.62, .78, .92], [.95, 1.05, 1.12], 'buz'], [[.22, .18, .17], [.40, .24, .13], 'bazalt'], [[.44, .41, .35], [.66, .61, .50], 'kum'], [[.19, .18, .25], [.22, .21, .30], 'bazalt']];
 const DOKU = ['kaya', 'mercan', 'buz', 'bazalt', 'kum', 'gurultu'];
 
 class Cizim {
@@ -104,7 +104,7 @@ class Cizim {
     r = x.createRadialGradient(224, 32, 14, 224, 32, 31); r.addColorStop(0, 'rgba(255,255,255,0)'); r.addColorStop(.8, 'rgba(255,255,255,.9)'); r.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = r; x.fillRect(192, 0, 64, 64);
     r = x.createLinearGradient(0, 68, 0, 124); r.addColorStop(0, 'rgba(255,255,255,0)'); r.addColorStop(.25, 'rgba(255,255,255,.75)'); r.addColorStop(.5, 'rgba(255,255,255,.5)'); r.addColorStop(.75, 'rgba(255,255,255,.75)'); r.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = r; x.fillRect(4, 68, 56, 56); x.fillStyle = '#fff'; x.fillRect(68, 68, 56, 56); return c;
   }
-  boyut() { const w = innerWidth, h = innerHeight, d = Math.min(window.devicePixelRatio || 1, 2) * this.kalite; this.w = w; this.h = h; this.c.width = Math.round(w * d); this.c.height = Math.round(h * d); this.kam.s = kis(26, 62, Math.sqrt(w * h) / 12.6); }
+  boyut() { const w = innerWidth, h = innerHeight, d = Math.min(window.devicePixelRatio || 1, 2) * this.kalite; this.w = w; this.h = h; this.c.width = Math.round(w * d); this.c.height = Math.round(h * d); this.kam.s = kis(26, 62, Math.sqrt(w * h) / 13.4); this.s0 = this.kam.s; }
   // ---- harita dokusu
   haritaTam() { this.kesA.set(this.O.kes.map(v => v ? 255 : 0)); this.bulanik(0, GH); this.sat(0, GH); }
   bulanik(a, b) { const y = this.D.yog, B = this.blur; for (let j = Math.max(2, a); j < Math.min(GH - 2, b); j++) for (let i = 0; i < GW; i++) { let t = 0; for (let q = -2; q <= 2; q++) for (let p = -2; p <= 2; p++) { const x = i + p < 0 ? 0 : i + p >= GW ? GW - 1 : i + p; t += y[(j + q) * GW + x]; } B[j * GW + i] = t / 25; } }
@@ -134,10 +134,10 @@ class Cizim {
   tozKaldir(x, y, n, renk, g = .5) { for (let i = 0; i < n; i++) this.par(x + (Math.random() - .5) * .5, y + (Math.random() - .5) * .4, { no: 2, b: .18 + Math.random() * g, vx: (Math.random() - .5) * 1.3, vy: (Math.random() - .5) * .9, t: .9 + Math.random() * 1.3, r: renk, s: .5, buyu: .5 }); }
   // ---- kare
   kare(O, dt, girdi) {
-    this.O = O; const g = this.g, K = O.K, k = this.kam, D = this.D; this.t += dt; const W = this.w / k.s / 2, H = this.h / k.s / 2; this.W2 = W; this.H2 = H;
+    this.O = O; const g = this.g, K = O.K, k = this.kam, D = this.D; this.t += dt; { const w = O.savas, hs = w ? kis(19, this.s0, Math.min(this.w / (Math.abs(w.x - K.x) + 5.6), this.h / (Math.abs(w.y - K.y) + 9))) : this.s0; k.s += (hs - k.s) * (1 - Math.exp(-dt * 2.2)); } const W = this.w / k.s / 2, H = this.h / k.s / 2; this.W2 = W; this.H2 = H;
     // kamera
     let hx = K.x + kis(-2.4, 2.4, K.vx * .28), hy = K.y + kis(-2.8, 2.8, K.vy * .32); if (K.mod === 'yuru') { hx = K.x + K.vx * .22; hy = this.altBosluk ? -H + 1 + this.altBosluk / k.s : Math.min(-1.2, -H + 3.4); } else hy += (this.altBosluk || 0) / k.s * .5;
-    if (O.savas) { hx = hx * .6 + O.savas.a.x * .4; hy = hy * .55 + O.savas.a.y * .45; } if (this.bak) { hx = this.bak[0]; hy = this.bak[1]; }
+    if (O.savas) { hx = (K.x + O.savas.x) / 2; hy = (K.y + O.savas.y) / 2; } if (this.bak) { hx = this.bak[0]; hy = this.bak[1]; }
     hx += (this.yanBosluk || 0) / k.s / 2; hx = kis(KASABA_SOL + W - 3, Math.max(GW - W, W), hx); if (W * 2 > GW) hx = GW / 2; const uz = Math.hypot(hx - k.x, hy - k.y); if (uz > 40) { k.x = hx; k.y = hy; } else { const h = 1 - Math.exp(-dt * 4.2); k.x += (hx - k.x) * h; k.y += (hy - k.y) * h; } if (!isFinite(k.x + k.y)) { k.x = K.x; k.y = K.y; }
     let sx = 0, sy = 0; if (this.sars > 0) { this.sars -= dt; const s = Math.min(.3, this.sars) * .5; sx = (Math.random() - .5) * s; sy = (Math.random() - .5) * s; } const cx = k.x + sx, cy = k.y + sy; this.cx = cx; this.cy = cy;
     // harita dokusunu güncelle

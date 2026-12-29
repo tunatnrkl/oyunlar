@@ -12,6 +12,12 @@ for pg, (g, l) in enumerate(G.items()):
     for a in l:
         im = Image.open(f'{C}/{a}.png').convert('RGBA'); j = json.load(open(f'{C}/{a}.json')); k = OLCEK.get(a, 1)
         if k != 1: im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); j = {q: v * k for q, v in j.items()}
+        if a == 'goz':   # kenarları karanlığa yumuşakça karışır
+            m = Image.new('L', im.size); px = m.load(); w, h = im.size
+            for y in range(h):
+                for x_ in range(w):
+                    u = ((x_ / w * 2 - 1) ** 2 + (y / h * 2 - 1) ** 2) ** .5; px[x_, y] = max(0, min(255, int((1.02 - u) / .38 * 255)))
+            from PIL import ImageChops; im.putalpha(ImageChops.multiply(im.getchannel('A'), m))
         tam = a in ('yosun', 'zincir', 'rihtim', 'deniza_kol', 'mor_kol')
         b = im.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox(); b = (b[0], 0, b[2], im.height) if tam else b
         if a == 'rihtim': b = (0, 0, im.width, im.height)

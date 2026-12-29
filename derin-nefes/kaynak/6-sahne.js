@@ -21,7 +21,7 @@ Object.assign(Cizim.prototype, {
     for (const o of D.ozel) if (o.tur === 'sayfa' && this.gor(o.x, o.y) && !O.don('sayfa', o.no)) this.isik(o.x, o.y, 3.4, .55, .5, .34);
     if (K.y > 240) for (const s of this.susY(K.y)) { const a = this.susAd(s); const q = SUS_I[a]; if (q && this.gor(s.x, s.y, 3)) { this.isik(s.x - Math.sin(-s.a) * .5, s.y - Math.cos(s.a) * .5, 4, q[0], q[1], q[2]); if (this.L.length > 5) break; } }
     if (K.y > 612 && !O.S.son) this.isik(36, 636, 14, .55 + .25 * Math.sin(t * .52), .12, .10);
-    if (O.S.son && K.y > 600) this.isik(36, 629, 22, 1.2, .8, .3);
+    if (O.S.son && K.y > 600) this.isik(36, 632, 20, .5, .34, .14);
     this.L.sort((a, b) => b[2] - a[2]);
   },
   susAd(s) { if (s.ad) return s.ad; const l = SUS[s.z]; let a = l[s.r * l.length | 0]; if (s.yer && YALNIZ_TABAN[a]) a = l.find(q => !YALNIZ_TABAN[q]) || 'tas1'; if (a === 'gemi' && s.r2 > .6) a = 'tas3'; return s.ad = a; },
@@ -42,13 +42,13 @@ Object.assign(Cizim.prototype, {
     // gizli batıklar
     for (const g of D.gizli) if (this.gor(g.x, g.y, 5)) { const ac = this.acikMi(g.x, g.y); if (ac > .02) this.res('gemi', g.x + .2, g.y + 2.2, { o: .8, r: this.ort(g.y).map(v => v * .8), s: ac, a: .08 }); }
     for (const b of D.baca) if (this.gor(b.x, b.y, 9)) this.bacaCiz(b, O, dt);
-    for (const c of D.cep) if (this.gor(c.x, c.y, 2)) { const ac = this.acikMi(c.x, c.y + (c.arena ? 0 : .8)); if (ac < .05) continue; for (let i = 0; i < 6; i++) { const w = Math.sin(t * 1.7 + i * 2 + c.no); this.ef(1, c.x + (i - 2.5) * .33 + w * .04, c.y + (c.arena ? Math.sin(i * 9) * .35 : .22 + (i % 2) * .12) + w * .03, .24 + (i * 7 % 3) * .07, .22 + (i * 5 % 3) * .06, [.8, 1, 1], .8 * ac, 1); } this.ef(0, c.x, c.y + .3, 1.5, .7, [.35, .7, .8], .22 * ac); }
+    for (const c of D.cep) if (this.gor(c.x, c.y, 2)) { const ac = this.acikMi(c.x, c.y + (c.arena ? 0 : .8)); if (ac < .05) continue; for (let i = 0; i < 6; i++) { const w = Math.sin(t * 1.7 + i * 2 + c.no); this.ef(1, c.x + (i - 2.5) * .33 + w * .04, c.y + (c.arena ? Math.sin(i * 9) * .35 : .22 + (i % 2) * .12) + w * .03, .24 + (i * 7 % 3) * .07, .22 + (i * 5 % 3) * .06, [.8, 1, 1], .8 * ac, 1); } this.ef(0, c.x, c.y + .3, 1.5, .7, [.45, .8, .9], .42 * ac); }
     this.degerliCiz(O, dt);
     if (K.y > 590) this.dipCiz(O);
     // çan istasyonları
     if (O.don('dalgic', 0)) { for (const i of D.istasyon) if (i && i.z > 1 && this.gor(i.x, i.y, 8)) { const ac = this.acikMi(i.x, i.y), v = S.ist >> i.z & 1, r = this.ort(i.y); this.ef(5, i.x, i.y - 5, .035, 4, [.10 + r[0] * .4, .09 + r[1] * .3, .07 + r[2] * .2], .9 * ac * (v ? 1 : .35), 1); this.res('can', i.x, i.y + Math.sin(t * .8) * .06, { o: 1.15, r: v ? [r[0] + .45, r[1] + .4, r[2] + .3] : r, s: ac * (v ? 1 : .55), a: Math.sin(t * .6) * .02 }); if (v) this.ef(0, i.x, i.y + .2, 2.6, 2, [.5, .38, .18], .35 * ac); } }
-    this.balikCiz(O, dt);
-    for (const c of O.canli) if (this.gor(c.x, c.y, 4)) this.canliCiz(c, O);
+    const uy = O.bitis && O.t - O.bitis < 40; if (!uy) this.balikCiz(O, dt);
+    if (!uy) for (const c of O.canli) if (this.gor(c.x, c.y, 4)) this.canliCiz(c, O);
     if (O.savas) this.bekciCiz(O.savas, O); if (O.giden && O.t - O.giden.t < 5) { const g = O.giden, p = (O.t - g.t) / 5; this.bekciCiz({ ...g, x: g.x + g.sag * -p * p * 12, y: g.y + p * p * 5, st: 'git', sars: 0, sag: -g.sag, can: 0 }, O, 1 - p * p); }
     if (O.savas || O.isaret.length) this.isaretCiz(O);
     for (const q of O.fisek) { this.ef(0, q.x, q.y, 1.6, 1.6, [1, .55, .3], .9); this.ef(0, q.x, q.y, .35, .35, [1, 1, .9], 1); if (Math.random() < dt * 14) this.par(q.x, q.y, { no: 2, b: .15, vy: -1, vx: (Math.random() - .5) * .5, t: 1.5, r: [.7, .35, .25], s: .5, buyu: .4 }); }
@@ -107,8 +107,8 @@ Object.assign(Cizim.prototype, {
       else if (i.tip === 'sutun') { this.ef(4, i.x, (i.y1 + i.y2) / 2, i.r * 1.25, (i.y2 - i.y1) / 2, R, yn * q * (p > .7 ? .7 + .3 * Math.sin(t * 30) : 1)); if (son) for (let k = 0; k < 9; k++) this.ef(2, i.x + Math.sin(k * 7 + t * 9) * .3, i.y1 + (i.y2 - i.y1) * k / 8, 1, 1, [1, .5, .2], q * .7, 2, k); } }
     for (const m of O.mermi) { this.ef(0, m.x, m.y, 1.1, 1.1, [1, .3, .25], .8); this.ef(0, m.x, m.y, .38, .38, [1, .95, .8], 1); }
   },
-  dipCiz(O) { const t = this.t, S = O.S; const p = Math.sin(t * .52); if (S.son) { this.gozCiz(O); return; } if (this.cy > 612) { for (let k = 0; k < 5; k++) { const x = 28 + k * 4; this.ef(4, x, 636.5 + Math.abs(k - 2) * -.6, 1.7, 3.2 + p * .4, [.5, .08, .07], .35 + .12 * p, 2, .1 * (k - 2)); } } this.D.zincir.forEach((c, i) => { if (S.zincir >> i & 1) return; const r = this.ort(c.y).map(v => v + .5); for (let k = 0; k < 7; k++) this.res('zincir', c.x + Math.sin(k * .7 + t * .5) * .05, c.y - k * 1.95, { o: 1, ox: 1.7, r, a: .03 * Math.sin(t * .5 + k) }); this.ef(0, c.x, c.y - 1, 1.6, 1.6, [1, .5, .25], .25 + .15 * Math.sin(t * 3)); }); },
-  gozCiz(O) { const a = kis(0, 1, (O.t - O.bitis - 1.2) / 4), b = O.bitis ? a : 1, e = b * b * (3 - 2 * b); if (e <= 0) return; const k = Math.sin(this.t * .6) > .985 ? .1 : 1; this.res('goz', 36, 630, { o: 2.6, oy: .25 + .75 * e * k, r: [.75, .75, .72], s: Math.min(1, e * 1.6) }); this.ef(0, 36, 630, 9, 5, [1, .7, .25], .35 * e); },
+  dipCiz(O) { const t = this.t, S = O.S; const p = Math.sin(t * .52); if (S.son) { this.gozCiz(O); return; } if (this.cy > 612) { for (let k = 0; k < 5; k++) { const x = 28 + k * 4; this.ef(0, x, 638, 1.1, 4.6 + p * .5, [.75, .12, .10], .5 + .2 * p, 2, .16 * (k - 2)); this.ef(0, x, 638, .4, 3.4 + p * .5, [1, .35, .2], .3 + .2 * p, 2, .16 * (k - 2)); } } this.D.zincir.forEach((c, i) => { if (S.zincir >> i & 1) return; const r = this.ort(c.y).map(v => v + .5); for (let k = 0; k < 7; k++) this.res('zincir', c.x + Math.sin(k * .7 + t * .5) * .05, c.y - k * 1.95, { o: 1, ox: 1.7, r, a: .03 * Math.sin(t * .5 + k) }); this.ef(0, c.x, c.y - 1, 1.6, 1.6, [1, .5, .25], .25 + .15 * Math.sin(t * 3)); }); },
+  gozCiz(O) { const a = kis(0, 1, (O.t - O.bitis - 1.2) / 4), b = O.bitis ? a : 1, e = b * b * (3 - 2 * b); if (e <= 0) return; const k = Math.sin(this.t * .6) > .985 ? .1 : 1; this.res('goz', 36, 630, { o: 3.1, oy: .25 + .75 * e * k, r: [.42, .42, .42], s: Math.min(1, e * 1.6) }); this.ef(0, 36, 630, 8, 5, [.8, .5, .15], .16 * e); },
   izCiz(O) { // hava azalınca yüzeye giden yolu gösteren kabarcık izi
     const U = O.D.U, K = O.K; let i = (K.y | 0) * GW + (K.x | 0); const N = []; for (let k = 0; k < 26; k++) { let en = i, e = U[i]; for (const o of [1, -1, GW, -GW, GW + 1, GW - 1, -GW + 1, -GW - 1]) { const j = i + o; if (j > 0 && j < U.length && U[j] < e) { e = U[j]; en = j; } } if (en === i) break; i = en; N.push([i % GW + .5, (i / GW | 0) + .5]); } const t = this.t * 5; N.forEach((q, k) => { if (k < 1) return; const p = .5 + .5 * Math.sin(t - k * .7); this.ef(1, q[0], q[1], .13 + p * .06, .13 + p * .06, [1, 1, 1], (.35 + p * .55) * (1 - k / 28), 1); }); },
   kesimCiz(k) { const n = 14; for (let i = 0; i < n; i++) { const a = i / n * 6.283 - 1.57, v = i / n < k.p; this.ef(0, k.x + Math.cos(a) * .72, k.y + Math.sin(a) * .72, v ? .13 : .06, v ? .13 : .06, v ? [1, .85, .45] : [.8, .9, .9], v ? 1 : .5, 2); } },

@@ -42,7 +42,7 @@ function git(U, dur, yakinlik, en = 90) {   // hedefe yüz; dur() doğruysa kes
 }
 const alan = (x, y) => { let i = kare(x, y); const l = []; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const j = i + a + b * GW; if (D.yog[j] < 118) l.push(j); } return l.length ? G.uzaklik(D, l, T) : null; };
 const sinir = () => Math.min(O.basSinir(), O.isiSinir() + (O.sev('isitici') > 3 ? 14 : 5));
-const donmeli = () => O.S.hava < O.donusHava() * P.pay + 3 || O.S.can < O.enCan() * .36 || O.S.isi < .3;
+const donmeli = () => O.K.y > O.basSinir() + 1 || O.S.hava < O.donusHava() * P.pay + 3 || O.S.can < O.enCan() * .36 || O.S.isi < .3;
 // ihtiyaç: sıradaki yükseltmelerin ham madde ağacı
 function ihtiyac(kac) {
   const S = O.S, ham = {}, urun = {}, mal = {}, var_ = {}; for (const k of Object.keys(G.AD)) var_[k] = O.var(k) + S.tez.flat().reduce((t, j) => t + (j.u === k ? j.n : 0), 0);
@@ -112,6 +112,7 @@ function dalis() {
   if (O.don('dalgic', 3) && O.yuk() > O.enYuk() * .7 && !O.balon) { O.eylem({ id: 'balon' }); }
   if (O.S.hava < O.donusHava() * 1.05 && S.esya.yedek) O.eylem({ id: 'yedek' });
   // dönüş
+  const db = [O.K.x.toFixed(1), O.K.y.toFixed(1), O.cikisUzak() | 0].join(' '); globalThis.db = db;
   git.kac = 1; git.n = 0;
   for (let k = 0; k < 8 && !O.olu && O.K.mod === 'yuz' && !O.binis; k++) { const r = git(D.U, () => O.eylemler().some(e => e.id === 'cik'), .6, 240); if (r === 'savas') { savas(); continue; } const c = O.eylemler().find(e => e.id === 'cik'); if (c) { O.eylem(c); bekle(2.5); break; } if (r === 'olu') return; if (r === 'vardi' || O.K.y < 1) break; }
   let n = 0; while (!O.olu && O.K.mod === 'yuz' && n++ < 2500) { g.x = -1; g.y = O.K.y > .5 ? -.8 : 0; const l = Math.hypot(g.x, g.y); g.x /= l; g.y /= l; g.m = 1; O.adim(DT, g); }
@@ -121,7 +122,7 @@ function kacin2() { const s = [g.x, g.y, g.m]; kacin(); }
 function acikBolge(z) { for (let b = 1; b <= z; b++) { const x = D.delik[b], y = BOLGE[b].y; if (D.yog[y * GW + x] > 118) return false; } return true; }
 function sinirKapi() { for (let b = 1; b < 10; b++) { const x = D.delik[b], y = BOLGE[b].y; if (D.yog[y * GW + x] > 118) return b % 2 ? { x, y, no: -1, hazir: O.sev('kesici') >= b } : { x, y: y - 7, no: b / 2 - 1, hazir: O.sev('kesici') >= G.BEKCI[b / 2 - 1].onSev && O.sev('giysi') >= G.BEKCI[b / 2 - 1].onSev } } return O.don('bekci', 4) ? null : { x: 36, y: 604, no: 4, hazir: O.sev('kesici') >= 11 && O.sev('giysi') >= 12 }; }
 let ol = 0; const ZS = [];
-while (!O.S.son && O.S.sure < (+process.env.SAAT || 20) * 3600) { const t0 = O.S.sure, p0 = O.S.kazanc; kasaba(); dalis(); if (O.olu) { bekle(0); const s = O.S.sure; O.sonaDon(); O.S.sure = s + 5; } ZS.push(O.S.sure - t0); if (O.S.sure - t0 > 1500) console.log('UZUN DALIŞ', O.S.dalis, (O.S.sure - t0) | 0, O.K.x, O.K.y, sa(t0), !!O.savas); if (ayr === 'cok') console.log('  dalış', O.S.dalis, 'süre', (O.S.sure - t0) | 0, 'kazanç', O.S.kazanc - p0, 'derin', O.S.enDerin | 0, 'depo', JSON.stringify(O.S.depo)); }
+while (!O.S.son && O.S.sure < (+process.env.SAAT || 20) * 3600) { const t0 = O.S.sure, p0 = O.S.kazanc; kasaba(); dalis(); if (O.olu) { bekle(0); const s = O.S.sure; O.sonaDon(); O.S.sure = s + 5; } if (!O.olu && O.K.mod === 'yuz') { console.log('SUDA KALDI', db); O.ol('hava'); O.sonaDon(); } ZS.push(O.S.sure - t0); if (O.S.sure - t0 > 1500) console.log('UZUN DALIŞ', O.S.dalis, (O.S.sure - t0) | 0, O.K.x, O.K.y, sa(t0), !!O.savas); if (ayr === 'cok') console.log('  dalış', O.S.dalis, 'süre', (O.S.sure - t0) | 0, 'kazanç', O.S.kazanc - p0, 'derin', O.S.enDerin | 0, 'depo', JSON.stringify(O.S.depo)); }
 let bs = [0, 0, '']; for (let i = 1; i < yeni.length; i++) { const f = yeni[i][0] - yeni[i - 1][0]; if (f > bs[0]) bs = [f, yeni[i - 1][0], yeni[i - 1][1] + ' → ' + yeni[i][1]]; }
 const bz = BOLGE.map(b => (yeni.find(q => q[1] === 'BÖLGE ' + b.ad) || [NaN])[0] / 3600).map(v => v.toFixed(1)).join(' ');
 console.log(JSON.stringify({ tarz, tohum, bitti: !!O.S.son, saat: +(O.S.sure / 3600).toFixed(2), dalis: O.S.dalis, olum, bolgeSaat: bz, enUzunBosluk_dk: +(bs[0] / 60).toFixed(1), nerede: sa(bs[1]) + ' ' + bs[2], ortDalis: +(ZS.reduce((a, b) => a + b, 0) / ZS.length).toFixed(0), para: O.S.para, kazanc: O.S.kazanc, don: O.S.don.join(','), sayfa: O.S.sayfa.toString(2).split('1').length - 1, kemik: O.S.kemik.toString(2).split('1').length - 1, dalgic: O.S.dalgic, gizli: O.S.gizli.toString(2) }));
