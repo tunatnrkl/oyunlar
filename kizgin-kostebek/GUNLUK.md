@@ -191,3 +191,6 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Kaynakçı 95.000 parada açılır, son iki seviyenin malzemesi biraz azaldı: rahat 10,1 saat (8 bot), durmadan 6,2 ve 6,3 saat (2 bot). Öğretici el, dükkân ya da düğme açıkken gizlenir.
 - Kullanıcı isteği: havada her açıya uçuş (joystick mantığı, ekranda joystick yok). Parmağın açısı ile gidilen açı en çok 3 derece ayrılır (`araclar/ucus.js`). Yerde ve kazarken dört yön ayrı, kısa bir merkezle okunur.
 - Kullanıcı isteği: gerçekçi grafik. `kaynak/doku.js` kaya, duvar, lav, sert kaya ve madenleri piksel piksel ışıklandırır; `kabart` öteki çizimlere kabartma, kir ve gölge verir; siyah kontur inceldi; gökyüzü ve dağlar yenilendi.
+- Bekçiler katının taşından yontulmuş devlere döndü; demir zemin, ışık huzmeli göl, taş sarkıt, gürültüden duman, taş kırıntı. Dükkânların içi tahta, tuğla ve metal yüzeyli; gökyüzü sönük, doğal renkte.
+- Hız: dokular ekran boyunda hazır tutulur, dağlar bir kez çizilir. Bu makinede yeraltı 16,7 ms, yüzey 20–23 ms (telefon yoğunluğunda); telefonda denenmedi.
+- Cam Bekçi yumuşadı: çapraz ışının uyarısı 1,15 yerine 1,45 saniye, hasarı 75 yerine 58. Dövüş botu 12'de 1 yerine 7 yeniyor.

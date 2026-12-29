@@ -29,6 +29,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | Isı çubuğu: radyatörün sınırına yaklaşınca çalıştıkça dolar, durunca ya da yukarı çıkınca boşalır. Yarıdan sonra kazı en çok %35 yavaşlar, dolunca gövde erir; ekran saniyedeki can kaybını yazar. İlk sınır 182 m. Dövüşte dolmaz | `ISI_Y`, `isiAdim`, `isiZor`, `isiH` |
 | Soğuk su cebi: içine girince çubuk boşalır, 20 saniye ısınmazsın. Her 28 karede bir, 200. kareye kadar 16 karede bir | `serpi` (harf O) |
 | Ağır madenler: demir–platin 1, titan–yıldıztaşı 2, gerisi 3 yer kaplar. Yeraltında ambar düğmesinden istenen maden bırakılır; elek yer başına en ucuzu atar | `MYER`, `hacim`, `sigar`, `birak` |
+| Gerçekçi görünüm: Kaya, duvar, lav, sert kaya ve madenleri piksel piksel üretip ışıklandırır; `kabart` öteki çizimlere kabartma ve kir verir, `isikli` kıpırdayanları (makine, bekçi, köylü) aynı ışıktan geçirir. Renkler altı haneli yazılır (`kar` kısa kodu okuyamaz). | `kaynak/doku.js` |
 | Fosil müzesi: üç iskelet, beşer kemik (0–4., 5–8., 9–12. kat). Tamamlanan iskelet köy açıkken kalıcı güç verir: %10 hızlı kazı, %30 yavaş ısınma, %15 geniş ambar | `FOSIL`, `fosTam` (harf F), `kaynak/muze.js` |
 | Yardımcı köylüler: 6 takastan sonra gelir, malzemeyle bir kez tutulur, hep çalışır | `YARD`, `yardimlar`, `yardimAl` |
 | Kayıp madenciler 5. kattan başlar; makinede tek kişilik yer vardır, ikincisi yerinde bekler | `KURT`, `yolcu` |

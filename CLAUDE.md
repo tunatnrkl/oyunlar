@@ -89,6 +89,7 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - `kizgin-kostebek/IS-EMRI.md` uygulandı; kalan: sıkılan oyuncu denemesi. İlerleme `GUNLUK.md` içinde.
 - 29 Aralık'ta kullanıcının seçtiği altı özellik eklendi: soğuk su cepleri, kayıp madenciler (aynı anda en çok 1), ısı çubuğu, ağır madenler, artısı olan fosil müzesi, yardımcı köylüler. Seçmedikleri: yeraltı nehri, kaçmalı deprem, farklı topraklar, ısı kalkanı, maden rayı, akılla yenilen bekçiler.
 - Kullanıcı aksini söyleyene kadar geliştirme sürer (29 Aralık).
+- 29 Aralık: havada her açıya uçuş ve gerçekçi görünüm (`kaynak/doku.js`) eklendi; Cam Bekçi yumuşadı.
 - Gerçek reklam bağlı değil: `window.KizginReklam` kancası hazır, şimdilik deneme yayını çıkar.
 - Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz; yakıtı oyuncu taşır, madenler yüzeyde satılır.
 - Ad, çizim, söz ve hikâye bize ait kalır; Motherload'dan kopyalanmaz.

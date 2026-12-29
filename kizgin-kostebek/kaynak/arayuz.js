@@ -11,6 +11,10 @@ let yokken=0;if(oy.s.son){yokken=oy.donusSure(Math.max(0,(Date.now()-oy.s.son)/1
 if(taze||!oku('-kayit'))istasyon();Ses.kapali=oku('-ses')=='0';Ses.muzikYok=oku('-muzik')=='0';
 // ---- giriş
 tv.addEventListener('contextmenu',e=>e.preventDefault());
+// ---- yüzeyler: tahta damarı ve çizik metal, yarı saydam birer resim olarak bir kez üretilir
+{const yuz=(ad,W,H,f)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H),D=im.data;for(let j=0;j<H;j++)for(let i=0;i<W;i++){const v=f(i/W,j/H),k=(j*W+i)*4;if(v>0)D[k]=255,D[k+1]=240,D[k+2]=210;else D[k]=20,D[k+1]=8,D[k+2]=2;D[k+3]=Math.min(150,Math.abs(v)*255)}g.putImageData(im,0,0);document.documentElement.style.setProperty(ad,`url(${c.toDataURL()})`)};
+ yuz('--ahsap',256,128,(x,y)=>{const e=(fbm(x,y,2,71,3)-.5)*.2,u=y+e;return(gur(x*4,u*30,30,72)-.55)*.5+(gur(x*9,u*62,62,73)-.5)*.3+(fbm(x,y,5,74,3)-.55)*.4});
+ yuz('--sac',256,256,(x,y)=>(gur(x*3,y*120,120,75)-.5)*.14+(fbm(x,y,4,76,4)-.5)*.5)}
 // ---- düğmeler
 const tikla=(i,f)=>$(i).addEventListener('click',e=>{Ses.baslat();f(e)});
 for(const[b,k]of[['asB','asansorS'],['yukB','ambar'],['harB','haritaS'],['defB','defterS']])$(b).firstElementChild.src=simge(k,PSIM[k]);tikla('yukB',()=>{if(oynar())yukAc()});tikla('harB',()=>{if(oynar())haritaAc()});tikla('defB',()=>{if(oynar())defterAc()});$('ist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!oynar())return;Ses.baslat();if(b.dataset.r)reklamAc(b.dataset.r);else if(b.dataset.d)depoBas(b.dataset.d,b);else if(b.dataset.a){if(oy.kur(b.dataset.a)){olaylar();kaydet()}else salla(b)}else if(b.dataset.e)yaniBas(b);else istBas()});tikla('mola',()=>{if(oy.s.mod=='oyun')dur&&!$('perde').hidden?kapat():molaAc()});tikla('basla',()=>{$('acilis').hidden=true;Ses.al();elGoster();ipucu('Parmağını kaydır, makine o yöne gider. Havada her açıya uçar.',99)});

@@ -348,7 +348,8 @@ const BASLIK=[
  // Deniz: kâşif şapkası
  g=>{g.fillStyle='#e9d5a0';g.beginPath();g.ellipse(0,-.68,.42,.09,0,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(-.24,-.7);g.quadraticCurveTo(-.22,-1,0,-.95);g.quadraticCurveTo(.22,-1,.24,-.7);g.closePath();g.fill();g.stroke();g.fillStyle='#2f9f96';g.fillRect(-.235,-.79,.47,.08)}],
  GIYSI=['#ff8a2a','#8d98a8','#4fb3e8','#2fae72','#fff','#fff','#b47ae8','#3fb0a4'];
-function koylu(g,n,t,el){g.save();g.lineJoin='round';kalem(g,.04);const z=C.az?0:Math.sin(t*2.4+n)*.012;
+const koylu=(g,n,t,el)=>{g.save();g.translate(0,-.6);isikli(g,'koylu'+n,1.05,q=>{q.translate(0,.6);koyluHam(q,n,t,el)},3,el+'|'+MASKE);g.restore()};
+function koyluHam(g,n,t,el){g.save();g.lineJoin='round';kalem(g,.04);const z=C.az?0:Math.sin(t*2.4+n)*.012;
  g.fillStyle='#5d3e30';daire(g,-.13,-.04,.12,.07);daire(g,.13,-.04,.12,.07);g.translate(0,z);
  if(el)hortum(g,()=>{g.moveTo(.2,-.32);g.lineTo(.42,-.62+(C.az?0:Math.sin(t*9)*.07))},.075,'#a78a74');
  g.fillStyle=GIYSI[n];g.beginPath();g.moveTo(-.27,-.08);g.quadraticCurveTo(-.31,-.46,0,-.48);g.quadraticCurveTo(.31,-.46,.27,-.08);g.quadraticCurveTo(0,0,-.27,-.08);g.closePath();g.fill();g.stroke();
