@@ -189,3 +189,5 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Bekçi dövüşünde ısı çubuğu dolmaz; sınama, dövüşün ısı yüzünden kazanılmaz olduğunu gösterdi.
 - Bot ölçümü: rahat 10,0 (9,3–11,2), durmadan 7,0 (6,2–8,0). Kural sınaması 24.
 - Kaynakçı 95.000 parada açılır, son iki seviyenin malzemesi biraz azaldı: rahat 10,1 saat (8 bot), durmadan 6,2 ve 6,3 saat (2 bot). Öğretici el, dükkân ya da düğme açıkken gizlenir.
+- Kullanıcı isteği: havada her açıya uçuş (joystick mantığı, ekranda joystick yok). Parmağın açısı ile gidilen açı en çok 3 derece ayrılır (`araclar/ucus.js`). Yerde ve kazarken dört yön ayrı, kısa bir merkezle okunur.
+- Kullanıcı isteği: gerçekçi grafik. `kaynak/doku.js` kaya, duvar, lav, sert kaya ve madenleri piksel piksel ışıklandırır; `kabart` öteki çizimlere kabartma, kir ve gölge verir; siyah kontur inceldi; gökyüzü ve dağlar yenilendi.
