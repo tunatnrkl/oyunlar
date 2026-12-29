@@ -10,9 +10,9 @@ const BOLGE = [
   { ad: 'Mağaralar',       y: 185, su: [.06, .17, .26], kural: 'Tavandaki hava ceplerinde soluklanabilirsin.' },
   { ad: 'Alacakaranlık',   y: 245, su: [.045, .11, .22], kural: 'Mavi ışık dosttur. Mor ışık yakar.' },
   { ad: 'Buzlu Akıntı',    y: 310, su: [.07, .17, .26], kural: 'Akıntı seni iter. Kaya arkasına sığın.' },
-  { ad: 'Sıcak Bacalar',   y: 380, su: [.13, .07, .055], kural: 'Baca önce fokurdar, sonra 30 can yakar.' },
-  { ad: 'Kemik Ovası',     y: 455, su: [.07, .085, .10], kural: 'Hızlı yüzen kumu kaldırır, önünü göremez.' },
-  { ad: 'Dipsiz Çukur',    y: 535, su: [.025, .03, .07], kural: 'Çukur nefes alır. Nefesle aşağı çekilirsin.' },
+  { ad: 'Sıcak Bacalar',   y: 380, su: [.17, .085, .06], kural: 'Baca önce fokurdar, sonra 30 can yakar.' },
+  { ad: 'Kemik Ovası',     y: 455, su: [.10, .12, .135], kural: 'Hızlı yüzen kumu kaldırır, önünü göremez.' },
+  { ad: 'Dipsiz Çukur',    y: 535, su: [.04, .05, .11], kural: 'Çukur nefes alır. Nefesle aşağı çekilirsin.' },
 ];
 BOLGE.forEach((b, i) => { b.alt = i < 9 ? BOLGE[i + 1].y : SON_DIP; });
 const bolgeNo = y => { let i = 9; while (i > 0 && y < BOLGE[i].y) i--; return i; };
