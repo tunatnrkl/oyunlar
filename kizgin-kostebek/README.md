@@ -59,6 +59,7 @@ Maden değerleri ve parça fiyatları süreye göre bizim ayarımızdır. Daha p
 | `araclar/denge.js` | Botla denge ölçümü: `node araclar/denge.js 1 usta` ya da `orta` |
 | `araclar/sina.js` | Fizik ve yol bulma sınaması: `node araclar/sina.js 30` |
 | `araclar/tavan.js`, `asagi.js`, `yandan.js` | Sürüş takılması var mı: tavan köşesi, çukur kenarı, tünel ağzı |
+| `araclar/ucus.js` | Parmağın açısı ile makinenin havada gittiği açı aynı mı, gerçek dokunuşla |
 | `araclar/dugme.js` | Her ekrandaki her düğmeye parmak ulaşıyor mu, üç ekran boyutunda |
 | `araclar/dokunma.js`, `arayuz.js`, `kare.js` | Dokunma ve arayüz sınamaları (eski kayıtlar dahil), kare süresi |
 | `araclar/yetenek.js`, `bekci.js` | Yetenek kuralları ve bekçilerin yenilebilirliği |
