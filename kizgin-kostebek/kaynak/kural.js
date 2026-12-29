@@ -54,7 +54,7 @@ const ESYA={
  varil:{ad:'Yakıt varili',ne:'Yeraltı deposuna 100 litre',f:1000,k:'Varil'},
  isin:{ad:'Işınlayıcı',ne:'Yüzeyde rastgele bir yere atar',f:2000,k:'Işınla'},aktar:{ad:'Güvenli ışınlayıcı',ne:'Yüzeye yumuşak indirir',f:10000,k:'Eve ışınla'}};
 const BINA=[{x:10,k:'kayit',ad:'Kayıt'},{x:15,k:'yakit',ad:'Yakıt'},{x:20,k:'alim',ad:'Alım'},{x:29,k:'garaj',ad:'Garaj'},{x:34,k:'isle',ad:'Kaynakçı'},{x:39,k:'market',ad:'Market'},{x:45,k:'koy',ad:'Köy'}];
-const BAS_X=24,YAKIT_F=1,YAK=.33,TAMIR_F=15;
+const BAS_X=22,YAKIT_F=1,YAK=.33,TAMIR_F=15;
 // telsiz: derinlik (hücre), kim, söz, avans
 const TELSIZ=[[40,'d','Ben Dayı, bu ocağın sahibi. İyi gidiyorsun! Al sana ikramiye.',1000],[80,'d','Bu derinliğe inen az. Kazmaya devam et, ikramiyen hesabında.',3000],[140,'m','Gözler... Karanlıkta gözler var! Beni duyan var mı?',0],
  [280,'d','Aşağıda gaz cepleri var. Toprağa benzer, kazınca patlar. Şu parayla makineni sağlamlaştır.',25000],[328,'m','Makinem sıkıştı, çıkamıyorum... Biri yardım etsin!',0],[360,'m','Bulduk! Aşağısı maden dolu! Dur, o ses de ne?',0],
@@ -205,7 +205,7 @@ function dunya(s,r){const dn=s.dn;s.dn=3;const H=s.H,G=s.G,bos=(x0,y0,x1,y1)=>{i
  tekr(7,()=>{const q=yer(9,5,3,2);if(!q)return;for(let b=-3;b<=1;b++)for(let a=-5;a<=5;a++)if(Math.hypot(a/5.3,b/3.4)<=1||b==1&&Math.abs(a)<5)koy(q,a,b,'.');for(const a of[-3,2])koy(q,a,2,'M');for(const a of[-1,0,4])koy(q,a,2,madenSec(q[1],r));koy(q,0,-3,madenSec(q[1],r))});
  tekr(6,()=>{const q=yer(10,8,5);if(!q)return;for(let b=-5;b<=5;b++)for(let a=-8;a<=8;a++){const u=Math.hypot(a/8,b/5);if(u<=1)koy(q,a,b,Math.hypot((a-(b>0?3:-3))/2.4,(b-(b>0?2:-2))/1.1)<=1?madenSec(q[1],r):'.')}});}
 // yeni oyunda başlangıcın altında ilk birkaç maden hep vardır
-const ILK=[[24,2,'b'],[25,3,'a'],[23,4,'c'],[24,5,'b'],[25,6,'c'],[23,7,'b'],[24,9,'d'],[25,10,'c'],[24,12,'d']];
+const ILK=[[22,2,'b'],[23,2,'a'],[23,3,'a'],[21,3,'b'],[21,4,'c'],[22,5,'b'],[23,6,'c'],[21,7,'b'],[22,9,'d'],[23,10,'c'],[22,12,'d']];
 const yeniKayit=(t,acik={})=>{const s=kayit5(t);s.acik=acik;ekle6(s);s.v=7;sur6(s);for(const[x,y,c]of ILK)s.H[y*EN+x]=c;return s};
 const kayit5=(tohum=Math.random()*2**32>>>0)=>{const G=Array(EN*BOY).fill(0);for(let i=0;i<EN*2;i++)G[i]=1;return{v:5,tur:1,tohum,H:haritaYap(tohum),G,px:BAS_X,py:0,para:20,puan:0,yakit:10,can:10,yuk:{},sv:{matkap:0,govde:0,motor:0,depo:0,sogutucu:0,ambar:0},esya:{yedek:0,tamir:0,dinamit:0,buyuk:0,yildiz:0,isin:0,aktar:0},msj:0,derin:0,sure:0,dev:null,yendi:0,ders:{},enkaz:null,kaza:null,isaret:[],xp:0,sev:1,say:{},hed:{},firin:{l:0,y:[]},rek:{},dep:0,kalp:0,mod:'oyun'}};
 // eski kayıtları taşır: v3 32 kare en, v4 48 kare en; ikisi de 597 kare derindi. Harita üstte kalır, altı yeni kazılır
