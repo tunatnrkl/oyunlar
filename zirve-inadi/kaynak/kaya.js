@@ -53,16 +53,16 @@ const Kaya = (() => {
     for (let y = cy * B - 1; y <= cy * B + B; y++) for (let x = Math.max(0, X0 - 1); x <= Math.min(K.EN - 1, X0 + B); x++) {
       if (y < 1 || y >= K.BOY) continue; const id = K.ix(x, y), t = o.T[id]; if (t !== K.BOS && t !== K.SARK) continue; const kz = o.F[id] & K.KAZI, od = o.F[id] & K.ODA && !kz, tr = K.oyuk(o, x, y), h1 = hs(x, y, 71), h2 = hs(x, y, 72), hx = K.tutX(x, y), hy = K.tutY(x, y);
       const bc = kz ? 0 : hs(x, y, 74), sg = bos(o, x + 1, y), sl = bos(o, x - 1, y), yt = !kz && tr !== K.DERIN && (bc < .42 || tr === K.UFAK), dk2 = !kz && !yt && bc > .84 && tr !== K.DERIN;
-      const rx = dk2 ? .17 : yt && tr !== K.UFAK ? .42 + (sg || sl ? .16 : 0) : kz ? .4 : tr === K.DERIN ? .46 : tr === K.UFAK ? .27 : .32 + h1 * .09, ry = dk2 ? .46 : yt && tr !== K.UFAK ? .13 + h2 * .05 : kz ? .37 : tr === K.DERIN ? .37 : tr === K.UFAK ? .13 : .2 + h2 * .08, de = kz ? .95 : tr === K.DERIN ? 1.5 : tr === K.UFAK ? .6 : 1, ac = (h2 - .5) * (yt ? .45 : .7), ca = Math.cos(ac), sa = Math.sin(ac), pu = 1 / Math.max(.18, rx) , od2 = od ? .8 : 1;
+      const rx = dk2 ? .17 : yt && tr !== K.UFAK ? .42 + (sg || sl ? .16 : 0) : kz ? .4 : tr === K.DERIN ? .46 : tr === K.UFAK ? .27 : .32 + h1 * .09, ry = dk2 ? .46 : yt && tr !== K.UFAK ? .17 + h2 * .05 : kz ? .37 : tr === K.DERIN ? .37 : tr === K.UFAK ? .14 : .24 + h2 * .07, de = kz ? 1.05 : tr === K.DERIN ? 2.1 : tr === K.UFAK ? 1.1 : 1.6, ac = (h2 - .5) * (yt ? .45 : .7), ca = Math.cos(ac), sa = Math.sin(ac), pu = 1 / Math.max(.18, rx) , od2 = od ? .8 : 1;
       const mx = (x + hx - X0) * P + M, my = (Y1 - y - hy) * P + M, u = P, s0 = hs(x, y, 73) * 400 | 0; const ia = Math.max(a0, mx - u | 0), ib = Math.min(a1, mx + u + 1 | 0), ja = Math.max(b0, my - u | 0), jb = Math.min(b1, my + u + 1 | 0);
-      for (let j = ja; j < jb; j++) for (let i = ia; i < ib; i++) { const dx = (i - mx) / P, dy = (j - my) / P, p = (dx * ca + dy * sa) / rx, r = (dy * ca - dx * sa) / ry; const gi = X0 * P + i - M, gj = (K.BOY - Y1) * P + j - M, n = gen[((gj * 3 + s0) & R1) * R + ((gi * 3 + s0) & R1)] - .5, n2 = moloz[((gj + s0) & R1) * R + ((gi + s0) & R1)] - .5; let d = Math.sqrt(p * p + r * r) + n * (kz ? .7 : 1.25) + n2 * (kz ? .3 : .16); if (d > 1.5) continue; const q = j * G + i; let v = bas(1.12, kz ? .5 : .3, d) * de * od2; if (r > 0) v -= bas(1.5, 1.1, d) * bas(.8, 1.1, d) * .16 * sik(r, 0, 1) * (kz ? 0 : 1); if (v > DR[q] || v < 0 && DR[q] <= 0) DR[q] = v; if (kz) { const f = bas(1.3, .8, d); if (f > TZ[q]) TZ[q] = f; } }
+      for (let j = ja; j < jb; j++) for (let i = ia; i < ib; i++) { const dx = (i - mx) / P, dy = (j - my) / P, p = (dx * ca + dy * sa) / rx, r = (dy * ca - dx * sa) / ry; const gi = X0 * P + i - M, gj = (K.BOY - Y1) * P + j - M, n = gen[((gj * 3 + s0) & R1) * R + ((gi * 3 + s0) & R1)] - .5, n2 = moloz[((gj + s0) & R1) * R + ((gi + s0) & R1)] - .5; let d = Math.sqrt(p * p + r * r) + n * (kz ? .7 : 1.25) + n2 * (kz ? .3 : .16); if (d > 1.5) continue; const q = j * G + i; let v = bas(1.12, kz ? .5 : .3, d) * de * od2; if (r > 0) v -= bas(1.5, 1.1, d) * bas(.8, 1.1, d) * .22 * sik(r, 0, 1) * (kz ? 0 : 1); if (v > DR[q] || v < 0 && DR[q] <= 0) DR[q] = v; if (kz) { const f = bas(1.3, .8, d); if (f > TZ[q]) TZ[q] = f; } }
     }
     for (let j = b0; j < b1; j++) {
       const wy = Y1 - (j - M + .5) / P, gy = (K.BOY - Y1) * P + j - M;
       for (let i = a0; i < a1; i++) {
         const wx = X0 + (i - M + .5) / P, gx = X0 * P + i - M, q = j * G + i, ti = (gy & R1) * R + (gx & R1), g1 = gen[((gy >> 1) & R1) * R + ((gx >> 1) & R1)], g2 = gen[((gy * 3 >> 1) & R1) * R + ((gx * 3 >> 1) & R1)];
         // bölge geçişi: sınır düz çizgi değil, dalgalı
-        const yb = wy + (g1 - .5) * 9, zi = sik(yb / 100 | 0, 0, 11), z = BOLGE[zi], D = doku(z.s), fr = yb - zi * 100; let gec = 0, z2 = z; if (fr < 5 && zi > 0) { z2 = BOLGE[zi - 1]; gec = .5 - fr / 10; } else if (fr > 95 && zi < 11) { z2 = BOLGE[zi + 1]; gec = .5 - (100 - fr) / 10; }
+        const yb = wy + K.DAG.taban + (g1 - .5) * 9, zi = sik(yb / 100 | 0, 0, 11), z = BOLGE[zi], D = doku(z.s), fr = yb - zi * 100; let gec = 0, z2 = z; if (fr < 5 && zi > 0) { z2 = BOLGE[zi - 1]; gec = .5 - fr / 10; } else if (fr > 95 && zi < 11) { z2 = BOLGE[zi + 1]; gec = .5 - (100 - fr) / 10; }
         const gn = GEN(D.g, gx * .23 + 77, gy * .23 + 31), gb = GEN(D.g, gx * .09 + 177, gy * .09 + 231); let h = (D.h[ti] * .5 + gn * 1.9 + gb * 4.6) * z.k, l = D.l[ti] * .55 + g2 * .45, al = 255;
         let t = sik(.12 + l * .95 + (gn - .8) * .2 + (gb - .8) * .25, 0, 1), r = z.b[0] + (z.a[0] - z.b[0]) * t, g = z.b[1] + (z.a[1] - z.b[1]) * t, b = z.b[2] + (z.a[2] - z.b[2]) * t; if (gec) { r += (z2.b[0] + (z2.a[0] - z2.b[0]) * t - r) * gec; g += (z2.b[1] + (z2.a[1] - z2.b[1]) * t - g) * gec; b += (z2.b[2] + (z2.a[2] - z2.b[2]) * t - b) * gec; }
         const ak = akma[((gy >> 1) & R1) * R + ((gx >> 1) & R1)]; { const f = 1 - bas(.5, .78, ak) * .3; r *= f; g *= f; b *= f; } let parlak = z.is * .5;
@@ -93,15 +93,16 @@ const Kaya = (() => {
     // ışık: sol üstten, alçak bir güneş
     const d = veri.data; const LX = -.52, LY = -.6, LZ = .61;
     for (let j = j0; j < j1; j++) {
-      const wy = Y1 - (j + .5) / P, gy = (K.BOY - Y1) * P + j, kz = BOLGE[sik(wy / 100 | 0, 0, 11)];
+      const wy = Y1 - (j + .5) / P, gy = (K.BOY - Y1) * P + j, kz = BOLGE[sik((wy + K.DAG.taban) / 100 | 0, 0, 11)];
       for (let i = i0; i < i1; i++) {
         const q = (j + M) * G + i + M, e = (j * S + i) * 4; if (!AL[q]) { d[e + 3] = 0; continue; }
         const h = YK[q]; let nx = (YK[q - 1] - YK[q + 1]) * 5.8, ny = (YK[q - G] - YK[q + G]) * 5.8; const n = 1 / Math.sqrt(nx * nx + ny * ny + 1); nx *= n; ny *= n; let isik = nx * LX + ny * LY + n * LZ; isik = isik < 0 ? 0 : isik;
         // düşen gölge ve kuytu karanlığı
-        let g = 0; for (let k = 3; k <= 12; k += 3) { const v = YK[q - k * G - (k * .85 | 0)] - h - k * .045; if (v > g) g = v; } const gol = 1 - sik(g * 1.5, 0, .78), dr = DR[q] > 0 ? DR[q] : 0, ku = 1 - sik(dr * .5, 0, .66);
+        let g = 0; for (let k = 3; k <= 12; k += 3) { const v = YK[q - k * G - (k * .85 | 0)] - h - k * .045; if (v > g) g = v; } const gol = 1 - sik(g * 1.5, 0, .78), dr = DR[q] > 0 ? DR[q] : 0, ku = 1 - sik(dr * .56, 0, .84), dd = DR[q] < 0 ? -DR[q] : 0;
         const kom = (YK[q - 7] + YK[q + 7] + YK[q - 7 * G] + YK[q + 7 * G]) * .25 - h, oy = 1 - sik(kom * .55, -.12, .42);
         let r = CR[q], gg = CG[q], b = CB[q], pr = PR[q];
         if (kz.kar && TZ[q] !== -1 && dr < .3) { const gx = X0 * P + i, ka = bas(.12, .5, -ny + (gen[(gy * 2 & R1) * R + (gx * 2 & R1)] - .62) * 1.5 + kz.kar * .28) * (1 - dr * 2); if (ka > .02) { r += (184 - r) * ka; gg += (193 - gg) * ka; b += (208 - b) * ka; pr *= 1 - ka; } }
+        if (dd > 0) { const f = Math.min(1, dd * 2) * .3; r += (236 - r) * f; gg += (228 - gg) * f; b += (212 - b) * f; }
         const ay = isik * 1.32 * gol, or = .34 * ku * oy, kn = ku * oy; let R0 = r * (ay * 1.06 * kn + or * .92), G0 = gg * (ay * kn + or), B0 = b * (ay * .9 * kn + or * 1.2);
         if (pr > 0) { const hz = nx * -.33 + ny * -.38 + n * .87, s = hz > 0 ? Math.pow(hz, 26) * pr * 120 * gol * ku : 0; R0 += s; G0 += s * 1.03; B0 += s * 1.08; }
         d[e] = R0 > 165 ? 165 + (R0 - 165) * .55 : R0; d[e + 1] = G0 > 165 ? 165 + (G0 - 165) * .55 : G0; d[e + 2] = B0 > 165 ? 165 + (B0 - 165) * .58 : B0; d[e + 3] = 255;
@@ -114,9 +115,15 @@ const Kaya = (() => {
   function yap(o, cx, cy) { const e = document.createElement('canvas'); e.width = e.height = S; const c = e.getContext('2d', { willReadFrequently: false }), v = c.createImageData(S, S); bol(o, cx, cy, 0, 0, S, S, v); c.putImageData(v, 0, 0); const im = new Uint8Array((B + 2) ** 2); let k = 0; for (let y = -1; y <= B; y++) for (let x = -1; x <= B; x++) im[k++] = imza(o, cx * B + x, cy * B + y); return { e, c, v, im, son: say }; }
   function yenile(o, p, cx, cy) { let a = 9, b = 9, c = -9, d = -9, k = 0; for (let y = -1; y <= B; y++) for (let x = -1; x <= B; x++, k++) { const q = imza(o, cx * B + x, cy * B + y); if (q !== p.im[k]) { p.im[k] = q; a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); } } if (a > c) return false;
     const i0 = Math.max(0, (a - .8) * P | 0), i1 = Math.min(S, (c + 1.8) * P | 0), j0 = Math.max(0, (B - d - 1.8) * P | 0), j1 = Math.min(S, (B - b + .8) * P | 0); if (i1 <= i0 || j1 <= j0) return false; bol(o, cx, cy, i0, j0, i1, j1, p.v); p.c.putImageData(p.v, 0, 0, i0, j0, i1 - i0, j1 - j0); return true; }
-  function ciz(c, o, ox, oy, ts, W, H, hepsi) { // görünen parçaları çizer; kare başına az sayıda yeni parça hesaplar
+  function benzer(cy) { let e = null, u = 1e9; for (const [a, p] of par) { const y = Math.abs(+a.split(',')[1] - cy); if (y < u) { u = y; e = p; } } return e; }
+  function onceden(o, x, y, en, boy, ms) { // varılacak yerin parçalarını yoldayken hazırlar
+    if (sahip !== o) return; const t0 = performance.now(), a = Math.floor(x / B), b = Math.floor(y / B); for (let R = 0; R < Math.max(en, boy); R++) for (let cy = b - R; cy <= b + R; cy++) for (let cx = a - R; cx <= a + R; cx++) { if (Math.max(Math.abs(cx - a), Math.abs(cy - b)) !== R || Math.abs(cx - a) > en || Math.abs(cy - b) > boy || cy < 0) continue; const an = cx + ',' + cy, p = par.get(an); if (p) p.son = say; else { par.set(an, yap(o, cx, cy)); if (performance.now() - t0 > ms) return; } }
+  }
+  function ciz(c, o, ox, oy, ts, W, H, hizli) { // hizli: ipte kayarken eksik parça yerine benzeri çizilir
+    let hepsi = false; // görünen parçaları çizer; kare başına az sayıda yeni parça hesaplar
     if (sahip !== o) { sahip = o; par.clear(); hepsi = true; } say++; const u = ts * B, cx0 = Math.floor(-ox / u), cx1 = Math.floor((W - ox) / u), cy0 = Math.max(0, Math.floor((oy - H) / u)), cy1 = Math.min(Math.ceil(K.BOY / B) - 1, Math.floor(oy / u)); const t0 = performance.now(); let is = 0; c.imageSmoothingEnabled = true; const dp = c.getTransform().a || 1, yu = v => Math.round(v * dp) / dp; // kenarlar tam cihaz pikseline oturur, komşu parçalar kaymaz
-    for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) { const an = cx + ',' + cy; let p = par.get(an); if (!p) { par.set(an, p = yap(o, cx, cy)); is++; } else if (hepsi || performance.now() - t0 < 10) { if (yenile(o, p, cx, cy)) is++; } p.son = say; const x = yu(ox + cx * u), y = yu(oy - (cy + 1) * u); c.drawImage(p.e, x, y, yu(ox + (cx + 1) * u) - x, yu(oy - cy * u) - y); }
+    for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) { const an = cx + ',' + cy; let p = par.get(an); if (!p && hizli && performance.now() - t0 > 5) { p = benzer(cy); if (!p) continue; }
+      else if (!p) { par.set(an, p = yap(o, cx, cy)); is++; } else if (hepsi || performance.now() - t0 < 10) { if (yenile(o, p, cx, cy)) is++; } p.son = say; const x = yu(ox + cx * u), y = yu(oy - (cy + 1) * u); c.drawImage(p.e, x, y, yu(ox + (cx + 1) * u) - x, yu(oy - cy * u) - y); }
     // boş kalan karelerde bir sonraki komşu önceden hazırlanır
     if (!is) dis: for (const [a, b, d, e] of [[cx0, cx1, cy1 + 1, cy1 + 1], [cx0 - 1, cx1 + 1, cy0, cy1], [cx0, cx1, cy0 - 1, cy0 - 1]]) for (let cy = d; cy <= e; cy++) for (let cx = a; cx <= b; cx++) { if (cy < 0 || cy * B >= K.BOY) continue; const an = cx + ',' + cy; if (!par.has(an)) { par.set(an, yap(o, cx, cy)); if (performance.now() - t0 > 4) break dis; } }
     if (par.size > 260) { const l = [...par].sort((a, b) => a[1].son - b[1].son); for (let i = 0; i < l.length - 200; i++) par.delete(l[i][0]); }
@@ -134,5 +141,5 @@ const Kaya = (() => {
     for (let y = 0, i = 0; y < n; y++) for (let x = 0; x < n; x++, i++) { const a = h[y * n + (x + n - 1) % n], b = h[y * n + (x + 1) % n], p = h[(y + n - 1) % n * n + x], q = h[(y + 1) % n * n + x], s = sik(((b - a) * .55 + (q - p) * .65) * .5, -1, 1), e4 = i * 4; if (s > 0) { v.data[e4] = v.data[e4 + 1] = v.data[e4 + 2] = 255; v.data[e4 + 3] = s * 105; } else { v.data[e4] = 14; v.data[e4 + 1] = 10; v.data[e4 + 2] = 14; v.data[e4 + 3] = -s * 190; } }
     c.putImageData(v, 0, 0); return gri[ad] = e;
   }
-  return { ciz, desen, BOLGE, P, hs, bas, isit: () => { yardimci(); doku(0); doku(1); doku(2); }, sifirla: () => { sahip = null; } };
+  return { ciz, onceden, desen, BOLGE, P, hs, bas, isit: () => { yardimci(); doku(0); doku(1); doku(2); }, sifirla: () => { sahip = null; } };
 })();

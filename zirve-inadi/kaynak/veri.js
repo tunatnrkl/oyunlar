@@ -1,8 +1,29 @@
 // Zirve İnadı: bütün sayılar ve metinler. Denge ayarı yalnızca bu dosyadan yapılır.
 const V = {
-  SURUM: 2,
-  EN: 48, BOY: 1200, KARE_M: 4, KOY_BOY: 4,
+  SURUM: 3,
+  EN: 48, BOY: 700, KARE_M: 4, KOY_BOY: 4,
   OYUK: .3, OYUK_YOL: .6, DINLEN: .5, // kaya yüzünde oyuk sıklığı, ana yolda sıklık, derin oyukta gücün dolduğu sınır
+
+  // ---- 8 dağ ---- taban: köyün rakımı (kare), boy: dağın boyu (kare). Rakım = (taban + y) x 4 metre
+  // kamp: [boyun oranı, fiyat]; bekci: zirveye yakın bekçi; eser, not, kayip: bu dağda bulunanlar
+  DAG: [
+    { ad: 'Kozalak Tepesi', taban: 0, boy: 110, renk: '#6f8a5c', kamp: [[.5, 500]], eser: [0], not: [0], kayip: 0 },
+    { ad: 'Çakıldak', taban: 0, boy: 200, renk: '#a08a68', kamp: [[.5, 2500]], eser: [1], not: [1], kayip: 1 },
+    { ad: 'Islık Dağı', taban: 60, boy: 255, renk: '#6e8f8c', kamp: [[.35, 6000], [.68, 9000]], bekci: 0, eser: [2], not: [2], kayip: 2 },
+    { ad: 'Kartal Dişi', taban: 120, boy: 320, renk: '#8f8375', kamp: [[.34, 14000], [.67, 20000]], eser: [3], not: [3], kayip: 3 },
+    { ad: 'Suskun Dağ', taban: 180, boy: 390, renk: '#a7845f', kamp: [[.26, 30000], [.5, 40000], [.74, 50000]], bekci: 1, eser: [4, 5], not: [4, 5], kayip: 4 },
+    { ad: 'Mavi Diş', taban: 215, boy: 460, renk: '#7fa3bd', kamp: [[.25, 90000], [.5, 120000], [.75, 150000]], eser: [6, 7], not: [6, 7], kayip: 5 },
+    { ad: 'Gürültü Dağı', taban: 320, boy: 560, renk: '#7d7f98', kamp: [[.2, 200000], [.4, 240000], [.6, 280000], [.8, 320000]], bekci: 2, eser: [8, 9], not: [8, 9], kayip: 6 },
+    { ad: 'Çan Dağı', taban: 500, boy: 700, renk: '#5f6a94', kamp: [[.2, 400000], [.4, 500000], [.6, 600000], [.8, 700000]], bekci: 3, eser: [10, 11], not: [10, 11], kayip: 7 },
+  ],
+  // ---- prestij ---- her zirve 2 inat puanı, o dağın kayıp dağcısı köydeyse 1 puan daha
+  PUAN_ZIRVE: 2, PUAN_KAYIP: 1, INAT_EN: 4,
+  INAT: {
+    kol: { ad: 'Demir kol', is: 'Kırma hızı', kat: .08, r: 'kazma' }, ciger: { ad: 'Geniş ciğer', is: 'En çok güç', kat: .08, r: 'matara' }, sirt: { ad: 'Sağlam sırt', is: 'Çanta yeri', kat: .08, r: 'canta' },
+    dil: { ad: 'Tüccar dili', is: 'Satış', kat: .08, r: 'yuzuk' }, dugum: { ad: 'Usta düğüm', is: 'İp uzunluğu', kat: .1, r: 'ipek' }, kan: { ad: 'Sıcak kan', is: 'Soğuğa dayanma süresi', kat: .15, r: 'mont' },
+  },
+  ASANSOR_DAG: 3, ASANSOR_FIYAT: 12000, ASANSOR_HIZ: 14, // yük asansörü bu dağda açılır; saniyede kare
+  BAG_SURE: .9,                                          // düğüm atma süresi
 
   // ---- taşlar (1 numaradan başlar) ----
   TAS: [null,
@@ -30,12 +51,12 @@ const V = {
     { ad: 'Şelale Kayası', kural: 'Islak kaya kaydırır, kenarından git.', sertlik: 48, guc: 1.2, hasar: 7, tas: { 2: 20, 3: 25, 4: 30, 5: 25 }, yogun: .11 },
     { ad: 'Kartal Yarları', kural: 'Hava akımı seni bedavaya yukarı taşır.', sertlik: 67, guc: 1.3, hasar: 11, tas: { 3: 20, 4: 26, 5: 30, 6: 24 }, yogun: .12 },
     { ad: 'Eski Manastır', kural: 'Farklı tuğlanın ardında gizli oda olabilir.', sertlik: 88, guc: 1.4, hasar: 18, tas: { 3: 15, 4: 20, 5: 20, 6: 25, 7: 20 }, yogun: .13 },
-    { ad: 'Kar Hattı', kural: 'Kar çabuk kırılır. Çatlarsa üstüne çöker.', sertlik: 112, guc: 1.55, hasar: 28, tas: { 3: 12, 4: 15, 5: 10, 6: 18, 7: 22, 8: 23 }, yogun: .11 },
-    { ad: 'Mavi Buzul', kural: 'Çatlak buzun birini kır, hepsi dökülür.', sertlik: 185, guc: 1.8, hasar: 40, tas: { 3: 8, 4: 8, 6: 8, 7: 12, 8: 20, 9: 24, 10: 20 }, yogun: .095 },
-    { ad: 'Rüzgâr Geçidi', kural: 'Rüzgâr esince dur ve tutun.', sertlik: 248, guc: 2.1, hasar: 58, tas: { 3: 8, 8: 12, 9: 18, 10: 22, 11: 40 }, yogun: .095 },
-    { ad: 'Fırtına Omzu', kural: 'Parlayan yere yıldırım düşer, oradan çık.', sertlik: 310, guc: 2.5, hasar: 85, tas: { 9: 12, 10: 18, 11: 35, 12: 35 }, yogun: .09 },
-    { ad: 'Donmuş Orman', kural: 'Gölge görürsen kenara çekil, sarkıt düşer.', sertlik: 372, guc: 2.9, hasar: 125, tas: { 10: 10, 11: 32, 12: 25, 13: 33 }, yogun: .09 },
-    { ad: 'Bulut Üstü', kural: 'Hava ince: güç çabuk biter, uzun zıplarsın.', sertlik: 434, guc: 3.4, hasar: 180, tas: { 11: 25, 12: 15, 13: 30, 14: 30 }, yogun: .09 },
+    { ad: 'Kar Hattı', kural: 'Kar çabuk kırılır. Çatlarsa üstüne çöker.', sertlik: 112, guc: 1.55, hasar: 28, tas: { 3: 16, 4: 16, 5: 10, 6: 16, 7: 21, 8: 21 }, yogun: .11 },
+    { ad: 'Mavi Buzul', kural: 'Çatlak buzun birini kır, hepsi dökülür.', sertlik: 185, guc: 1.8, hasar: 40, tas: { 3: 13, 4: 11, 6: 7, 7: 11, 8: 18, 9: 22, 10: 18 }, yogun: .095 },
+    { ad: 'Rüzgâr Geçidi', kural: 'Rüzgâr esince dur ve tutun.', sertlik: 248, guc: 2.1, hasar: 58, tas: { 3: 11, 4: 9, 8: 10, 9: 16, 10: 20, 11: 34 }, yogun: .095 },
+    { ad: 'Fırtına Omzu', kural: 'Parlayan yere yıldırım düşer, oradan çık.', sertlik: 310, guc: 2.5, hasar: 85, tas: { 3: 8, 4: 7, 9: 10, 10: 15, 11: 29, 12: 31 }, yogun: .09 },
+    { ad: 'Donmuş Orman', kural: 'Gölge görürsen kenara çekil, sarkıt düşer.', sertlik: 372, guc: 2.9, hasar: 125, tas: { 3: 7, 4: 7, 10: 9, 11: 27, 12: 21, 13: 29 }, yogun: .09 },
+    { ad: 'Bulut Üstü', kural: 'Hava ince: güç çabuk biter, ama hızlı tırmanırsın.', sertlik: 434, guc: 3.4, hasar: 180, tas: { 11: 25, 12: 15, 13: 30, 14: 30 }, yogun: .09 },
     { ad: 'Yıldız Zirvesi', kural: 'Gece ışığı saklı taşları kısa süre parlatır.', sertlik: 496, guc: 3.9, hasar: 250, tas: { 11: 10, 12: 10, 13: 25, 14: 30, 15: 32 }, yogun: .1 },
   ],
 
@@ -51,11 +72,11 @@ const V = {
       yetenek: { 4: 'Tutunup dururken güç az az dolar', 8: 'Güç biterken bir yudum daha', 12: 'İnce hava fazladan güç yemez' } },
     canta: { ad: 'Çanta', is: 'Taşıma yeri', birim: '', deger: [7, 14, 27, 48, 78, 120, 150, 182, 216, 252, 290, 330], fiyatKat: 1.05, ozel: 'yama',
       yetenek: { 4: 'Düşersen yükün dörtte üçü kalır', 8: 'Yük botlara %25 hafif gelir', 12: 'Düşersen yükün hepsi kalır' } },
-    ip: { ad: 'İp ve kask', is: 'En çok can', birim: '', deger: [10, 18, 32, 52, 82, 120, 175, 250, 350, 480, 650, 850], fiyatKat: .85, ozel: 'ipek',
-      yetenek: { 4: 'İple yarı yarıya hızlı inersin', 8: 'Her çıkışta bir ölümcül darbeden kurtarır', 12: 'Düşme hiç can yakmaz' } },
+    ip: { ad: 'İp ve kask', is: 'En çok can ve ip boyu', birim: '', deger: [10, 18, 32, 52, 82, 120, 175, 250, 350, 480, 650, 850], uzun: [14, 17, 20, 24, 28, 33, 38, 44, 50, 57, 65, 75], fiyatKat: .85, ozel: 'ipek',
+      yetenek: { 4: 'Düğümü üç kat hızlı atarsın', 8: 'Her çıkışta bir ölümcül darbeden kurtarır', 12: 'Islak kaya hiç can yakmaz' } },
   },
   PARCA_SIRA: ['kazma', 'matara', 'canta', 'bot', 'ip', 'mont'],
-  FIYAT: [0, 0, 800, 2300, 6500, 28000, 125000],
+  FIYAT: [0, 0, 800, 3300, 8500, 36000, 150000],
 
   // ---- atölye ----
   ESYA: {
@@ -90,8 +111,8 @@ const V = {
     ipek: { ad: 'İpek ip', ic: { bros: 1, yuzuk: 2 }, parca: 'ip' },
   },
   ISTEK: { // 7-12. seviyelerin istediği malzeme
-    7: { kece: 5 }, 8: { kece: 3, percin: 3 }, 9: { percin: 2, karabina: 2, ozel: 2 },
-    10: { karabina: 2, tel: 3, ozel: 2 }, 11: { tel: 3, kayis: 3, ozel: 2 }, 12: { kayis: 3, makara: 3, ozel: 2, kanca: 1 },
+    7: { kece: 15 }, 8: { percin: 3 }, 9: { percin: 2, karabina: 1, ozel: 2 },
+    10: { karabina: 3, tel: 3, ozel: 2 }, 11: { tel: 4, kayis: 4, ozel: 3 }, 12: { kayis: 4, makara: 5, ozel: 3, kanca: 2 },
   },
 
   // ---- köy ---- (x: dükkânın ortası)
@@ -100,7 +121,7 @@ const V = {
     defter: { ad: 'Defter', x: 8, fiyat: 250000, is: 'Dağın hikâyesi' },
     cadir: { ad: 'Çadır', x: 12, fiyat: 0, is: 'Kaydet ve dinlen' },
     asevi: { ad: 'Aşevi', x: 16, fiyat: 0, is: 'Çorba güç doldurur' },
-    hat: { ad: 'İp hattı', x: 20, fiyat: 0, is: 'Onarılan kampa çıkar' },
+    hat: { ad: 'Dağ istasyonu', x: 20, fiyat: 0, is: 'Kamplara ve başka dağlara gider' },
     tarti: { ad: 'Taş tartısı', x: 24, fiyat: 0, is: 'Taş satılır' },
     dukkan: { ad: 'Dükkân', x: 28, fiyat: 0, is: 'Malzeme yükseltilir' },
     kamp: { ad: 'Kamp dükkânı', x: 32, fiyat: 1500, is: 'Fişek, çorba, sargı' },
@@ -109,7 +130,6 @@ const V = {
     muze: { ad: 'Müze', x: 45, fiyat: 180000, is: 'Bulduğun eserler' },
   },
 
-  KAMP: [ { y: 300, ad: 'Aşağı Kamp', fiyat: 14000 }, { y: 600, ad: 'Orta Kamp', fiyat: 200000 }, { y: 900, ad: 'Yukarı Kamp', fiyat: 1200000 } ],
 
   ESER: [
     { ad: 'Çam kozalağı mühür', soz: 'Köyün ilk mührü.' }, { ad: 'Çatlak çömlek', soz: 'Dibinde kurumuş nane var.' }, { ad: 'Taş balık', soz: 'Şelaleyi çıkmaya çalışan bir balık.' },
@@ -135,23 +155,23 @@ const V = {
     'Bulutların üstündeyim. Aşağıda bir çocuk el sallıyor. Sen misin?',
     'Çanın dili kırılmış. Ben getiremedim. Belki sen getirirsin. İnadını bırakma.',
   ],
-  KAYIP: [ // bölge, ad, verdiği kolaylık
-    { b: 1, ad: 'Taşçı Rıfat', arti: '%8 hızlı kırma' }, { b: 2, ad: 'Aşçı Melek', arti: '%10 az güç harcama' },
-    { b: 3, ad: 'Hamal Cemil', arti: 'Çantaya +10 yer' }, { b: 5, ad: 'Terzi Nuray', arti: 'Soğuk %10 yavaş dolar' },
-    { b: 6, ad: 'Hekim İlyas', arti: '%10 fazla can' }, { b: 7, ad: 'İpçi Songül', arti: 'İple %25 hızlı iniş' },
-    { b: 9, ad: 'Usta Kirkor', arti: 'Atölye %25 hızlı pişirir' }, { b: 10, ad: 'Tartıcı Yeter', arti: 'Satışta %5 fazla akçe' },
+  KAYIP: [ // her dağda bir kişi: ad, verdiği kolaylık
+    { ad: 'Taşçı Rıfat', arti: '%8 hızlı kırma' }, { ad: 'Aşçı Melek', arti: '%10 az güç harcama' },
+    { ad: 'Hamal Cemil', arti: 'Çantaya +10 yer' }, { ad: 'Terzi Nuray', arti: 'Soğuk %10 yavaş dolar' },
+    { ad: 'Hekim İlyas', arti: '%10 fazla can' }, { ad: 'İpçi Songül', arti: 'İpin %15 uzar' },
+    { ad: 'Usta Kirkor', arti: 'Atölye %25 hızlı pişirir' }, { ad: 'Tartıcı Yeter', arti: 'Satışta %5 fazla akçe' },
   ],
   YARDIM: [ // köy evlerinde malzeme verince açılır
-    { ad: 'Kampa çorba', is: 'Onarılan her kampta bir tas çorba bekler', ic: { t4: 8, t5: 4 } },
+    { ad: 'Kampa çorba', is: 'Kurduğun kamplarda güç iki kat hızlı dolar', ic: { t4: 8, t5: 4 } },
     { ad: 'Geniş fener', is: 'Bulut iki kare daha uzaktan açılır', ic: { t6: 6, t8: 4 } },
     { ad: 'Ucuz barut', is: 'Kamp dükkânı yarı fiyatına satar', ic: { kupe: 2, toka: 2 } },
     { ad: 'Çığ gözcüsü', is: 'Çığı 5 saniye daha erken haber verir', ic: { can: 2, bros: 1 } },
   ],
   BEKCI: [
-    { ad: 'Taş Dede', y: 888, can: 3, ipucu: 'Yumruğu taşa saplanınca yumruğa git.' },
-    { ad: 'Buzboynuz', y: 988, can: 3, ipucu: 'Buz sütununun hizasında bekle, sonra kaç.' },
-    { ad: 'Gürleyen', y: 1088, can: 3, ipucu: 'Paratonerin yanında dur, parlayınca kaç.' },
-    { ad: 'Gece Gölgesi', y: 1136, can: 3, ipucu: 'Yıldızlara yandıkları sırayla dokun.' },
+    { ad: 'Taş Dede', can: 3, ipucu: 'Yumruğu taşa saplanınca yumruğa git.' },
+    { ad: 'Buzboynuz', can: 3, ipucu: 'Buz sütununun hizasında bekle, sonra kaç.' },
+    { ad: 'Gürleyen', can: 3, ipucu: 'Paratonerin yanında dur, parlayınca kaç.' },
+    { ad: 'Gece Gölgesi', can: 3, ipucu: 'Yıldızlara yandıkları sırayla dokun.' },
   ],
   TUR_KURAL: [
     { ad: 'Buz çağı', is: 'Soğuk her montta daha aşağıdan başlar.' },
@@ -162,7 +182,7 @@ const V = {
   // ---- denge ----
   HIZ: 3.1,            // bot 100 iken saniyede kare
   KOY_HIZ: 6.5,
-  GUC_KARE: .04, GUC_KIR: .16, GUC_DUR: .004, GUC_INIS: .025,
+  GUC_KARE: .04, GUC_KIR: .16, GUC_DUR: .004, GUC_AZ: .12,
   SOGUK_PAY: 40,       // sınırdan bu kadar metre önce çubuk dolmaya başlar
   CIG_ILK: 600, CIG_ARA: 780,
   ACILIS_ARA: 75,

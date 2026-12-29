@@ -49,7 +49,11 @@ Kurallar ve dosya düzeni `patlak/README.md` içindedir. `index.html` elle düze
 Kurallar, sınamalar ve ölçülen denge `zirve-inadi/README.md` içindedir. `index.html` elle düzenlenmez, `kaynak/` değiştirilip `yap.py` çalıştırılır.
 
 ### Kullanıcının istekleri
-- Dağa tırmanma oyunu. Arka plan baştan sona dağ yüzü; joystick ile oyuktan oyuğa tırmanılır, asıl mekanik budur. Maden kazma kalır.
+- Dağa tırmanma oyunu. Arka plan baştan sona dağ yüzü; joystick ile oyuktan oyuğa tırmanılır, asıl mekanik budur. Maden kazma kalır. Zıplama yok (kullanıcı kaldırttı).
+- İp belli uzunlukta; bağlanmazsa yukarı gidilmez, inerken ipten tek seferde en aşağı sarkılır, seviyeyle uzar.
+- Prestij: toplam 8 dağ, ilki kısa, her biri öncekinden uzun. Kamp ancak yerine varınca kurulur. Yük asansörü 2. ya da 3. dağda açılır (şimdi 3).
+- Bütün düğmeler temaya uygun ama sade; oyuklar net seçilir; çadır, aşevi ve öteki binalar güzel durur.
+- Yeni özellik fikirleri önce madde madde sorulur, kullanıcı seçmeden eklenmez.
 - Grafikler çok daha gerçekçi olsun; çizgi film görünümüne dönme.
 - Üretim ve takas süreli sipariş olmadan.
 - Her tehlike önceden, sayıyla söylenir. Hile, baskı, ganimet kutusu, günlük giriş, gerçek para yok. Reklam yalnızca oyuncu isterse.
@@ -60,9 +64,10 @@ Kurallar, sınamalar ve ölçülen denge `zirve-inadi/README.md` içindedir. `in
 - Oyun: https://claude.ai/artifact/AUr3bQPQa21LVWg2A7DSe7
 
 ### Durum
-- Son güncelleme: joystick, oyuklar, sıçrama, derin oyukta dinlenme, gerçekçi kaya ve köy.
+- Son güncelleme: ip ve sarkma, 8 dağ ve inat puanı, kamp yerleri, yük asansörü, yeni köy binaları ve düğmeler.
 - Denge yalnızca botlarla ölçüldü; gerçek oyuncu ve telefon denemesi yok, sesler dinlenmedi.
-- Bilinen eksik: geç çıkışlar 6–8 dakika yerine 3–7 dakika; yeniliksiz en uzun boşluk 19–43 dakika; telefonda akıcılık bilinmiyor.
+- Bilinen eksik: 6. dağ 5. dağdan kısa sürüyor; yeniliksiz en uzun boşluk 21–43 dakika; telefonda akıcılık bilinmiyor.
+- Kullanıcıya yeni özellik listesi sunuldu, seçimi bekleniyor.
 
 ## İlmek (`ilmek/`)
 
