@@ -198,3 +198,4 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Ağır kusur giderildi: parmak çok hızlı ters savrulunca konum sayı olmaktan çıkıp kaydı bozabiliyordu. Kaynağı kapandı, bozulmuş kayıt da açılınca yüzeyde onarılır (`araclar/savur.js`).
 - Kullanıcı şikâyeti: can yenileme yalnızca kapalı duran Market'teydi. Garaja, baştan beri açık "Canı yenile" düğmesi kondu.
 - Kullanıcı şikâyeti: parmak kalkınca uçuş sürüyordu (en güçlü motorda 27 kare, 1,6 sn). Artık yarım kare içinde duruyor (`araclar/birak.js`). İzinsiz eklenmiş gizli hızlanma, ters yöne sıçrama ve havadaki fiske kaldırıldı; hız yalnızca parmağın uzaklığına bağlı.
+- Kullanıcı şikâyeti: bırakınca makine asılı kalıyordu ve ekranda joystick yoktu. Yeri kaymayan saydam joystick geri geldi; bırakınca ya da ortaya dönünce makine hemen düşüyor.

@@ -6,8 +6,8 @@ const ACI={1:-90,2:0,3:90,4:180};
 class El{constructor(r,w,h){Object.assign(this,{r,w,h,x:w*.6,y:h*.65,in:false,L:[],nx:0,ny:0,yn:0});this.n=()=>(r()+r()+r()+r()-2)*1.7}
  // yeni istek: yarı yarıya kaldırmadan döner; ekranın kenarına gelirse kaldırıp ortaya koyar
  iste(yon,t){const r=this.r;this.yon=yon;this.L=[];t+=30;const l=Math.max(16,46+this.n()*18),a0=ACI[yon]+this.n()*9,c=Math.cos(ACI[yon]/57.3)*l,s=Math.sin(ACI[yon]/57.3)*l,dis=(x,y)=>x<40||x>this.w-40||y<this.h*.3||y>this.h-50;let x=this.x,y=this.y;
-  if(!this.in||r()<.35||dis(x+c,y+s)){if(this.in){this.L.push([t,'k']);t+=60+r()*70}x=this.w*(.5+r()*.25);y=this.h*(.55+r()*.15);this.L.push([t,'i',x,y])}
-  const T=r()<.25?250+r()*300:70+r()*110,/* dörtte biri ağırdan alır */k=(r()<.5?-1:1)*(8+r()*24);/* başparmağın yayı: baştan sona iki k derece döner */for(let i=1;i<=T/8;i++){const a=(a0-k+2*k*i/(T/8))/57.3,d=l/(T/8);x+=Math.cos(a)*d;y+=Math.sin(a)*d;t+=8;this.L.push([t,'h',x,y])}
+  if(!this.in||r()<.35||dis(this.ox+c,this.oy+s)){if(this.in){this.L.push([t,'k']);t+=60+r()*70}x=this.w*(.5+r()*.25);y=this.h*(.55+r()*.15);this.ox=x;this.oy=y;this.L.push([t,'i',x,y])}
+  const T=r()<.25?250+r()*300:70+r()*110,/* dörtte biri ağırdan alır */k=(r()<.5?-1:1)*(8+r()*24);/* başparmağın yayı: baştan sona iki k derece döner *//* joystick: parmak, ortaya göre istediği yöne gider */const x0=x,y0=y,hx=this.ox+Math.cos(a0/57.3)*l,hy=this.oy+Math.sin(a0/57.3)*l,n=Math.ceil(T/8);for(let i=1;i<=n;i++){const u=i/n,yay=Math.sin(u*Math.PI)*k/90*Math.hypot(hx-x0,hy-y0)*.5;x=x0+(hx-x0)*u-Math.sin(a0/57.3)*yay;y=y0+(hy-y0)*u+Math.cos(a0/57.3)*yay;t+=8;this.L.push([t,'h',x,y])}
   if(r()<.3){/* sonunda yana kaçan küçük kanca */const a=(ACI[yon]+(r()<.5?-1:1)*(50+r()*40))/57.3,m=5+r()*8;for(let i=0;i<4;i++){t+=10;x+=Math.cos(a)*m/4;y+=Math.sin(a)*m/4;this.L.push([t,'h',x,y])}}
   const g=3+r()*8;for(let i=1;i<9;i++){t+=16;this.L.push([t,'h',x-c/l*g*i/8,y-s/l*g*i/8])}}
  birak(t){this.yon=0;this.L=this.in?[[t,'k']]:[]}

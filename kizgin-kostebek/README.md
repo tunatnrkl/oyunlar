@@ -2,7 +2,7 @@
 
 Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler; ad, çizim, ses, söz ve hikâye bize aittir.
 
-**Açmak için:** `index.html` dosyasını tarayıcıda aç. Parmağını koyduğun yerde joystick çıkar, sen bırakana kadar yeri değişmez: yukarı uçar, aşağı ve yana kazar. Kayıt, yakıt ve yeraltı depoları, önünde çıkan düğmeye ya da binanın kendisine basınca çalışır; alım, fırın, garaj ve market önünde durunca açılır. Klavye: oklar ya da WASD, E istasyon düğmesi, F yedek yakıt, R tamir, X dinamit, C büyük patlayıcı, V yıldız bombası, Q ışınlayıcı, M güvenli ışınlayıcı, H harita, J defter.
+**Açmak için:** `index.html` dosyasını tarayıcıda aç. Parmağını koyduğun yerde joystick çıkar, sen bırakana kadar yeri değişmez: yukarı uçar, aşağı ve yana kazar; parmağı çekince ya da joystick ortaya dönünce makine hemen düşer. Kayıt, yakıt ve yeraltı depoları, önünde çıkan düğmeye ya da binanın kendisine basınca çalışır; alım, fırın, garaj ve market önünde durunca açılır. Klavye: oklar ya da WASD, E istasyon düğmesi, F yedek yakıt, R tamir, X dinamit, C büyük patlayıcı, V yıldız bombası, Q ışınlayıcı, M güvenli ışınlayıcı, H harita, J defter.
 
 **Döngü:** kaz, yakıt bitmeden yüzeye uç, madeni pişir ya da sat, makineyi büyüt, daha derine in.
 

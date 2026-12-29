@@ -74,11 +74,11 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Dükkânlar oyunu durdurmasın, "Çık" düğmesi olmasın; makine yürüyünce kapansın. Ekranlar sıradan liste gibi durmasın, kendine özgü olsun.
 - Makine özenle çizilsin; matkap ucu ve parçalar seviyeye göre değişsin.
 - Matkap huyu, yavru köstebek ve günün madeni eklenmeyecek.
-- Telefonda makineyi hareket ettirmek kolay olsun. Ekranda joystick çizilmez, ama parmak kaydırma joystick mantığıyla çalışır: havada her açıya gidilir (29 Aralık).
+- Telefonda makineyi hareket ettirmek kolay olsun. Ekranda saydam bir joystick görünsün, parmağın değdiği yerde çıksın ve yeri kaymasın; havada her açıya gidilsin (29 Aralık).
 - Grafikler gerçekçi olsun (29 Aralık).
 - **İstenmeyen hiçbir özellik eklenmez, var olan hiçbir şey kaldırılmaz ya da kilitlenmez.** Ek fikirler önce madde madde sorulur, seçilenler yapılır (29 Aralık, kullanıcı buna kızdı).
 - Can yenileme yeri oyunun başından beri açık olsun (garajda).
-- Parmak kalkınca makine hemen dursun, uçmaya devam etmesin.
+- Parmak kalkınca makine hemen düşsün; uçmaya devam etmesin, havada asılı kalmasın.
 - Az para kazandırsın, yavaş kazılsın; ısıyla sığda boğuşulsun, radyatör hissedilsin, başta her parça gereksin (29 Aralık).
 - Seviye fiyatları Motherload'dan geldi; kullanıcı sonra ekonominin süreye göre yeniden ayarlanmasını istedi.
 
