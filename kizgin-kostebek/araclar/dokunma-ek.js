@@ -68,7 +68,7 @@ T('sik',async(p,w)=>{for(const yan of [1,-1])for(const px of [23.2,23.7,24,24.3,
 const eskiI=module.exports;module.exports=(T,ol)=>{eskiI(T,ol);
 T('zemin',async(p,w)=>{const bas=async(ad,js)=>{await p.e("(()=>{const o=__o(),s=o.s;s.msj=99;s.yakit=200;s.can=200;s.gazB=1;o.kaz=o.rota=null;o.agT=0;o.agX=null;o.vx=o.vy=0;"+js+"})()");await w(300);const y0=await p.e("__o().s.py");await p.keyboard.down('ArrowDown');await p.waitForFunction(y=>__o().s.py>y+1.5,y0,{timeout:6000}).catch(()=>{});await p.keyboard.up('ArrowDown');ol(ad,await p.e("__o().s.py")>y0+1.5,await p.e("[__o().s.px.toFixed(2),__o().s.py.toFixed(2),__o().s.mod].join()"));if(await p.locator('#perde button').first().isVisible())await p.locator('#perde button').first().tap()};
  for(const x of [10,15,20,29,34,39])await bas('bina '+x,"s.px="+x+";s.py=0");
- for(const x of [9,12,15.4])await bas('depo '+x,"s.sv.motor=4;for(const d of [262]){for(let a=1;a<24;a++)for(let b=1;b<5;b++)if(o.c(a,d+b)!='X')o.koy(a,d+b,'#')};s.px="+x+";s.py=262")})
+ for(const x of [9,12,15.4])await bas('depo '+x,"s.sv.motor=4;s.sv.sogutucu=5;s.sv.matkap=2;for(const d of [262]){for(let a=1;a<24;a++)for(let b=1;b<5;b++)if(o.c(a,d+b)!='X')o.koy(a,d+b,'#')};s.px="+x+";s.py=262")})
 };
 const eskiJ=module.exports;module.exports=(T,ol)=>{eskiJ(T,ol);
 T('gaz',async(p,w)=>{const kur=(t,c)=>p.e(`(()=>{const o=__o(),s=o.s;s.msj=99;s.yakit=200;s.ders.gaz=1;s.sv.govde=7;s.sv.sogutucu=7;s.sv.matkap=5;s.sv.depo=7;s.can=${c};s.esya.tamir=${t};o.gazIzin=0;o.gazSus=0;s.px=24;s.py=856;for(let y=857;y<875;y++)o.koy(24,y,'#');o.koy(24,856,'.');o.kaz=null})()`);

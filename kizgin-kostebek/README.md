@@ -10,7 +10,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 |---|---|
 | 12 kat, 1316 kare (yaklaşık 5.000 m), 48 kare genişlik | `KSIN`, `KATAD`, `BOY` |
 | 15 maden (30'dan 96.000'e), 4 hazine | `MADEN`, `HAZINE` |
-| 6 parça, 12'şer seviye; 5. seviyeden sonrası süreye göre pahalılanır (`ZAM`), bazı seviyeler para yanında maden de ister (`MALZ`) | `PARCA`, `FY`, `fiyat` |
+| 6 parça, 12'şer seviye; ilk 6 seviye para, 7. seviyeden sonra yalnızca malzeme ister | `PARCA`, `FY`, `ISTEK`, `istek` |
 | 8 eşya | `ESYA` |
 | Yüzeyde 6 bina: kayıt, yakıt, alım, fırın, garaj, market | `BINA`, `binaBak`, `bas` |
 | Fırın: tek maden külçe olur (1,35 kat), iki çeşit maden takı olur (1,8 kat); kazarken ve oyun kapalıyken de pişer; 6 fırın seviyesi | `TARIF`, `FIRIN`, `secenek`, `firinKoy`, `donusSure` |
@@ -26,7 +26,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | 6 uyuyan bekçi: yenilen her biri ninninin bir dizesini verir, altı dize dipteki kapıyı açar | `BEKCI`, `bekciKoy`, `kapT` |
 | Yeraltı deposu 1000, 2000, 3000 ve 4000 metrede: onarılır, tankı varille doldurulur, yük asansörle yüzeye gider; satış, onarım ve kayıt yoktur. Açılan depoya yüzeyden "İn" düğmesiyle bedava inilir | `DEPO`, `depoIs`, `asansorIn` |
 | Her katta iki sandık (içindeki üç şeyden biri seçilir) ve bir zengin damar | `odalar`, `sandikAl` |
-| Radyatör belli bir derinliğe kadar dayanır; altında gövde yavaş yavaş erir, sınır önceden yazılır | `ISI_Y`, `isiSinir` |
+| Isı 182 m'den başlar. Radyatörün sınırına yaklaşınca (son dörtte bir) kazı en çok %35 yavaşlar, yakıt en çok %30 fazla gider; sınırın altında gövde erir. Ekran sınırı ve saniyedeki can kaybını sayıyla yazar | `ISI_Y`, `isiYuk`, `isiH` |
 | Düşme hasarı, yük ağırlığı, aşağı itince dalış | `fizik`, `agir`, `hiz` |
 | Kaya yalnızca patlatılır; lav ve gaz yakar, radyatör azaltır | `KAYA_Y`, `LAV_Y`, `GAZ_Y`, `lavH`, `gazH` |
 | Deprem: çalışılan katın yarısı boşalınca (en az 7 dakika arayla) ya da 22 dakikadan sonra şansla, dükkândan çıkarken olur. Kuyular ve dönüş yolu kalır, eski yan galeriler çöküp yeni madenle dolar, haritada parlayan zengin bir damar açılır | `dukkandanCik`, `bitik`, `tazele`, `gocuk`, `damarKoy` |
@@ -41,7 +41,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 
 **Reklam:** kendiliğinden hiç açılmaz. Yakıt, alım ve fırının yanında küçük bir düğmedir; basınca önce sorulur. Armağanları: yakıt 5 dakika 1,5 kat gider, o satış %25 fazla olur, fırındakiler hemen pişer. Kullanılınca düğme 15 dakika görünmez. İlerlemek için gerekmez. Bu dosyada reklam ağı yoktur, 10 saniyelik "Deneme yayını" gösterilir. Mobil sürümde gerçek reklamı bağlamak için sayfaya `window.KizginReklam={goster(){return Promise}}` eklenir; reklam sonuna kadar izlendiyse `true` dönmelidir.
 
-İlk 7 katın parça fiyatları ve ilk dört madenin değeri Motherload'dan (2004) gelir. Daha pahalı madenler, 8–12. seviyeler, fırın, hedefler ve alt katlar bizim ayarımızdır. Uçuş hızı, boştaki yakıt tüketimi, maden sıklığı ve rakip hasarları da tahmindir.
+Maden değerleri ve parça fiyatları süreye göre bizim ayarımızdır. Daha pahalı madenler, 8–12. seviyeler, fırın, hedefler ve alt katlar bizim ayarımızdır. Uçuş hızı, boştaki yakıt tüketimi, maden sıklığı ve rakip hasarları da tahmindir.
 
 **Makine** `kaynak/makine.js` içindedir. Altı parçanın her seviyesi çizimde görünür: matkap ucu bakırdan kora 12 renk; gövde rengi, egzoz sayısı, depo boyu ve içindeki yakıt, pervane, sırttaki kasa ve içindeki madenler. Garajdaki büyük resim aynı koddur.
 
@@ -61,7 +61,7 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | `araclar/deprem.js` | Depremden sonra depolardan yüzeye yol kalıyor mu: `node araclar/deprem.js KAYIT_KLASÖRÜ` |
 | `GUNLUK.md` | Geliştirme günlüğü: her turda sıkan şeyler, yapılanlar, ölçümler |
 
-**Son ölçüm (26 Aralık 2026):** durmadan oynayan 8 bot ortalama 7,8 saatte bitirdi (7,3–8,5). Rahat oynayan 8 bot ortalama 11,4 saatte bitirdi (10,9–12,1), bu hedeflenen 10 saatin üstünde. Hiçbir usta botta yeni bir şey görmeden 30 dakikadan uzun süre geçmedi. Bunlar bot ölçümüdür; gerçek oyuncu ve gerçek telefon denemesi yok, sesler kulakla dinlenmedi.
+**Son ölçüm (29 Aralık 2026):** durmadan oynayan 8 bot ortalama 7,4 saatte bitirdi (6,8–8,0). Rahat oynayan 8 bot ortalama 10,4 saatte bitirdi (10,1–10,7). Rahat botta yeni bir şey görmeden geçen en uzun süre 30 dakika.
 
 Tarayıcı isteyen denetimlerden önce bu klasörde `python3 -m http.server 8765` çalıştırılır.
 

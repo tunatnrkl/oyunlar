@@ -31,7 +31,7 @@ const ACILIS=[
  {k:'kaynak',f:140000,ara:600,bina:'isle',kos:o=>Object.values(o.s.sv).some(v=>v>=PARA_SON),ad:'Kaynakçı',ne:'Madenleri birleştirip parça yapar.'},
  {k:'koy',f:170000,ara:300,bina:'koy',kos:o=>o.s.acik.kaynak>1&&o.s.say.islenen>0,ad:'Köy yolu',ne:'Köylüler parçana karşılık yükseltme malzemesi verir.'},
  {k:'evler',ara:1800,kos:o=>o.s.acik.koy>1&&(o.s.say.takas||0)>=22,ad:'Köy büyüyor',ne:'Artık evleri ve meydanı sen büyütebilirsin.'},
- {k:'defter',ara:1500,kos:o=>o.s.acik.koy>1&&o.s.derin>=KSIN[7]+6,ad:'Defter',ne:'Eserler, gizli yerler ve hedefler burada.'},
+ {k:'defter',ara:1500,kos:o=>o.s.acik.koy>1&&o.s.derin>=KSIN[7]+2,ad:'Defter',ne:'Eserler, gizli yerler ve hedefler burada.'},
  {k:'bekci',ara:2400,kos:o=>o.s.acik.defter>1&&o.s.derin>=KSIN[8]+4,ad:'Bekçiler',ne:'Derinde uyuyan altı bekçi var. Haritadaki notalara bak.'}];
 // marketin rafı da sırayla dolar
 const RAF={dinamit:o=>true,yedek:o=>true,tamir:o=>o.s.derin>=LAV_Y,varil:o=>o.s.dpo.some(d=>d.ac),buyuk:o=>o.s.derin>=340,aktar:o=>o.s.derin>=430,isin:o=>o.s.derin>=430,yildiz:o=>!!o.s.yendi};

@@ -177,3 +177,11 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - 08:54: Parmak kaydırma birleşti. Ölçüm: yukarıdan sağa 20–40 px'te dönüş, ±6 px titreme yön bozmaz, acemi parmak modelinde istenmeyen kazı dikte %1–2, yatayda %2–6. Gerçek telefonda denenmedi.
 - 08:59: Denge birleşti: rahat 9,89 saat (9,16–10,68), durmadan 7,30 (6,85–7,50), 8+8 bot. En uzun yeniliksiz boşluk 25–28 dk. Toplam malzeme 180 → 336. Kehribar tıkanması bulundu ve düzeltildi. `araclar/kural.js` 20 kural sınaması.
 - 09:07: Köy ikinci tur birleşti: doluluk çözüldü, kaynakçıda 'bitti' madalyonu, takas canlandırması, köylülerin işleri, depo onarımı. Yapı başına 10 dk henüz dolmadı; evler ve depo için üçüncü tur verildi.
+
+# 29 Aralık: sığda ısı, yavaş kazı, az para
+- 28 Aralık 09:15'te kullanım sınırı yüzünden iş durdu; 8 saat dolmadı.
+- Maden değerleri dörtte bir düştü, kazı yavaşladı. Isı 762 m yerine 182 m'de başlıyor; ısınan makine yavaş kazar ve çok yakar.
+- Ağırlık motoru, ısı radyatörü ve gövdeyi, sertlik matkabı baştan gerekli kılıyor.
+- Yeni dükkân ekranları ve dükkânların ikinci tasarım turu birleşti.
+- Bot ölçümü: rahat 10,44 saat (10,10–10,74), durmadan 7,41 (6,75–8,03), 8+8 bot. Toplam malzeme 336'dan 246'ya indi.
+- Yapılmadı: köyün üçüncü çizim turu, sıkılan oyuncu denemesi.

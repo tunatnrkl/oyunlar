@@ -75,6 +75,7 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Makine özenle çizilsin; matkap ucu ve parçalar seviyeye göre değişsin.
 - Matkap huyu, yavru köstebek ve günün madeni eklenmeyecek.
 - Telefonda makineyi hareket ettirmek kolay olsun. Yönlendirme parmak kaydırmayla olsun, joystick kalktı (28 Aralık): parmak yukarı kayınca yukarı gider, kaldırmadan sağa kayınca sağa döner.
+- Az para kazandırsın, yavaş kazılsın; ısıyla sığda boğuşulsun, radyatör hissedilsin, başta her parça gereksin (29 Aralık).
 - Seviye fiyatları Motherload'dan geldi; kullanıcı sonra ekonominin süreye göre yeniden ayarlanmasını istedi.
 
 ### Sayfa (yalnızca sahibi görür)
@@ -83,8 +84,9 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 ### Durum
 - Son güncelleme (4 saatlik geliştirme, ayrıntısı `kizgin-kostebek/GUNLUK.md`): katların kendi ses, ışık ve kuralları; gizli yerler, notlar ve ninni; 6 bekçi; 12 kasaba yapısı ve yaşayan madenciler; yüzeyden depoya "İn" asansörü; madeni yenileyen deprem ve zengin damar; kolay sürüş (yukarı basılı tut, eve dön); kayıt hatırlatması; her tutuşta sığan ekranlar.
 - Sonra: seri kaldırıldı; fiyatları gösteren alım tezgâhı; yük sıradaki parçaya yetince haber; dev mantar artık her düşüşte zıplatır.
-- Bot ölçümü: durmadan oynayan ortalama 7,8 saat (7,3–8,5), rahat oynayan ortalama 11,4 saat (10,9–12,1; hedef 10, biraz üstünde).
-- Sıradaki iş: `kizgin-kostebek/IS-EMRI.md`. 28 Aralık'ta uygulanmaya başladı; ilerleme `GUNLUK.md` içinde.
+- Bot ölçümü (29 Aralık): durmadan oynayan ortalama 7,4 saat (6,8–8,0), rahat oynayan ortalama 10,4 saat (10,1–10,7).
+- `kizgin-kostebek/IS-EMRI.md` uygulandı; kalan: köyün üçüncü çizim turu, sıkılan oyuncu denemesi. İlerleme `GUNLUK.md` içinde.
+- Yenilik seçenekleri 29 Aralık'ta sunuldu; kullanıcı seçmeden eklenmez.
 - Gerçek reklam bağlı değil: `window.KizginReklam` kancası hazır, şimdilik deneme yayını çıkar.
 - Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz; yakıtı oyuncu taşır, madenler yüzeyde satılır.
 - Ad, çizim, söz ve hikâye bize ait kalır; Motherload'dan kopyalanmaz.
