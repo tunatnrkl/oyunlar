@@ -169,7 +169,7 @@ const MAL={kalas:{ad:'Kalas',v:{kolye:1,yuzuk:1}},civi:{ad:'Çivi',v:{pirlanta:2
  bileme:{ad:'Bileme taşı',v:{pirlanta:2,pusula:1},sv:7,p:'matkap'},levha:{ad:'Çelik levha',v:{pusula:2,kolye:1},sv:7,p:'govde'},piston:{ad:'Piston',v:{kupe:1,yuzuk:2},sv:7,p:'motor'},boru:{ad:'Boru',v:{vazo:1,kulce:2},sv:7,p:'depo'},pervane:{ad:'Pervane',v:{kupe:1,pirlanta:1},sv:7,p:'sogutucu'},mentese:{ad:'Menteşe',v:{kolye:3,kulce:1},sv:7,p:'ambar'}};
 const MALK=Object.keys(MAL),OZ={};for(const k of MALK)if(MAL[k].p)OZ[MAL[k].p]=k;
 // 7. seviyeden (dizi sırası 6) sonra yükseltme para değil malzeme ister. oz: parçanın kendi malzemesi
-const ISTEK={6:{kalas:5},7:{kalas:3,civi:3},8:{civi:2,vida:2,oz:2},9:{vida:2,disli:3,oz:2},10:{disli:3,yay:3,oz:2},11:{yay:3,zincir:3,oz:2,somun:1}},PARA_SON=5;
+const ISTEK={6:{kalas:5},7:{kalas:3,civi:3},8:{civi:2,vida:2,oz:2},9:{vida:2,disli:3,oz:2},10:{disli:3,yay:2,oz:2},11:{yay:3,zincir:2,oz:2,somun:1}},PARA_SON=5;
 const FIRIN={goz:[1,2,2,3,3,4],kap:[12,20,35,55,85,130],f:[0,60000,300000,1200000,4000000,9000000],l:['Tek uçlu kaynak','Çift uçlu kaynak','Büyük örs','Üç uçlu kaynak','Harlı ocak','Dev atölye']};
 // Açılış sırası. Oyun dört binayla başlar; koşul sağlanınca yüzeyde teklif edilir (1), parası ödenince ya da bedavaysa açılır (2). ara: bir öncekinden sonra geçmesi gereken en az süre (sn)
 const ACILIS=[
@@ -177,7 +177,7 @@ const ACILIS=[
  {k:'harita',ara:240,kos:o=>o.s.sv.govde>0||o.s.sv.motor>0||o.s.derin>=KSIN[1]+20,ad:'Harita',ne:'Kazdığın her yer burada.'},
  {k:'sogutucu',ara:0,kos:o=>o.s.derin>=34,ad:'Radyatör',ne:'Aşağısı ısınıyor. Garajda sıcağa dayanan parça var.'},
  {k:'market',f:6000,ara:420,bina:'market',kos:o=>o.s.kayaC>0||o.s.derin>=85,ad:'Market',ne:'Kayayı patlatacak dinamit burada satılır.'},
- {k:'kaynak',f:140000,ara:600,bina:'isle',kos:o=>Object.values(o.s.sv).some(v=>v>=PARA_SON),ad:'Kaynakçı',ne:'Madenleri birleştirip parça yapar.'},
+ {k:'kaynak',f:95000,ara:600,bina:'isle',kos:o=>Object.values(o.s.sv).some(v=>v>=PARA_SON),ad:'Kaynakçı',ne:'Madenleri birleştirip parça yapar.'},
  {k:'koy',f:170000,ara:300,bina:'koy',kos:o=>o.s.acik.kaynak>1&&o.s.say.islenen>0,ad:'Köy yolu',ne:'Köylüler parçana karşılık yükseltme malzemesi verir.'},
  {k:'evler',ara:1800,kos:o=>o.s.acik.koy>1&&(o.s.say.takas||0)>=22,ad:'Köy büyüyor',ne:'Artık evleri ve meydanı sen büyütebilirsin.'},
  {k:'defter',ara:1500,kos:o=>o.s.acik.koy>1&&o.s.derin>=KSIN[7]+2,ad:'Defter',ne:'Eserler, gizli yerler ve hedefler burada.'},
