@@ -116,7 +116,7 @@ function kapaBina(){if(!bin)return;bin=null;if(oy.onar)oy.onar=false;$('dukkan')
 // mahzen dünyaya bağlıdır: binanın döşemesinin hemen altında durur, kamerayla birlikte kayar
 function mahzenYer(){ekranAdim();const B=C.B,kisa=C.h<560,w=Math.min(C.w-12,kisa?bin=='market'||bin=='alim'?830:740:430),dar=!kisa&&C.h<740,yan=C.h*(kisa?.25:dar?.222:.33);us.bx=BINA.find(b=>b.k==bin)?.x??us.bx;us.kay=(C.h/2-yan)/B+.5;const h=Math.min(C.h-yan-B-6,kisa?bin=='market'?196:999:560);
  if(mzE[0]!=w||mzE[1]!=h){mzE=[w,h];const D=$('dukkan');D.style.width=w+'px';D.style.height=h+'px';mahzenCiz($('mz'),w,h,bin);$('ic').classList.toggle('yatik',kisa);$('dukkan').classList.toggle('dar',dar)}
- const x=Math.max(6,Math.min(C.w-w-6,(us.bx-(C.ox||0)+.5)*B-w/2)),y=(2-(C.oy||0))*B;$('dukkan').style.transform=`translate(${bin?x:(us.bx-(C.ox||0)+.5)*B-w/2}px,${y}px)`}
+ const x=Math.max(6,Math.min(C.w-w-6,(us.bx-(C.ox||0)+.5)*B-w/2)),y=Math.max(0,Math.min((2-(C.oy||0))*B,C.h-h-10));/* alt düğme (Hepsini sat, Yakıt al) hep ekranda kalsın */$('dukkan').style.transform=`translate(${bin?x:(us.bx-(C.ox||0)+.5)*B-w/2}px,${y}px)`}
 function binaCiz(){const s=oy.s,I=$('ic'),od=I.contains(document.activeElement)&&document.activeElement.dataset,sc=od&&(od.t?`[data-t=${od.t}]`:od.c?`[data-c="${od.c}"]`:od.e?`[data-e=${od.e}]`:od.s?'.tak':'');
  if(bin=='garaj')garajCiz(I);
  if(bin=='market')marketCiz(I);
