@@ -185,3 +185,6 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Yeni dükkân ekranları ve dükkânların ikinci tasarım turu birleşti.
 - Bot ölçümü: rahat 10,44 saat (10,10–10,74), durmadan 7,41 (6,75–8,03), 8+8 bot. Toplam malzeme 336'dan 246'ya indi.
 - Yapılmadı: köyün üçüncü çizim turu, sıkılan oyuncu denemesi.
+- Kullanıcının seçtiği altı özellik eklendi: ısı çubuğu, soğuk su cepleri, ağır madenler, fosil müzesi (üç kalıcı güç), yardımcı köylüler, tek tek taşınan kayıp madenciler. Çizimler `kaynak/muze.js`.
+- Bekçi dövüşünde ısı çubuğu dolmaz; sınama, dövüşün ısı yüzünden kazanılmaz olduğunu gösterdi.
+- Bot ölçümü: rahat 10,0 (9,3–11,2), durmadan 7,0 (6,2–8,0). Kural sınaması 24.

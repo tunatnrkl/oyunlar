@@ -494,6 +494,7 @@ const bin_=()=>typeof bin!='undefined'&&bin;
 // ---- yüzeyde köy: arka sıra (binaların ardı) ve ön sıra (evler, lambalar, köylüler)
 function koyArka(g,o,X,yb,B,t,w){gunu(o,yb/B);const s=o.s;if(!o.acik('koy')){dogus(g,o,'tepe',0,t,0);return}const koyd=(x,f,k=5)=>{const sx=X(x)+B/2;if(sx<-B*k||sx>w+B*k)return;g.save();g.translate(sx,yb);g.scale(B,B);g.lineJoin='round';kalem(g);f(g);g.restore()};
  koyd(45,g=>{dogus(g,o,'tepe',1,t);tepeArka(g,o,t)},5.2);if(s.kem.length>7)koyd(5,g=>hazir(g,'sirt'+KD,-4.2,-5.4,8.2,5.45,sirtTas),5);
+ koyd(22.7,g=>fosilMeydan(g,o,t),2);
  for(let i=1;i<YAPI.length;i++){const v=s.koy>i;dogus(g,o,'y'+i,v,t,0);if(v)koyd(YAPI_X[i],g=>{if(i==1)kalasSer(g,o,YAPI_X[1],1);dogus(g,o,'y'+i,v,t);yapiCiz(g,i,t)},4.4)}
  gokCanli(g,o,X,yb,B,t,w)}
 function koyOn(g,o,X,yb,B,t,w){const s=o.s;if(!o.acik('koy'))return;const koyd=(x,f,k=1.4)=>{const sx=X(x)+B/2;if(sx<-B*k||sx>w+B*k)return;g.save();g.translate(sx,yb);g.scale(B,B);g.lineJoin='round';kalem(g);f(g);g.restore()};

@@ -26,7 +26,12 @@ Tek dosyalık, internetsiz bir kazı oyunu. Mekaniği Motherload'u (2004) izler;
 | 6 uyuyan bekçi: yenilen her biri ninninin bir dizesini verir, altı dize dipteki kapıyı açar | `BEKCI`, `bekciKoy`, `kapT` |
 | Yeraltı deposu 1000, 2000, 3000 ve 4000 metrede: onarılır, tankı varille doldurulur, yük asansörle yüzeye gider; satış, onarım ve kayıt yoktur. Açılan depoya yüzeyden "İn" düğmesiyle bedava inilir | `DEPO`, `depoIs`, `asansorIn` |
 | Her katta iki sandık (içindeki üç şeyden biri seçilir) ve bir zengin damar | `odalar`, `sandikAl` |
-| Isı 182 m'den başlar. Radyatörün sınırına yaklaşınca (son dörtte bir) kazı en çok %35 yavaşlar, yakıt en çok %30 fazla gider; sınırın altında gövde erir. Ekran sınırı ve saniyedeki can kaybını sayıyla yazar | `ISI_Y`, `isiYuk`, `isiH` |
+| Isı çubuğu: radyatörün sınırına yaklaşınca çalıştıkça dolar, durunca ya da yukarı çıkınca boşalır. Yarıdan sonra kazı en çok %35 yavaşlar, dolunca gövde erir; ekran saniyedeki can kaybını yazar. İlk sınır 182 m. Dövüşte dolmaz | `ISI_Y`, `isiAdim`, `isiZor`, `isiH` |
+| Soğuk su cebi: içine girince çubuk boşalır, 20 saniye ısınmazsın. Her 28 karede bir, 200. kareye kadar 16 karede bir | `serpi` (harf O) |
+| Ağır madenler: demir–platin 1, titan–yıldıztaşı 2, gerisi 3 yer kaplar. Yeraltında ambar düğmesinden istenen maden bırakılır; elek yer başına en ucuzu atar | `MYER`, `hacim`, `sigar`, `birak` |
+| Fosil müzesi: üç iskelet, beşer kemik (0–4., 5–8., 9–12. kat). Tamamlanan iskelet köy açıkken kalıcı güç verir: %10 hızlı kazı, %30 yavaş ısınma, %15 geniş ambar | `FOSIL`, `fosTam` (harf F), `kaynak/muze.js` |
+| Yardımcı köylüler: 6 takastan sonra gelir, malzemeyle bir kez tutulur, hep çalışır | `YARD`, `yardimlar`, `yardimAl` |
+| Kayıp madenciler 5. kattan başlar; makinede tek kişilik yer vardır, ikincisi yerinde bekler | `KURT`, `yolcu` |
 | Düşme hasarı, yük ağırlığı, aşağı itince dalış | `fizik`, `agir`, `hiz` |
 | Kaya yalnızca patlatılır; lav ve gaz yakar, radyatör azaltır | `KAYA_Y`, `LAV_Y`, `GAZ_Y`, `lavH`, `gazH` |
 | Deprem: çalışılan katın yarısı boşalınca (en az 7 dakika arayla) ya da 22 dakikadan sonra şansla, dükkândan çıkarken olur. Kuyular ve dönüş yolu kalır, eski yan galeriler çöküp yeni madenle dolar, haritada parlayan zengin bir damar açılır | `dukkandanCik`, `bitik`, `tazele`, `gocuk`, `damarKoy` |
@@ -61,7 +66,7 @@ Maden değerleri ve parça fiyatları süreye göre bizim ayarımızdır. Daha p
 | `araclar/deprem.js` | Depremden sonra depolardan yüzeye yol kalıyor mu: `node araclar/deprem.js KAYIT_KLASÖRÜ` |
 | `GUNLUK.md` | Geliştirme günlüğü: her turda sıkan şeyler, yapılanlar, ölçümler |
 
-**Son ölçüm (29 Aralık 2026):** durmadan oynayan 8 bot ortalama 7,4 saatte bitirdi (6,8–8,0). Rahat oynayan 8 bot ortalama 10,4 saatte bitirdi (10,1–10,7). Rahat botta yeni bir şey görmeden geçen en uzun süre 30 dakika.
+**Son ölçüm (29 Aralık 2026, ısı çubuğu sonrası):** rahat oynayan 8 bot ortalama 10,0 saatte (9,3–11,2), durmadan oynayan 8 bot ortalama 7,0 saatte (6,2–8,0) bitirdi. Rahat botta yeni bir şey görmeden geçen en uzun süre 33 dakika.
 
 Tarayıcı isteyen denetimlerden önce bu klasörde `python3 -m http.server 8765` çalıştırılır.
 
