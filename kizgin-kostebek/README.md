@@ -61,6 +61,8 @@ Maden değerleri ve parça fiyatları süreye göre bizim ayarımızdır. Daha p
 | `araclar/sina.js` | Fizik ve yol bulma sınaması: `node araclar/sina.js 30` |
 | `araclar/tavan.js`, `asagi.js`, `yandan.js` | Sürüş takılması var mı: tavan köşesi, çukur kenarı, tünel ağzı |
 | `araclar/ucus.js` | Parmağın açısı ile makinenin havada gittiği açı aynı mı, gerçek dokunuşla |
+| `araclar/hedef.js` | Titreyen, geciken sahte parmak havada hedefe ve tek karelik tünele kaç saniyede varıyor, kaç yanlış kare kazıyor |
+| `araclar/savur.js` | Çok sert savurmalarda konum sağlam kalıyor mu, bozuk kayıt onarılıyor mu |
 | `araclar/dugme.js` | Her ekrandaki her düğmeye parmak ulaşıyor mu, üç ekran boyutunda |
 | `araclar/dokunma.js`, `arayuz.js`, `kare.js` | Dokunma ve arayüz sınamaları (eski kayıtlar dahil), kare süresi |
 | `araclar/yetenek.js`, `bekci.js` | Yetenek kuralları ve bekçilerin yenilebilirliği |

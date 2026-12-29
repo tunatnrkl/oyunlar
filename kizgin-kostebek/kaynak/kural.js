@@ -298,7 +298,9 @@ class Oyun{
  ol2(ned){const s=this.s;s.mod='bitti';this.rota=this.kaz=null;this.olay('patladi',{ned,x:s.px,y:s.py})}
  yak(l){const s=this.s;if(s.mod!='oyun')return;if(s.sv.motor>10&&this.ucus&&!this.kaz)l=0;if(this.yapi('saat')&&this.inis&&this.inis.t<60)l*=.5;s.yakit-=l;if(s.yakit<=0&&s.sv.depo>6&&!this.hazne){this.hazne=1;s.yakit=this.v('depo')*.1;this.olay('hazne',{})}if(s.yakit<=0){s.yakit=0;s.kaza={ned:'yakit',n:Math.ceil(this.donus),can:s.can,y:s.py};this.ol2('yakit')}}
  // ---- hareket: g={x:-1..1,y:-1 uç / 1 kaz}
- adim(dt,g={x:0,y:0}){const s=this.s;this.t+=dt;if(s.mod!='oyun')return;s.sure+=dt;this.ucus=0;
+ // sayı olmayan konum, hız ya da depo kaydı bozar; yüzeye alıp sağlam değer yazar
+ saglam(){const s=this.s,n=v=>typeof v=='number'&&isFinite(v);if(!n(s.px)||!n(s.py)){s.px=24;s.py=0;this.kaz=this.rota=null;this.vx=this.vy=this.vs=0}if(!n(this.vx))this.vx=0;if(!n(this.vy))this.vy=this.vs=0;if(!n(s.yakit))s.yakit=this.v('depo');if(!n(s.can))s.can=this.v('govde')}
+ adim(dt,g={x:0,y:0}){const s=this.s;if(!isFinite(g.x)||!isFinite(g.y))g={x:0,y:0};this.saglam();this.t+=dt;if(s.mod!='oyun')return;s.sure+=dt;this.ucus=0;
   if(s.derin>=150&&s.py>90&&s.sure>(this.bosB||0)){this.bosB=s.sure+9;if(this.bosD!=(s.dep||0)&&!s.dev&&s.py>s.derin-130&&s.sure-(s.dep||0)>=420&&this.bitik>.5){this.bosD=s.dep||0;this.olay('bosaldi')}}
   if(this.rota&&this.rota.tut){if(!(g.y<-.45&&Math.abs(g.x)<(g.a?.45:.8))){this.rota=null;this.ucus=0}}else if(g.x||g.y)this.rota=null;
   if(this.guc>0&&(this.guc-=dt)<=0){this.guc=0;this.olay('gucSon')}
@@ -350,8 +352,11 @@ class Oyun{
   // parmakla uçuş: hız doğrudan parmağın açısına ve uzaklığına gider, yatay tutunca alçalmaz, merkezde asılı kalır. Sert dalış eski kuraldadır
   if(g.a)this.asT=.45;else if(this.asT>0&&!g.x&&!g.y&&!yer0){this.asT-=dt;g={x:0,y:.12,a:1}}else this.asT=0;
   const an=g.a&&s.yakit>0&&g.y<=.9&&!(yer0&&g.y>=0)&&!(this.firla&&this.vy>0)&&!((this.vs||0)>7.5&&g.y>=0);
-  const uc=g.y<0&&s.yakit>0;const hx=g.x*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:an?11:7));
-  if(an){const H=Math.min(V*.85,15),y_=g.y>0?g.y*H:g.y*(H+(V-H)*g.y*g.y),a=y_<this.vy?(26+18*this.agir)*dt:30*dt,duz=g.y<-.9&&Math.abs(this.vx)<V*.35&&this.vy<=-V*.9;this.ruzBak(dt,duz);const h_=duz?-V*(1+.5*this.ruz):y_;this.vy+=Math.max(-a,Math.min(a,(h_-this.vy)*Math.min(1,dt*14)));this.ucus=1}
+  // yön değişince ince ayar için yavaş uçar, aynı yöne .7 sn gidince tam hıza çıkar
+  if(an&&(g.x||g.y)){const q=Math.atan2(g.y,g.x),f=Math.abs(Math.atan2(Math.sin(q-(this.ucQ??q)),Math.cos(q-(this.ucQ??q))));this.ucQ=(this.ucQ??q)+Math.atan2(Math.sin(q-(this.ucQ??q)),Math.cos(q-(this.ucQ??q)))*Math.min(1,dt*6);this.ucT=f>.6?Math.max(0,(this.ucT||0)-dt*5):Math.min(.7,(this.ucT||0)+dt*Math.hypot(g.x,g.y))}else this.ucT=Math.max(0,(this.ucT||0)-dt*2);
+  const ince=an?.52+.48*Math.min(1,Math.max(0,(this.ucT-.2)/.5)):1;
+  const uc=g.y<0&&s.yakit>0;const hx=g.x*ince*Math.min(V*.85,15)*(s.yakit>0?1:.4);this.vx+=(hx-this.vx)*Math.min(1,dt*(yer0?14:an?11:7));
+  if(an){const H=Math.min(V*.85,15),y_=(g.y>0?g.y*H:g.y*(H+(V-H)*g.y*g.y))*ince,a=y_<this.vy?(26+18*this.agir)*dt:30*dt,duz=g.y<-.9&&Math.abs(this.vx)<V*.35&&this.vy<=-V*.9;this.ruzBak(dt,duz);const h_=duz?-V*(1+.5*this.ruz):y_;this.vy+=Math.max(-a,Math.min(a,(h_-this.vy)*Math.min(1,dt*14)));this.ucus=1}
   else if(uc){this.vy-=(16+16*this.agir)*dt;this.ruzBak(dt,this.vy<=-V*.9&&Math.abs(this.vx)<V*.35);this.vy=Math.max(-V*(1+.5*this.ruz),this.vy);this.ucus=1}else if(g.x&&!yer0)this.ucus=.5;if(!uc)this.ruzBak(dt,false);
   const dal=g.y>0&&!yer0,tuy=this.kat==10||s.kur===2; // aşağı itince dalar, motoru güçlü olan daha hızlı iner
   const ay=tuy,suz=!yer0&&g.x&&!g.y&&s.yakit>0&&(this.vs||0)<5&&!this.firla&&(this.vy>=0||this.itti);if(uc)this.itti=1;else if(this.vy>=0)this.itti=0; // havada yalnız yana gidiyorsa hızı söner, yavaşça süzülür; sert düşüşü kurtarmaz
@@ -371,15 +376,21 @@ class Oyun{
   s.py=ny;
   // eğik uçarken tavandaki bir karelik bacanın ağzını kaçırmaz
   if(g.a&&!this.yer&&!s.dev&&g.y<-.3&&-g.y>Math.abs(g.x)*.7&&s.py>.9){const X=Math.round(s.px),Y=this.cy;if(Math.abs(s.px-X)<.3&&s.py-Y<.2&&!this.dolu(X,Y-1)&&(this.dolu(X-1,Y-1)||this.dolu(X+1,Y-1))){s.px+=(X-s.px)*Math.min(1,dt*20);this.vx*=.6}}
+  // parmakla uçarken: duvara değmek kazmaz, .3 sn itmek gerekir; konduğu an da .16 sn bekler. Az önce kazdıysa beklemez
+  if(!this.yer)this.konT=0;else this.konT=(this.konT||0)+dt;
+  if(g.a&&duv&&duv==Math.sign(g.x)){const w=this.cx+duv+','+this.cy;this.itT=this.itW==w?(this.itT||0)+dt:0;this.itW=w;
+   // duvarın hemen altında ya da üstünde açık bir ağız varsa oraya kayar
+   if(!this.yer&&!s.dev&&Math.abs(g.x)>Math.abs(g.y)*.8){let en=.95,H=this.dolu(this.cx+duv,this.cy)?null:this.cy;if(H!=null)en=Math.abs(H-s.py);else for(const q of[-1,1]){const Y=this.cy+q,u=Math.abs(Y-s.py);if(u<en&&g.y*q>-.35&&Y>0&&!this.dolu(this.cx+duv,Y)&&!this.dolu(this.cx,Y)){en=u;H=Y}}if(H!=null){s.py+=Math.sign(H-s.py)*Math.min(en,dt*5.5);this.vy=0;this.itT=0}}}else this.itT=0;
+  const sabir=!g.a||this.t-(this.kazB??-9)<.35,ity=sabir||this.itT>(this.yer&&this.konT>.3?0:.3),iny=sabir||this.konT>.16;
   // kazmaya başla; motor güçlenince havada yana, sonra yukarı da kazar
   if(g.y<0&&(!g.a||-g.y>Math.abs(g.x)*1.3)&&s.sv.motor>6&&!s.dev&&this.dolu(this.cx,this.cy-1)&&s.py-this.cy<.06&&this.cy>1)this.kazBas(this.cx,this.cy-1,1);
-  else if(!this.yer&&g.x&&(!g.a||Math.abs(g.x)>Math.abs(g.y)*1.3)&&duv==Math.sign(g.x)&&s.sv.motor>2&&s.py>.6&&Math.abs(this.vy)<9)this.kazBas(this.cx+duv,this.cy,duv>0?2:4);
-  else if(this.yer){const x=this.cx,y=this.cy;if(g.y>0&&(!g.a||g.y>Math.abs(g.x)*1.3))this.kazBas(x,y+1,3);else if(g.x&&duv==Math.sign(g.x)&&y>0)this.kazBas(x+duv,y,duv>0?2:4)}}
+  else if(!this.yer&&g.x&&(!g.a||Math.abs(g.x)>Math.abs(g.y)*1.3)&&duv==Math.sign(g.x)&&s.sv.motor>2&&s.py>.6&&Math.abs(this.vy)<9){if(ity)this.kazBas(this.cx+duv,this.cy,duv>0?2:4)}
+  else if(this.yer){const x=this.cx,y=this.cy;if(g.y>0&&(!g.a||g.y>Math.abs(g.x)*1.3)){if(iny)this.kazBas(x,y+1,3)}else if(g.x&&duv==Math.sign(g.x)&&y>0&&ity)this.kazBas(x+duv,y,duv>0?2:4)}}
  kazBas(x,y,yon){const s=this.s;if(s.yakit<=0||this.c(x,y)=='.')return false;if(this.sert(x,y)){if(this.c(x,y)=='G')s.kayaC=(s.kayaC||0)+1;if(this.t>this.bek){this.bek=this.t+.7;this.olay('sert',{x,y,c:this.c(x,y)})}return false}
   if(this.gazSor(y))return false;
   this.yon=yon;this.kaz={x,y,p:0,x0:s.px,y0:s.py,c:this.c(x,y)};this.vx=this.vy=this.vs=0;return true}
  kazAdim(dt){const s=this.s,k=this.kaz;k.p+=dt/this.kazSure(k.y,k.c);const p=Math.min(1,k.p);if(this.yon==3||this.yon==1){s.px+=(k.x-s.px)*Math.min(1,dt*18);s.py=k.y0+(k.y-k.y0)*p}else{s.px=k.x0+(k.x-k.x0)*p;s.py+=(k.y-s.py)*Math.min(1,dt*16)}
-  if(p>=1){s.px=k.x;s.py=k.y;this.kaz=null;this.yer=this.dolu(k.x,k.y+1);this.kir(k.x,k.y);if(this.yon==1)this.vy=-4;
+  if(p>=1){s.px=k.x;s.py=k.y;this.kaz=null;this.kazB=this.t;this.yer=this.dolu(k.x,k.y+1);this.kir(k.x,k.y);if(this.yon==1)this.vy=-4;
    // çift vuruş: aynı yöndeki sonraki kare de kırılır; tehlikeli ve özel karelere dokunmaz
    if(s.sv.matkap>10&&s.mod=='oyun'&&!this.sur){const x=k.x+DX[this.yon],y=k.y+DY[this.yon],c=this.c(x,y);if((c=='#'||isMaden(c)&&this.sigar(c))&&x>0&&x<EN-1)this.kir(x,y)}
    if(s.sv.ambar>6&&s.mod=='oyun')this.cek(k.x,k.y);if(this.rota)this.rota.yol=null}}
