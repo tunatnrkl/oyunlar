@@ -1,7 +1,8 @@
 // Zirve İnadı: bütün sayılar ve metinler. Denge ayarı yalnızca bu dosyadan yapılır.
 const V = {
-  SURUM: 1,
+  SURUM: 2,
   EN: 48, BOY: 1200, KARE_M: 4, KOY_BOY: 4,
+  OYUK: .3, OYUK_YOL: .6, DINLEN: .5, // kaya yüzünde oyuk sıklığı, ana yolda sıklık, derin oyukta gücün dolduğu sınır
 
   // ---- taşlar (1 numaradan başlar) ----
   TAS: [null,
@@ -24,18 +25,18 @@ const V = {
 
   // ---- 12 bölge ---- (sert: kırma sertliği, guc: güç çarpanı, hasar: tehlike hasarı)
   BOLGE: [
-    { ad: 'Çam Yamacı', kural: 'Sakin başlangıç. Yukarı kaydır, taş topla.', sertlik: 24, guc: 1.0, hasar: 2, tas: { 1: 50, 2: 32, 3: 18 }, yogun: .11 },
+    { ad: 'Çam Yamacı', kural: 'Oyuktan oyuğa tutun, parlayan madeni kaz.', sertlik: 24, guc: 1.0, hasar: 2, tas: { 1: 50, 2: 32, 3: 18 }, yogun: .11 },
     { ad: 'Çakıl Sırtı', kural: 'Gevşek taşı kırınca üstündeki de düşer.', sertlik: 32, guc: 1.1, hasar: 4, tas: { 1: 25, 2: 30, 3: 25, 4: 20 }, yogun: .115 },
-    { ad: 'Şelale Kayası', kural: 'Islak kaya kaydırır, kenarından git.', sertlik: 44, guc: 1.2, hasar: 7, tas: { 2: 20, 3: 25, 4: 30, 5: 25 }, yogun: .11 },
-    { ad: 'Kartal Yarları', kural: 'Hava akımı seni bedavaya yukarı taşır.', sertlik: 58, guc: 1.3, hasar: 11, tas: { 3: 20, 4: 26, 5: 30, 6: 24 }, yogun: .12 },
-    { ad: 'Eski Manastır', kural: 'Farklı tuğlanın ardında gizli oda olabilir.', sertlik: 74, guc: 1.4, hasar: 18, tas: { 3: 15, 4: 20, 5: 20, 6: 25, 7: 20 }, yogun: .13 },
-    { ad: 'Kar Hattı', kural: 'Kar çabuk kırılır. Çatlarsa üstüne çöker.', sertlik: 92, guc: 1.55, hasar: 28, tas: { 3: 12, 4: 15, 5: 10, 6: 18, 7: 22, 8: 23 }, yogun: .11 },
-    { ad: 'Mavi Buzul', kural: 'Çatlak buzun birini kır, hepsi dökülür.', sertlik: 150, guc: 1.8, hasar: 40, tas: { 3: 8, 4: 8, 6: 8, 7: 12, 8: 20, 9: 24, 10: 20 }, yogun: .095 },
-    { ad: 'Rüzgâr Geçidi', kural: 'Rüzgâr esince dur ve tutun.', sertlik: 200, guc: 2.1, hasar: 58, tas: { 3: 8, 8: 12, 9: 18, 10: 22, 11: 40 }, yogun: .095 },
-    { ad: 'Fırtına Omzu', kural: 'Parlayan yere yıldırım düşer, oradan çık.', sertlik: 250, guc: 2.5, hasar: 85, tas: { 9: 12, 10: 18, 11: 35, 12: 35 }, yogun: .09 },
-    { ad: 'Donmuş Orman', kural: 'Gölge görürsen kenara çekil, sarkıt düşer.', sertlik: 300, guc: 2.9, hasar: 125, tas: { 10: 10, 11: 32, 12: 25, 13: 33 }, yogun: .09 },
-    { ad: 'Bulut Üstü', kural: 'Hava ince: güç çabuk biter, uzun zıplarsın.', sertlik: 350, guc: 3.4, hasar: 180, tas: { 11: 25, 12: 15, 13: 30, 14: 30 }, yogun: .09 },
-    { ad: 'Yıldız Zirvesi', kural: 'Gece ışığı saklı taşları kısa süre parlatır.', sertlik: 400, guc: 3.9, hasar: 250, tas: { 11: 10, 12: 10, 13: 25, 14: 30, 15: 32 }, yogun: .1 },
+    { ad: 'Şelale Kayası', kural: 'Islak kaya kaydırır, kenarından git.', sertlik: 48, guc: 1.2, hasar: 7, tas: { 2: 20, 3: 25, 4: 30, 5: 25 }, yogun: .11 },
+    { ad: 'Kartal Yarları', kural: 'Hava akımı seni bedavaya yukarı taşır.', sertlik: 67, guc: 1.3, hasar: 11, tas: { 3: 20, 4: 26, 5: 30, 6: 24 }, yogun: .12 },
+    { ad: 'Eski Manastır', kural: 'Farklı tuğlanın ardında gizli oda olabilir.', sertlik: 88, guc: 1.4, hasar: 18, tas: { 3: 15, 4: 20, 5: 20, 6: 25, 7: 20 }, yogun: .13 },
+    { ad: 'Kar Hattı', kural: 'Kar çabuk kırılır. Çatlarsa üstüne çöker.', sertlik: 112, guc: 1.55, hasar: 28, tas: { 3: 12, 4: 15, 5: 10, 6: 18, 7: 22, 8: 23 }, yogun: .11 },
+    { ad: 'Mavi Buzul', kural: 'Çatlak buzun birini kır, hepsi dökülür.', sertlik: 185, guc: 1.8, hasar: 40, tas: { 3: 8, 4: 8, 6: 8, 7: 12, 8: 20, 9: 24, 10: 20 }, yogun: .095 },
+    { ad: 'Rüzgâr Geçidi', kural: 'Rüzgâr esince dur ve tutun.', sertlik: 248, guc: 2.1, hasar: 58, tas: { 3: 8, 8: 12, 9: 18, 10: 22, 11: 40 }, yogun: .095 },
+    { ad: 'Fırtına Omzu', kural: 'Parlayan yere yıldırım düşer, oradan çık.', sertlik: 310, guc: 2.5, hasar: 85, tas: { 9: 12, 10: 18, 11: 35, 12: 35 }, yogun: .09 },
+    { ad: 'Donmuş Orman', kural: 'Gölge görürsen kenara çekil, sarkıt düşer.', sertlik: 372, guc: 2.9, hasar: 125, tas: { 10: 10, 11: 32, 12: 25, 13: 33 }, yogun: .09 },
+    { ad: 'Bulut Üstü', kural: 'Hava ince: güç çabuk biter, uzun zıplarsın.', sertlik: 434, guc: 3.4, hasar: 180, tas: { 11: 25, 12: 15, 13: 30, 14: 30 }, yogun: .09 },
+    { ad: 'Yıldız Zirvesi', kural: 'Gece ışığı saklı taşları kısa süre parlatır.', sertlik: 496, guc: 3.9, hasar: 250, tas: { 11: 10, 12: 10, 13: 25, 14: 30, 15: 32 }, yogun: .1 },
   ],
 
   // ---- 6 parça ----
@@ -54,7 +55,7 @@ const V = {
       yetenek: { 4: 'İple yarı yarıya hızlı inersin', 8: 'Her çıkışta bir ölümcül darbeden kurtarır', 12: 'Düşme hiç can yakmaz' } },
   },
   PARCA_SIRA: ['kazma', 'matara', 'canta', 'bot', 'ip', 'mont'],
-  FIYAT: [0, 0, 800, 2300, 6000, 26000, 115000],
+  FIYAT: [0, 0, 800, 2300, 6500, 28000, 125000],
 
   // ---- atölye ----
   ESYA: {

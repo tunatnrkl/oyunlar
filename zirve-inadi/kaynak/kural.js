@@ -6,7 +6,8 @@ const K = (() => {
   const BOS = 0, YUM = 1, GEV = 2, SERT = 3, KAR = 4, CAT = 5, DUV = 6, KAPI = 7, GIZ = 8, SARK = 9, MUH = 10, HAVA = 11;
   // kare işaretleri
   const GOR = 1, ANA = 2, ISLAK = 4, AKIM = 8, KAZI = 16, IZ = 32, CKAR = 64, ODA = 128;
-  const DX = [0, 1, 0, -1], DY = [1, 0, -1, 0];
+  // yönler: 0 yukarı 1 sağ 2 aşağı 3 sol, 4 sağ üst 5 sağ alt 6 sol alt 7 sol üst (4-7 yalnızca bir yanı açıksa)
+  const DX = [0, 1, 0, -1, 1, 1, -1, -1], DY = [1, 0, -1, 0, 1, -1, -1, 1], ters = y => y < 4 ? (y + 2) % 4 : 4 + (y - 2) % 4;
   const UZAK = 65535;
   const ix = (x, y) => y * EN + x;
   const bolge = y => Math.min(11, Math.max(0, (y / 100) | 0));
@@ -110,6 +111,8 @@ const K = (() => {
       }
     }
     for (let e = -1; e < 2; e++) { const i = ix(20 + e, 5); if (T[i]) O[i] = 1; } // ilk taş hemen görünsün
+    // kaya yüzüne dağılmış oyuklar: rota çoğunlukla bulunur, ara sıra kazmak ya da sıçramak gerekir
+    for (let i = v.KOY_BOY * EN; i < N; i++) if (T[i] === YUM && !O[i] && hash(i % EN, i / EN | 0, t1 + 7) < (F[i] & ANA ? v.OYUK_YOL : v.OYUK)) T[i] = BOS;
     // eserler, notlar, pınarlar, kayıp dağcılar: ana yoldan sert kayasız erişilir
     const dolu = new Set(nesne.map(n => ix(n.x, n.y)));
     function koy(t, k, z, y0, y1) {
@@ -167,6 +170,32 @@ const K = (() => {
     for (const n of o.nesne) o.nesneAt.set(ix(n.x, n.y), n);
     o.nesne.filter(n => n.t === 'bekci').forEach(n => { v.BEKCI[n.k].cx = n.x; });
     haritaYol(o);
+  }
+
+  // ---------- oyuklar ---------- her açık karede bir tutunma noktası vardır
+  const DERIN = 1, UFAK = 2;
+  const tutX = (x, y) => y < 1 ? .5 : .22 + .56 * hash(x, y, 911), tutY = (x, y) => y < 1 ? .5 : .2 + .6 * hash(x, y, 523);
+  function oyuk(o, x, y) { const i = ix(x, y); if (y < v.KOY_BOY || o.F[i] & (KAZI | ODA)) return 0; const h = hash(x, y, 377); return h < .15 ? DERIN : h > .8 && y > 60 ? UFAK : 0; }
+  const uzanir = (o, x, y, k) => { const a = x + DX[k], b = y + DY[k]; return a >= 0 && a < EN && b >= 0 && b < BOY && (k < 4 || o.T[ix(a, y)] === BOS || o.T[ix(x, b)] === BOS); };
+  function yonSec(o, ax, ay, x, y) { // joystick yönüne en uygun oyuğu, maden ya da kayayı seçer (ay yukarı artı)
+    const u = Math.hypot(ax, ay); if (!u) return null; ax /= u; ay /= u; if (x === undefined) { x = o.d.x; y = o.d.y; }
+    if (y === 0) return ay > .5 ? 0 : Math.abs(ax) < .4 ? null : ax > 0 ? 1 : 3;
+    let e = null, ep = .62, m = null, mp = .8; const tx = tutX(x, y), ty = tutY(x, y);
+    for (let k = 0; k < 8; k++) { if (!uzanir(o, x, y, k)) continue; const a = x + DX[k], b = y + DY[k], i = ix(a, b); let vx = DX[k] + tutX(a, b) - tx, vy = DY[k] + tutY(a, b) - ty; const n = Math.hypot(vx, vy), g = Math.hypot(DX[k], DY[k]); const c = .5 * (vx * ax + vy * ay) / n + .5 * (DX[k] * ax + DY[k] * ay) / g;
+      if (o.T[i] === BOS) { if (c > ep) { ep = c; e = k; } } else if (o.O[i] && kirilir(o, i) && c > mp) { mp = c; m = k; } }
+    const d4 = Math.abs(ax) > Math.abs(ay) ? (ax > 0 ? 1 : 3) : ay > 0 ? 0 : 2;
+    if (m !== null && (e === null || mp > ep - .02)) return m; if (e !== null) return e; return d4;
+  }
+  function sicraHedef(o, ax, ay) { // aradaki pürüzsüz kayayı aşıp ulaşılan oyuk: {k, n} ya da null
+    const d = o.d; if (d.y < v.KOY_BOY - 1 || o.bk || !(ax || ay)) return null; const k = Math.abs(ax) > Math.abs(ay) ? (ax > 0 ? 1 : 3) : ay > 0 ? 0 : 2;
+    for (let n = 1, kaya = 0; n <= 4; n++) { const a = d.x + DX[k] * n, b = d.y + DY[k] * n; if (a < 0 || a >= EN || b < 1 || b >= BOY) return null; const i = ix(a, b); if (!(o.F[i] & GOR)) return null; if (o.T[i] === BOS) { if (kaya) return { k, n, i }; continue; } if (o.O[i] || !kirilir(o, i) || o.T[i] === SARK || o.T[i] === KAPI) return null; kaya++; if (kaya > 2) return null; }
+    return null;
+  }
+  const sicraGuc = (o, n) => Math.max(maxGuc(o) * .02, v.GUC_KARE * 4 * gucKat(o, bolge(o.d.y))) * n;
+  function sicra(o, ax, ay) {
+    const d = o.d; if (d.yon !== null || d.inis || d.hat || d.sersem > 0) return false; const h = sicraHedef(o, ax, ay); if (!h) { olay(o, 'sicraYok'); return false; } const g = sicraGuc(o, h.n); if (o.guc < g * 1.5) { olay(o, 'sicraGucsuz'); return false; }
+    o.guc -= g; for (let n = 1; n < h.n; n++) { const i = ix(d.x + DX[h.k] * n, d.y + DY[h.k] * n); if (o.T[i] !== BOS) { o.T[i] = BOS; o.F[i] |= KAZI; o.hasar.delete(i); yolAc(o, i); } }
+    d.sic = h.n; d.yon = h.k; d.p = 0; d.kir = -1; d.geri = 0; olay(o, 'sicra', { i: h.i }); return true;
   }
 
   // ---------- değerler ----------
@@ -308,12 +337,12 @@ const K = (() => {
     const d = o.d; if (d.y === 0 && yon !== 0) return v.KOY_HIZ;
     const z = bolge(d.y), F = o.F[ix(d.x, d.y)]; let h = v.HIZ * sv(o, 'bot') / 100 * (yon === 0 ? 1 : yon === 2 ? 1.3 : 1.15) * yukHiz(o);
     if (o.sev.bot >= 8) h *= 1.25; if (o.soguk > .5) h *= 1 - .7 * (o.soguk - .5); if (z === 10) h *= 1.35;
-    if (yon === 0 && F & AKIM) h *= 2.2; if (yon === 0 && F & ISLAK && o.sev.bot < 4) h *= .55;
+    if (yon > 3) h *= .76; if (yon === 0 && F & AKIM) h *= 2.2; if (yon === 0 && F & ISLAK && o.sev.bot < 4) h *= .55;
     if (o.ruz.faz === 2 && ruzgarli(o) && o.sev.mont < 8) { if (yon === 1 || yon === 3) h *= (yon === 1) === (o.ruz.yon > 0) ? 1.4 : .45; }
     return h;
   }
   const ruzgarli = o => bolge(o.d.y) === 7 || o.kural === 2 && bolge(o.d.y) > 2;
-  function kareGuc(o, yon) { const d = o.d; if (d.y === 0 && yon !== 0) return 0; if (yon === 0 && o.F[ix(d.x, d.y)] & AKIM) return 0; return v.GUC_KARE * gucKat(o, bolge(d.y)) * (yon === 0 ? 1 : yon === 2 ? .35 : .6) * (o.bk ? .5 : 1); }
+  function kareGuc(o, yon) { const d = o.d; if (d.y === 0 && yon !== 0) return 0; if (yon === 0 && o.F[ix(d.x, d.y)] & AKIM) return 0; return v.GUC_KARE * gucKat(o, bolge(d.y)) * (yon === 0 ? 1 : yon === 2 ? .35 : yon === 4 || yon === 7 ? 1.3 : .6) * (o.bk ? .5 : 1); }
 
   function hareket(o, dt, yon) {
     const d = o.d; d.son += dt;
@@ -333,32 +362,35 @@ const K = (() => {
         return;
       }
     }
+    if (d.sic > 0) { // sıçrama: hedef oyuğa varana dek yön değişmez
+      d.p += 11 * dt; if (d.p >= 1) { const y = d.yon; d.x += DX[y]; d.y += DY[y]; d.p -= 1; d.sic--; if (!d.sic) { d.yon = null; d.p = 0; olay(o, 'sicraBitti'); } gir(o); } return;
+    }
     // rüzgâr ve ıslak kaya zorlaması
-    if (o.ruz.faz === 2 && ruzgarli(o) && o.sev.mont < 8 && d.y > 0 && (yon === 0 || yon === 2) && !o.bk) {
+    if (o.ruz.faz === 2 && ruzgarli(o) && o.sev.mont < 8 && d.y > 0 && yon !== null && yon !== 1 && yon !== 3 && !o.bk) {
       o.ruz.it = (o.ruz.it || 0) + dt; if (o.ruz.it > .45 && d.yon === null) { o.ruz.it = 0; const w = o.ruz.yon > 0 ? 1 : 3, a = d.x + DX[w]; if (a >= 0 && a < EN && o.T[ix(a, d.y)] === BOS) { d.yon = w; d.p = 0; d.it = 1; } else { zarar(o, 'ruzgar', tehlike(o, bolge(d.y)) * .35); d.sersem = .5; if (o.d !== d) return; } }
     }
-    if (yon !== null && yon !== undefined && (yon === 1 || yon === 3)) d.bak = yon === 1 ? 1 : -1;
+    if (yon !== null && yon !== undefined && DX[yon]) d.bak = DX[yon];
     const i0 = ix(d.x, d.y);
-    if (o.F[i0] & ISLAK && o.sev.bot < 4 && d.yon === null && (yon === null || yon === 2) && o.T[i0 - EN] === BOS) { d.kay = Math.max(d.kay, 0) + dt; if (d.kay > .5) { d.yon = 2; d.p = 0; d.kayS = (d.kayS || 0) + 1; if (d.kayS === 1) uyar(o, 'kayma', 'Kaydın! Parmağını yana kaydır, 6 kareden sonrası acıtır', tehlike(o, 2) * .6, 2); } }
+    if (o.F[i0] & ISLAK && o.sev.bot < 4 && d.yon === null && (yon === null || yon === 2) && o.T[i0 - EN] === BOS) { d.kay = Math.max(d.kay, 0) + dt; if (d.kay > .5) { d.yon = 2; d.p = 0; d.kayS = (d.kayS || 0) + 1; if (d.kayS === 1) uyar(o, 'kayma', 'Kaydın! Joystick’i yana it, 6 kareden sonrası acıtır', tehlike(o, 2) * .6, 2); } }
     else if (yon !== null && d.yon === null) { if (d.kayS > 5) kaymaBit(o); d.kay = 0; d.kayS = 0; }
     else if (!(o.F[i0] & ISLAK) && d.kayS) { if (d.kayS > 5) kaymaBit(o); d.kayS = 0; d.kay = 0; }
     if (o.d !== d) return;
 
     if (d.yon !== null) { // kare arası
       if (yon !== null && !d.it && !d.kayS) {
-        if (yon === (d.yon + 2) % 4) cevir(d, yon);
-        else if (yon !== d.yon && d.p < .3 && !d.geri) { cevir(d, (d.yon + 2) % 4); d.geri = 1; }
+        if (yon === ters(d.yon)) cevir(d, yon);
+        else if (yon !== d.yon && d.p < .3 && !d.geri) { cevir(d, ters(d.yon)); d.geri = 1; }
       }
       const h = d.kayS ? 3.2 : hizi(o, d.yon) * (d.geri ? 1.6 : 1); d.p += h * dt; if (!d.kayS && !d.it) gucHarca(o, Math.min(1, h * dt) * kareGuc(o, d.yon));
       if (d.p >= 1) {
         const y = d.yon; d.x += DX[y]; d.y += DY[y]; d.p -= 1; d.yon = null; d.it = 0; d.geri = 0; olay(o, 'adim'); gir(o); if (o.d !== d) return;
         if (yon === null || d.hat) { d.p = 0; return; }
-        const a = d.x + DX[yon], b = d.y + DY[yon]; if (a >= 0 && a < EN && b >= 0 && b < BOY && o.T[ix(a, b)] === BOS) d.yon = yon; else d.p = 0;
+        const a = d.x + DX[yon], b = d.y + DY[yon]; if (uzanir(o, d.x, d.y, yon) && o.T[ix(a, b)] === BOS) d.yon = yon; else d.p = 0;
       }
       return;
     }
     if (yon === null) { d.kir = -1; return; }
-    const a = d.x + DX[yon], b = d.y + DY[yon]; if (a < 0 || a >= EN || b < 0 || b >= BOY) { d.kir = -1; return; }
+    const a = d.x + DX[yon], b = d.y + DY[yon]; if (!uzanir(o, d.x, d.y, yon)) { d.kir = -1; return; }
     const i = ix(a, b), t = o.T[i];
     if (t === BOS) { d.kir = -1; d.yon = yon; d.p = 0; return; }
     if (!kirilir(o, i)) { d.kir = -1; if (t !== HAVA && o.sure - (o._sert || -9) > 2.5) { o._sert = o.sure; olay(o, t === MUH ? 'muhur' : 'sert', { i }); } return; }
@@ -373,7 +405,11 @@ const K = (() => {
   // ---------- çevre: soğuk, rüzgâr, yıldırım, sarkıt, çığ ----------
   function cevre(o, dt) {
     const d = o.d, z = bolge(d.y), h = d.y * v.KARE_M;
-    if (d.y > 0 && !d.hat) gucHarca(o, dt * v.GUC_DUR * gucKat(o, z));
+    if (d.y > 0 && !d.hat) {
+      const tur = d.yon === null && !d.inis ? oyuk(o, d.x, d.y) : 0; d.oyuk = tur;
+      if (tur === DERIN && d.kir < 0) { d.din = (d.din || 0) + dt; if (d.din > .5 && o.guc < maxGuc(o) * v.DINLEN) { o.guc += dt * maxGuc(o) * .02; if (!o.say.dinlen) { o.say.dinlen = 1; olay(o, 'dinlen'); } } }
+      else { d.din = 0; if (tur === UFAK && !o.say.ufak) { o.say.ufak = 1; olay(o, 'ufak'); } gucHarca(o, dt * v.GUC_DUR * gucKat(o, z) * (tur === UFAK ? 4 : 1)); }
+    }
     if (o.sev.matara >= 4 && d.y > 0 && d.yon === null && d.kir < 0 && !d.inis && o.guc < maxGuc(o) * .35) o.guc += dt * maxGuc(o) * .006;
     // soğuk
     const sinir = montSinir(o), x = h - (sinir - v.SOGUK_PAY), yav = (o.kurtar[3] ? .9 : 1) * (takim(o, 0) ? .8 : 1), sicak = pinarda(o);
@@ -512,7 +548,7 @@ const K = (() => {
     if (!o.tuket[t] || o.d.hat || o.bitti) return false; const d = o.d;
     if (t === 'corba') { if (o.guc >= maxGuc(o) * .98) return false; o.guc = Math.min(maxGuc(o), o.guc + maxGuc(o) * .4); }
     if (t === 'sargi') { if (o.can >= maxCan(o)) return false; o.can = Math.min(maxCan(o), o.can + maxCan(o) * .5); }
-    if (t === 'fisek') { if (d.y < 1 || o.bk) return false; const y = d.sonYon == null ? 0 : d.sonYon; const hd = []; for (let a = 1; a <= 3; a++) for (let e = -1; e <= 1; e++) { const X = d.x + DX[y] * a + (DY[y] ? e : 0), Y = d.y + DY[y] * a + (DX[y] ? e : 0); if (X >= 0 && X < EN && Y >= v.KOY_BOY && Y < BOY) hd.push(ix(X, Y)); } for (const i of hd) if (o.T[i] && o.T[i] !== MUH && o.T[i] !== HAVA) { const k = o.O[i]; kirildi(o, i, true); } olay(o, 'patladi', { y }); }
+    if (t === 'fisek') { if (d.y < 1 || o.bk) return false; const y = d.sonYon == null ? 0 : d.sonYon > 3 ? (DY[d.sonYon] > 0 ? 0 : 2) : d.sonYon; const hd = []; for (let a = 1; a <= 3; a++) for (let e = -1; e <= 1; e++) { const X = d.x + DX[y] * a + (DY[y] ? e : 0), Y = d.y + DY[y] * a + (DX[y] ? e : 0); if (X >= 0 && X < EN && Y >= v.KOY_BOY && Y < BOY) hd.push(ix(X, Y)); } for (const i of hd) if (o.T[i] && o.T[i] !== MUH && o.T[i] !== HAVA) { const k = o.O[i]; kirildi(o, i, true); } olay(o, 'patladi', { y }); }
     o.tuket[t]--; olay(o, 'kullandi', { q: t }); return true;
   }
   const gozSay = o => o.goz.length;
@@ -535,7 +571,7 @@ const K = (() => {
   // ---------- hedef cümlesi ----------
   function hedef(o) {
     const d = o.d, koy = d.y === 0, P = v.PARCA, dolu = yuk(o) >= cantaYer(o) * .85;
-    if (!o.say.kir && o.cikisSay < 2) return koy ? 'Parmağını yukarı kaydır, dağa tutun.' : 'Taşın olduğu kareye doğru kaydır, kazma kırar.';
+    if (!o.say.kir && o.cikisSay < 2) return koy ? 'Joystick’i yukarı it, ilk oyuğa tutun.' : 'Parlayan madene doğru it, kazman söker.';
     if (o.sirt >= 0 && !koy) return `${v.KAYIP[o.sirt].ad} sırtında. Köye indir.`;
     if (!koy) {
       if (o.bk) return v.BEKCI[o.bk.n].ipucu; const n = kampta(o); if (n && !o.kampOn[n.k]) return `${v.KAMP[n.k].ad}: ${para(v.KAMP[n.k].fiyat)} akçeye onar, kısa yol açılsın.`;
@@ -584,6 +620,6 @@ const K = (() => {
   return { yeni, adim, uret, yaz, oku, hedef, para, say1, bolge, ix, EN, BOY, N, UZAK, DX, DY, YILDIZ,
     BOS, YUM, GEV, SERT, KAR, CAT, DUV, KAPI, GIZ, SARK, MUH, HAVA, GOR, ANA, ISLAK, AKIM, KAZI, IZ, CKAR, ODA,
     maxCan, maxGuc, cantaYer, montSinir, yuk, yukHiz, tasFiyat, esyaFiyat, fiyat, istek, donusGuc, kirSure, kirilir, takim, sv, hizi, kareGuc, gucKat, tasVar, tasarruf, kampta, pinarda, ruzgarli, cigGuvenli, koyde,
-    sat, hepsiniSat, sandiga, esyaSat, yukselt, yukseltDurum, corbaIc, kaydet, kur, kampFiyat, tuketAl, kullan, gozAl, pisir, pisirEnCok, pisirSure, rafaAl, takas, takasEnCok, yardimVer, yardimVar, kampOnar, kampaGit, koyeIn, birak, reklamGuc, eksikMalzeme, malzemeSozu, asagi, hash, gurultu, zar, disarida, haritaYol, cigDoldur, dusur, zarar };
+    sat, hepsiniSat, sandiga, esyaSat, yukselt, yukseltDurum, corbaIc, kaydet, kur, kampFiyat, tuketAl, kullan, gozAl, pisir, pisirEnCok, pisirSure, rafaAl, takas, takasEnCok, yardimVer, yardimVar, kampOnar, kampaGit, koyeIn, birak, reklamGuc, eksikMalzeme, malzemeSozu, asagi, hash, gurultu, zar, disarida, haritaYol, cigDoldur, dusur, zarar, tutX, tutY, oyuk, ters, uzanir, yonSec, sicraHedef, sicraGuc, sicra, DERIN, UFAK };
 })();
 if (typeof module !== 'undefined') module.exports = K;

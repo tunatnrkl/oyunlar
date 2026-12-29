@@ -9,7 +9,8 @@ const oyun = 'file://' + path.join(__dirname, '../index.html'), kl = process.arg
   let cdp = await cx.newCDPSession(p); const dok = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
   const kay = async (x, y, X, Y, n = 8) => { for (let i = 1; i <= n; i++) { await dok('touchMove', x + (X - x) * i / n, y + (Y - y) * i / n); await p.waitForTimeout(12); } };
   // yukarı bas, kaldırmadan sağa dön, bırak
-  await dok('touchStart', 200, 520); await kay(200, 520, 200, 440); await p.waitForTimeout(3500); const a = await p.evaluate(() => ({ y: Oyun.o.d.y, yon: Oyun.yon, x: Oyun.o.d.x })); await kay(200, 440, 260, 440); await p.waitForTimeout(1500); const c = await p.evaluate(() => ({ y: Oyun.o.d.y, yon: Oyun.yon, x: Oyun.o.d.x })); await dok('touchEnd'); await p.waitForTimeout(700);
+  await p.evaluate(() => { const o = Oyun.o; for (let y = 1; y < 60; y++) for (let x = 8; x < 40; x++) { const i = K.ix(x, y); o.T[i] = 0; o.O[i] = 0; o.F[i] |= 1; } K.haritaYol(o); });
+  await dok('touchStart', 200, 520); await kay(200, 520, 200, 440); await p.waitForTimeout(2000); const a = await p.evaluate(() => ({ y: Oyun.o.d.y, yon: Oyun.yon, x: Oyun.o.d.x })); await kay(200, 440, 330, 470); await p.waitForTimeout(700); const c = await p.evaluate(() => ({ y: Oyun.o.d.y, yon: Oyun.yon, x: Oyun.o.d.x })); await dok('touchEnd'); await p.waitForTimeout(700);
   const d = await p.evaluate(() => Oyun.o.d.y); de('yukarı → sağa, parmak kalkmadan', a.yon === 0 && a.y > 0 && c.yon === 1 && c.x > a.x, JSON.stringify([a, c])); await p.waitForTimeout(800); de('parmak kalkınca tutunuyor', await p.evaluate(() => Oyun.yon === null) && await p.evaluate(() => Oyun.o.d.y) === d); await res('tirman');
   await p.click('#in'); await p.waitForTimeout(4000); de('Köye in düğmesi köye indiriyor', await p.evaluate(() => Oyun.o.d.y === 0));
   // yürüyerek tartı açılır, satılır, yürüyünce kapanır, oyun durmaz

@@ -8,5 +8,5 @@ for ad, w, d in [('ZirveBaslik', 400, 'ti'), ('Baloo 2', 600, 'ba6'), ('Baloo 2'
     for u, r in [('l', L), ('x', X)]:
         b = base64.b64encode((k / 'font' / f'{d}-{u}.woff2').read_bytes()).decode()
         f += f"@font-face{{font-family:'{ad}';font-weight:{w};src:url(data:font/woff2;base64,{b}) format('woff2');unicode-range:{r}}}\n"
-kod = '\n'.join((k / n).read_text() for n in ['veri.js', 'kural.js', 'ses.js', 'cizim.js', 'dokunma.js', 'arayuz.js'])
+kod = '\n'.join((k / n).read_text() for n in ['veri.js', 'kural.js', 'ses.js', 'kaya.js', 'cizim.js', 'dokunma.js', 'arayuz.js'])
 (k.parent / 'index.html').write_text((k / 'sayfa.html').read_text().replace('/*FONT*/', f).replace('/*KOD*/', kod))

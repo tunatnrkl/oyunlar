@@ -2,9 +2,20 @@
 const K = require('../kaynak/kural.js'), V = require('../kaynak/veri.js'), D = require('../kaynak/dokunma.js'), { ix, EN, BOY } = K;
 let kotu = 0; const de = (ad, tamam, ek) => { if (!tamam) kotu++; console.log((tamam ? 'geçti  ' : 'KALDI  ') + ad + (ek ? '  ' + ek : '')); };
 
-// 1. dokunma
-{ const d = D.yeni(100, 400); let y; for (let i = 1; i <= 20; i++) y = D.oynat(d, 100, 400 - i * 4); const a = y; for (let i = 1; i <= 12; i++) y = D.oynat(d, 100 + i * 4, 320); de('yukarı kaydırırken parmağı kaldırmadan sağa dönüyor', a === 0 && y === 1);
-  const e = D.yeni(100, 100); for (let i = 0; i < 200; i++) y = D.oynat(e, 100 + (i % 2 ? 3 : -3), 100 + (i % 3 ? 2 : -2)); de('titreyen parmak yön değiştirmiyor', y === null || y === undefined); }
+// 1. joystick
+{ const d = D.yeni(100, 400); D.oynat(d, 100, 340); const a = [d.vx, d.vy]; D.oynat(d, 160, 400); de('joystick: yukarıdan sağa parmak kalkmadan dönüyor', a[1] === 1 && a[0] === 0 && d.vx === 1 && d.vy === 0);
+  const e = D.yeni(100, 100); let t = 0; for (let i = 0; i < 200; i++) { D.oynat(e, 100 + (i % 2 ? 3 : -3), 100 + (i % 3 ? 2 : -2)); if (e.vx || e.vy) t++; } de('titreyen parmak dağcıyı oynatmıyor', !t);
+  const f = D.yeni(100, 100); D.oynat(f, 400, 100); const m = f.x; D.oynat(f, 340, 100); de('uzağa kayan parmağın merkezi peşinden geliyor', m === 325 && f.vx > 0); }
+
+// 1b. oyuktan oyuğa tırmanma
+{ const X = 20, Y = 40, yer = (acik, f) => { const o = K.yeni(3); for (let b = -6; b <= 6; b++) for (let a = -6; a <= 6; a++) { const i = ix(X + a, Y + b); o.T[i] = 1; o.O[i] = 0; o.F[i] = 1; } for (const [a, b] of [[0, 0], ...acik]) o.T[ix(X + a, Y + b)] = 0; o.d.x = X; o.d.y = Y; o.sev.matara = 6; o.guc = 90; o.can = K.maxCan(o); K.haritaYol(o); if (f) f(o); return o; };
+  let o = yer([[0, 1], [1, 0], [1, 1]]); de('joystick en uygun oyuğu seçiyor', K.yonSec(o, 0, 1) === 0 && K.yonSec(o, 1, 0) === 1 && K.yonSec(o, 1, 1) === 4);
+  o = yer([[1, 1]]); de('çaprazdaki oyuğa iki yanı da kapalıyken geçilmiyor', !K.uzanir(o, X, Y, 4)); o = yer([[1, 1], [1, 0]]); for (let i = 0; i < 90 && o.d.y === Y; i++) K.adim(o, 1 / 60, 4); de('çapraz oyuğa tek hamlede geçiyor', o.d.x === X + 1 && o.d.y === Y + 1);
+  o = yer([], o => { o.O[ix(X + 1, Y)] = 1; }); de('oyuksuz yönde kayaya, madene doğru madene vuruyor', K.yonSec(o, 0, 1) === 0 && K.yonSec(o, 1, .3) === 1); o.d.x = X; for (let i = 0; i < 900 && !o.canta[1]; i++) K.adim(o, 1 / 60, K.yonSec(o, 1, 0)); de('maden kazılıp çantaya giriyor', o.canta[1] === 1 && o.d.x >= X);
+  o = yer([[0, 3]], o => { for (let y = 1; y < Y; y++) { o.T[ix(X, y)] = 0; o.F[ix(X, y)] |= 1; } K.haritaYol(o); }); const g = o.guc, h = K.sicraHedef(o, 0, 1), b = K.sicraGuc(o, 3), ok = K.sicra(o, 0, 1); for (let i = 0; i < 60; i++) K.adim(o, 1 / 60, null); de('sıçrama aradaki iki kayayı aşıyor, söylenen gücü yiyor', ok && h.n === 3 && o.d.y === Y + 3 && Math.abs(g - o.guc - b) < 1, `−${b.toFixed(1)}`); de('sıçranan yoldan geri inilebiliyor', o.D[ix(X, Y + 3)] < K.UZAK);
+  o = yer([[0, 4]]); de('üç kaya birden sıçranmıyor', !K.sicra(o, 0, 1)); o = yer([[0, 2]], o => { o.guc = .5; }); de('güç yetmezse sıçramıyor', !K.sicra(o, 0, 1) && o.guc === .5);
+  const ara = t => { for (let y = 70; y < 98; y++) for (let x = 2; x < 46; x++) { const o = K.yeni(3); o.T[ix(x, y)] = 0; o.F[ix(x, y)] = 1; if (K.oyuk(o, x, y) === t) return [o, x, y]; } }; const bekle = (t, g) => { const [o, x, y] = ara(t); o.d.x = x; o.d.y = y; o.sev.matara = 3; o.sev.mont = 6; o.guc = g; o.can = 1e3; o.cig.t = -1e9; for (let i = 0; i < 60 * 40; i++) K.adim(o, 1 / 60, null); return [o.guc, K.maxGuc(o)]; };
+  const [d1, mx] = bekle(K.DERIN, 5), [d2] = bekle(K.DERIN, 25), [n0] = bekle(0, 20), [u0] = bekle(K.UFAK, 20); de('derin oyukta güç yarıya kadar doluyor, fazlası değil', Math.abs(d1 - mx / 2) < .5 && d2 < 25.01, `5 → ${d1.toFixed(1)}/${mx}`); de('ince çatlakta beklemek 4 kat pahalı', Math.abs((20 - u0) / (20 - n0) - 4) < .1, ((20 - u0) / (20 - n0)).toFixed(2)); }
 
 // 2. her malzeme, onu isteyen seviyeden önce bulunabiliyor mu
 for (const tur of [-1, 0]) { const o = K.yeni(5, 1, tur), l = []; for (const p of V.PARCA_SIRA) for (let s = 7; s <= 12; s++) { o.sev.mont = s - 1; const sinir = Math.min(4800, K.montSinir(o)), q = K.istek(p, s); for (const m in q) for (const e in V.MALZEME[m].ic) for (const t in V.ESYA[e].ic) { const z = V.BOLGE.findIndex(b => b.tas[t]); if (z * 400 + 40 > sinir) l.push(`${p} ${s}: ${m} > ${e} > ${V.TAS[t].ad} ${z * 400} m, mont ${sinir} m`); } }
@@ -21,7 +32,7 @@ for (const tur of [-1, 0]) { const o = K.yeni(5, 1, tur), l = []; for (const p o
   dene('sarkıt', 'sarkit', kur(950, (o, x, y) => { o.T[ix(x, y + 5)] = K.SARK; }), 9, .9);
   dene('yıldırım', 'yildirim', kur(850), 20, 1.3); dene('soğuk', 'soguk', kur(850, o => { o.sev.mont = 6; o.yilT = 1e9; o.cig.t = -1e9; }), 90, 1);
   dene('çığ', 'cig', kur(350, o => { o.cig.t = 1e6; }), 20, 6); dene('bekçi', 'bekci', (() => { const b = V.BEKCI[0], o = K.yeni(3); for (const p in o.sev) o.sev[p] = 11; o.can = 1e4; o.d.x = b.cx; o.d.y = b.y + 3; o.cikis = {}; o.cig.t = -1e9; return o; })(), 20, 1.5);
-  dene('güç bitişi', 'guc', kur(150, o => { o.guc = 12; o.cig.t = -1e9; }), 4000, 5);
+  dene('güç bitişi', 'guc', kur(150, o => { o.guc = 12; o.cig.t = -1e9; o.F[ix(o.d.x, o.d.y)] |= K.KAZI; }), 4000, 5);
   dene('rüzgâr', 'ruzgar', kur(750, (o, x, y) => { o.sev.mont = 7; for (let b = -3; b <= 12; b++) o.T[ix(x - 1, y + b)] = o.T[ix(x + 1, y + b)] = K.DUV; o.cig.t = -1e9; let n = 0; Object.defineProperty(o, '_yon', { get() { return (n++ / 40 | 0) % 2 ? 0 : 2; }, enumerable: false }); }), 60, 1.5);
   dene('ıslak kaya', 'kayma', kur(250, (o, x, y) => { o.sev.bot = 2; for (let b = -8; b <= 3; b++) { o.T[ix(x, y + b)] = K.BOS; o.F[ix(x, y + b)] |= K.ISLAK; } o.cig.t = -1e9; }), 60, .4); }
 
