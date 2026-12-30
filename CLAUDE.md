@@ -76,7 +76,8 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - Matkap huyu, yavru köstebek ve günün madeni eklenmeyecek.
 - Telefonda makineyi hareket ettirmek kolay olsun. Ekranda saydam bir joystick görünsün, parmağın değdiği yerde çıksın ve yeri kaymasın; havada her açıya gidilsin (29 Aralık).
 - Grafikler gerçekçi olsun (29 Aralık).
-- **İstenmeyen hiçbir özellik eklenmez, var olan hiçbir şey kaldırılmaz ya da kilitlenmez.** Ek fikirler önce madde madde sorulur, seçilenler yapılır (29 Aralık, kullanıcı buna kızdı).
+- **İstenmeyen hiçbir özellik eklenmez, var olan hiçbir şey kaldırılmaz ya da kilitlenmez.** Ek fikirler önce madde madde sorulur, seçilenler yapılır (29 Aralık, kullanıcı buna kızdı). 30 Aralık gecesi için, sabaha kadar geçerli istisna: yeni özellik ve tasarım serbest, eklenen her şey sınanır, saçma bulunan geri alınır.
+- Düğmeler kayan başparmakla da basılsın (`araclar/basis.js`). Joystick ortada dursun, ortaya yaklaştıkça yavaşlasın; sonuna kadar itilmeden kazı başlamasın.
 - Can yenileme yeri oyunun başından beri açık olsun (garajda).
 - Parmak kalkınca makine hemen düşsün; uçmaya devam etmesin, havada asılı kalmasın.
 - Az para kazandırsın, yavaş kazılsın; ısıyla sığda boğuşulsun, radyatör hissedilsin, başta her parça gereksin (29 Aralık).

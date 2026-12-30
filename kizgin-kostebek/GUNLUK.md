@@ -201,3 +201,7 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Kullanıcı şikâyeti: bırakınca makine asılı kalıyordu ve ekranda joystick yoktu. Yeri kaymayan saydam joystick geri geldi; bırakınca ya da ortaya dönünce makine hemen düşüyor.
 - Kullanıcı şikâyeti: joystick ortada hâlâ hareket ediyordu ve az itmek de kazıyordu. Artık hız itişle orantılı, ortada duruyor; kazı yalnızca sonuna kadar itilince başlıyor.
 - Kullanıcı şikâyeti: alım ve satış ekranında "Hepsini sat" gibi alt düğme ekranın dışına taşıyordu. Panel artık ekranın içinde kalıyor (390×844, 360×640, yatay ve 412×915 ile sınandı).
+
+## 30 Aralık gecesi
+
+- Düzeltme: alım düğmesinin basılmama sebebi panelin taşması değilmiş. Parmak basarken 14 piksel kayınca sürükleme sayılıyordu; düğme aşağı iniyor ama satmıyordu. Artık parmak düğmenin üstünde kalkarsa basılır (`araclar/basis.js`).

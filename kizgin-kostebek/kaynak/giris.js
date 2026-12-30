@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),tv=$('tv'),g=tv.getContext('2d'),ANAH='kiz
 // Havada her açı geçerlidir (acili). Yerde ve kazarken dört yön vardır (yon8). Merkeze dönmek ya da parmağı çekmek gazı keser, makine hemen düşer.
 // pr: ekrandaki parmaklar, süren ilkidir (dok); bas: düğmenin ya da dükkânın üstüne konmuş, daha kaymamış parmak
 const IP=18,ESIK=11,DON=17,JP=64,OLU=14,TAM=52,FISKE=220,tus=new Set(),TUS={ArrowUp:1,KeyW:1,ArrowRight:2,KeyD:2,ArrowDown:3,KeyS:3,ArrowLeft:4,KeyA:4},SIFIR={x:0,y:0};
-let dok=null,pr=[],bas=null,iki=null,fis=null,tikYok=-9e9,yerT=-9e9;
+let dok=null,pr=[],bas=null,iki=null,fis=null,kart=null,tikYok=-9e9,yerT=-9e9;
 const bos=()=>{tus.clear();pr=[];dok=bas=iki=fis=null};
 const parmak=(e,q=e)=>({id:e.pointerId,x0:q.clientX,y0:q.clientY,ax:q.clientX,ay:q.clientY,jx:q.clientX,jy:q.clientY,x:q.clientX,y:q.clientY,t:performance.now(),v:null,vt:0,yol:0,hx:0,hy:0,st:e.timeStamp,ux:0,uy:0,dn:0});
 // joystick'in ortası parmağın ilk değdiği yerdir (jx, jy) ve parmak kalkana kadar kaymaz
@@ -35,20 +35,25 @@ addEventListener('keyup',e=>tus.delete(TUS[e.code]));addEventListener('blur',bos
 const binaTik=d=>{if(performance.now()-d.t>380||d.v||d.yol>40||Math.hypot(d.x-d.x0,d.y-d.y0)>=ESIK||!REN.has(oy.bina)||bin||!oynar())return;const x=(bnX(oy.bina)-C.ox+.5)*C.B,y=(1-C.oy)*C.B;if(Math.abs(d.x-x)<C.B*1.9&&d.y<y+4&&d.y>y-C.B*4.2)istBas()};
 // dükkânda dikey kayan alan varsa dikey kayış onu, öteki her kayış makineyi yürütür
 const kayan=e=>{for(;e&&e.nodeType==1&&e.id!='dukkan';e=e.parentNode)if(e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))return e;return null};
+// parmak basarken kayabilir: düğmenin üstünde (kenarından PAY kadar taşsa da) kalkarsa basılmış sayılır
+const PAY=16,ustunde=(b,x,y)=>{const r=b.getBoundingClientRect();return x>r.left-PAY&&x<r.right+PAY&&y>r.top-PAY&&y<r.bottom+PAY};
+// basılıyken ekran yeniden çizildiyse aynı işi yapan düğmeyi bulur
+const ayniTus=(b,x,y)=>{if(b.isConnected)return b;const k=document.elementFromPoint(x,y)?.closest('button');return k&&k.id==b.id&&JSON.stringify(k.dataset)==JSON.stringify(b.dataset)?k:null};
 document.body.style.touchAction='none'; // düğmenin üstünden başlayan kayış da makineyi sürsün
-addEventListener('pointerdown',e=>{const h=e.target;if(e.button>0||!oynar()||!h.closest||h.closest('#perde,#acilis,#kapi'))return;
+addEventListener('pointerdown',e=>{const h=e.target;kart=h.closest&&h.closest('#perde,#acilis,#kapi')&&h.closest('button')?{id:e.pointerId,b:h.closest('button')}:null;if(e.button>0||!oynar()||!h.closest||h.closest('#perde,#acilis,#kapi'))return;
  if(h==tv){Ses.baslat();try{tv.setPointerCapture(e.pointerId)}catch(_){}pr.push(parmak(e));if(!dok){dok=pr[0];fis=null}}
  else if(pr.length){const b=h.closest('button');if(b)iki={...parmak(e),b}} // öteki parmakla düğme: tarayıcı buna tıklama üretmez
- else if(!bas)bas={...parmak(e),el:kayan(h)}},true);
+ else if(!bas)bas={...parmak(e),el:kayan(h),b:h.closest('button')}},true);
 addEventListener('click',e=>{if(e.isTrusted&&e.detail&&performance.now()-tikYok<350){e.stopPropagation();e.preventDefault()}},true);
 addEventListener('pointermove',e=>{const id=e.pointerId;if(bas&&id==bas.id&&e.pointerType=='mouse'&&!e.buttons)bas=null;
  if(bas&&id==bas.id){const dx=e.clientX-bas.x0,dy=e.clientY-bas.y0,t=performance.now();
   if(bas.kay){const y=bas.y-e.clientY;bas.el.scrollTop+=y;bas.hiz=(bas.hiz||0)*.6+y/Math.max(4,t-bas.t)*.4;bas.y=e.clientY;bas.t=t}
-  else if(Math.hypot(dx,dy)>ESIK){if(bas.el&&Math.abs(dy)>Math.abs(dx)){bas.kay=1;bas.y=e.clientY;bas.t=t;bas.el.scrollTop-=dy}else{const d=bas;bas=null;d.sur=1;try{tv.setPointerCapture(id)}catch(_){}pr.push(d);if(!dok){dok=d;fis=null}}}}
+  else if(Math.hypot(dx,dy)>ESIK&&!(bas.b&&!(bas.el&&Math.abs(dy)>Math.abs(dx))&&bas.b.isConnected&&ustunde(bas.b,e.clientX,e.clientY))){if(bas.el&&Math.abs(dy)>Math.abs(dx)){bas.kay=1;bas.y=e.clientY;bas.t=t;bas.el.scrollTop-=dy}else{const d=bas;bas=null;d.sur=1;try{tv.setPointerCapture(id)}catch(_){}pr.push(d);if(!dok){dok=d;fis=null}}}}
  const d=pr.find(d=>d.id==id);if(d){const L=e.getCoalescedEvents?.()||[];for(const q of L.length?L:[e])kay(d,q.clientX,q.clientY,q.timeStamp)}});
 for(const a of['pointerup','pointercancel'])addEventListener(a,e=>{const id=e.pointerId,t=performance.now(),ok=a=='pointerup';
- if(bas&&id==bas.id){if(bas.kay){tikYok=t;let el=bas.el,h=t-bas.t<60?(bas.hiz||0)*16:0;const q=()=>{if(Math.abs(h)<.4||bas||!el.isConnected)return;el.scrollTop+=h;h*=.94;requestAnimationFrame(q)};q()}bas=null}
- if(iki&&id==iki.id){const b=iki.b;if(ok&&b.isConnected&&t-iki.t<600&&Math.hypot(e.clientX-iki.x0,e.clientY-iki.y0)<ESIK){tikYok=t;b.click()}iki=null}
+ if(bas&&id==bas.id){if(bas.kay){tikYok=t;let el=bas.el,h=t-bas.t<60?(bas.hiz||0)*16:0;const q=()=>{if(Math.abs(h)<.4||bas||!el.isConnected)return;el.scrollTop+=h;h*=.94;requestAnimationFrame(q)};q()}else if(ok&&bas.b&&e.pointerType!='mouse'){const b=ayniTus(bas.b,e.clientX,e.clientY);if(b&&ustunde(b,e.clientX,e.clientY)){b.click();tikYok=t}}bas=null}
+ if(kart&&id==kart.id){const b=kart.b;kart=null;if(ok&&e.pointerType!='mouse'&&b.isConnected&&ustunde(b,e.clientX,e.clientY)){b.click();tikYok=t}}
+ if(iki&&id==iki.id){const b=iki.b;if(ok&&b.isConnected&&t-iki.t<600&&Math.hypot(e.clientX-iki.x0,e.clientY-iki.y0)<ESIK){b.click();tikYok=t}iki=null}
  const i=pr.findIndex(d=>d.id==id);if(i<0)return;const[d]=pr.splice(i,1);if(d.sur)tikYok=t;if(i)return;dok=pr[0]||null;if(!ok)return;if(!dok&&d.v&&t-d.vt<(oy.kaz?350:140)&&!basladi(d)){if(oy.yer||oy.kaz)fis={v:d.g,t,son:d.vt+FISKE,kaz:d.vk}}/* havada fiske yok: bırakınca durur */binaTik(d)});
 // joystick parmağın değdiği yerde çıkar; ilk açılışta el hareketi gösterilir
 let elT=0;
