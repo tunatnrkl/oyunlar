@@ -29,7 +29,7 @@ const simgeler={};
 function simge(k,f){if(!simgeler[k]){const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.scale(96,96);g.lineJoin='round';g.lineWidth=.045;g.strokeStyle='#1b0d14';f?f(g):HAMB[k].forEach(([x,y,r],i)=>tane(g,k,x,y,r*1.12,i));if(f)kabart(g,96,96,88);simgeler[k]=c.toDataURL()}return simgeler[k]}
 const yild=(g,x,y,r)=>{const p=[];for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?r*.36:r;p.push([x+Math.cos(a)*q,y+Math.sin(a)*q])}yol(g,p);g.fill()};
 
-function boyut(tv){const w=innerWidth,h=innerHeight;C.d=Math.min(2,devicePixelRatio||1);tv.width=w*C.d;tv.height=h*C.d;C.w=w;C.h=h;const B=Math.round(Math.max(34,Math.min(62,Math.min(w/8.6,h/13)))*(C.uz||1)*C.d)/C.d;if(B!=C.B){C.B=B;C.on.clear()}}
+function boyut(tv){const w=innerWidth,h=innerHeight;C.d=Math.min(2,devicePixelRatio||1);tv.width=w*C.d;tv.height=h*C.d;C.w=w;C.h=h;/* telefonun alt çubuğu */C.ab=Math.max(0,(parseFloat(getComputedStyle(document.getElementById('alt')).paddingBottom)||12)-12);const B=Math.round(Math.max(34,Math.min(62,Math.min(w/8.6,h/13)))*(C.uz||1)*C.d)/C.d;if(B!=C.B){C.B=B;C.on.clear()}}
 const parca=(x,y,vx,vy,o,r,renk,g=9,tip=0)=>{if(C.par.length<420)C.par.push({x,y,vx,vy,o,o0:o,r,renk,g,tip})};
 const sac=(x,y,n,renk,h=4,r=.09,g=9,tip=0)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=h*(.3+Math.random()*.7);parca(x,y,Math.cos(a)*v,Math.sin(a)*v-h*.3,.35+Math.random()*.5,r*(.5+Math.random()*.8),Array.isArray(renk)?renk[Math.random()*renk.length|0]:renk,g,tip)}};
 // her katın kırıntısı: tip 0 kare, 3 kıymık, 4 kabarcık, 5 spor (süzülür), 6 yumru; [tip, yer çekimi, hız, boy, titreşim]
@@ -144,6 +144,7 @@ function ciz(g,o,dt,us){dokuIsit(o.kat);const s=o.s,B=C.B,t=C.t+=dt,w=C.w,h=C.h,
   else if(c=='Y'){dokuBas(g,k,1,x,y,sx,sy,z);const n=KURT.findIndex(m=>m.k==katOf(y));g.save();g.translate(sx+B/2,sy+B*.98);g.scale(B*1.05,B*1.05);koylu(g,Math.max(0,n),t,1);g.restore();isik.push([x,y,2,'255,240,190']);if(kesir(t*.5)<.5)C.imdat=[x,y]}
   if(y==1&&ac(x,0))g.drawImage(cimS(v),sx,sy-B*.16,z,B*.5);}
  for(let y=Math.max(172,y0);y<=y1;y++)for(let x=Math.max(1,x0);x<=x1&&x<EN-1;x++){const q=cs(x,y,11);if(q>.2||!ac(x,y)||H[y*EN+x]!='.'||ac(x,y+1)||'X.'.includes(H[y*EN+EN+x]??'X'))continue;const k=kt(x,y),S=SUS[k];if(!S)continue;g.drawImage(spr('S'+k+(q*15|0),1,1,p=>{p.lineJoin='round';p.lineWidth=.035;p.strokeStyle='#1b0d14';S(p,q*5)}),X(x),Y(y)+1,B,B);if(k==9)isik.push([x,y,1.8,'90,255,200']);if(k==11)isik.push([x,y,1.3,'255,90,160'])}
+ canlilar(g,o,X,Y,B,t,dt,kt,ac,x0,x1,y0,y1,isik);
  // gaz cebi: topraktan ince yeşil duman sızar
  for(let y=Math.max(GAZ_Y,y0);y<=y1;y++)for(let x=Math.max(1,x0);x<=x1&&x<EN-1;x++)if(G[y*EN+x]&&H[y*EN+x]=='Z')for(let i=0;i<3;i++){const u=C.az?.3+i*.2:kesir(t*.42+cs(x,y)+i/3),sx=X(x)+B*(.5+Math.sin(u*5+i*2+x)*.2),sy=Y(y)+B*(.55-u*.85);const r=B*(.2+u*.34);g.globalAlpha=.5*Math.sin(u*3.14);g.drawImage(duman(),sx-r,sy-r,r*2,r*2)}g.globalAlpha=1;
  // kazılan karedeki çatlaklar

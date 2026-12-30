@@ -205,3 +205,6 @@ Saatler UTC'dir ve `date` komutundan alınır.
 ## 30 Aralık gecesi
 
 - Düzeltme: alım düğmesinin basılmama sebebi panelin taşması değilmiş. Parmak basarken 14 piksel kayınca sürükleme sayılıyordu; düğme aşağı iniyor ama satmıyordu. Artık parmak düğmenin üstünde kalkarsa basılır (`araclar/basis.js`).
+- Tasarım: alım ve market içindekine göre boylanır (boş raf yok, satış düğmesi başparmağa yakın); garajda "Canı yenile" platformun üstüne binmez; mola kartı düzenlendi; açılış tahtasındaki ek yeri gitti; dükkânlar telefonun alt çubuğuna pay bırakır.
+- Düzeltme: 560 pikselden kısa dik ekranlarda yakıt ve can çubukları ezilip noktaya dönüyordu, dükkânlar yatay düzene geçiyordu.
+- Yeni: kaydı taşıma, telefona kurma (herkese açık sayfa), yeraltında kaçışan zararsız canlılar. Solucan çizimi kötü durdu, tırtıla çevrildi. Kare hızına etkisi ölçüldü: 0,1 ms.

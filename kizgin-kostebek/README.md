@@ -64,6 +64,7 @@ Maden değerleri ve parça fiyatları süreye göre bizim ayarımızdır. Daha p
 | `araclar/hedef.js` | Titreyen, geciken sahte parmak havada hedefe ve tek karelik tünele kaç saniyede varıyor, kaç yanlış kare kazıyor |
 | `araclar/birak.js` | Parmak kalkınca makine kaç kare daha gidiyor, her motorla |
 | `araclar/basis.js` | Düğmeye basarken parmak kayarsa da tam bir kez basılıyor mu |
+| `araclar/tasi.js` | Kayıt taşıma, bozuk kodu geri çevirme, telefona kurma ve internetsiz açılış |
 | `araclar/savur.js` | Çok sert savurmalarda konum sağlam kalıyor mu, bozuk kayıt onarılıyor mu |
 | `araclar/dugme.js` | Her ekrandaki her düğmeye parmak ulaşıyor mu, üç ekran boyutunda |
 | `araclar/dokunma.js`, `arayuz.js`, `kare.js` | Dokunma ve arayüz sınamaları (eski kayıtlar dahil), kare süresi |
@@ -79,3 +80,9 @@ Tarayıcı isteyen denetimlerden önce bu klasörde `python3 -m http.server 8765
 İlerleme yalnızca cihazda (`localStorage`, `kizgin-kostebek-2`) durur. Eski kayıtlar (`v:3`, `v:4`, `v:5`) olduğu gibi taşınır, altına yeni katlar eklenir (`genislet`); depolar, eserler ve madenciler kazılmamış yerlere konur (`sur6`); `v:2`'den para, parçalar ve eşyalar gelir. Dış istek ve satın alma yoktur.
 
 Yazı tipleri: Paytone One ve Nunito, SIL Open Font License 1.1, dosyaya gömülüdür.
+
+## Kayıt taşıma, kurulum ve canlılar
+
+- `kaynak/tasi.js`: Mola'daki "Kaydı taşı". Kayıt sıkıştırılıp `KOSTEBEK1:` ile başlayan koda çevrilir (yaklaşık 28 bin karakter); kopyalanır ya da dosyaya yazılır. Gelen kod önce açılıp denenir, bozuksa oyuna dokunmaz.
+- `kaynak/kur/`: yalnızca `docs/` kopyasına eklenen simge, tanım dosyası ve internetsiz açılış (`sw.js`). `kizgin-kostebek/index.html` tek dosya kalır.
+- `kaynak/canlilar.js`: yeraltındaki zararsız canlılar. Yalnızca çizimdir, kurala ve kayda dokunmaz.
