@@ -129,7 +129,7 @@ function ciz(g,o,dt,us){dokuIsit(o.kat);const s=o.s,B=C.B,t=C.t+=dt,w=C.w,h=C.h,
  const ac=(x,y)=>{if(y<1)return y==0;if(x<0||x>=EN||y>=BOY)return false;const i=y*EN+x;return G[i]&&(H[i]=='.'||H[i]=='L'||H[i]=='Y')};
  for(let y=Math.max(1,y0);y<=y1;y++)for(let x=x0;x<=x1;x++){const ic=x>=0&&x<EN&&y<BOY,i=y*EN+x,c=ic?H[i]:'X',go=ic&&G[i],k=kt(x,y),sx=X(x),sy=Y(y),v=cs(x,y)*4|0;
   if(!go&&ic&&y>2&&!(G[i-1]||G[i+1]||G[i-EN]||G[i+EN]||G[i-EN-1]||G[i-EN+1]||G[i+EN-1]||G[i+EN+1]))continue;
-  if(go&&(c=='.'||c=='L')){dokuBas(g,k,1,x,y,sx,sy,z);if(c=='L')lavBas(g,x,y,sx,sy,z,H[i-EN]=='.'?.1+Math.sin(t*2+x)*.025:0,t);const S_=(a,b)=>b<1?0:!ac(a,b),m=S_(x,y-1)|S_(x+1,y)<<1|S_(x,y+1)<<2|S_(x-1,y)<<3;if(m)g.drawImage(kenarS(k,m,v),sx,sy,z,z);if(c=='L'){isik.push([x,y,1.7,'255,110,30'])}continue}
+  if(go&&(c=='.'||c=='L')){dokuBas(g,k,1,x,y,sx,sy,z);if(c=='L')lavBas(g,x,y,sx,sy,z,H[i-EN]=='.'?.1+Math.sin(t*2+x)*.025:0,t);const S_=(a,b)=>b<1?0:!ac(a,b),m_=S_(x,y-1)|S_(x+1,y)<<1|S_(x,y+1)<<2|S_(x-1,y)<<3,m=m_&1?m_|(!(m_&8)&&ac(x-1,y-1)?16:0)|(!(m_&2)&&ac(x+1,y-1)?32:0):m_;if(m)g.drawImage(kenarS(k,m,(x&3)+(y&3)*4),sx,sy,z,z);if(c=='L'){isik.push([x,y,1.7,'255,110,30'])}continue}
   dokuBas(g,k,0,x,y,sx,sy,z);
   if(!ic||c=='X'){if(y==1&&ic&&x>0&&x<EN-1){g.drawImage(betonS(v),sx,sy,z,z)}else if(c=='X'&&x>0&&x<EN-1){const kp=y==KAPI_K;g.drawImage(demirS(katOf(y),v,kp),sx,sy,z,z);if(kp&&x%2)notaCiz(g,sx+B/2,sy+B/2,'#ff9ac4')}else{dokuBas(g,katOf(Math.max(1,y)),y<4?0:2,x+48,y,sx,sy,z);if(y<4){g.globalAlpha=Math.min(1,(x<0?-x:x-EN+1)*.3+y*.12);g.fillStyle='#140a10';g.fillRect(sx,sy,z,z);g.globalAlpha=1}}continue}
   if(!go)continue; // keşfedilmeyen hücrede hiçbir şey belli olmaz

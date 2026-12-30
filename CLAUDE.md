@@ -85,7 +85,7 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 
 ### Sayfa (yalnızca sahibi görür)
 - Oyun: https://claude.ai/artifact/H48Sv9UdkMqea4BBHqbZrr
-- Herkese açık: https://tunatnrkl.github.io/oyunlar/kizgin-kostebek/ (kullanıcı istedi, 29 Aralık). `docs/` klasöründen çıkar; güncelleme `main` dalına itilince açılır. Pages ayarını kullanıcı açar. Öteki oyunlar `docs/` içine onaysız konmaz.
+- Herkese açık: https://tunatnrkl.github.io/oyunlar/kizgin-kostebek/ (kullanıcı istedi, 29 Aralık). Pages şu an deponun kökünden yayın yapıyor, yani öteki oyunlar ve bu dosya da adresi bilene açık (30 Aralık'ta fark edildi, kullanıcıya söylenecek); `docs/` içinde aynı kopya hazır durur. Güncelleme `main` dalına itilince açılır. Pages ayarını kullanıcı açar. Öteki oyunlar `docs/` içine onaysız konmaz.
 
 ### Durum
 - Son güncelleme (4 saatlik geliştirme, ayrıntısı `kizgin-kostebek/GUNLUK.md`): katların kendi ses, ışık ve kuralları; gizli yerler, notlar ve ninni; 6 bekçi; 12 kasaba yapısı ve yaşayan madenciler; yüzeyden depoya "İn" asansörü; madeni yenileyen deprem ve zengin damar; kolay sürüş (yukarı basılı tut, eve dön); kayıt hatırlatması; her tutuşta sığan ekranlar.
@@ -94,7 +94,7 @@ Kurallar ve dosya düzeni `kizgin-kostebek/README.md` içindedir. `index.html` e
 - `kizgin-kostebek/IS-EMRI.md` uygulandı; kalan: sıkılan oyuncu denemesi. İlerleme `GUNLUK.md` içinde.
 - 29 Aralık'ta kullanıcının seçtiği altı özellik eklendi: soğuk su cepleri, kayıp madenciler (aynı anda en çok 1), ısı çubuğu, ağır madenler, artısı olan fosil müzesi, yardımcı köylüler. Seçmedikleri: yeraltı nehri, kaçmalı deprem, farklı topraklar, ısı kalkanı, maden rayı, akılla yenilen bekçiler.
 - 29 Aralık: havada her açıya uçuş ve gerçekçi görünüm (`kaynak/doku.js`) eklendi; Cam Bekçi yumuşadı.
-- 30 Aralık gecesi: kayan parmakla basılan düğmeler, içine göre boylanan dükkânlar, kısa ekran düzeltmesi, kayıt taşıma, telefona kurma (`kaynak/kur/`, yalnızca `docs/` kopyasında), yeraltı canlıları (`kaynak/canlilar.js`).
+- 30 Aralık gecesi: kayan parmakla basılan düğmeler, içine göre boylanan dükkânlar, kısa ekran düzeltmesi, kayıt taşıma, telefona kurma (`kaynak/kur/`, yalnızca github.io adresinde), yeraltı canlıları (`kaynak/canlilar.js`), ek yeri görünmeyen kaya kenarları.
 - Gerçek reklam bağlı değil: `window.KizginReklam` kancası hazır, şimdilik deneme yayını çıkar.
 - Yeraltı deposunda satış, garaj, onarım ve kayıt olmaz; yakıtı oyuncu taşır, madenler yüzeyde satılır.
 - Ad, çizim, söz ve hikâye bize ait kalır; Motherload'dan kopyalanmaz.

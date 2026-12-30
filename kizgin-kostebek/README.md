@@ -84,5 +84,6 @@ Yazı tipleri: Paytone One ve Nunito, SIL Open Font License 1.1, dosyaya gömül
 ## Kayıt taşıma, kurulum ve canlılar
 
 - `kaynak/tasi.js`: Mola'daki "Kaydı taşı". Kayıt sıkıştırılıp `KOSTEBEK1:` ile başlayan koda çevrilir (yaklaşık 28 bin karakter); kopyalanır ya da dosyaya yazılır. Gelen kod önce açılıp denenir, bozuksa oyuna dokunmaz.
-- `kaynak/kur/`: yalnızca `docs/` kopyasına eklenen simge, tanım dosyası ve internetsiz açılış (`sw.js`). `kizgin-kostebek/index.html` tek dosya kalır.
+- `kaynak/kur/`: telefona kurma. Kod `index.html` içindedir ama yalnızca github.io adresinde devreye girer. Simgeler, tanım dosyası ve `sw.js` hem bu klasöre hem `docs/kizgin-kostebek/` içine yazılır, çünkü Pages ikisinden de yayın yapabilir. Oyun bu dosyalar olmadan da tek başına çalışır.
+- `kenarS` (`kaynak/doku.js`): tünel kenarı, yandaki kayanın dokusunu sürdürür; ek yeri görünmez.
 - `kaynak/canlilar.js`: yeraltındaki zararsız canlılar. Yalnızca çizimdir, kurala ve kayda dokunmaz.

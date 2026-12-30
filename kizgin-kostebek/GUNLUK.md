@@ -208,3 +208,5 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Tasarım: alım ve market içindekine göre boylanır (boş raf yok, satış düğmesi başparmağa yakın); garajda "Canı yenile" platformun üstüne binmez; mola kartı düzenlendi; açılış tahtasındaki ek yeri gitti; dükkânlar telefonun alt çubuğuna pay bırakır.
 - Düzeltme: 560 pikselden kısa dik ekranlarda yakıt ve can çubukları ezilip noktaya dönüyordu, dükkânlar yatay düzene geçiyordu.
 - Yeni: kaydı taşıma, telefona kurma (herkese açık sayfa), yeraltında kaçışan zararsız canlılar. Solucan çizimi kötü durdu, tırtıla çevrildi. Kare hızına etkisi ölçüldü: 0,1 ms.
+- Düzeltme: kayaların kenarındaki düz ek çizgisi ve köşe çentikleri gitti; taşan kısım artık yandaki kayanın dokusunu sürdürüyor. Hıza etkisi yok.
+- Düzeltme: telefona kurma canlıda çalışmıyordu. Pages `docs/` yerine deponun kökünden yayın yapıyormuş; dosyalar artık iki yere de yazılıyor, sınama ikisini de deniyor.
