@@ -40,7 +40,8 @@ const PAY=16,ustunde=(b,x,y)=>{const r=b.getBoundingClientRect();return x>r.left
 // basılıyken ekran yeniden çizildiyse aynı işi yapan düğmeyi bulur
 const ayniTus=(b,x,y)=>{if(b.isConnected)return b;const k=document.elementFromPoint(x,y)?.closest('button');return k&&k.id==b.id&&JSON.stringify(k.dataset)==JSON.stringify(b.dataset)?k:null};
 document.body.style.touchAction='none'; // düğmenin üstünden başlayan kayış da makineyi sürsün
-addEventListener('pointerdown',e=>{const h=e.target;kart=h.closest&&h.closest('#perde,#acilis,#kapi')&&h.closest('button')?{id:e.pointerId,b:h.closest('button')}:null;if(e.button>0||!oynar()||!h.closest||h.closest('#perde,#acilis,#kapi'))return;
+const DUGME='button,[role=button]';
+addEventListener('pointerdown',e=>{const h=e.target;if(e.isPrimary)tikYok=-9e9;/* yutma yalnız aynı dokunuşun ikinci tıklaması içindir, yeni dokunuşu yutmasın */kart=h.closest&&h.closest('#perde,#acilis,#kapi')&&h.closest(DUGME)?{id:e.pointerId,b:h.closest(DUGME)}:null;if(e.button>0||!oynar()||!h.closest||h.closest('#perde,#acilis,#kapi'))return;
  if(h==tv){Ses.baslat();try{tv.setPointerCapture(e.pointerId)}catch(_){}pr.push(parmak(e));if(!dok){dok=pr[0];fis=null}}
  else if(pr.length){const b=h.closest('button');if(b)iki={...parmak(e),b}} // öteki parmakla düğme: tarayıcı buna tıklama üretmez
  else if(!bas)bas={...parmak(e),el:kayan(h),b:h.closest('button')}},true);

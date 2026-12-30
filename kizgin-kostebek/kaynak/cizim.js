@@ -123,14 +123,16 @@ function ciz(g,o,dt,us){dokuIsit(o.kat);const s=o.s,B=C.B,t=C.t+=dt,w=C.w,h=C.h,
  const yw=w/B/2,yh=h/B/2,mx=EN+3>w/B?Math.max(yw-1.5,Math.min(EN-yw+1.5,C.kx+.5)):EN/2;C.sars=Math.max(0,C.sars-dt*2.4);const ss=C.az?0:C.sars*C.sars*.35;
  const ox=mx-yw+(Math.random()-.5)*ss,oy=C.ky+.5-yh+(Math.random()-.5)*ss;C.ox=ox;C.oy=oy;
  g.setTransform(C.d,0,0,C.d,0,0);const X=x=>Math.floor((x-ox)*B*C.d)/C.d,Y=y=>Math.floor((y-oy)*B*C.d)/C.d;C.X=X;C.Y=Y;
+ // iki kattan uzaktaki kenar resimleri atılır, uzun oyunda bellek dolmaz
+ const kb_=katOf(Math.max(1,C.ky));if(kb_!=C.kenarK){C.kenarK=kb_;for(const q of C.on.keys()){const m=/^kng?(\d+)_/.exec(q);if(m&&Math.abs(m[1]-kb_)>1)C.on.delete(q)}}
  const x0=Math.floor(ox)-1,x1=Math.ceil(ox+w/B)+1,y0=Math.floor(oy)-1,y1=Math.ceil(oy+h/B)+1;
  g.fillStyle=RENK[katOf(Math.max(1,C.ky))][4];g.fillRect(0,0,w,h);if(oy<1)gok(g,o,X,Y,w,t);
- const kt=(x,y)=>katOf(Math.min(BOY-2,Math.max(1,y+Math.floor((gur(x*.31+9,.5,64,4)-.5)*7+(cs(x,0,1)-.5)*2)))),G=s.G,H=s.H,z=B+1/C.d,isik=[];
+ const KS=new Map(),ks=x=>{let q=KS.get(x);if(q==null)KS.set(x,q=Math.floor((gur(x*.31+9,.5,64,4)-.5)*7+(cs(x,0,1)-.5)*2));return q},kt=(x,y)=>katOf(Math.min(BOY-2,Math.max(1,y+ks(x)))),gec=(k,a,x,y,sx,sy,z)=>{const u=k&&kt(x,y-1),r=k&&kt(x+1,y),l=k&&kt(x-1,y);if(!k||u==k&&r>=k&&l>=k)return;const m=(u<k?1:0)|(r<k?2:0)|(l<k?8:0);g.drawImage(gecisS(k-1,a,m,(x&3)+(y&3)*4),sx,sy,z,z)},G=s.G,H=s.H,z=B+1/C.d,isik=[];
  const ac=(x,y)=>{if(y<1)return y==0;if(x<0||x>=EN||y>=BOY)return false;const i=y*EN+x;return G[i]&&(H[i]=='.'||H[i]=='L'||H[i]=='Y')};
  for(let y=Math.max(1,y0);y<=y1;y++)for(let x=x0;x<=x1;x++){const ic=x>=0&&x<EN&&y<BOY,i=y*EN+x,c=ic?H[i]:'X',go=ic&&G[i],k=kt(x,y),sx=X(x),sy=Y(y),v=cs(x,y)*4|0;
   if(!go&&ic&&y>2&&!(G[i-1]||G[i+1]||G[i-EN]||G[i+EN]||G[i-EN-1]||G[i-EN+1]||G[i+EN-1]||G[i+EN+1]))continue;
-  if(go&&(c=='.'||c=='L')){dokuBas(g,k,1,x,y,sx,sy,z);if(c=='L')lavBas(g,x,y,sx,sy,z,H[i-EN]=='.'?.1+Math.sin(t*2+x)*.025:0,t);const S_=(a,b)=>b<1?0:!ac(a,b),m_=S_(x,y-1)|S_(x+1,y)<<1|S_(x,y+1)<<2|S_(x-1,y)<<3,m=m_&1?m_|(!(m_&8)&&ac(x-1,y-1)?16:0)|(!(m_&2)&&ac(x+1,y-1)?32:0):m_;if(m)g.drawImage(kenarS(k,m,(x&3)+(y&3)*4),sx,sy,z,z);if(c=='L'){isik.push([x,y,1.7,'255,110,30'])}continue}
-  dokuBas(g,k,0,x,y,sx,sy,z);
+  if(go&&(c=='.'||c=='L')){dokuBas(g,k,1,x,y,sx,sy,z);gec(k,1,x,y,sx,sy,z);if(c=='L')lavBas(g,x,y,sx,sy,z,H[i-EN]=='.'?.1+Math.sin(t*2+x)*.025:0,t);/* lavın yanı ve altı soğumuş kabuktur, yalnız üstü sıvı görünür */const S_=(a,b)=>b<1?0:!ac(a,b)||(c=='L'?b>=y&&H[b*EN+a]!='L':b<=y&&H[b*EN+a]=='L'),m_=S_(x,y-1)|S_(x+1,y)<<1|S_(x,y+1)<<2|S_(x-1,y)<<3,m=m_&1?m_|(!(m_&8)&&ac(x-1,y-1)?16:0)|(!(m_&2)&&ac(x+1,y-1)?32:0):m_;if(m)g.drawImage(kenarS(m&8?kt(x-1,y):m&2?kt(x+1,y):m&1?kt(x,y-1):kt(x,y+1),m,(x&3)+(y&3)*4),sx,sy,z,z);if(c=='L'){isik.push([x,y,1.7,'255,110,30'])}continue}
+  dokuBas(g,k,0,x,y,sx,sy,z);gec(k,0,x,y,sx,sy,z);
   if(!ic||c=='X'){if(y==1&&ic&&x>0&&x<EN-1){g.drawImage(betonS(v),sx,sy,z,z)}else if(c=='X'&&x>0&&x<EN-1){const kp=y==KAPI_K;g.drawImage(demirS(katOf(y),v,kp),sx,sy,z,z);if(kp&&x%2)notaCiz(g,sx+B/2,sy+B/2,'#ff9ac4')}else{dokuBas(g,katOf(Math.max(1,y)),y<4?0:2,x+48,y,sx,sy,z);if(y<4){g.globalAlpha=Math.min(1,(x<0?-x:x-EN+1)*.3+y*.12);g.fillStyle='#140a10';g.fillRect(sx,sy,z,z);g.globalAlpha=1}}continue}
   if(!go)continue; // keşfedilmeyen hücrede hiçbir şey belli olmaz
   if(isMaden(c)){g.drawImage(madenS(c,v&1),sx,sy,B,B);if(cs(x,y,8)>.4){const p=(t*.45+cs(x,y,3)*5)%2.2;if(p<.3){g.fillStyle='#fff';yild(g,sx+(.3+cs(x,y,4)*.4)*B,sy+(.3+cs(x,y,6)*.4)*B,Math.sin(p/.3*3.14)*B*.17)}}}

@@ -210,3 +210,6 @@ Saatler UTC'dir ve `date` komutundan alınır.
 - Yeni: kaydı taşıma, telefona kurma (herkese açık sayfa), yeraltında kaçışan zararsız canlılar. Solucan çizimi kötü durdu, tırtıla çevrildi. Kare hızına etkisi ölçüldü: 0,1 ms.
 - Düzeltme: kayaların kenarındaki düz ek çizgisi ve köşe çentikleri gitti; taşan kısım artık yandaki kayanın dokusunu sürdürüyor. Hıza etkisi yok.
 - Düzeltme: telefona kurma canlıda çalışmıyordu. Pages `docs/` yerine deponun kökünden yayın yapıyormuş; dosyalar artık iki yere de yazılıyor, sınama ikisini de deniyor.
+- Tasarım: iki katın sınırı merdiven gibi köşeliydi, artık dalgalı geçiyor. Lav kesik kare gibi duruyordu; yanı ve altı soğumuş kaya kabuğu oldu, üstü sıvı kaldı. Tehlikesi aynı.
+- Hız: makinenin ışıklı resmi her karede baştan üretiliyordu. Şimdi iki karede bir, yavaş telefonda üç karede bir üretiliyor ve iş iki kareye bölünüyor. Dört kat yavaşlatılmış tarayıcıda kare başına iş 25 ms'den 14 ms'ye indi. Uzak katların kenar resimleri bellekten atılıyor.
+- Düzeltme: bir düğmeden sonraki 350 ms içinde bir resme (eser gibi) dokunuş yutuluyordu; dün geceki kayan parmak düzeltmesinin yan etkisiydi. `araclar/basis.js` artık bunu da deniyor.
